@@ -1,0 +1,4 @@
+{"ev": "listen", "tcp": 32001, "udp": 32001, "ack_only": false, "reply_token": true, "gcm_echo": true, "server_pub": "e247af381668fb55e205b20cb672ff1eba9012a616a22a57ee8bc3fce8e78a1e", "key_file": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_server_x25519.json", "t": "2026-12-04T02:36:23.521"}
+{"ev": "tcp_accept", "peer": "127.0.0.1:57436", "t": "2026-12-04T02:36:23.570"}
+{"ev": "tcp_eof", "peer": "127.0.0.1:57436", "t": "2026-12-04T02:36:23.571"}
+{"ev": "tcp_closed", "peer": "127.0.0.1:57436", "t": "2026-12-04T02:36:23.572"}

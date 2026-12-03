@@ -1,0 +1,2 @@
+{"ev": "start", "t": 0.002, "wall": "02:19:15", "tag": "k77i18n2", "actions": "wait_engine", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k75.jsonl", "gate_off": 264939}
+{"ev": "act", "t": 0.002, "wall": "02:19:15", "name": "wait_engine", "arg": ""}

@@ -1,0 +1,5 @@
+{"ev": "start", "t": 0.001, "wall": "02:18:44", "tag": "k77i18n", "actions": "wait_agent", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k75.jsonl", "gate_off": 264939}
+{"ev": "act", "t": 0.001, "wall": "02:18:44", "name": "wait_agent", "arg": ""}
+{"ev": "agent_up", "t": 6.582, "wall": "02:18:50", "pid": 35820, "ga": "0x7ffe08090000"}
+{"ev": "act_done", "t": 6.582, "wall": "02:18:50", "name": "wait_agent", "ms": 6581}
+{"ev": "done", "t": 6.582, "wall": "02:18:50", "aborted": false}

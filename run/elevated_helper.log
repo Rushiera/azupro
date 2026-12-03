@@ -160,3 +160,9 @@ REQ {'cmd': 'kill', 'pid': 27368} -> {'ok': True, 'pid': 27368}
 REQ {'cmd': 'kill', 'pid': 21576} -> {'ok': False, 'pid': 21576, 'error': 'OpenProcess 0'}
 REQ {'cmd': 'kill', 'pid': 30528} -> {'ok': True, 'pid': 30528}
 REQ {'cmd': 'kill', 'pid': 18396} -> {'ok': True, 'pid': 18396}
+REQ {'cmd': 'kill', 'pid': 35820} -> {'ok': False, 'pid': 35820, 'error': 'OpenProcess 0'}
+REQ {'cmd': 'kill', 'pid': 27644} -> {'ok': True, 'pid': 27644}
+REQ {'cmd': 'kill', 'pid': 38996} -> {'ok': True, 'pid': 38996}
+REQ {'cmd': 'kill', 'pid': 25144} -> {'ok': True, 'pid': 25144}
+REQ {'cmd': 'kill', 'pid': 32376} -> {'ok': True, 'pid': 32376}
+REQ {'cmd': 'kill', 'pid': 3972} -> {'ok': True, 'pid': 3972}

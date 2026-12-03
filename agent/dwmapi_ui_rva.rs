@@ -157,7 +157,11 @@ fwds!(
 
 struct Il2 {
     domain_get: extern "system" fn() -> *mut c_void,
-    domain_get_assemblies: extern "system" fn(*mut c_void, *mut u32) -> *mut *mut c_void,
+    // il2cpp 真实签名：`const Il2CppAssembly* const* il2cpp_domain_get_assemblies(const Il2CppDomain*, size_t* size)`
+    // —— size 是 **8 字节**（x64）。曾误声明为 *mut u32：被调用方写 8 字节、调用方只给 4 字节栈变量
+    //    → 越界写 4 字节覆盖相邻变量（现象：rva 的 want 打印 0x0 / il2cpp 的 domain 打印 0x0）。
+    //   静态证据：GameAssembly.dll `il2cpp_domain_get_assemblies` @RVA 0x11a0be0 里 `mov [rbx], rcx`（8 字节存）。
+    domain_get_assemblies: extern "system" fn(*mut c_void, *mut usize) -> *mut *mut c_void,
     assembly_get_image: extern "system" fn(*mut c_void) -> *mut c_void,
     image_get_name: extern "system" fn(*mut c_void) -> *const i8,
     class_from_name: extern "system" fn(*mut c_void, *const i8, *const i8) -> *mut c_void,
@@ -319,7 +323,7 @@ fn find_class(ns: &str, name: &str) -> Option<(*mut c_void, String)> {
         if domain.is_null() {
             return None;
         }
-        let mut n: u32 = 0;
+        let mut n: usize = 0;
         let arr = (i.domain_get_assemblies)(domain, &mut n);
         if arr.is_null() {
             return None;
@@ -358,7 +362,7 @@ fn scan_classes_json(keyword: &str, limit: usize) -> String {
         if domain.is_null() {
             return "{\"ok\":false,\"error\":\"domain_null\"}".to_string();
         }
-        let mut n: u32 = 0;
+        let mut n: usize = 0;
         let arr = (i.domain_get_assemblies)(domain, &mut n);
         if arr.is_null() {
             return "{\"ok\":false,\"error\":\"assemblies_null\"}".to_string();
@@ -553,7 +557,7 @@ fn search_json(ns_sub: &str, name_sub: &str) -> String {
         if domain.is_null() {
             return "{\"ok\":false,\"error\":\"domain_null\"}".to_string();
         }
-        let mut n: u32 = 0;
+        let mut n: usize = 0;
         let arr = (i.domain_get_assemblies)(domain, &mut n);
         if arr.is_null() {
             return "{\"ok\":false,\"error\":\"assemblies_null\"}".to_string();
@@ -2230,13 +2234,13 @@ fn il2cpp_json() -> String {
             return "{\"ok\":false,\"error\":\"export_missing\"}".to_string();
         }
         let f_dg: extern "system" fn() -> *mut c_void = std::mem::transmute(p_dg);
-        let f_dga: extern "system" fn(*mut c_void, *mut u32) -> *mut *mut c_void =
+        let f_dga: extern "system" fn(*mut c_void, *mut usize) -> *mut *mut c_void =
             std::mem::transmute(p_dga);
         let domain = f_dg();
         if domain.is_null() {
             return "{\"ok\":false,\"error\":\"domain_null\"}".to_string();
         }
-        let mut count: u32 = 0;
+        let mut count: usize = 0;
         let arr = f_dga(domain, &mut count);
         format!(
             "{{\"ok\":true,\"domain\":\"{:p}\",\"assemblies\":{},\"array\":\"{:p}\"}}",
@@ -2250,6 +2254,17 @@ fn handle_request(method: &str, path: &str, body: &str) -> String {
         return state_json();
     }
     if path.starts_with("/cmd") {
+        // 探针（todo #74 二分定位第一层）：不经 extract_str / il2cpp / rva_lookup_ctx，
+        // 直接把常量用 `{:x}` 与 `{:#x}` 两种形态回显——先证「分发 + 格式化」这一层是否正常。
+        if body.contains("lit102") {
+            return format!(
+                "{{\"ok\":true,\"probe\":\"lit102\",\"lit\":\"{:x}\",\"lit0x\":\"{:#x}\"}}",
+                0x3f131c0u64, 0x3f131c0u64
+            );
+        }
+        if body.contains("litparam") {
+            return rva_lookup_ctx(0x777u64, body.len(), "litparam");
+        }
         ensure_ga();
         let cmd = extract_str(body, "cmd").unwrap_or_default();
         // 命令名内嵌十六进制：`{"cmd":"rva3f131c0"}` —— 绕开参数提取（本轮该路径实测取不到值）。
@@ -2421,6 +2436,16 @@ fn rva_lookup(want: u64) -> String {
 }
 
 fn rva_lookup_ctx(want: u64, blen: usize, cmd: &str) -> String {
+    // ---- 探针（todo #74 二分第二层）----
+    // 把 want 在「入口」与「format 前」各快照一次：
+    //   wentry = 形参入口值（调用点是否传对）
+    //   wnear  = format 前重新 store 的值（执行中是否被破坏）
+    //   ws     = 入口立即格式化的 String（独立于末尾 format! 的绑定）
+    static WANT_ENTRY: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    static WANT_NEAR: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    WANT_ENTRY.store(want, Ordering::SeqCst);
+    let want_s: String = format!("{:x}", want);
+    let want_bb = std::hint::black_box(want);
     let i = match il2() {
         Some(i) => i,
         None => return "{\"ok\":false,\"error\":\"il2cpp_not_ready\"}".to_string(),
@@ -2437,7 +2462,7 @@ fn rva_lookup_ctx(want: u64, blen: usize, cmd: &str) -> String {
         if domain.is_null() {
             return "{\"ok\":false,\"error\":\"domain_null\"}".to_string();
         }
-        let mut n: u32 = 0;
+        let mut n: usize = 0;
         let arr = (i.domain_get_assemblies)(domain, &mut n);
         if arr.is_null() {
             return "{\"ok\":false,\"error\":\"assemblies_null\"}".to_string();
@@ -2494,10 +2519,18 @@ fn rva_lookup_ctx(want: u64, blen: usize, cmd: &str) -> String {
             }
         }
     }
+    WANT_NEAR.store(want, Ordering::SeqCst);
+    let w_entry = WANT_ENTRY.load(Ordering::SeqCst);
+    let w_near = WANT_NEAR.load(Ordering::SeqCst);
     format!(
-        "{{\"ok\":true,\"build\":\"v13rva-s7\",\"cmd\":\"{}\",\"want\":\"{:#x}\",\"blen\":{},\"scanned\":{},\"truncated\":{},\"hits\":[{}]}}",
+        "{{\"ok\":true,\"build\":\"v14sig-s3\",\"cmd\":\"{}\",\"want\":\"{:#x}\",\"wentry\":\"{:#x}\",\"wnear\":\"{:#x}\",\"wbb\":\"{:#x}\",\"ws\":\"{}\",\"lit\":\"{:x}\",\"blen\":{},\"scanned\":{},\"truncated\":{},\"hits\":[{}]}}",
         json_escape(cmd),
         want,
+        w_entry,
+        w_near,
+        want_bb,
+        want_s,
+        0x3f131c0u64,
         blen,
         scanned,
         truncated,

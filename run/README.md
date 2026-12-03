@@ -15,6 +15,7 @@
 | **`deploy_agent.py`** | 部署 agent dll：游戏在跑则拒 + 原子写 tmp→replace + SHA 核对 + 备份 + `deploy_log.jsonl` | `--ver v10` / `--dry` / `--restore` / `--wait 100` |
 | **`known_good.json`** | **期望部署版本指针**（`pointer` / `sha256` / `bytes` / `why`）——`round.py status`·`preflight` 只认它，不认 mtime 最新 | 换指针 = 改本文件 + 一次真机 A/B；见 `agent/build_agent.py` 结尾 NOTE |
 | `agent/build_agent.py`（跨目录） | 编译 agent：`rustc -O --crate-type cdylib`，产物名自动带会话后缀 | `--suffix s5 --version 12` → `agent/dwmapi_mods_v12_s5.dll`；**不覆盖已有件** |
+| `agent/check_export_sig.py`（跨目录） | 导出签名静态验证：PE 导出表 + capstone 反汇编，看某导出参数的写宽度（判 ABI 声明对不对） | `py check_export_sig.py <GameAssembly.dll> [导出名]`；判据 = 反汇编里 `mov qword ptr [rbx], rcx`（8 字节写）；已用于 `il2cpp_domain_get_assemblies`（`*mut u32` 应 `*mut usize`，todo #74） |
 | **`selftest_host.py`** | 离线口径自检：独立进程加载 agent dll 跑 `selftest`（不占 32001、不起游戏） | `--ver v10 [--wait 90]`；判据 = `GET /` 的 pid == 本进程 pid 且 `pass:true` |
 | `gate_server.py` | 正式闸：TCP 32001 + UDP KCP + 5001 解析 + 5014 应答 + GCM 加解密 + poke 热触发 | `--reply-token --gcm-echo --udp-login [--ab-data] --log run/gate_<tag>.jsonl`；`--ab-data` = 第 1 次 5001 发 `0A 02 1A 00`、第 2 次起发 `0A 00`（A/B 阳性对照，默认关） |
 | `gate_crypto.py` | 握手与帧库：X25519 / HKDF / GateGcmCipher / 5001·5014 编解码 | `selftest_gate_e2e.py` 自测 6/6 |
