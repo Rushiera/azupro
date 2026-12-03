@@ -16,7 +16,7 @@
 | **`known_good.json`** | **期望部署版本指针**（`pointer` / `sha256` / `bytes` / `why`）——`round.py status`·`preflight` 只认它，不认 mtime 最新 | 换指针 = 改本文件 + 一次真机 A/B；见 `agent/build_agent.py` 结尾 NOTE |
 | `agent/build_agent.py`（跨目录） | 编译 agent：`rustc -O --crate-type cdylib`，产物名自动带会话后缀 | `--suffix s5 --version 12` → `agent/dwmapi_mods_v12_s5.dll`；**不覆盖已有件** |
 | **`selftest_host.py`** | 离线口径自检：独立进程加载 agent dll 跑 `selftest`（不占 32001、不起游戏） | `--ver v10 [--wait 90]`；判据 = `GET /` 的 pid == 本进程 pid 且 `pass:true` |
-| `gate_server.py` | 正式闸：TCP 32001 + UDP KCP + 5001 解析 + 5014 应答 + GCM 加解密 + poke 热触发 | `--reply-token --gcm-echo --udp-login --log run/gate_<tag>.jsonl` |
+| `gate_server.py` | 正式闸：TCP 32001 + UDP KCP + 5001 解析 + 5014 应答 + GCM 加解密 + poke 热触发 | `--reply-token --gcm-echo --udp-login [--ab-data] --log run/gate_<tag>.jsonl`；`--ab-data` = 第 1 次 5001 发 `0A 02 1A 00`、第 2 次起发 `0A 00`（A/B 阳性对照，默认关） |
 | `gate_crypto.py` | 握手与帧库：X25519 / HKDF / GateGcmCipher / 5001·5014 编解码 | `selftest_gate_e2e.py` 自测 6/6 |
 | `gate_server_x25519.json` | 服务端密钥对（**持久**：客户端重连不能换 pub） | 删掉 = 换钥，客户端会 `MatchesKey` 失败 |
 | `gate_material.json` | 最近一次派生出的 40 B material | 双向加解密对账 |
@@ -25,6 +25,8 @@
 | `obf_key.hex` | 体混淆 127 B keystream | 反解 5001 用 |
 | `k65e_probe.py` | 最新探针（v7 口径：`rxPkts`/`rxBytes`/`rxFromNull` + 同轮 Kcp 双读） | 一轮一 jsonl；用 `round.py report` 收敛 |
 | **`pd_fields.py`** | 读 **nested 类型**的字段（name / offset）：`Type 对象 → RuntimeType.GetFields(52) → FieldInfo+24 = Il2CppField*`；`fields` 命令对 nested 一律 `class_not_found` | `pd_fields.py 0x<TypeObjPtr>`（类型对象先用 `Assembly.GetType("Protocal.Cs.PlayerData")` 取）；🔴 读 protobuf 模型别用 `MetaType.GetFields()`（一调即崩，见 `G-观测面.md` §三） |
+| **`ab_judge.py`** | A/B 对照判据：gate `ab_data` 时刻 × 客户端日志分窗，统计 NRE / DealGameEnter / InitGame / roleUid | `ab_judge.py <gate.jsonl> <MJLog.log>`；栈帧行（无时间戳）归上一条带时间戳的行 |
+| **`wait_ab.py`** | 等 gate 日志出现 N 条 `ab_data` 或超时（起轮后阻塞等待用） | `wait_ab.py <gate.jsonl> [目标条数=4] [超时秒=110]` |
 | `probe_server.py` | 本地探针（8443）：`resources.assets` 29 处 URL 指向它 | `probe_requests.jsonl` 记全部请求 |
 | `hosts_block.py` | ACE/遥测域名屏蔽（6 域名，幂等 + revert + 备份） | `apply` / `revert` / `add` |
 | `close_msgbox.py` | 关 ACE 弹窗（宿主是 csrss，进程杀不掉） | `PostMessage` 枚举 `#32770` |

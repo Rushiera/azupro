@@ -1,0 +1,7 @@
+{"ev": "start", "t": 0.0, "wall": "00:10:22", "wait_ack": 0, "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k73.jsonl"}
+{"ev": "klass_msg", "t": 0.067, "wall": "00:10:22", "klass": "0x44fcf770", "total": 4}
+{"ev": "klass_pd", "t": 0.091, "wall": "00:10:22", "klass": "0x44fcfad0", "total": 18}
+{"ev": "pd_scan", "t": 0.957, "wall": "00:10:23", "total": 158, "valid": 86, "sample": ["0x1253cd898", "0x1253cd970", "0x1253cda90", "0x1253cdbb0", "0x12548be40", "0x12548bea0"]}
+{"ev": "msg_scan", "t": 2.166, "wall": "00:10:24", "total": 292, "monitor_like": 161, "sample": ["0x123acc578", "0x123acc698", "0x123acc7d0", "0x123acc8a8", "0x1243589c8", "0x1253d60d8", "0x1253d61e0", "0x1253d62e8", "0x1253d6420", "0x13e366b28"]}
+{"ev": "summary", "t": 2.764, "wall": "00:10:25", "tested": 161, "found": 0, "pd_valid": 86, "msg_total": 292}
+{"ev": "done", "t": 2.764, "wall": "00:10:25"}

@@ -1,0 +1,16 @@
+{"ev": "start", "t": 0.0, "wall": "00:06:59", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k73.jsonl", "mode": "wait+scanmem（无 invoke / 无点击）"}
+{"ev": "agent_up", "t": 0.03, "wall": "00:06:59", "pid": 35136, "ga": "0x7ffe08090000"}
+{"ev": "platform_login", "t": 7.038, "wall": "00:07:06", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1204_0006_42.log", "size": 117787}
+{"ev": "klass_scan", "t": 7.082, "wall": "00:07:06", "keyword": "SCEnterGame", "count": 4, "klass": "0x44fcf770", "names": ["Protocal.Cs.SCEnterGame", "Protocal.Cs.SCEnterGameToken", "Protocal.Cs.SCEnterGameCallbackStart", "Protocal.Cs.SCEnterGameType"]}
+{"ev": "tcp_ack", "t": 14.711, "wall": "00:07:14", "frames": 4, "detail": {"ev": "tcp_ack_sent", "peer": "127.0.0.1:64076", "msgId": 5014, "len": 286, "frames": 4, "server_pub": "e247af381668fb55e205b20cb672ff1eba9012a616a22a57ee8bc3fce8e78a1e", "body_len": 62, "hex": "0000005700139623265e2a262b4023212444466564667479245424654533224720442022637b5d4255262b2429767b72564660143d061fdc79e35e720e9f33a421e628d1159e7ac9f626f830c90f17cdafe9d5cbc6cc590000004f041389000000000001000000000000000000000000000000000000000039be38f1018c29117ceb7830e297114dd7755520f82614429cee0b289f1a585d75e13ec81927c97a5d1fec4cb00400000033041397000000000001000000000000000000000000000000000000000190c59fe26db77354718f0975102e501d8acf0000004504139300000000000100000000000000000000000000000000000000026e76127c262aaf5fdd4f3b6110eeae7c630765e07de566d160caf4418497dfb5d8958462", "t": "2026-12-04T00:07:14.341"}}
+{"ev": "gate_events", "t": 14.711, "wall": "00:07:14", "seen": true, "counters": {"udp": 7, "ack_sent": 7, "udp_login_reply": 1, "udp_snapshot": 1, "udp_login_dup": 6, "tcp_accept": 1, "tcp_data": 1, "key_derived": 1, "tcp_ack_sent": 1}}
+{"ev": "scanmem", "t": 14.83, "wall": "00:07:14", "round": 0, "count": 64, "shown": 64, "dt_ack": 0.12}
+{"ev": "filtered", "t": 14.954, "wall": "00:07:14", "round": 0, "n": 0, "addrs": []}
+{"ev": "scanmem", "t": 15.821, "wall": "00:07:15", "round": 1, "count": 64, "shown": 64, "dt_ack": 1.11}
+{"ev": "filtered", "t": 15.916, "wall": "00:07:15", "round": 1, "n": 0, "addrs": []}
+{"ev": "scanmem", "t": 16.781, "wall": "00:07:16", "round": 2, "count": 64, "shown": 64, "dt_ack": 2.07}
+{"ev": "filtered", "t": 16.879, "wall": "00:07:16", "round": 2, "n": 0, "addrs": []}
+{"ev": "scanmem", "t": 17.746, "wall": "00:07:17", "round": 3, "count": 64, "shown": 64, "dt_ack": 3.03}
+{"ev": "filtered", "t": 17.858, "wall": "00:07:17", "round": 3, "n": 0, "addrs": []}
+{"ev": "client_log_hits", "t": 17.859, "wall": "00:07:17", "hits": {"InitGame": {"n": 7, "first": [1999, 2019, 2034], "last": [2422, 2444]}, "EnterWorld": {"n": 5, "first": [2285, 2300, 2314], "last": [2328, 2342]}, "OnCsEnterGameReady": {"n": 1, "first": [2380], "last": [2380]}, "DealGameEnter": {"n": 1, "first": [2395], "last": [2395]}, "EnterGameCallback": {"n": 1, "first": [2396], "last": [2396]}}}
+{"ev": "done", "t": 17.859, "wall": "00:07:17", "log": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1204_0006_42.log"}

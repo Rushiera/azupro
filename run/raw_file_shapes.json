@@ -1,0 +1,212 @@
+[
+ {
+  "pkg": "raw_nostreaming_package",
+  "name": "0release_raw_nostreaming_package_3075915.version",
+  "bytes": 7,
+  "hex": "33303735393135",
+  "ascii": "3075915"
+ },
+ {
+  "pkg": "raw_nostreaming_package",
+  "name": "0release_raw_nostreaming_package_3075915.hash",
+  "bytes": 32,
+  "hex": "3533396130303934376333643936653235306430376261313133393638323066",
+  "ascii": "539a00947c3d96e250d07ba11396820f"
+ },
+ {
+  "pkg": "raw_nostreaming_package",
+  "name": "ahqydo8lpsbtewrnj3tlq.r",
+  "bytes": 319,
+  "hex": "00f1645aa5d600b5a66d41093d03886f60dbf47340c4daf09ead8d600efbfa3bd3326ab04221ab7b20b704aa233a3b3b",
+  "ascii": "..dZ.....mA.=..o`..s@......`...;.2j.B!.{ ...#:;;"
+ },
+ {
+  "pkg": "raw_nostreaming_package",
+  "name": "hnbfys4bmdyyw5yty5u0q.r",
+  "bytes": 2794,
+  "hex": "0f89b5fb918706df5cfe8d03c4fa4c19a2383048671a2a9920926bae79eef9bad52b88e6d0ee6bf1f315847e4d84fb57",
+  "ascii": "........\\.....L..80Hg.*. .k.y....+....k....~M..W"
+ },
+ {
+  "pkg": "raw_nostreaming_package",
+  "name": "tjvm9rloaadubtcjmftha.r",
+  "bytes": 2794,
+  "hex": "78c89e30189638bfd7a4735f1e462fe0048dbb451430fb2cbedb5d1a535dd2ca29fe57ab2610af40b0c64f37e59bf3e5",
+  "ascii": "x..0..8...s_.F/....E.0.,..].S]..).W.&..@..O7...."
+ },
+ {
+  "pkg": "raw_nostreaming_package",
+  "name": "vcplsfhke760ytqia3skwq.r",
+  "bytes": 2814,
+  "hex": "1a14ca9d1b69106c8044a23995571869e90df7c5ac3485377f448c3c57eb5ee16ff771c075c431c169b57b50d7b00a18",
+  "ascii": ".....i.l.D.9.W.i.....4.7.D.<W.^.o.q.u.1.i.{P...."
+ },
+ {
+  "pkg": "raw_nostreaming_package",
+  "name": "BuildinCatalog.bytes",
+  "bytes": 192729,
+  "hex": "eec533010500312e302e3017007261775f6e6f73747265616d696e675f7061636b616765070033303735393135780f00",
+  "ascii": "..3...1.0.0..raw_nostreaming_package..3075915x.."
+ },
+ {
+  "pkg": "raw_nostreaming_package",
+  "name": "BuildinCatalog.json",
+  "bytes": 485853,
+  "hex": "7b0a202020202246696c6556657273696f6e223a2022312e302e30222c0a20202020225061636b6167654e616d65223a",
+  "ascii": "{.    \"FileVersion\": \"1.0.0\",.    \"PackageName\":"
+ },
+ {
+  "pkg": "raw_nostreaming_package",
+  "name": "0release_raw_nostreaming_package_3075915.bytes",
+  "bytes": 570363,
+  "hex": "4f4f59000500322e332e310001000000000003000000140052617746696c654275696c64506970656c696e6517007261",
+  "ascii": "OOY...2.3.1.............RawFileBuildPipeline..ra"
+ },
+ {
+  "pkg": "raw_base_package",
+  "name": "0release_raw_base_package_3075915.version",
+  "bytes": 7,
+  "hex": "33303735393135",
+  "ascii": "3075915"
+ },
+ {
+  "pkg": "raw_base_package",
+  "name": "0release_raw_base_package_3075915.hash",
+  "bytes": 32,
+  "hex": "3537363562666138663334353630653464363366343761373564333932376131",
+  "ascii": "5765bfa8f34560e4d63f47a75d3927a1"
+ },
+ {
+  "pkg": "raw_base_package",
+  "name": "BuildinCatalog.bytes",
+  "bytes": 820,
+  "hex": "eec533010500312e302e3010007261775f626173655f7061636b61676507003330373539313510000000150039693030",
+  "ascii": "..3...1.0.0..raw_base_package..3075915......9i00"
+ },
+ {
+  "pkg": "raw_base_package",
+  "name": "pcwxb5yohrs1plbwydvubg.r",
+  "bytes": 147328,
+  "hex": "43524944000007f80018071800000001000000000000001e000000000000000040555446000000c00000004c0000006c",
+  "ascii": "CRID............................@UTF.......L...l"
+ },
+ {
+  "pkg": "raw_base_package",
+  "name": "oks2fkho2yffsap3e7wwq.r",
+  "bytes": 276021,
+  "hex": "414b504b480000000100000014000000180000000400000004000000010000000c000000000000007300660078000000",
+  "ascii": "AKPKH...................................s.f.x..."
+ },
+ {
+  "pkg": "raw_base_package",
+  "name": "j6iim2rmgkeai4fzugmoka.r",
+  "bytes": 524753,
+  "hex": "414b504b4c0200000100000024000000040000000c020000040000000200000014000000010000001a00000000000000",
+  "ascii": "AKPKL.......$..................................."
+ },
+ {
+  "pkg": "raw_base_package",
+  "name": "sgxxa7se87k97fk2wumbma.r",
+  "bytes": 129547005,
+  "hex": "0100000010100000b630912e22f3441a47a8542e3f8e6bd90837e259699b95da085834312c026c2a1922a1a38c355399",
+  "ascii": ".........0..\".D.G.T.?.k..7.Yi....X41,.l*.\"...5S."
+ },
+ {
+  "pkg": "raw_base_package",
+  "name": "ehsen1s8nsanjwh6bw3kq.r",
+  "bytes": 149406984,
+  "hex": "0100000010100000b630912e22f3441a47a8542e3f8e6bd90837e259699b95da085834312c026c2a1922a1a38c355399",
+  "ascii": ".........0..\".D.G.T.?.k..7.Yi....X41,.l*.\"...5S."
+ },
+ {
+  "pkg": "raw_base_package",
+  "name": "ldsdhmhgrenr0qw6wugqjw.r",
+  "bytes": 297385280,
+  "hex": "43524944000007f80018071800000001000000000000001e000000000000000040555446000000c00000004c0000006c",
+  "ascii": "CRID............................@UTF.......L...l"
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "000nlvdyk2ezkiljxk1tw.r",
+  "bytes": 356944,
+  "hex": "000030c40000404300001044010000000100000003000000431018010400000054030000a90700000f2c000000000000",
+  "ascii": "..0...@C...D............C.......T........,......"
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "006rbeituft14pzsjigxw.r",
+  "bytes": 16029152,
+  "hex": "43524944000007f80018071800000001000000000000001e000000000000000040555446000000c00000004c0000006c",
+  "ascii": "CRID............................@UTF.......L...l"
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "00ayesosqvt89owh83ewtg.r",
+  "bytes": 8,
+  "hex": "0100000000000000",
+  "ascii": "........"
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "00bxlticrt2en5h5xyba.r",
+  "bytes": 270452,
+  "hex": "000080c30000a04300000044000000000000000005000000050010000400000067040000940300006619000000000000",
+  "ascii": ".......C...D....................g.......f......."
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "00e2ihxmt3xgmxchyhwg.r",
+  "bytes": 1468,
+  "hex": "6e0100000000000001000000020000000200000000000000010000000000000001000000000000000100000000000000",
+  "ascii": "n..............................................."
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "00f4nyqlhpsiugf4652aeq.r",
+  "bytes": 377304,
+  "hex": "0000d04400000043000080440200000000000000020000000220340d04000000f2050000010600000f21000000000000",
+  "ascii": "...D...C...D............. 4..............!......"
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "00frf2fakwqgupzeykcnzw.r",
+  "bytes": 580892,
+  "hex": "000000430000a0430000004302000000020000000500000085200000040000008c0600006a0900004931000000000000",
+  "ascii": "...C...C...C............. ..........j...I1......"
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "00l7bctlw7wgndicwupjvg.r",
+  "bytes": 215988,
+  "hex": "000000c40000a043000080c400000000000000000500000005000002040000007d0200008b0500004919000000000000",
+  "ascii": ".......C........................}.......I......."
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "00lpww8bzqqlriwhmboryq.r",
+  "bytes": 471428,
+  "hex": "0000c0430000a04300007044020000000300000005000000c520140200000000f4040000db0700002434000000000000",
+  "ascii": "...C...C..pD............. ..............$4......"
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "00m4heke6xmkvqne8wvxbg.r",
+  "bytes": 46060,
+  "hex": "010000004000000076060000000200200000000001000000000000000000000000021020010000000100000000000000",
+  "ascii": "....@...v...... ................... ............"
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "00ppn0wdayukwvllxwibqg.r",
+  "bytes": 303056,
+  "hex": "000030440000e0430000a0430300000001000000070000004730040304000000100400006d040000091d000000000000",
+  "ascii": "..0D...C...C............G0..........m..........."
+ },
+ {
+  "pkg": "raw_streaming_package",
+  "name": "010mjtmeihcipdtl8eyg.r",
+  "bytes": 312428,
+  "hex": "000050440000e043000010440100000001000000070000004710180704000000d5030000830400003122000000000000",
+  "ascii": "..PD...C...D............G...............1\"......"
+ }
+]

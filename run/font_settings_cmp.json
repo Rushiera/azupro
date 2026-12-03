@@ -1,0 +1,243 @@
+{
+ "cn": {
+  "tag": "cn",
+  "fonts": [
+   {
+    "type": "Texture2D",
+    "name": "sdf_a00_fallback Atlas"
+   },
+   {
+    "type": "Texture2D",
+    "name": "tex_billboard_atlas_normal"
+   },
+   {
+    "type": "Texture2D",
+    "name": "handles_aaline"
+   },
+   {
+    "type": "Texture2D",
+    "name": "Font Texture"
+   },
+   {
+    "type": "Texture2D",
+    "name": "sdf_a00 Atlas__ig"
+   },
+   {
+    "type": "Texture2D",
+    "name": "tex_billboard_adjusted_atlas"
+   },
+   {
+    "type": "Texture2D",
+    "name": "aline_fallback_font"
+   },
+   {
+    "type": "Texture2D",
+    "name": "aline_font"
+   },
+   {
+    "type": "Texture2D",
+    "name": "Font Texture"
+   },
+   {
+    "type": "Texture2D",
+    "name": "SystemDefault Atlas"
+   },
+   {
+    "type": "Texture2D",
+    "name": "sdf_c00_fallback Atlas"
+   },
+   {
+    "type": "Font",
+    "name": "c00"
+   },
+   {
+    "type": "Font",
+    "name": "aline_font"
+   }
+  ],
+  "settings": [
+   {
+    "name": "GlobalSerializationConfig",
+    "raw_bytes": 92,
+    "strings": [
+     "GlobalSerializationConfig"
+    ]
+   },
+   {
+    "name": "AzurSettings",
+    "raw_bytes": 64,
+    "strings": [
+     "AzurSettings"
+    ]
+   },
+   {
+    "name": "YooAssetSettings",
+    "raw_bytes": 640,
+    "strings": [
+     "YooAssetSettings",
+     ".res",
+     ".res",
+     "static_package",
+     "raw_streaming_package",
+     "raw_nostreaming_package",
+     "raw_base_package",
+     "default_package",
+     "static_package",
+     "default_package",
+     "raw_nostreaming_package",
+     "default_package",
+     "default_package",
+     "static_package",
+     "raw_streaming_package",
+     "raw_nostreaming_package",
+     "raw_base_package333?333?",
+     "default_package"
+    ]
+   },
+   {
+    "name": "TMP Settings",
+    "raw_bytes": 316,
+    "strings": [
+     "TMP Settings",
+     "UI/FontAsset/sdf_a00.asset",
+     "Fonts & Materials/",
+     "Sprite Assets/",
+     "Color Gradient Presets/"
+    ]
+   }
+  ]
+ },
+ "jp": {
+  "tag": "jp",
+  "fonts": [
+   {
+    "type": "Texture2D",
+    "name": "sdf_a00_fallback Atlas"
+   },
+   {
+    "type": "Texture2D",
+    "name": "tex_billboard_atlas_normal"
+   },
+   {
+    "type": "Texture2D",
+    "name": "handles_aaline"
+   },
+   {
+    "type": "Texture2D",
+    "name": "Font Texture"
+   },
+   {
+    "type": "Texture2D",
+    "name": "sdf_a00 Atlas__ig"
+   },
+   {
+    "type": "Texture2D",
+    "name": "tex_billboard_adjusted_atlas"
+   },
+   {
+    "type": "Texture2D",
+    "name": "aline_fallback_font"
+   },
+   {
+    "type": "Texture2D",
+    "name": "ys_pay_creditcard_btn"
+   },
+   {
+    "type": "Texture2D",
+    "name": "aline_font"
+   },
+   {
+    "type": "Texture2D",
+    "name": "Font Texture"
+   },
+   {
+    "type": "Texture2D",
+    "name": "ys_login_transcode"
+   },
+   {
+    "type": "Texture2D",
+    "name": "Font Texture"
+   },
+   {
+    "type": "Texture2D",
+    "name": "Font Texture"
+   },
+   {
+    "type": "Texture2D",
+    "name": "SystemDefault Atlas"
+   },
+   {
+    "type": "Texture2D",
+    "name": "sdf_c00_fallback Atlas"
+   },
+   {
+    "type": "Font",
+    "name": "c00"
+   },
+   {
+    "type": "Font",
+    "name": "SourceHanSansSC-Bold"
+   },
+   {
+    "type": "Font",
+    "name": "SourceHanSansSC-Regular"
+   },
+   {
+    "type": "Font",
+    "name": "aline_font"
+   }
+  ],
+  "settings": [
+   {
+    "name": "GlobalSerializationConfig",
+    "raw_bytes": 92,
+    "strings": [
+     "GlobalSerializationConfig"
+    ]
+   },
+   {
+    "name": "AzurSettings",
+    "raw_bytes": 64,
+    "strings": [
+     "AzurSettings"
+    ]
+   },
+   {
+    "name": "YooAssetSettings",
+    "raw_bytes": 644,
+    "strings": [
+     "YooAssetSettings",
+     ".res",
+     ".res",
+     "0release",
+     "static_package",
+     "raw_streaming_package",
+     "raw_nostreaming_package",
+     "raw_base_package",
+     "default_package",
+     "static_package",
+     "default_package",
+     "raw_nostreaming_package",
+     "default_package",
+     "default_package",
+     "static_package",
+     "raw_streaming_package",
+     "raw_nostreaming_package",
+     "raw_base_package333?333?",
+     "default_package"
+    ]
+   },
+   {
+    "name": "TMP Settings",
+    "raw_bytes": 316,
+    "strings": [
+     "TMP Settings",
+     "UI/FontAsset/sdf_a00.asset",
+     "Fonts & Materials/",
+     "Sprite Assets/",
+     "Color Gradient Presets/"
+    ]
+   }
+  ]
+ }
+}

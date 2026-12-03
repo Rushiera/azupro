@@ -45,6 +45,12 @@ REPLY_CHAIN = "--reply-chain" in sys.argv
 # 依据：DealGameEnter/OutterEnterGame 的入参类 = Protocal.Cs.SCEnterGame（槽 0x191346270 实读）；
 # SCEnterGame 在 CSProtoIDType 枚举里无独立项 → 复用 CSProtoEnterGame=5001；字段号 pbmeta 实读 1..14。
 REPLY_ENTER_GAME = "--reply-enter-game" in sys.argv
+# --ab-data：SCEnterGame 字段 1 data 的 A/B 对照（默认关，不改既有行为）。
+# A（第 1 次 5001）= `0A 02 1A 00`（PlayerData{ heros_info: PlayerHerosInfo{} }，已验证不 NRE）；
+# B（第 2 次起）= `0A 00`（空 PlayerData，已知必触发 SkillService.EnterGameHandler NRE）。
+# 判据：B 出 NRE 而 A 不出 ⇒ handler 在跑 + A 的类型假设成立；两次都不出 ⇒ data 被整段跳过，tag=3 要重审。
+AB_DATA = "--ab-data" in sys.argv
+AB_N = [0]
 GCM_ECHO = "--gcm-echo" in sys.argv
 # --udp-login：UDP 1001（CSProtoLogin）业务应答——回 SCLogin(1001) KCP PUSH（InitializeListener 实读 1001 监听）
 UDP_LOGIN = "--udp-login" in sys.argv
@@ -318,9 +324,18 @@ def handle_tcp_data(conn, d, st):
         tail = bytes(plain[7:25])
         body = load_token_body()
         parts = [build_tcp_frame(0x1396, body, tail)]
+        ab = 0  # --ab-data 轮次：0=未启用 / 1=A（0A 02 1A 00）/ 2=B（0A 00）
         if REPLY_ENTER_GAME:
             # 5014 之后补发 SCEnterGame(5001)：客户端 5014 已 ChangeEncryptKey → 用 tx 方向 GCM 封装。
             eg = sc_enter_game_body()
+            if AB_DATA:
+                AB_N[0] += 1
+                ab = 1 if AB_N[0] == 1 else 2
+                if ab == 2:
+                    # 阳性对照：data 段（前 4 字节 0a 02 1a 00）换成空 PlayerData `0a 00`，其余字段不动
+                    eg = b"\x0a\x00" + eg[4:]
+                log({"ev": "ab_data", "n": AB_N[0], "ab": ab, "data_head": eg[:4].hex(),
+                     "peer": peer})
             if st["tx"] is not None:
                 parts.append(st["tx"].seal(build_plain_frame(5001, eg, tail)))
                 # 进游戏三件套：SCEnterGame(5001) → SCEnterGameType(5015) → SCEnterGameCallbackStart(5011)
@@ -360,7 +375,7 @@ def handle_tcp_data(conn, d, st):
         try:
             conn.sendall(ans)
             log({"ev": "tcp_ack_sent", "peer": peer, "msgId": 5014, "len": len(ans),
-                 "frames": len(parts),
+                 "frames": len(parts), "ab": ab,
                  "server_pub": SERVER_HS.pub.hex(), "body_len": len(body), "hex": ans.hex()})
         except OSError as e:
             log({"ev": "tcp_ack_fail", "peer": peer, "err": str(e)})
