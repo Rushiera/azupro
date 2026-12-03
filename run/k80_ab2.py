@@ -57,7 +57,7 @@ def snap():
 
 t0 = time.time()
 self_started = False
-root = wait_pid(tmo=12)
+root = wait_pid(tmo=45)
 if not root:
     # 无游戏 → 自己起一局（proc-start 在此环境常超时但进程真起，故用 subprocess 直起）
     import subprocess

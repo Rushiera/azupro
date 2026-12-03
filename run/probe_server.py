@@ -132,6 +132,24 @@ SLOT_VERSION = {
     "packageIsClose": False,
 }
 NOW = int(datetime.datetime.now().timestamp())
+
+# 水印三件套 A/B 开关（todo #79 · 2026-12-04）：
+# `/patch` 应答的 `waterMark{}` 会被客户端写进 `InfoManager.m_waterMaskAccessKeyId /
+# AccessKeySecret / Url`（实例偏移 +344/+352/+360），而进场景投递器 `sub_185FBF0A0`
+# 在 PC 上要求三者**非空**，否则走 FAIL 出口（`F-推理现场/2026-12-04_infomanager-watermask-gate/`）。
+# 开关：本目录 `patch_watermark.json` 存在 → 取其 accessKeyId / accessKeySecret / url；
+#       不存在 → 维持原状（三项空串）。改文件后需重启本进程（模块级常量）。
+WM_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "patch_watermark.json")
+WATERMARK = {"accessKeyId": "", "accessKeySecret": "", "url": ""}
+try:
+    with open(WM_FILE, "r", encoding="utf-8") as _wm:
+        WATERMARK.update(json.load(_wm))
+    print("waterMark loaded from patch_watermark.json:", WATERMARK)
+except FileNotFoundError:
+    pass
+except Exception as _e:
+    print("waterMark load failed:", _e)
+
 SERVER_INFO = {
     "name": "prd",
     "type": 4,
@@ -161,7 +179,7 @@ R_PATCH = json.dumps(
             "buildPipe": 1,
             "jobName": "P3.Daily.PC.JP.OB1.0.Release",
             "version": "1.0.0.16",
-            "waterMark": {"accessKeyId": "", "accessKeySecret": "", "url": ""},
+            "waterMark": WATERMARK,
             "serverSlots": {"releaseServer": {"serverInfo": [SERVER_INFO]}},
             "hotSlots": {"releaseHot": "3075915.3075915.3075915.3075915.3075915"},
             "returnAll": 0,
