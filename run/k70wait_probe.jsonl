@@ -1,0 +1,4 @@
+{"ev": "start", "t": 0.0, "wall": "23:32:34", "tag": "k70wait", "actions": "sleep:45,gate:6,log:6", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k70.jsonl"}
+{"ev": "gate", "t": 45.001, "wall": "23:33:19", "counts": {"listen": 1, "tcp_accept": 1, "tcp_eof": 1, "tcp_closed": 1}, "tail": [{"ev": "listen", "t": "2026-12-03T23:32:25.043", "msgId": null, "len": null, "frames": null, "peer": null}, {"ev": "tcp_accept", "t": "2026-12-03T23:32:25.201", "msgId": null, "len": null, "frames": null, "peer": "127.0.0.1:52368"}, {"ev": "tcp_eof", "t": "2026-12-03T23:32:25.202", "msgId": null, "len": null, "frames": null, "peer": "127.0.0.1:52368"}, {"ev": "tcp_closed", "t": "2026-12-03T23:32:25.203", "msgId": null, "len": null, "frames": null, "peer": "127.0.0.1:52368"}]}
+{"ev": "log_skip", "t": 45.002, "wall": "23:33:19", "why": "no_log"}
+{"ev": "done", "t": 45.002, "wall": "23:33:19"}

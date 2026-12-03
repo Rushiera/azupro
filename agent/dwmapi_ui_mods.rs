@@ -1138,9 +1138,11 @@ fn udpstats_json() -> String {
 /// 直接调 ws2_32!recv（4 参数、无 from）——这正是 .NET `Socket.Receive` 在 connected UDP 上
 /// 走的路径（`KcpSocket.ProcessReceivePackets` 栈实测），所以自检必须打这条，而不是 WSARecv。
 ///
-/// 2026-12-03 教训：第一版用 `WSARecv` 自检，**进程直接 AV（0xC0000005）**——`hook_wsarecv` 的
-/// `copy_len=18` 从未被真实调用过（客户端不跳这条），trampoline 疑似切在指令中间。
-/// 自检第一次跑就把这个潜伏崩溃暴露了：未验证的 hook 路径要先经自检，再谈结论。
+/// 2026-12-03 教训与后续（v12 已修）：第一版用 `WSARecv` 自检，**进程直接 AV（0xC0000005）**——
+/// `hook_wsarecv` 的 `copy_len=18` 从未被真实调用过（客户端不跳这条），trampoline 切在
+/// `+15: mov [rsp+0x20],rdi`（15..19）的中间。修法 = 按 capstone 实测指令边界改为 20
+/// （`agent/disasm_ws2.py`），并给自检加一条 WSARecv 冒烟项——未验证的 hook 路径必须先经自检，
+/// 再谈结论（判例 `2026-12-03_selftest-exposes-wsarecv-hook-crash`）。
 fn recv_once(sock: usize, buf: &mut [u8]) -> i32 {
     unsafe {
         let name: Vec<u16> = "ws2_32.dll\0".encode_utf16().collect();
@@ -1154,6 +1156,48 @@ fn recv_once(sock: usize, buf: &mut [u8]) -> i32 {
         }
         let f: extern "system" fn(usize, *mut u8, i32, i32) -> i32 = std::mem::transmute(p);
         f(sock, buf.as_mut_ptr(), buf.len() as i32, 0)
+    }
+}
+
+/// 直接调 ws2_32!WSARecv（经我们的 inline hook / trampoline）读一次。
+/// 这正是 v8 崩溃的那条路径：`copy_len` 修成指令边界（20）后，它必须能正常返回。
+/// 返回值 (rc, n)：rc==0 且 n==期望长度 才算通。
+fn wsarecv_once(sock: usize, buf: &mut [u8]) -> (i32, i32) {
+    unsafe {
+        let name: Vec<u16> = "ws2_32.dll\0".encode_utf16().collect();
+        let m = GetModuleHandleW(name.as_ptr());
+        if m.is_null() {
+            return (-99, -1);
+        }
+        let p = GetProcAddress(m, b"WSARecv\0".as_ptr());
+        if p.is_null() {
+            return (-98, -1);
+        }
+        let f: extern "system" fn(
+            usize,
+            *mut WsaBuf,
+            u32,
+            *mut u32,
+            *mut u32,
+            *mut c_void,
+            *mut c_void,
+        ) -> i32 = std::mem::transmute(p);
+        let mut b = WsaBuf {
+            len: buf.len() as u32,
+            buf: buf.as_mut_ptr(),
+        };
+        let mut n: u32 = 0;
+        let mut flags: u32 = 0;
+        let rc = f(
+            sock,
+            &mut b,
+            1,
+            &mut n,
+            &mut flags,
+            std::ptr::null_mut(),
+            std::ptr::null_mut(),
+        );
+        (rc, n as i32)
     }
 }
 
@@ -1175,6 +1219,7 @@ fn selftest_json() -> String {
 
     let mut udp_read = 0i32;
     let mut tcp_read = 0i32;
+    let mut wsarecv_read = 0i32;
     let mut err = String::new();
 
     match (
@@ -1197,6 +1242,29 @@ fn selftest_json() -> String {
                 let mut buf = [0u8; 256];
                 if recv_once(sa, &mut buf) > 0 {
                     udp_read += 1;
+                }
+                // WSARecv 路径冒烟（v12）：接收 socket 先 connect（同步 WSARecv 无 from）。
+                // 这一项直接打 v8 崩过的 trampoline，copy_len 修错就是 AV，修对才 rc==0。
+                if let (Ok(a2), Ok(s2)) = (
+                    UdpSocket::bind(("127.0.0.1", 0)),
+                    UdpSocket::bind(("127.0.0.1", 0)),
+                ) {
+                    if let (Ok(ta2), Ok(ts2)) = (a2.local_addr(), s2.local_addr()) {
+                        if a2.connect(ts2).is_ok() {
+                            let _ = s2.send_to(&[0x43u8; 48], ta2);
+                            let mut b2 = [0u8; 256];
+                            let (rc, n) = wsarecv_once(a2.as_raw_socket() as usize, &mut b2);
+                            if rc == 0 && n == 48 {
+                                wsarecv_read = 1;
+                            } else {
+                                err.push_str(&format!("wsarecv_rc{}_n{};", rc, n));
+                            }
+                        } else {
+                            err.push_str("wsarecv_connect;");
+                        }
+                    }
+                } else {
+                    err.push_str("wsarecv_bind;");
                 }
             }
             Err(_) => err.push_str("udp_addr;"),
@@ -1231,9 +1299,10 @@ fn selftest_json() -> String {
         ("rxFromNull", g(&RX_FROM_NULL)),
         ("cand", g(&CAND_PKTS)),
     ];
-    // cand = 所有「无 from 读」的成功次数（含 TCP）——期望 4 UDP + 1 TCP = 5。
+    // cand = 所有「无 from 读」的成功次数（含 TCP）——期望 4 UDP + 1 WSARecv + 1 TCP = 6。
     // 这一项同时自证 `cand` 不能当 UDP 指标用（G 域 §二 ❌）。
-    let expect = [4i64, 227, 3, 1, 1, 0, 5];
+    // WSARecv 的 48 B 走同一批计数器：rxPkts 4→5 / rxBytes 227→275 / rx48 3→4。
+    let expect = [5i64, 275, 4, 1, 1, 0, 6];
     let mut items: Vec<String> = Vec::new();
     let mut all_ok = true;
     for i in 0..b.len() {
@@ -1247,6 +1316,16 @@ fn selftest_json() -> String {
             b[i].0, b[i].1, after[i].1, d, expect[i], ok
         ));
     }
+    // 第 8 项：WSARecv 冒烟（不进计数器口径，单独判 rc/n —— 它赌的是 trampoline 完整）
+    if wsarecv_read != 1 {
+        all_ok = false;
+    }
+    items.push(format!(
+        "{{\"name\":\"wsarecv\",\"base\":0,\"now\":{},\"delta\":{},\"expect\":1,\"ok\":{}}}",
+        wsarecv_read,
+        wsarecv_read,
+        wsarecv_read == 1
+    ));
     format!(
         "{{\"ok\":true,\"pass\":{},\"udp_read\":{},\"tcp_read\":{},\"err\":\"{}\",\"items\":[{}]}}",
         all_ok,
@@ -1457,8 +1536,12 @@ unsafe extern "system" {
     fn VirtualAlloc(addr: *mut c_void, size: usize, typ: u32, protect: u32) -> *mut c_void;
 }
 
-/// 目标函数头部 16 字节内联跳转（拷贝整条指令到 trampoline，再跳回）。
-/// copy_len 必须落在指令边界上（实读字节后确定：recvfrom=16，WSARecvFrom=15）。
+/// 目标函数头部内联跳转（拷贝整条指令到 trampoline，再跳回）。
+/// copy_len 必须落在**指令边界**上，且 >= 14（`jmp [rip+0]` 占 14 字节）。
+/// 边界依据 = `agent/disasm_ws2.py`（capstone 实测 ws2_32，2026-12-03）：
+///   recv=16 · recvfrom=16 · WSARecvFrom=15 · **WSARecv=20**
+/// （旧值 18 切在 `+15: mov [rsp+0x20],rdi`（15..19）中间 → trampoline 里是半条指令 →
+///   v8 自检一调即 AV `0xC0000005`；判例 `2026-12-03_selftest-exposes-wsarecv-hook-crash`）
 fn inline_hook(target: usize, hook: usize, copy_len: usize) -> usize {
     if target == 0 || copy_len < 14 {
         return 0;
@@ -2057,7 +2140,9 @@ fn install_hooks(ga: usize) {
             }
         }
         // 无 from 的收包路径：UDP 若在 connected socket 上收，走的是 recv / WSARecv。
-        // copy_len 由内存实读字节定：recv 头部 4+4+4+1+1+2=16；WSARecv 4+4+5+5=18。
+        // copy_len 一律取 capstone 实测指令边界（agent/disasm_ws2.py）：
+        //   recv=16（+0/+5/+10/+15/+16）· WSARecv=20（+0/+5/+10/+15/+20）
+        //   WSARecv 旧值 18 落在 +15 的 mov（15..19）中间 → v8 一调即 AV，已改 20。
         let rc_fn = unsafe { GetProcAddress(ws as H, b"recv\0".as_ptr()) } as usize;
         let wrc = unsafe { GetProcAddress(ws as H, b"WSARecv\0".as_ptr()) } as usize;
         if rc_fn != 0 {
@@ -2068,7 +2153,7 @@ fn install_hooks(ga: usize) {
             }
         }
         if wrc != 0 {
-            let tr = inline_hook(wrc, hook_wsarecv as *const () as usize, 18);
+            let tr = inline_hook(wrc, hook_wsarecv as *const () as usize, 20);
             log_line(&format!("INLINE hook WSARecv @{:#x} tramp={:#x}", wrc, tr));
             if tr != 0 {
                 ORIG_WSARECV.store(tr, Ordering::Relaxed);
@@ -2177,6 +2262,12 @@ fn handle_request(method: &str, path: &str, body: &str) -> String {
             "fields" => fields_json(
                 &extract_str(body, "ns").unwrap_or_default(),
                 &extract_str(body, "name").unwrap_or_default(),
+            ),
+            "tf" => tf_json(
+                &extract_str(body, "type").unwrap_or_default(),
+                &extract_str(body, "ns").unwrap_or_default(),
+                &extract_str(body, "name").unwrap_or_default(),
+                &extract_str(body, "field").unwrap_or_default(),
             ),
             "search" => search_json(
                 &extract_str(body, "ns").unwrap_or_default(),
@@ -3139,5 +3230,130 @@ fn pbmeta3_text(ns: &str, name: &str) -> String {
         }
         s.push_str(&format!("hit={}\n", hit));
         s
+    }
+}
+
+// ---- nested 类型入口（2026-12-03 · L2 PlayerData）----
+// 为什么单独开这套：IL2CPP 的 image 哈希表只登记顶层类型，`class_from_name` 查不到 nested
+// （如 Protocal.Cs.PlayerData → fields 报 class_not_found）。可走的入口有两个：
+//   ① System.Type 对象 +16 = Il2CppType*，Il2CppType +0 = klass（本项目实测：
+//      0x171024b240 → 0x44faf1d0 → data=0x7f25ec60，type 字段 = 0x12 CLASS）
+//   ② 已知类 + 字段名 → field_get_type → Il2CppType* → 同上
+
+/// 统一的错误体；与既有命令同形（ok=false + error）。
+fn json_err(code: &str) -> String {
+    format!("{{\"ok\":false,\"error\":\"{}\"}}", code)
+}
+
+/// 解析 klass：三入口——`type`（Type 对象指针）/ `ns`+`name` / `ns`+`name`+`field`（下钻到字段类型）。
+unsafe fn resolve_klass(
+    i: &Il2,
+    type_s: &str,
+    ns: &str,
+    name: &str,
+    field: &str,
+) -> Result<*mut c_void, String> {
+    let mut cls: *mut c_void;
+    if !type_s.trim().is_empty() {
+        let p = usize::from_str_radix(type_s.trim().trim_start_matches("0x"), 16).unwrap_or(0);
+        if p == 0 {
+            return Err(json_err("bad_type_ptr"));
+        }
+        let t = *((p + 16) as *const usize);
+        if t == 0 {
+            return Err(json_err("type_core_null"));
+        }
+        cls = *(t as *const usize) as *mut c_void;
+    } else {
+        cls = match find_class(ns, name) {
+            Some(v) => v.0,
+            None => return Err(json_err("class_not_found")),
+        };
+    }
+    if cls.is_null() {
+        return Err(json_err("klass_null"));
+    }
+    if !field.trim().is_empty() {
+        let mut iter: *mut c_void = std::ptr::null_mut();
+        let mut found: *mut c_void = std::ptr::null_mut();
+        let mut guard = 0;
+        loop {
+            let f = (i.class_get_fields)(cls, &mut iter);
+            if f.is_null() || guard > 400 {
+                break;
+            }
+            guard += 1;
+            if cstr((i.field_get_name)(f)) == field {
+                found = f;
+                break;
+            }
+        }
+        if found.is_null() {
+            return Err(format!(
+                "{{\"ok\":false,\"error\":\"field_not_found\",\"field\":\"{}\"}}",
+                json_escape(field)
+            ));
+        }
+        let t = (i.field_get_type)(found);
+        if t.is_null() {
+            return Err(json_err("field_type_null"));
+        }
+        cls = *(t as *const usize) as *mut c_void;
+        if cls.is_null() {
+            return Err(json_err("field_klass_null"));
+        }
+    }
+    Ok(cls)
+}
+
+/// 列字段：名 / 类型 / 偏移。`fields` 的 nested 版（偏移是关键——handler 按偏移解引用）。
+fn tf_json(type_s: &str, ns: &str, name: &str, field: &str) -> String {
+    let i = match il2() {
+        Some(v) => v,
+        None => return json_err("il2cpp_not_ready"),
+    };
+    if i.field_get_offset == 0 {
+        return json_err("export_missing");
+    }
+    let fgo: extern "system" fn(*mut c_void) -> i32 =
+        unsafe { std::mem::transmute(i.field_get_offset) };
+    unsafe {
+        let cls = match resolve_klass(i, type_s, ns, name, field) {
+            Ok(v) => v,
+            Err(e) => return e,
+        };
+        let cname = cstr((i.class_get_name)(cls));
+        let cns = cstr((i.class_get_namespace)(cls));
+        let mut out: Vec<String> = Vec::new();
+        let mut iter: *mut c_void = std::ptr::null_mut();
+        let mut guard = 0;
+        loop {
+            let f = (i.class_get_fields)(cls, &mut iter);
+            if f.is_null() || guard > 400 {
+                break;
+            }
+            guard += 1;
+            let nm = cstr((i.field_get_name)(f));
+            let ty = (i.field_get_type)(f);
+            let tn = if ty.is_null() {
+                String::new()
+            } else {
+                cstr((i.type_get_name)(ty))
+            };
+            out.push(format!(
+                "{{\"n\":\"{}\",\"t\":\"{}\",\"off\":{}}}",
+                json_escape(&nm),
+                json_escape(&tn),
+                fgo(f)
+            ));
+        }
+        format!(
+            "{{\"ok\":true,\"ns\":\"{}\",\"class\":\"{}\",\"klass\":\"{:p}\",\"count\":{},\"fields\":[{}]}}",
+            json_escape(&cns),
+            json_escape(&cname),
+            cls,
+            out.len(),
+            out.join(",")
+        )
     }
 }

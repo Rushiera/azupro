@@ -13,6 +13,8 @@
 | **`round.py`** | 实验轮现场检查 + 占轮 + 探针结果收敛 | `status` / `preflight` / `claim` / `release` / `report <jsonl>`；口径表 → `ccbp:L3/azupro/G-观测面.md` |
 | **`probe.py`** | 统一探针骨架（阶段机 + 动作列表）——一轮可验多假设 | `--tag X --actions "wait_engine,stats,wait_round,instance,kcp,poke:k48,sleep:3,stats,log,judge:rxPkts>=1"`；输出 `<tag>_probe.jsonl` |
 | **`deploy_agent.py`** | 部署 agent dll：游戏在跑则拒 + 原子写 tmp→replace + SHA 核对 + 备份 + `deploy_log.jsonl` | `--ver v10` / `--dry` / `--restore` / `--wait 100` |
+| **`known_good.json`** | **期望部署版本指针**（`pointer` / `sha256` / `bytes` / `why`）——`round.py status`·`preflight` 只认它，不认 mtime 最新 | 换指针 = 改本文件 + 一次真机 A/B；见 `agent/build_agent.py` 结尾 NOTE |
+| `agent/build_agent.py`（跨目录） | 编译 agent：`rustc -O --crate-type cdylib`，产物名自动带会话后缀 | `--suffix s5 --version 12` → `agent/dwmapi_mods_v12_s5.dll`；**不覆盖已有件** |
 | **`selftest_host.py`** | 离线口径自检：独立进程加载 agent dll 跑 `selftest`（不占 32001、不起游戏） | `--ver v10 [--wait 90]`；判据 = `GET /` 的 pid == 本进程 pid 且 `pass:true` |
 | `gate_server.py` | 正式闸：TCP 32001 + UDP KCP + 5001 解析 + 5014 应答 + GCM 加解密 + poke 热触发 | `--reply-token --gcm-echo --udp-login --log run/gate_<tag>.jsonl` |
 | `gate_crypto.py` | 握手与帧库：X25519 / HKDF / GateGcmCipher / 5001·5014 编解码 | `selftest_gate_e2e.py` 自测 6/6 |
@@ -22,6 +24,7 @@
 | `token_body.hex` | 5014 应答体（gate 每次热读，改体不必重启） | `gen_token_body_v2.py` 生成 |
 | `obf_key.hex` | 体混淆 127 B keystream | 反解 5001 用 |
 | `k65e_probe.py` | 最新探针（v7 口径：`rxPkts`/`rxBytes`/`rxFromNull` + 同轮 Kcp 双读） | 一轮一 jsonl；用 `round.py report` 收敛 |
+| **`pd_fields.py`** | 读 **nested 类型**的字段（name / offset）：`Type 对象 → RuntimeType.GetFields(52) → FieldInfo+24 = Il2CppField*`；`fields` 命令对 nested 一律 `class_not_found` | `pd_fields.py 0x<TypeObjPtr>`（类型对象先用 `Assembly.GetType("Protocal.Cs.PlayerData")` 取）；🔴 读 protobuf 模型别用 `MetaType.GetFields()`（一调即崩，见 `G-观测面.md` §三） |
 | `probe_server.py` | 本地探针（8443）：`resources.assets` 29 处 URL 指向它 | `probe_requests.jsonl` 记全部请求 |
 | `hosts_block.py` | ACE/遥测域名屏蔽（6 域名，幂等 + revert + 备份） | `apply` / `revert` / `add` |
 | `close_msgbox.py` | 关 ACE 弹窗（宿主是 csrss，进程杀不掉） | `PostMessage` 枚举 `#32770` |
@@ -43,7 +46,7 @@
 | `prefs_*` `quickstart*` `set_launch_options` `unity_prefs_hash` | Unity PlayerPrefs / QuickStart 调试开关 | 已判 `empty`（release 不生效） |
 | `early_patch*` `install_appinit` `install_devoverride` `appinit_state` `devoverride_state` `ifeo_state` `uninstall_*` `cleanup_*` `verify_b` | 早期注入通道（AppInit / IFEO / DevOverride） | **已废**（`windows-injection-channels-fail` 判例） |
 | `d3d9_proxy*` `d3d9_result.json` `watcher_d3d9` | d3d9 代理 + PEB 伪装 | **线关闭**（壳 `+0x22d5499` 栈溢出崩） |
-| `dwmapi*.dll` `swap_mods.py` `wait_mods.py` `watcher_mods.py` | 注入 agent 部署/替换/等就绪 | 现役路线（部署件在 `agent/`，本目录的是历史副本） |
+| `dwmapi*.dll` `swap_mods.py` `wait_mods.py` `watcher_mods.py` | 注入 agent 部署/替换/等就绪 | 现役路线（部署件在 `agent/`，本目录的是历史副本）；**权威版本 = `run/known_good.json`，产物名带会话后缀 `dwmapi_mods_v<N>_<suffix>.dll`** |
 | `read_*` `tail_*` `grep_*` `log_*` `print_player_log_range` `jsonl_last` `range.py` `wait_log.py` `timeline.py` `ticks_to_time` | 日志取证小件 | **高频**，缺了就手写 grep |
 | `scan_*` `find_obj` `find_instance` `mem_scan` `update*` | 内存扫描与符号定位 | 部分被 agent `scan`/`scanmem` 取代 |
 | `sdk_*` `sign_*` `crack_client_sign` `extract_sign_pairs` | SDK / 签名面 | 已闭环（`client_sign` 复现） |

@@ -1,0 +1,5 @@
+{"ev": "start", "t": 0.001, "wall": "23:28:47", "tag": "k70ro", "actions": "\"statics:Lens.Gameplay.Login/LoginManager,getfield:Lens.Gameplay.Login/LoginManager/m_LoginData,getfield:Lens.Gameplay.Login/LoginManager/m_KcpPreInGameTimeoutTimerId\"", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k70.jsonl"}
+{"ev": "fail", "t": 0.001, "wall": "23:28:47", "why": "unknown_action", "action": "\"statics"}
+{"ev": "getfield", "t": 0.048, "wall": "23:28:47", "ns": "Lens.Gameplay.Login", "name": "LoginManager", "field": "m_LoginData", "value": "0x2f5417690", "type": "Lens.Gameplay.Login.LoginData", "err": null}
+{"ev": "getfield", "t": 0.049, "wall": "23:28:47", "ns": "Lens.Gameplay.Login", "name": "LoginManager", "field": "m_KcpPreInGameTimeoutTimerId\"", "value": null, "type": null, "err": "field_not_found"}
+{"ev": "done", "t": 0.049, "wall": "23:28:47"}

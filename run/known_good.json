@@ -1,0 +1,8 @@
+{
+  "pointer": "agent/dwmapi_mods_v7.dll",
+  "sha256": "D86EF361F37D7165FB133C4EE0AD6B3B1CBB2804A79DFFA6A46D4ADCF4DE1591",
+  "bytes": 417280,
+  "updated": "2026-12-03",
+  "why": "唯一实测稳定的 KCP 轮版本：游戏 2 min+ / GCM 503·504 30+ 轮 / rxPkts 10 实测。v8–v11（≥430,592 B）KCP 期三局各崩一次，栈在 dwmapi 线程。",
+  "rule": "判定「部署 agent 是否可用于本轮」只认本文件；agent/ 下更新的产物不自动成为期望值（取 mtime 最新是 2026-12-03 的判据缺陷）。换指针 = 显式改 sha256 + why，并留一次真机 A/B。"
+}

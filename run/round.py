@@ -34,6 +34,7 @@ AGENT = "http://127.0.0.1:18781"
 LOCK = os.path.join(RUN, "round_lock.json")
 AGENT_DIR = os.path.join(os.path.dirname(RUN), "agent")
 AGENT_DLL = os.path.join(AGENT_DIR, "dwmapi_mods_v7.dll")
+KNOWN_GOOD = os.path.join(RUN, "known_good.json")
 PORT = 32001
 LOCK_TTL = 45 * 60
 
@@ -74,7 +75,11 @@ def sha256(path):
 
 
 def latest_agent_dll():
-    """agent/ 下 mtime 最新的 dwmapi_mods_v*.dll —— 「期望部署哪版」的判据从这里取，不硬编码。"""
+    """agent/ 下 mtime 最新的 dwmapi_mods_v*.dll —— 只作「有非白名单产物」的提示，**不作期望值**。
+
+    2026-12-03 判据缺陷：把「mtime 最新」当期望版本，于是 v11 一编译出来 `status` 就把
+    实测稳定的 v7 判成「不可」。期望版本现在只认 `run/known_good.json`（见 known_good）。
+    """
     best = None
     try:
         for n in os.listdir(AGENT_DIR):
@@ -86,6 +91,50 @@ def latest_agent_dll():
     except Exception:
         return None
     return best[1] if best else None
+
+
+def known_good():
+    """期望部署版本 = run/known_good.json 指针（sha256 + why + pointer）。
+
+    为什么不取 mtime 最新：新编出来的件未必上过机。2026-12-03 v8–v11 连崩三局，而 v7 稳定；
+    「部署是不是本轮该用的那版」只能由一份显式台账回答，文件时间回答不了。
+    """
+    try:
+        with open(KNOWN_GOOD, "r", encoding="utf-8") as f:
+            o = json.load(f)
+        rel = (o.get("pointer") or "").replace("/", os.sep)
+        p = os.path.join(os.path.dirname(RUN), rel) if rel else None
+        return {
+            "path": p,
+            "sha": (o.get("sha256") or "").upper(),
+            "bytes": o.get("bytes"),
+            "name": os.path.basename(p) if p else "?",
+            "why": o.get("why", ""),
+            "fallback": False,
+        }
+    except Exception as e:
+        return {
+            "path": AGENT_DLL,
+            "sha": None,
+            "bytes": None,
+            "name": os.path.basename(AGENT_DLL),
+            "why": "known_good.json 不可读（%s）→ 回落 v7" % e,
+            "fallback": True,
+        }
+
+
+def other_agent_dlls(keep_name):
+    """agent/ 下除 known_good 外的 dwmapi_mods_v*.dll —— 只提示「存在未上机产物」。"""
+    out = []
+    try:
+        for n in sorted(os.listdir(AGENT_DIR)):
+            if n.startswith("dwmapi_mods_v") and n.endswith(".dll") and n != keep_name:
+                p = os.path.join(AGENT_DIR, n)
+                out.append((os.path.getmtime(p), n))
+    except Exception:
+        return []
+    out.sort(reverse=True)
+    return [n for _, n in out]
 
 
 def now_s():
@@ -260,16 +309,19 @@ def cmd_status():
 
     deployed = os.path.join(GAME, "dwmapi.dll")
     dh, ds = sha256(deployed) if os.path.exists(deployed) else (None, None)
-    newp = latest_agent_dll()
-    ah, asz = sha256(newp) if newp else (None, None)
-    tag = os.path.basename(newp) if newp else "（agent/ 下无产物）"
+    kg = known_good()
+    kh, ksz = sha256(kg["path"]) if kg["path"] and os.path.exists(kg["path"]) else (None, None)
     if not dh:
         print("dwmapi  : 游戏根无部署")
-    elif dh == ah:
-        print("dwmapi  : 与最新产物 %s 一致（%d B · %s）" % (tag, ds, dh[:16]))
+    elif kh and dh == kh:
+        print("dwmapi  : = known_good %s（%d B · %s）" % (kg["name"], ds, dh[:16]))
     else:
-        print("dwmapi  : ⚠ 与最新产物 %s 不一致 · 部署 %d B %s vs 产物 %d B %s"
-              % (tag, ds, (dh or "")[:16], asz or 0, (ah or "")[:16]))
+        print("dwmapi  : ⚠ 部署 %d B %s ≠ known_good %s（%s B %s）"
+              % (ds or 0, (dh or "")[:16], kg["name"], ksz or 0, (kh or "")[:16]))
+        print("          判据源 run/known_good.json：%s" % kg["why"][:70])
+    others = other_agent_dlls(kg["name"])
+    if others:
+        print("          未上机产物 %d 个（不参与判据，最新 %s）" % (len(others), others[0]))
 
     d3 = os.path.join(GAME, "d3d9.dll")
     print("d3d9    : %s" % ("存在 → 壳会卡在 43 MB，先删" if os.path.exists(d3) else "不存在（正常）"))
@@ -290,8 +342,8 @@ def cmd_status():
         blocks.append("32001 被占")
     if os.path.exists(d3):
         blocks.append("d3d9.dll 在游戏根")
-    if dh and ah and dh != ah:
-        blocks.append("部署 agent 非 v7")
+    if dh and kh and dh != kh:
+        blocks.append("部署 agent ≠ known_good")
     print("结论    : %s" % ("可以起游戏" if not blocks else "不可 → " + " / ".join(blocks)))
     return 0
 
@@ -365,13 +417,13 @@ def cmd_preflight(purpose):
         fails.append("d3d9.dll 存在")
 
     dh, ds = sha256(os.path.join(GAME, "dwmapi.dll")) if os.path.exists(os.path.join(GAME, "dwmapi.dll")) else (None, None)
-    newp = latest_agent_dll()
-    ah, asz = sha256(newp) if newp else (None, None)
-    ok = bool(dh) and dh == ah
-    print("[%s] 4 部署 agent = 最新产物 %s（%s）"
-          % ("PASS" if ok else "BLOCK", os.path.basename(newp) if newp else "无", (dh or "未部署")[:16]))
+    kg = known_good()
+    kh, ksz = sha256(kg["path"]) if kg["path"] and os.path.exists(kg["path"]) else (None, None)
+    ok = bool(dh) and bool(kh) and dh == kh
+    print("[%s] 4 部署 agent = known_good %s（部署 %s / 指针 %s）"
+          % ("PASS" if ok else "BLOCK", kg["name"], (dh or "未部署")[:16], (kh or "缺失")[:16]))
     if not ok:
-        fails.append("agent 未部署/非最新产物")
+        fails.append("agent 未部署或 ≠ known_good（改 run/known_good.json 才换期望）")
 
     logs = latest_logs(1)
     base = logs[0] if logs else (0, 0, "无", 0)

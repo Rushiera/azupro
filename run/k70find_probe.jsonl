@@ -1,0 +1,4 @@
+{"ev": "start", "t": 0.0, "wall": "23:32:25", "tag": "k70find", "actions": "find:UnityEngine.UI/Button/,find:UnityEngine.UI/Button/Start", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k70.jsonl"}
+{"ev": "find", "t": 0.045, "wall": "23:32:25", "ns": "UnityEngine.UI", "name": "Button", "filter": "", "raw": {"ok": true, "method": "FindObjectsOfType", "count": 0, "array": "0x17101d0ab0", "type": "0x42b801f0"}}
+{"ev": "find", "t": 0.049, "wall": "23:32:25", "ns": "UnityEngine.UI", "name": "Button", "filter": "Start", "raw": {"ok": true, "method": "FindObjectsOfType", "count": 0, "array": "0x17101d0990", "type": "0x42b801f0"}}
+{"ev": "done", "t": 0.049, "wall": "23:32:25"}
