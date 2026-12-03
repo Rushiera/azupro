@@ -149,3 +149,4 @@ REQ {'cmd': 'kill', 'pid': 3356} -> {'ok': True, 'pid': 3356}
 REQ {'cmd': 'kill'} -> {'ok': False, 'pid': 0, 'error': 'OpenProcess 0'}
 REQ {'cmd': 'close'} -> {'ok': True, 'pid': 0, 'windows': 0, 'posted': []}
 REQ {'cmd': 'kill', 'pid': 29192} -> {'ok': True, 'pid': 29192}
+REQ {'cmd': 'kill', 'pid': 9724} -> {'ok': True, 'pid': 9724}
