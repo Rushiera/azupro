@@ -2394,6 +2394,13 @@ fn handle_request(method: &str, path: &str, body: &str) -> String {
                 &extract_str(body, "ns").unwrap_or_else(|| "UnityEngine.UI".to_string()),
                 &extract_str(body, "name").unwrap_or_else(|| "InputField".to_string()),
             ),
+            // 进场景三闸（todo #75）：DealGameEnter 入口快照 + QueryBool(102) 强制真
+            "hookcb" => hookcb_json(),
+            "hookstate" => hookstate_json(),
+            "force102" => force102_json(&extract_str(body, "on").unwrap_or_default()),
+            "qbstat" => qbstat_json(),
+            "hookscene" => hookscene_json(),
+            "scene" => scene_json(),
             "mods" => modules_dump(),
             other => format!(
                 "{{\"ok\":false,\"error\":\"unknown_cmd\",\"cmd\":\"{}\"}}",
@@ -2523,7 +2530,7 @@ fn rva_lookup_ctx(want: u64, blen: usize, cmd: &str) -> String {
     let w_entry = WANT_ENTRY.load(Ordering::SeqCst);
     let w_near = WANT_NEAR.load(Ordering::SeqCst);
     format!(
-        "{{\"ok\":true,\"build\":\"v14sig-s3\",\"cmd\":\"{}\",\"want\":\"{:#x}\",\"wentry\":\"{:#x}\",\"wnear\":\"{:#x}\",\"wbb\":\"{:#x}\",\"ws\":\"{}\",\"lit\":\"{:x}\",\"blen\":{},\"scanned\":{},\"truncated\":{},\"hits\":[{}]}}",
+        "{{\"ok\":true,\"build\":\"v16hook-b\",\"cmd\":\"{}\",\"want\":\"{:#x}\",\"wentry\":\"{:#x}\",\"wnear\":\"{:#x}\",\"wbb\":\"{:#x}\",\"ws\":\"{}\",\"lit\":\"{:x}\",\"blen\":{},\"scanned\":{},\"truncated\":{},\"hits\":[{}]}}",
         json_escape(cmd),
         want,
         w_entry,
@@ -3128,24 +3135,35 @@ fn invoke_text(ns: &str, name: &str, method: &str, args: &str, obj_s: &str) -> S
             }
             None => String::new(),
         };
-        // 返回值：引用类型直接指针；值类型被 boxed（+8 起是值本体）
+        // 返回值：引用类型直接指针；值类型被 boxed（Il2CppObject 头 16 B，值本体从 +16 起）
+        // 🔴 历史缺陷：曾写 `add(8)`（bool）/ `.add(2)`（int32，= +8 B），读到的是 monitor 字段（恒 0）
+        //   → 所有 bool/int 返回值一律显示 0。判据：`String.IsNullOrEmpty("")` 应回 1，旧版回 0。
+        //   判例 `L3/history/azupro/2026-12-04_invoke-boxed-value-offset8_判例.md`
         let rv = if r.is_null() {
             "null".to_string()
         } else {
             match rtn.as_str() {
-                "System.Boolean" => format!("{}", *(r as *const u8).add(8)),
-                "System.Int32" => format!("{}", *(r as *const i32).add(2)),
+                "System.Boolean" => format!("{}", *(r as *const u8).add(16)),
+                "System.Int32" => format!("{}", *(r as *const i32).add(4)),
                 "System.Void" => "void".to_string(),
                 _ => format!("{:p}", r),
             }
         };
+        // 盒内原始字节（+8..+32）：值类型偏移争议时用它定案，不再靠猜
+        let mut hdr = String::new();
+        if !r.is_null() {
+            for k in 8..32 {
+                hdr.push_str(&format!("{:02x}", *(r as *const u8).add(k)));
+            }
+        }
         format!(
-            "OK method={} argc={} ret_type={} ret={} exc={:p}",
+            "OK method={} argc={} ret_type={} ret={} exc={:p} hdr={}",
             method,
             toks.len(),
             rtn,
             rv,
-            exc
+            exc,
+            hdr
         )
     }
 }
@@ -3518,4 +3536,359 @@ fn tf_json(type_s: &str, ns: &str, name: &str, field: &str) -> String {
             out.join(",")
         )
     }
+}
+
+// ===================== 进场景三闸：运行时取证（todo #75 / 交接口 §13.3-1） =====================
+//
+// 两条目标：
+//   ① **四闸字段实读**：`reconnect` = `SCEnterGame+41`(u8) · 三 bool = `+44/+52/+60`(u8) ·
+//      `data` = `+32`(qword)。旧路线 `scanmem` 事后扫对象已 rejected（hit 是「值出现位置」，
+//      `F-推理现场/2026-12-04_gate-fields-and-rva-lookup/`）→ 新路线 = 在
+//      `LoginManager.DealGameEnter` **入口**取 `rdx`(msg) 并快照 `msg+32..80`。
+//   ② **`Check(102)` 强制为真**：`DealGameEnter` L167 的 `sub_183F131C0(102,1,0)`
+//      = `Azur.Gameplay.Table.TDGameTable.QueryBool(WATER_MASK_IS_MASK_OPEN, true)`
+//      （RVA `0x3f131c0`，实读 `false`）。本 hook 只拦 `ConstType == 102`，其余原样转发。
+//
+// 入口 ABI（`reports/login/pseudo/LoginManager__DealGameEnter.c` L1）：
+//   `char LoginManager__DealGameEnter(unsigned int a1, __int64 a2, __int64 a3)` → RCX=result、RDX=msg、R8=a3
+// `QueryBool`（`reports/check102/pseudo/__Check_3F131C0.c` L2）：`(unsigned int a1, unsigned __int8 a2)`，RCX=ConstType、DL=默认值
+// `copy_len = 15`：两函数前 15 字节都是 `mov [rsp+0x20],rbx(5) / mov [rsp+0x18],r8(5) / push rdi(1) / sub rsp,0xNN(4)`，
+// 全部**非 RIP 相对**且落在指令边界（`agent/disasm_rva.py` 实测 2026-12-04；落在 RIP 上的前缀不能用）。
+static CB_ORIG: AtomicUsize = AtomicUsize::new(0);
+static CB_TARGET: AtomicUsize = AtomicUsize::new(0);
+static CB_HITS: AtomicUsize = AtomicUsize::new(0);
+static CB_RESULT: AtomicUsize = AtomicUsize::new(0);
+static CB_MSG: AtomicUsize = AtomicUsize::new(0);
+static CB_AT: AtomicUsize = AtomicUsize::new(0);
+/// msg+32 起 48 字节快照（+32 data / +41 reconnect / +44 / +52 / +60 三 bool）。
+static mut CB_SNAP: [u8; 48] = [0u8; 48];
+
+static QB_ORIG: AtomicUsize = AtomicUsize::new(0);
+static QB_TARGET: AtomicUsize = AtomicUsize::new(0);
+static QB_CALLS: AtomicUsize = AtomicUsize::new(0);
+static QB_N102: AtomicUsize = AtomicUsize::new(0);
+static QB_FORCED: AtomicUsize = AtomicUsize::new(0);
+static QB_LAST102: AtomicUsize = AtomicUsize::new(0);
+/// 1 = 把 `QueryBool(102, …)` 的返回值强制成 true（其余常量不拦）。
+static QB_ON: AtomicUsize = AtomicUsize::new(0);
+
+fn now_ms() -> usize {
+    START.get()
+        .map(|t| t.elapsed().as_millis() as usize)
+        .unwrap_or(0)
+}
+
+/// `LoginManager.DealGameEnter` 入口：记 result/msg 并快照 `msg+32..80`，然后把原函数完整跑完。
+extern "system" fn hook_deal_enter(a1: usize, a2: usize, a3: usize) -> u8 {
+    CB_HITS.fetch_add(1, Ordering::Relaxed);
+    CB_RESULT.store(a1, Ordering::Relaxed);
+    CB_MSG.store(a2, Ordering::Relaxed);
+    CB_AT.store(now_ms(), Ordering::Relaxed);
+    unsafe {
+        let dst = std::ptr::addr_of_mut!(CB_SNAP) as *mut u8;
+        if a2 != 0 {
+            let p = (a2 + 32) as *const u8;
+            for k in 0..48 {
+                *dst.add(k) = *p.add(k);
+            }
+        } else {
+            for k in 0..48 {
+                *dst.add(k) = 0;
+            }
+        }
+    }
+    let n = CB_HITS.load(Ordering::Relaxed);
+    if n <= 5 {
+        log_line(&format!(
+            "HOOK DealGameEnter hit={} result={} msg={:#x} reconnect={} b44={} b52={} b60={}",
+            n,
+            a1 as u32 as i32,
+            a2,
+            snap_u8(9),
+            snap_u8(12),
+            snap_u8(20),
+            snap_u8(28)
+        ));
+    }
+    let orig = CB_ORIG.load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(usize, usize, usize) -> u8 = unsafe { std::mem::transmute(orig) };
+    f(a1, a2, a3)
+}
+
+fn snap_u8(i: usize) -> u8 {
+    unsafe { (std::ptr::addr_of!(CB_SNAP) as *const u8).add(i).read_volatile() }
+}
+
+/// `TDGameTable.QueryBool` 入口：`ConstType == 102` 且开关打开时直接返回 true；
+/// 其余（含 102 未开开关时）完整转发给原函数，并记下 102 的真实返回值。
+extern "system" fn hook_query_bool(a1: usize, a2: usize, a3: usize) -> u8 {
+    QB_CALLS.fetch_add(1, Ordering::Relaxed);
+    let orig = QB_ORIG.load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(usize, usize, usize) -> u8 = unsafe { std::mem::transmute(orig) };
+    if (a1 & 0xffff_ffff) == 102 {
+        QB_N102.fetch_add(1, Ordering::Relaxed);
+        if QB_ON.load(Ordering::Relaxed) != 0 {
+            QB_FORCED.fetch_add(1, Ordering::Relaxed);
+            return 1;
+        }
+        let r = f(a1, a2, a3);
+        QB_LAST102.store(r as usize, Ordering::Relaxed);
+        return r;
+    }
+    f(a1, a2, a3)
+}
+
+/// 按 `ns / class / method` 取编译后代码地址（`MethodInfo` 第一个字段）。
+fn method_code(ns: &str, name: &str, method: &str) -> (usize, usize, String) {
+    let (cls, image) = match find_class(ns, name) {
+        Some(v) => v,
+        None => return (0, 0, String::new()),
+    };
+    let m = find_method_by_name(cls, method, -1);
+    if m.is_null() {
+        return (0, 0, image);
+    }
+    let code = unsafe { *(m as *const usize) };
+    (code, m as usize, image)
+}
+
+/// `{"cmd":"hookcb"}` —— 装 `DealGameEnter` 入口 hook（幂等）。
+fn hookcb_json() -> String {
+    let already = CB_ORIG.load(Ordering::Relaxed) != 0;
+    let (code, mi, image) = method_code("Lens.Gameplay.Login", "LoginManager", "DealGameEnter");
+    if code == 0 {
+        return format!(
+            "{{\"ok\":false,\"error\":\"method_not_found\",\"image\":\"{}\"}}",
+            json_escape(&image)
+        );
+    }
+    if !already {
+        let tr = inline_hook(code, hook_deal_enter as *const () as usize, 15);
+        log_line(&format!(
+            "INLINE hook DealGameEnter @{:#x} tramp={:#x}",
+            code, tr
+        ));
+        if tr == 0 {
+            return "{\"ok\":false,\"error\":\"inline_hook_failed\"}".to_string();
+        }
+        CB_TARGET.store(code, Ordering::Relaxed);
+        CB_ORIG.store(tr, Ordering::Relaxed);
+    }
+    format!(
+        "{{\"ok\":true,\"hooked\":true,\"already\":{},\"image\":\"{}\",\"code\":\"{:#x}\",\"methodinfo\":\"{:#x}\",\"tramp\":\"{:#x}\",\"hits\":{}}}",
+        already as u8,
+        json_escape(&image),
+        code,
+        mi,
+        CB_ORIG.load(Ordering::Relaxed),
+        CB_HITS.load(Ordering::Relaxed)
+    )
+}
+
+/// `{"cmd":"hookstate"}` —— 读 `DealGameEnter` 最近一次入口快照（四闸字段）。
+fn hookstate_json() -> String {
+    let mut hex = String::new();
+    for i in 0..48 {
+        hex.push_str(&format!("{:02x}", snap_u8(i)));
+    }
+    let data_ptr = unsafe {
+        let p = std::ptr::addr_of!(CB_SNAP) as *const u8;
+        let mut b = [0u8; 8];
+        for k in 0..8 {
+            b[k] = *p.add(k);
+        }
+        u64::from_le_bytes(b)
+    };
+    format!(
+        "{{\"ok\":true,\"hooked\":{},\"hits\":{},\"result\":{},\"result_hex\":\"{:#x}\",\"msg\":\"{:#x}\",\"at_ms\":{},\"data\":\"{:#x}\",\"reconnect\":{},\"b44\":{},\"b52\":{},\"b60\":{},\"snap\":\"{}\"}}",
+        (CB_ORIG.load(Ordering::Relaxed) != 0) as u8,
+        CB_HITS.load(Ordering::Relaxed),
+        CB_RESULT.load(Ordering::Relaxed) as u32 as i32,
+        CB_RESULT.load(Ordering::Relaxed),
+        CB_MSG.load(Ordering::Relaxed),
+        CB_AT.load(Ordering::Relaxed),
+        data_ptr,
+        snap_u8(9),
+        snap_u8(12),
+        snap_u8(20),
+        snap_u8(28),
+        hex
+    )
+}
+
+/// `{"cmd":"qbstat"}` —— `QueryBool` hook 计数（calls / 102 命中 / 强制次数 / 未强制时 102 的真值）。
+fn qbstat_json() -> String {
+    format!(
+        "{{\"ok\":true,\"hooked\":{},\"on\":{},\"target\":\"{:#x}\",\"tramp\":\"{:#x}\",\"calls\":{},\"n102\":{},\"forced\":{},\"last102\":{}}}",
+        (QB_ORIG.load(Ordering::Relaxed) != 0) as u8,
+        QB_ON.load(Ordering::Relaxed),
+        QB_TARGET.load(Ordering::Relaxed),
+        QB_ORIG.load(Ordering::Relaxed),
+        QB_CALLS.load(Ordering::Relaxed),
+        QB_N102.load(Ordering::Relaxed),
+        QB_FORCED.load(Ordering::Relaxed),
+        QB_LAST102.load(Ordering::Relaxed)
+    )
+}
+
+/// `{"cmd":"force102","on":"1|0"}` —— 装 `QueryBool` hook 并开关「102 恒 true」（幂等）。
+fn force102_json(on: &str) -> String {
+    let want = on.trim() == "1" || on.trim().eq_ignore_ascii_case("true");
+    let (code, mi, image) = method_code("Azur.Gameplay.Table", "TDGameTable", "QueryBool");
+    if code == 0 {
+        return format!(
+            "{{\"ok\":false,\"error\":\"method_not_found\",\"image\":\"{}\"}}",
+            json_escape(&image)
+        );
+    }
+    if QB_ORIG.load(Ordering::Relaxed) == 0 {
+        let tr = inline_hook(code, hook_query_bool as *const () as usize, 15);
+        log_line(&format!(
+            "INLINE hook QueryBool @{:#x} tramp={:#x}",
+            code, tr
+        ));
+        if tr == 0 {
+            return "{\"ok\":false,\"error\":\"inline_hook_failed\"}".to_string();
+        }
+        QB_TARGET.store(code, Ordering::Relaxed);
+        QB_ORIG.store(tr, Ordering::Relaxed);
+    }
+    QB_ON.store(if want { 1 } else { 0 }, Ordering::Relaxed);
+    log_line(&format!(
+        "FORCE102 on={} code={:#x} (expected rva 0x3f131c0)",
+        QB_ON.load(Ordering::Relaxed),
+        code
+    ));
+    format!(
+        "{{\"ok\":true,\"image\":\"{}\",\"code\":\"{:#x}\",\"methodinfo\":\"{:#x}\",\"expect_rva\":\"0x3f131c0\",\"{}\":{}}}",
+        json_escape(&image),
+        code,
+        mi,
+        if want { "on" } else { "off" },
+        QB_ON.load(Ordering::Relaxed)
+    )
+}
+
+// ---- 场景流投递器 `sub_185FBF0A0`（RVA 0x5fbf0a0）入口计数 ----
+//
+// 为什么需要它：`DealGameEnter` L167 的 `Check(102)` 为真才调这个函数（伪代码
+// `reports/login/pseudo/LoginManager__DealGameEnter.c` L167–181），它是**判据的机器可核形态**
+// ——日志里的 `EnterWorld` / `LoadingCoroutine` 在 `Check(102)=false` 的旧轮里也出现过
+// （`D-静态反编译面.md` §15.2 记 2026-12-03 20:30），不足以区分两条路径。
+// copy_len = 20：前 20 字节 `mov [rsp+0x10],rsi(5) / mov [rsp+0x18],rdi(5) / push rbp(1) / push r14(2) / push r15(2) / lea rbp,[rsp-0xf](5)`
+// 全部非 RIP 相对（`agent/disasm_rva.py` 实测 2026-12-04）。守卫：首 5 字节必须 `48 89 74 24 10`。
+const SCENE_RVA: usize = 0x5fbf0a0;
+static SCENE_ORIG: AtomicUsize = AtomicUsize::new(0);
+static SCENE_HITS: AtomicUsize = AtomicUsize::new(0);
+static SCENE_AT: AtomicUsize = AtomicUsize::new(0);
+static SCENE_A1: AtomicUsize = AtomicUsize::new(0);
+static SCENE_A2: AtomicUsize = AtomicUsize::new(0);
+static SCENE_A3: AtomicUsize = AtomicUsize::new(0);
+
+extern "system" fn hook_scene(
+    a1: usize,
+    a2: usize,
+    a3: usize,
+    a4: usize,
+    a5: usize,
+    a6: usize,
+    a7: usize,
+    a8: usize,
+    a9: usize,
+    a10: usize,
+    a11: usize,
+) -> usize {
+    SCENE_HITS.fetch_add(1, Ordering::Relaxed);
+    SCENE_AT.store(now_ms(), Ordering::Relaxed);
+    SCENE_A1.store(a1, Ordering::Relaxed);
+    SCENE_A2.store(a2, Ordering::Relaxed);
+    SCENE_A3.store(a3, Ordering::Relaxed);
+    log_line(&format!(
+        "HOOK SceneFlow hit={} at={}ms a1={:#x} a2={:#x} a3={:#x} a4={} a6={} a7={}",
+        SCENE_HITS.load(Ordering::Relaxed),
+        SCENE_AT.load(Ordering::Relaxed),
+        a1,
+        a2,
+        a3,
+        a4,
+        a6,
+        a7
+    ));
+    let orig = SCENE_ORIG.load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+    ) -> usize = unsafe { std::mem::transmute(orig) };
+    f(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11)
+}
+
+/// `{"cmd":"hookscene"}` —— 装场景流投递器入口计数 hook（幂等）。
+fn hookscene_json() -> String {
+    let ga = GA_BASE.load(Ordering::Relaxed);
+    if ga == 0 {
+        return "{\"ok\":false,\"error\":\"game_assembly_not_ready\"}".to_string();
+    }
+    let target = ga + SCENE_RVA;
+    let mut head = [0u8; 5];
+    unsafe {
+        let p = target as *const u8;
+        for k in 0..5 {
+            head[k] = *p.add(k);
+        }
+    }
+    let head_hex = format!("{:02x}{:02x}{:02x}{:02x}{:02x}", head[0], head[1], head[2], head[3], head[4]);
+    if head_hex != "4889742410" {
+        return format!(
+            "{{\"ok\":false,\"error\":\"guard_mismatch\",\"target\":\"{:#x}\",\"head\":\"{}\",\"expect\":\"4889742410\"}}",
+            target, head_hex
+        );
+    }
+    let already = SCENE_ORIG.load(Ordering::Relaxed) != 0;
+    if !already {
+        let tr = inline_hook(target, hook_scene as *const () as usize, 20);
+        log_line(&format!("INLINE hook SceneFlow @{:#x} tramp={:#x}", target, tr));
+        if tr == 0 {
+            return "{\"ok\":false,\"error\":\"inline_hook_failed\"}".to_string();
+        }
+        SCENE_ORIG.store(tr, Ordering::Relaxed);
+    }
+    format!(
+        "{{\"ok\":true,\"hooked\":true,\"already\":{},\"target\":\"{:#x}\",\"tramp\":\"{:#x}\",\"hits\":{}}}",
+        already as u8,
+        target,
+        SCENE_ORIG.load(Ordering::Relaxed),
+        SCENE_HITS.load(Ordering::Relaxed)
+    )
+}
+
+/// `{"cmd":"scene"}` —— 场景流 hook 读数。
+fn scene_json() -> String {
+    format!(
+        "{{\"ok\":true,\"hooked\":{},\"hits\":{},\"at_ms\":{},\"a1\":\"{:#x}\",\"a2\":\"{:#x}\",\"a3\":\"{:#x}\",\"target\":\"{:#x}\"}}",
+        (SCENE_ORIG.load(Ordering::Relaxed) != 0) as u8,
+        SCENE_HITS.load(Ordering::Relaxed),
+        SCENE_AT.load(Ordering::Relaxed),
+        SCENE_A1.load(Ordering::Relaxed),
+        SCENE_A2.load(Ordering::Relaxed),
+        SCENE_A3.load(Ordering::Relaxed),
+        GA_BASE.load(Ordering::Relaxed) + SCENE_RVA
+    )
 }

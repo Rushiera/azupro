@@ -176,3 +176,15 @@ REQ {'cmd': 'activate', 'pid': 27852} -> {'ok': True, 'hwnd': 1051464, 'foregrou
 REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
 REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 4918630, 'foreground': True}
 REQ {'cmd': 'kill', 'pid': 17540} -> {'ok': True, 'pid': 17540}
+REQ {'cmd': 'kill', 'pid': 39780} -> {'ok': True, 'pid': 39780}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 8394754, 'foreground': False}
+REQ {'cmd': 'kill', 'pid': 38920} -> {'ok': True, 'pid': 38920}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 2951996, 'foreground': True}
+REQ {'cmd': 'kill', 'pid': 37720} -> {'ok': True, 'pid': 37720}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 2889530, 'foreground': True}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 2889530, 'foreground': True}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': False, 'error': 'game window not found'}
