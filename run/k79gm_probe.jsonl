@@ -1,0 +1,2 @@
+{"ev": "start", "t": 0.002, "wall": "03:11:12", "tag": "k79gm", "actions": "wait_agent", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k76.jsonl", "gate_off": 530}
+{"ev": "act", "t": 0.002, "wall": "03:11:12", "name": "wait_agent", "arg": ""}

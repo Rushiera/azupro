@@ -1,8 +1,8 @@
 {
-  "pointer": "agent/dwmapi_mods_v7.dll",
-  "sha256": "D86EF361F37D7165FB133C4EE0AD6B3B1CBB2804A79DFFA6A46D4ADCF4DE1591",
-  "bytes": 417280,
-  "updated": "2026-12-03",
-  "why": "唯一实测稳定的 KCP 轮版本：游戏 2 min+ / GCM 503·504 30+ 轮 / rxPkts 10 实测。v8–v11（≥430,592 B）KCP 期三局各崩一次，栈在 dwmapi 线程。",
-  "rule": "判定「部署 agent 是否可用于本轮」只认本文件；agent/ 下更新的产物不自动成为期望值（取 mtime 最新是 2026-12-03 的判据缺陷）。换指针 = 显式改 sha256 + why，并留一次真机 A/B。"
+  "pointer": "agent/dwmapi_mods_v14sig_s3.dll",
+  "sha256": "EB032E9B7FB53A291FD8EF096E09DB0F42F9E83316D18630CE252A0140B9277B",
+  "bytes": 358912,
+  "updated": "2026-12-04",
+  "why": "v14sig_s3 转正（todo #77）：2026-12-04 03:19–03:24 真机一轮四项全过——① selftest_host --ver v14sig_s3 = 8/8 PASS（rxPkts +5 / rxBytes +275 / rx48 +4 / rx83 +1 / tcpPkts +1 / rxFromNull 0 / cand +6 / wsarecv 1）② 四帧 frames=4（gate_k77 第 27 行：5014+5001+5015+5011 全 GCM；key_derived + gcm_open_ok/sent 多轮）③ 不崩：agent uptime 523824 ms（8.7 min）跨窗口存活、进程 1.87 GB、18781 全程秒回 ④ rva 命令可用（want=0x3f131c0 / wentry=wnear=wbb 同值 / scanned 441653 / hits=[Azur.Gameplay.Table.TDGameTable.QueryBool rva 0x3f131c0]）。真机窗口观测面同时实证：rxPkts 8 / rx48 7 / rxBytes 421 / rxFromNull 1380 / tcpPkts 1459。对照面 = v7 历史（2 min+ / rxPkts 10 / 无 rva）。",
+  "rule": "判定「部署 agent 是否可用于本轮」只认本文件；agent/ 下更新的产物不自动成为期望值（取 mtime 最新是 2026-12-03 的判据缺陷）。换指针 = 显式改 sha256 + why，并留一次真机 A/B。A/B 的正式入口 = `round.py preflight --candidate <ver>`（候选通道：部署件 == 该候选产物时给 WARN 不 BLOCK；前置 = 该候选已过 selftest_host 8/8；收工必须落判定：过 → 换指针 / 不过 → 回滚 known_good）。"
 }

@@ -1,0 +1,4 @@
+{"ev": "start", "t": 0.001, "wall": "03:18:47", "gate_log": "D:/Mau/WorkSpace/azupro/run/gate_k77.jsonl", "settle": 40}
+{"ev": "gate_base", "t": 0.001, "wall": "03:18:47", "off": 290, "exists": true}
+{"ev": "agent_up", "t": 16.104, "wall": "03:19:03", "pid": 9628, "build": null}
+{"ev": "platform_login", "t": 52.128, "wall": "03:19:39", "log": "MJLog_2026_1204_0319_07.log", "ok": true}

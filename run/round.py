@@ -3,7 +3,9 @@
 
 子命令
   status      现场一屏：锁 / 游戏进程 / agent / 32001 归属 / 部署哈希 / d3d9 / 最新 MJLog / gate 日志末事件
-  preflight   起游戏前五项检查，任一项 BLOCK → 退出码 1（不要起游戏）
+  preflight   起游戏前六项检查，任一项 BLOCK → 退出码 1（不要起游戏）
+              `--candidate <ver>`：候选轮通道（部署件 == agent/dwmapi_mods_<ver>.dll 时给 WARN 不 BLOCK）
+              前置 = 该候选已过 `selftest_host --ver <ver>` 8/8；收工必须写判定（过 → 换指针 / 不过 → 回滚）
   claim       占轮（写 run/round_lock.json）；同轮重复 claim 幂等
   release     释放
   report      把探针 jsonl 收敛成「每轮一行」
@@ -380,7 +382,7 @@ def cmd_release():
     return 0
 
 
-def cmd_preflight(purpose):
+def cmd_preflight(purpose, candidate=None):
     print("--- preflight（六项，任一 BLOCK 则不占轮、不起游戏）---")
     fails = []
 
@@ -420,10 +422,24 @@ def cmd_preflight(purpose):
     kg = known_good()
     kh, ksz = sha256(kg["path"]) if kg["path"] and os.path.exists(kg["path"]) else (None, None)
     ok = bool(dh) and bool(kh) and dh == kh
-    print("[%s] 4 部署 agent = known_good %s（部署 %s / 指针 %s）"
-          % ("PASS" if ok else "BLOCK", kg["name"], (dh or "未部署")[:16], (kh or "缺失")[:16]))
-    if not ok:
-        fails.append("agent 未部署或 ≠ known_good（改 run/known_good.json 才换期望）")
+    # 候选轮（todo #77 的真机 A/B）：部署件 == 候选产物时不算 BLOCK，只给 WARN——
+    # 默认判据不变（只有 known_good 才 PASS）。走候选通道前必须先在 selftest_host 上过 8/8，
+    # 收工时必须落一条判定：过 → 换 known_good 指针；不过 → 回滚 known_good 并写记录。
+    cand_hit = False
+    if candidate:
+        cand_path = os.path.join(AGENT_DIR, "dwmapi_mods_%s.dll" % candidate)
+        cand_sha = sha256(cand_path)[0] if os.path.exists(cand_path) else None
+        cand_hit = bool(dh) and bool(cand_sha) and dh == cand_sha
+    if ok:
+        print("[PASS] 4 部署 agent = known_good %s（部署 %s / 指针 %s）"
+              % (kg["name"], (dh or "未部署")[:16], (kh or "缺失")[:16]))
+    elif cand_hit:
+        print("[WARN] 4 候选轮：部署 = dwmapi_mods_%s.dll（%s），指针仍 %s —— A/B 通道，收工须写判定"
+              % (candidate, dh[:16], kg["name"]))
+    else:
+        print("[BLOCK] 4 部署 agent = known_good %s（部署 %s / 指针 %s）"
+              % (kg["name"], (dh or "未部署")[:16], (kh or "缺失")[:16]))
+        fails.append("agent 未部署或 ≠ known_good（改 run/known_good.json 才换期望；A/B 用 --candidate <ver>）")
 
     logs = latest_logs(1)
     base = logs[0] if logs else (0, 0, "无", 0)
@@ -436,7 +452,7 @@ def cmd_preflight(purpose):
 
     write_lock({"owner": os.environ.get("CAT_NAME") or ("pid%d" % os.getpid()),
                 "pid": os.getpid(), "purpose": purpose or "preflight",
-                "ts": time.time(), "at": now_s(),
+                "ts": time.time(), "at": now_s(), "candidate": candidate or None,
                 "mjlog_baseline": {"name": base[2], "ctime": base[1], "size": base[3]}})
     print("结论 : OK → 已占轮，可以起游戏（收工前 round.py release）")
     return 0
@@ -577,7 +593,12 @@ def main(argv):
     if cmd == "release":
         return cmd_release()
     if cmd == "preflight":
-        return cmd_preflight(purpose)
+        cand = None
+        if "--candidate" in rest:
+            i = rest.index("--candidate")
+            if i + 1 < len(rest):
+                cand = rest[i + 1]
+        return cmd_preflight(purpose, cand)
     if cmd == "report":
         return cmd_report(rest[0] if rest else "")
     print("ERR|UNKNOWN_CMD|%s" % cmd)

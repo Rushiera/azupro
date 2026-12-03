@@ -10,7 +10,7 @@
 
 | 件 | 作用 | 判据 / 用法 |
 |:--|:--|:--|
-| **`round.py`** | 实验轮现场检查 + 占轮 + 探针结果收敛 | `status` / `preflight` / `claim` / `release` / `report <jsonl>`；口径表 → `ccbp:L3/azupro/G-观测面.md` |
+| **`round.py`** | 实验轮现场检查 + 占轮 + 探针结果收敛 | `status` / `preflight [--candidate <ver>]` / `claim` / `release` / `report <jsonl>`；**`--candidate`** = 候选轮通道（部署件 == `agent/dwmapi_mods_<ver>.dll` → `[WARN]` 不 BLOCK，lock 记 `candidate`；前置 selftest 8/8，收工必写判定）；口径表 → `ccbp:L3/azupro/G-观测面.md` |
 | **`probe.py`** | 统一探针骨架（阶段机 + 动作列表）——一轮可验多假设 | `--tag X --actions "wait_engine,stats,wait_round,instance,kcp,poke:k48,sleep:3,stats,log,judge:rxPkts>=1"`；输出 `<tag>_probe.jsonl` |
 | **`deploy_agent.py`** | 部署 agent dll：游戏在跑则拒 + 原子写 tmp→replace + SHA 核对 + 备份 + `deploy_log.jsonl` | `--ver v10` / `--dry` / `--restore` / `--wait 100` |
 | **`known_good.json`** | **期望部署版本指针**（`pointer` / `sha256` / `bytes` / `why`）——`round.py status`·`preflight` 只认它，不认 mtime 最新 | 换指针 = 改本文件 + 一次真机 A/B；见 `agent/build_agent.py` 结尾 NOTE |
@@ -31,6 +31,11 @@
 | **`k70_pdc.py`** | **无触发**等四帧（不 invoke / 不点击）：等 agent → 等最新 MJLog `pagePlatformLogin` → `scan SCEnterGame` → 等 gate `tcp_ack_sent` → `scanmem` ×4 → 读 `+0x29/+0x2C/+0x34/+0x3C` | `k70_pdc.py --gate-log <绝对路径>`；输出 `k73_<HHMMSS>.jsonl`；现状：四帧必到、字段扫不到（`F-推理现场/2026-12-04_gate-fields-and-rva-lookup/`） |
 | **`k73_scan2.py`** | 交叉引用扫：先取 `PlayerData` 实例集合，再要求 `SCEnterGame` 候选某 qword 恰等于其中一员（绕开「首 8=klass」同义反复） | `k73_scan2.py [--wait-ack 秒] [--gate-log <绝对路径>]`；现状 161 候选 0 命中（对象生命周期太短） |
 | **`newest_files.py`** | 列最近 N 分钟被改过的文件——判「另一会话是否还在干活」/ 找本轮产物 | `newest_files.py <dir> [分钟=5] [条数=40]` |
+| **`k77_s3_round.py`** | 候选版本真机 A/B 四判据（`rva` 可用 / 四帧 `frames=4` / settle 内 `ping` 全成功且进程活）：一个时间窗内出 `PASS/FAIL/BLOCK` | `k77_s3_round.py --gate-log <绝对路径> --settle 40 --wait-round 300`；输出 `k77_s3_round.jsonl`；⚠ 长跑（>120 s）→ 用 `proc-start` 起，别用 `py-run` |
+| **`k78_wait.py`** | 等 gate 日志出现 `tcp_ack_sent frames=4`（可指定 `since` 时刻，避免匹配旧轮） | `k78_wait.py <gate.jsonl> [超时=100] [sinceHH:MM:SS]`；判据 = 输出 `FRAMES4\|peer=…\|t=…` |
+| **`k78_click.py`** | 延迟后点击游戏客户区 (100,100) 并置前——**Unity 后台不推进登录链**，这是「到 `pagePlatformLogin` 后零 gate 连接」的处置 | `k78_click.py [延迟=25] [x=100] [y=100]`；判据 = `activate` 回 `foreground:true` |
+| **`k78_dllstr.py`** | 按字节特征判别 agent 的 `pbmeta` 实现：`first_miss_at=` + ` tag=` + ` req=` = `pbmeta3_text`（indexer）；无 ` tag=` = `pbmeta_text`（GetFields） | `k78_dllstr.py <dll> [dll2 …]`；结论表 → `F-推理现场/2026-12-04_pbmeta3-unwarmed-crash/` |
+| **`k77_pbout.py`** | 轮询 `18781` 的 `pbout` 直到非 `running`（pbmeta 异步结果取回） | `k77_pbout.py [超时=60]`；判据 = `DONE\|polls=…` + 结果文本 |
 | `probe_server.py` | 本地探针（8443）：`resources.assets` 29 处 URL 指向它 | `probe_requests.jsonl` 记全部请求 |
 | `hosts_block.py` | ACE/遥测域名屏蔽（6 域名，幂等 + revert + 备份） | `apply` / `revert` / `add` |
 | `close_msgbox.py` | 关 ACE 弹窗（宿主是 csrss，进程杀不掉） | `PostMessage` 枚举 `#32770` |
