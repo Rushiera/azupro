@@ -27,6 +27,9 @@
 | **`pd_fields.py`** | 读 **nested 类型**的字段（name / offset）：`Type 对象 → RuntimeType.GetFields(52) → FieldInfo+24 = Il2CppField*`；`fields` 命令对 nested 一律 `class_not_found` | `pd_fields.py 0x<TypeObjPtr>`（类型对象先用 `Assembly.GetType("Protocal.Cs.PlayerData")` 取）；🔴 读 protobuf 模型别用 `MetaType.GetFields()`（一调即崩，见 `G-观测面.md` §三） |
 | **`ab_judge.py`** | A/B 对照判据：gate `ab_data` 时刻 × 客户端日志分窗，统计 NRE / DealGameEnter / InitGame / roleUid | `ab_judge.py <gate.jsonl> <MJLog.log>`；栈帧行（无时间戳）归上一条带时间戳的行 |
 | **`wait_ab.py`** | 等 gate 日志出现 N 条 `ab_data` 或超时（起轮后阻塞等待用） | `wait_ab.py <gate.jsonl> [目标条数=4] [超时秒=110]` |
+| **`k70_pdc.py`** | **无触发**等四帧（不 invoke / 不点击）：等 agent → 等最新 MJLog `pagePlatformLogin` → `scan SCEnterGame` → 等 gate `tcp_ack_sent` → `scanmem` ×4 → 读 `+0x29/+0x2C/+0x34/+0x3C` | `k70_pdc.py --gate-log <绝对路径>`；输出 `k73_<HHMMSS>.jsonl`；现状：四帧必到、字段扫不到（`F-推理现场/2026-12-04_gate-fields-and-rva-lookup/`） |
+| **`k73_scan2.py`** | 交叉引用扫：先取 `PlayerData` 实例集合，再要求 `SCEnterGame` 候选某 qword 恰等于其中一员（绕开「首 8=klass」同义反复） | `k73_scan2.py [--wait-ack 秒] [--gate-log <绝对路径>]`；现状 161 候选 0 命中（对象生命周期太短） |
+| **`newest_files.py`** | 列最近 N 分钟被改过的文件——判「另一会话是否还在干活」/ 找本轮产物 | `newest_files.py <dir> [分钟=5] [条数=40]` |
 | `probe_server.py` | 本地探针（8443）：`resources.assets` 29 处 URL 指向它 | `probe_requests.jsonl` 记全部请求 |
 | `hosts_block.py` | ACE/遥测域名屏蔽（6 域名，幂等 + revert + 备份） | `apply` / `revert` / `add` |
 | `close_msgbox.py` | 关 ACE 弹窗（宿主是 csrss，进程杀不掉） | `PostMessage` 枚举 `#32770` |
