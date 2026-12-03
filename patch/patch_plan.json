@@ -1,0 +1,156 @@
+{
+ "orig_size": 48578276,
+ "patched_size": 48578276,
+ "changes_count": 29,
+ "changes": [
+  {
+   "offset": 930797,
+   "old": "https://jp-sdk-api.yostarplat.com",
+   "new": "http://127.0.0.1:8443/jp-sdk-api-"
+  },
+  {
+   "offset": 930851,
+   "old": "https://jp-sdk-api-bk.yostarplat.com",
+   "new": "http://127.0.0.1:8443/jp-sdk-api-bk-"
+  },
+  {
+   "offset": 930910,
+   "old": "https://sdk-callback.yo-star.com",
+   "new": "http://127.0.0.1:8443/sdk-callba"
+  },
+  {
+   "offset": 932378,
+   "old": "https://jp-sdk-api.yostarplat.com",
+   "new": "http://127.0.0.1:8443/jp-sdk-api-"
+  },
+  {
+   "offset": 932446,
+   "old": "https://jp-sdk-api.yostarplat.com",
+   "new": "http://127.0.0.1:8443/jp-sdk-api-"
+  },
+  {
+   "offset": 932517,
+   "old": "https://jp-sdk-api.yostarplat.com",
+   "new": "http://127.0.0.1:8443/jp-sdk-api-"
+  },
+  {
+   "offset": 932584,
+   "old": "https://jp-sdk-api.yostarplat.com",
+   "new": "http://127.0.0.1:8443/jp-sdk-api-"
+  },
+  {
+   "offset": 932651,
+   "old": "https://jp-sdk-api.yostarplat.com",
+   "new": "http://127.0.0.1:8443/jp-sdk-api-"
+  },
+  {
+   "offset": 1104219,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1104280,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1104480,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1104541,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1104741,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1104802,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1105003,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1105064,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1105264,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1105325,
+   "old": "https://test-version-all-p3-cn-ob1.manjuu.com",
+   "new": "http://127.0.0.1:8443/test-version-all-p3-cn-"
+  },
+  {
+   "offset": 1105548,
+   "old": "https://version.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-a"
+  },
+  {
+   "offset": 1105595,
+   "old": "https://version-back.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-back-a"
+  },
+  {
+   "offset": 1105786,
+   "old": "https://version.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-a"
+  },
+  {
+   "offset": 1105833,
+   "old": "https://version-back.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-back-a"
+  },
+  {
+   "offset": 1106024,
+   "old": "https://version.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-a"
+  },
+  {
+   "offset": 1106071,
+   "old": "https://version-back.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-back-a"
+  },
+  {
+   "offset": 1106263,
+   "old": "https://version.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-a"
+  },
+  {
+   "offset": 1106310,
+   "old": "https://version-back.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-back-a"
+  },
+  {
+   "offset": 1106501,
+   "old": "https://version.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-a"
+  },
+  {
+   "offset": 1106548,
+   "old": "https://version-back.azurpromilia.jp",
+   "new": "http://127.0.0.1:8443/version-back-a"
+  },
+  {
+   "offset": 1107264,
+   "old": "https://client-log.azurpromilia.jp/edge/clientlog/upload",
+   "new": "http://127.0.0.1:8443/client-log-azurpromilia-jp--------"
+  }
+ ],
+ "appconfig_len": 3260,
+ "appconfig_json_ok": true,
+ "apiUrl_jp": "http://127.0.0.1:8443/version-a",
+ "apiUrlBack_jp": "http://127.0.0.1:8443/version-back-a"
+}

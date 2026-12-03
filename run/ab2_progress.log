@@ -1,0 +1,8 @@
+16:56:10 kill_before rc=1
+16:56:15 keep dwmapi.dll in place
+16:56:15 launched pid=34192
+16:56:16 game_started_at=0.2s
+16:56:24 POPUP at 9.0s: [{"title": "AzurPromiliaJP.exe - 找不到序数", "pid": 1096}]
+16:56:24 summary popup=True started=True exited_at=None newmj=[]
+16:56:24 kill_after rc=1
+16:56:27 done

@@ -1,0 +1,61 @@
+{
+ "AzurPromiliaJP.exe": {
+  "imports": [
+   "AzurPromiliaJPBase.dll"
+  ],
+  "import_dir_rva": 695998,
+  "sections": [
+   ".std",
+   ".std",
+   ".std",
+   ".std",
+   ".std",
+   ".std",
+   ".std",
+   ".std",
+   ".std"
+  ]
+ },
+ "AzurPromiliaJPBase.dll": {
+  "imports": [
+   "kernel32.dll"
+  ],
+  "import_dir_rva": 39256080,
+  "sections": [
+   ".text",
+   ".rdata",
+   ".data",
+   ".pdata",
+   ".tls",
+   ".gfids",
+   ".reloc",
+   ".tvm0",
+   ".-v:",
+   ".iCZ"
+  ]
+ },
+ "GameAssembly.dll": {
+  "imports": [
+   "KERNEL32.dll",
+   "USER32.dll",
+   "ADVAPI32.dll",
+   "ole32.dll",
+   "OLEAUT32.dll",
+   "SHELL32.dll",
+   "WS2_32.dll",
+   "IPHLPAPI.DLL",
+   "dbghelp.dll",
+   "baselib.dll"
+  ],
+  "import_dir_rva": 280599680,
+  "sections": [
+   ".text",
+   "il2cpp",
+   ".rdata",
+   ".data",
+   ".pdata",
+   ".fptable",
+   ".reloc"
+  ]
+ }
+}

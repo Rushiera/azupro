@@ -1,0 +1,13 @@
+[SystemTime { intervals: 134407015321492933 }] pid=6900 AGENT LOADED (version.dll proxy)
+[SystemTime { intervals: 134407015321500321 }] pid=6900 own_dir=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP
+[SystemTime { intervals: 134407015321502332 }] pid=6900 sys32_version=0x7ffec7a30000
+[SystemTime { intervals: 134407015321503923 }] pid=6900 resolve: GetFileVersionInfoA=0x7ffec7a31ee0 VerQueryValueA=0x7ffec7a31030
+[SystemTime { intervals: 134407015361933098 }] pid=6900 modules i=4 UnityPlayer=0x7ffd38130000 GameAssembly=0x7ffd1d850000
+[SystemTime { intervals: 134407015361941698 }] pid=6900 il2cpp: domain_get=0x7ffd1e9f0bd0 domain_get_assemblies=0x7ffd1e9f0be0 class_from_name=0x7ffd1e9f0870 runtime_invoke=0x7ffd1e9f1440
+[SystemTime { intervals: 134407015361973707 }] pid=6900 AGENT THREAD DONE
+[SystemTime { intervals: 134407015376552031 }] pid=32704 AGENT LOADED (version.dll proxy)
+[SystemTime { intervals: 134407015376558081 }] pid=32704 own_dir=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP
+[SystemTime { intervals: 134407015376563679 }] pid=32704 sys32_version=0x7ffec7a30000
+[SystemTime { intervals: 134407015376566422 }] pid=32704 resolve: GetFileVersionInfoA=0x7ffec7a31ee0 VerQueryValueA=0x7ffec7a31030
+[SystemTime { intervals: 134407015578534831 }] pid=32704 WARN GameAssembly.dll not found within 20s
+[SystemTime { intervals: 134407015578539632 }] pid=32704 AGENT THREAD DONE

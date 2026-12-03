@@ -1,0 +1,24 @@
+{"ev": "start", "t": 0.001, "wall": "20:29:22", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64e.jsonl", "poke_kcp_len": 48}
+{"ev": "agent_up", "t": 6.055, "wall": "20:29:28", "pid": 6048, "ga": "0x7ffd1d850000"}
+{"ev": "platform_login", "t": 6.056, "wall": "20:29:28", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_2026_56.log"}
+{"ev": "klass", "t": 30.759, "wall": "20:29:53", "kcp_socket": "0xe1722f50", "kcp": "0xe23977c0", "attempts": 13}
+{"ev": "waiting_round", "t": 30.759, "wall": "20:29:53"}
+{"ev": "udp_first", "t": 49.294, "wall": "20:30:11", "peer": "127.0.0.1:61344", "ts": "2026-12-03T20:30:11.682", "sn": 0, "len": 189}
+{"ev": "scanmem", "t": 49.727, "wall": "20:30:12", "count": 156, "shown": 156}
+{"ev": "socket_instance", "t": 49.73, "wall": "20:30:12", "addr": "0x2f2c50000"}
+{"ev": "latch", "t": 49.756, "wall": "20:30:12", "off68": "503124061700000040a1790717000000", "off138": "607b44f3020000000100000000000000", "off_f0": "00300c1717000000", "off_140": "01000000", "socket": "0x1706243150", "second68": "0x170779a140", "kcp": "0x2f3447b60", "gate_open": true}
+{"ev": "identity", "t": 51.728, "wall": "20:30:14", "get_LocalEndPoint": {"ret": "0x2f4bc5f30", "ret_type": "System.Net.EndPoint", "exc": "0x0", "tostr": "0x1707ac9840"}, "get_RemoteEndPoint": {"ret": "0x2f4bc5e10", "ret_type": "System.Net.EndPoint", "exc": "0x0", "tostr": "0x1707ac9500"}, "get_Handle": {"ret": "0x2f2caac00", "ret_type": "System.IntPtr", "exc": "0x0", "tostr": null, "tostr2": "0x1707ae6540"}, "available": "0"}
+{"ev": "kcp_base", "t": 51.73, "wall": "20:30:14", "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "conv": "1"}
+{"ev": "ctrl_poke", "t": 51.744, "wall": "20:30:14", "port": 32099, "udptest": {"ok": true, "listening": true, "port": 32099}, "stats0": {"ok": true, "calls": 568, "udp": 0, "fromGate": 0, "fromTest": 0, "fromOther": 0, "len32": 0, "len33": 0, "len36": 0, "len189": 0, "lenOther": 0, "small": 0, "cand": 184, "candKcp": 0, "lastLen": 0, "lastPort": 0, "logged": 0}}
+{"ev": "ctrl_stats", "t": 52.317, "wall": "20:30:14", "stats": {"ok": true, "calls": 572, "udp": 2, "fromGate": 2, "fromTest": 0, "fromOther": 0, "len32": 0, "len33": 0, "len36": 0, "len189": 0, "lenOther": 2, "small": 2, "cand": 185, "candKcp": 0, "lastLen": 3, "lastPort": 32001, "logged": 2}}
+{"ev": "poke_kcp", "t": 52.317, "wall": "20:30:14", "port": 61344}
+{"ev": "sample", "t": 61.96, "wall": "20:30:24", "i": 1, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": null, "conv": null, "available": null, "off68": "ERR:<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"}
+{"ev": "poke_raw3", "t": 61.96, "wall": "20:30:24", "port": 61344}
+{"ev": "sample_raw3", "t": 72.453, "wall": "20:30:34", "i": 1, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 82.92, "wall": "20:30:45", "i": 2, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 93.382, "wall": "20:30:55", "i": 3, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 103.825, "wall": "20:31:06", "i": 4, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 114.287, "wall": "20:31:16", "i": 5, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 124.721, "wall": "20:31:27", "i": 6, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "gate_side", "t": 124.721, "wall": "20:31:27", "peer_port": 61344, "push_n": 7, "ack_n": 0, "ack_t": [], "push_tail": ["2026-12-03T20:30:13.326", "2026-12-03T20:30:14.712", "2026-12-03T20:30:17.989"]}
+{"ev": "done", "t": 124.721, "wall": "20:31:27"}

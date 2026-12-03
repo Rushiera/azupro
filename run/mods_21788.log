@@ -1,0 +1,12 @@
+D:\Mau\WorkSpace\azupro\tools\probe_mods.py:5: SyntaxWarning: invalid escape sequence '\W'
+  判据：第三方模块 = 不在 C:\Windows 下；可疑 = 模块导入表中出现 d3d9.dll 或 delay-import 中出现。
+Traceback (most recent call last):
+  File "D:\Mau\WorkSpace\azupro\tools\probe_mods.py", line 150, in <module>
+    main()
+  File "D:\Mau\WorkSpace\azupro\tools\probe_mods.py", line 127, in main
+    mods = enum_modules(pid)
+           ^^^^^^^^^^^^^^^^^
+  File "D:\Mau\WorkSpace\azupro\tools\probe_mods.py", line 24, in enum_modules
+    raise OSError(f"OpenProcess failed err={ctypes.get_last_error()}")
+OSError: OpenProcess failed err=87
+

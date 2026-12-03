@@ -1,0 +1,148 @@
+helper start pid=31452
+REQ {'cmd': 'ping'} -> {'ok': True, 'pid': 31452}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 2954648, 'foreground': False}
+helper start pid=1500
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 2954648, 'foreground': False}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'dump', 'pid': 8372, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': "MB)\nHIT b'OpenID' at 0x2EB778D02 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB77E050 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB77E0B5 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB77E432 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB77E497 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB77E816 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB77E87B (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB77EBFA (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB77EC5F (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB78A050 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB78A0B5 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB78A432 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB78A497 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB78A816 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB78A87B (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB78ABFA (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB78AC5F (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB7920F3 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB792158 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB7924D5 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB79253A (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB7928B9 (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB79291E (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB792C9D (region base=0x2EB200000 size=11.6MB)\nHIT b'OpenID' at 0x2EB792D02 (region base=0x2EB200000 size=11.6MB)\nHIT b'YoStarSDK' at 0x7FFD2BE934B8 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2BF95A75 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2BF95C95 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2BF95E65 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2BFE32A0 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2BFE3408 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2BFE35F8 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C20A13C (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C20A29C (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C20A3FC (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C26377D (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C26383D (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C263AED (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C2729C8 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C272CE8 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C2BA3B0 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C2BA500 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C43C075 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C43C1A5 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C43C385 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C47AF13 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C47B0B3 (region base=0x7FFD29977000 size=52.7MB)\nHIT b'YoStarSDK' at 0x7FFD2C47B263 (region base=0x7FFD29977000 size=52.7MB)\nDUMP region 0x10000000 -> D:\\Mau\\WorkSpace\\azupro\\dump\\region_10000000.bin (29360128 bytes)\nDUMP region 0x40000000 -> D:\\Mau\\WorkSpace\\azupro\\dump\\region_40000000.bin (83886080 bytes)\nDUMP region 0x7C400000 -> D:\\Mau\\WorkSpace\\azupro\\dump\\region_7C400000.bin (55578624 bytes)\nDUMP region 0x80000000 -> D:\\Mau\\WorkSpace\\azupro\\dump\\region_80000000.bin (12582912 bytes)\nDUMP region 0xC0000000 -> D:\\Mau\\WorkSpace\\azupro\\dump\\region_C0000000.bin (8454144 bytes)\nDUMP region 0x7FFD29977000 -> D:\\Mau\\WorkSpace\\azupro\\dump\\region_7FFD29977000.bin (55267328 bytes)\ndone hits=521\n", 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 19888 (���� PID 8372 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 8372 (���� PID 31444 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=29876\n', 'stderr_tail': ''}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=128 \n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=24228\n', 'stderr_tail': ''}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 18704 (���� PID 24228 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 24228 (���� PID 11140 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=30800\n', 'stderr_tail': ''}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 5448 (���� PID 30800 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 30800 (���� PID 18372 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=6564\n', 'stderr_tail': ''}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 20844 (���� PID 6564 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 6564 (���� PID 26580 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=18040\n', 'stderr_tail': ''}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 26368 (���� PID 18040 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 18040 (���� PID 2920 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=26924\n', 'stderr_tail': ''}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 32164 (���� PID 26924 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 26924 (���� PID 30816 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=32824\n', 'stderr_tail': ''}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 31304 (���� PID 32824 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 32824 (���� PID 31500 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=1672\n', 'stderr_tail': ''}
+REQ {'cmd': 'key', 'vk': 13, 'times': 1} -> {'ok': True, 'vk': 13, 'times': 1}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 14140 (���� PID 1672 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 1672 (���� PID 7172 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+helper start pid=3388
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=33092\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -4, 'outdir': '33092'} -> {'ok': False, 'returncode': 1, 'stdout_tail': '\n', 'stderr_tail': 'Traceback (most recent call last):\n  File "D:\\Mau\\WorkSpace\\azupro\\run\\frida_recon.py", line 100, in <module>\n    main()\n  File "D:\\Mau\\WorkSpace\\azupro\\run\\frida_recon.py", line 87, in main\n    session = frida.attach(PID)\n              ^^^^^^^^^^^^^^^^^\n  File "D:\\Mau\\WorkSpace\\tools\\work\\REA\\ext\\pyenv\\Lib\\site-packages\\frida\\__init__.py", line 316, in attach\n    return get_local_device().attach(target, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "D:\\Mau\\WorkSpace\\tools\\work\\REA\\ext\\pyenv\\Lib\\site-packages\\frida\\__init__.py", line 662, in attach\n    return _wrap(_invoke(self._impl.attach, (pid, _make_options(_frida.SessionOptions, kwargs, {\'linker_notifier_offsets\': \'add_linker_notifier_offset\'}), )))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "D:\\Mau\\WorkSpace\\tools\\work\\REA\\ext\\pyenv\\Lib\\site-packages\\frida\\__init__.py", line 240, in _invoke\n    raise error\nfrida.ProcessNotRespondingError: process with pid 33092 either refused to load frida-agent, or terminated during injection\n'}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 29272 (���� PID 33092 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 33092 (���� PID 25528 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=20804\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 3348 (���� PID 20804 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 20804 (���� PID 25736 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=26176\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 33656 (���� PID 26176 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 26176 (���� PID 33148 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'quickstart stamp=639318223368935040\nstarted pid=31312\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 7540 (���� PID 31312 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 31312 (���� PID 216 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'quickstart stamp=639318227217863296\nstarted pid=13492\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 31732 (���� PID 13492 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 13492 (���� PID 30872 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'quickstart stamp=639318229573844480\nstarted pid=32112\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 23180 (���� PID 32112 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 32112 (���� PID 2892 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=22152\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 33052 (���� PID 22152 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 22152 (���� PID 15880 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': 'D:\\Mau\\WorkSpace\\azupro\\dump'} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=31632\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 32208 (���� PID 31632 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 31632 (���� PID 31712 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+helper start pid=5520
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=6900\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=2176\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 32592 (���� PID 2176 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 2176 (���� PID 24100 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=32340\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 3356 (���� PID 32340 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 32340 (���� PID 31444 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=31680\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 28660 (���� PID 31680 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 31680 (���� PID 4616 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=32116\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 31204 (���� PID 32116 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 32116 (���� PID 5404 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=33324\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 32944 (���� PID 33324 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 33324 (���� PID 13744 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=24764\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 32332 (���� PID 24764 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 24764 (���� PID 11136 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=18952\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 5112 (���� PID 18952 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 18952 (���� PID 22776 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=26732\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 3640 (���� PID 26732 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 26732 (���� PID 32388 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=18272\n', 'stderr_tail': ''}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 4656360, 'foreground': False}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 32240 (���� PID 18272 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 18272 (���� PID 32456 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=16208\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 26628 (���� PID 16208 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 16208 (���� PID 6780 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=29108\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 32136 (���� PID 29108 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 29108 (���� PID 13100 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=29848\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 12164 (���� PID 29848 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 29848 (���� PID 33140 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=20680\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 20652 (���� PID 20680 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 20680 (���� PID 33736 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=32576\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -2, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'stopped rc=0 �ɹ�: ����ֹ PID 6976 (���� PID 32576 �ӽ���)�Ľ��̡�\n�ɹ�: ����ֹ PID 32576 (���� PID 11864 �ӽ���)�Ľ��̡�\n', 'stderr_tail': ''}
+REQ {'cmd': 'dump', 'pid': -1, 'outdir': ''} -> {'ok': True, 'returncode': 0, 'stdout_tail': 'started pid=5088\n', 'stderr_tail': ''}
+helper start pid=31412
+REQ {'cmd': 'kill', 'pid': 32148} -> {'ok': True, 'pid': 32148}
+REQ {'cmd': 'kill', 'pid': 20404} -> {'ok': True, 'pid': 20404}
+REQ {'cmd': 'kill', 'pid': 17876} -> {'ok': True, 'pid': 17876}
+REQ {'cmd': 'kill', 'pid': 4676} -> {'ok': True, 'pid': 4676}
+REQ {'cmd': 'kill', 'pid': 31812} -> {'ok': True, 'pid': 31812}
+REQ {'cmd': 'kill', 'pid': 31832} -> {'ok': True, 'pid': 31832}
+REQ {'cmd': 'kill', 'pid': 27852} -> {'ok': True, 'pid': 27852}
+REQ {'cmd': 'kill', 'pid': 31512} -> {'ok': True, 'pid': 31512}
+REQ {'cmd': 'close', 'pid': 23120} -> {'ok': True, 'pid': 23120, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 33592} -> {'ok': True, 'pid': 33592, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 31768} -> {'ok': True, 'pid': 31768, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 27668} -> {'ok': True, 'pid': 27668, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 31624} -> {'ok': True, 'pid': 31624, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 33396} -> {'ok': True, 'pid': 33396, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 29580} -> {'ok': True, 'pid': 29580, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 30768} -> {'ok': True, 'pid': 30768, 'windows': 2, 'posted': [True, True]}
+REQ {'cmd': 'kill', 'pid': 30768} -> {'ok': True, 'pid': 30768}
+REQ {'cmd': 'close', 'pid': 35760} -> {'ok': True, 'pid': 35760, 'windows': 0, 'posted': []}
+REQ {'cmd': 'kill', 'pid': 35760} -> {'ok': False, 'pid': 35760, 'error': 'OpenProcess 0'}
+REQ {'cmd': 'close', 'pid': 34544} -> {'ok': True, 'pid': 34544, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 35468} -> {'ok': True, 'pid': 35468, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'activate', 'pid': 35760} -> {'ok': True, 'hwnd': 8850218, 'foreground': False}
+REQ {'cmd': 'close', 'pid': 35760} -> {'ok': True, 'pid': 35760, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 21208} -> {'ok': True, 'pid': 21208, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 5480} -> {'ok': True, 'pid': 5480, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 33600} -> {'ok': True, 'pid': 33600, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 3492} -> {'ok': True, 'pid': 3492, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 0} -> {'ok': True, 'pid': 0, 'windows': 0, 'posted': []}
+REQ {'cmd': 'close', 'pid': 33032} -> {'ok': True, 'pid': 33032, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 35660} -> {'ok': True, 'pid': 35660, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 21788} -> {'ok': True, 'pid': 21788, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 32988} -> {'ok': True, 'pid': 32988, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 34792} -> {'ok': True, 'pid': 34792, 'windows': 0, 'posted': []}
+REQ {'cmd': 'close', 'pid': 21080} -> {'ok': True, 'pid': 21080, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 35520} -> {'ok': True, 'pid': 35520, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 35756} -> {'ok': True, 'pid': 35756, 'windows': 0, 'posted': []}
+REQ {'cmd': 'close', 'pid': 36700} -> {'ok': True, 'pid': 36700, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 39124} -> {'ok': True, 'pid': 39124, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 39028} -> {'ok': True, 'pid': 39028, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 31976} -> {'ok': True, 'pid': 31976, 'windows': 0, 'posted': []}
+REQ {'cmd': 'kill', 'pid': 31976} -> {'ok': True, 'pid': 31976}
+REQ {'cmd': 'close', 'pid': 10828} -> {'ok': True, 'pid': 10828, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'kill', 'pid': 28652} -> {'ok': True, 'pid': 28652}
+REQ {'cmd': 'kill', 'pid': 3396} -> {'ok': True, 'pid': 3396}
+REQ {'cmd': 'kill', 'pid': 35832} -> {'ok': True, 'pid': 35832}
+REQ {'cmd': 'kill', 'pid': 32384} -> {'ok': True, 'pid': 32384}
+REQ {'cmd': 'kill', 'pid': 32980} -> {'ok': True, 'pid': 32980}
+REQ {'cmd': 'kill', 'pid': 38776} -> {'ok': True, 'pid': 38776}
+REQ {'cmd': 'kill', 'pid': 36116} -> {'ok': True, 'pid': 36116}
+REQ {'cmd': 'kill', 'pid': 18292} -> {'ok': True, 'pid': 18292}
+REQ {'cmd': 'close', 'pid': 35044} -> {'ok': True, 'pid': 35044, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 28812} -> {'ok': True, 'pid': 28812, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'close', 'pid': 18620} -> {'ok': True, 'pid': 18620, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'kill', 'pid': 37164} -> {'ok': False, 'pid': 37164, 'error': 'OpenProcess 0'}
+REQ {'cmd': 'close', 'pid': 37828} -> {'ok': True, 'pid': 37828, 'windows': 0, 'posted': []}
+REQ {'cmd': 'kill', 'pid': 39744} -> {'ok': False, 'pid': 39744, 'error': 'OpenProcess 0'}
+REQ {'cmd': 'kill', 'pid': 37828} -> {'ok': False, 'pid': 37828, 'error': 'OpenProcess 0'}
+REQ {'cmd': 'kill', 'pid': 21548} -> {'ok': False, 'pid': 21548, 'error': 'OpenProcess 0'}
+REQ {'cmd': 'kill', 'pid': 33800} -> {'ok': True, 'pid': 33800}
+REQ {'cmd': 'kill', 'pid': 35616} -> {'ok': True, 'pid': 35616}
+REQ {'cmd': 'kill', 'pid': 3356} -> {'ok': True, 'pid': 3356}

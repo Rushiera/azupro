@@ -1,0 +1,48 @@
+{"ev": "start", "t": 0.0, "wall": "20:19:48", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64d.jsonl", "poke_kcp_len": 48}
+{"ev": "agent_up", "t": 0.038, "wall": "20:19:48", "pid": 27680, "ga": "0x7ffd1d850000"}
+{"ev": "klass", "t": 2.154, "wall": "20:19:50", "kcp_socket": "0xe1157e60", "kcp": "0xe1db8b70", "attempts": 2}
+{"ev": "waiting_round", "t": 2.154, "wall": "20:19:50"}
+{"ev": "waiting_round", "t": 22.21, "wall": "20:20:10"}
+{"ev": "waiting_round", "t": 42.273, "wall": "20:20:30"}
+{"ev": "waiting_round", "t": 62.329, "wall": "20:20:50"}
+{"ev": "waiting_round", "t": 82.391, "wall": "20:21:10"}
+{"ev": "waiting_round", "t": 102.45, "wall": "20:21:30"}
+{"ev": "waiting_round", "t": 122.502, "wall": "20:21:50"}
+{"ev": "waiting_round", "t": 142.573, "wall": "20:22:10"}
+{"ev": "waiting_round", "t": 162.631, "wall": "20:22:30"}
+{"ev": "waiting_round", "t": 182.691, "wall": "20:22:50"}
+{"ev": "waiting_round", "t": 202.747, "wall": "20:23:10"}
+{"ev": "start", "t": 0.001, "wall": "20:23:30", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64d.jsonl", "poke_kcp_len": 48}
+{"ev": "agent_up", "t": 6.065, "wall": "20:23:36", "pid": 37504, "ga": "0x7ffd1d850000"}
+{"ev": "err", "t": 21.071, "wall": "20:23:51", "at": "scan", "attempt": 1, "e": "timed out"}
+{"ev": "err", "t": 38.103, "wall": "20:24:08", "at": "scan", "attempt": 2, "e": "timed out"}
+{"ev": "err", "t": 55.131, "wall": "20:24:25", "at": "scan", "attempt": 3, "e": "timed out"}
+{"ev": "err", "t": 72.153, "wall": "20:24:42", "at": "scan", "attempt": 4, "e": "timed out"}
+{"ev": "err", "t": 89.187, "wall": "20:24:59", "at": "scan", "attempt": 5, "e": "timed out"}
+{"ev": "err", "t": 106.195, "wall": "20:25:16", "at": "scan", "attempt": 6, "e": "timed out"}
+{"ev": "klass", "t": 108.196, "wall": "20:25:18", "kcp_socket": null, "kcp": null, "attempts": 6}
+{"ev": "fail", "t": 108.196, "wall": "20:25:18", "why": "klass_missing"}
+{"ev": "start", "t": 0.0, "wall": "20:27:20", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64d.jsonl", "poke_kcp_len": 48}
+{"ev": "agent_up", "t": 0.036, "wall": "20:27:20", "pid": 34496, "ga": "0x7ffd1d850000"}
+{"ev": "platform_login", "t": 1.039, "wall": "20:27:21", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_2026_56.log"}
+{"ev": "klass", "t": 1.096, "wall": "20:27:21", "kcp_socket": "0xe0e993b0", "kcp": "0xe196ec90", "attempts": 1}
+{"ev": "waiting_round", "t": 1.096, "wall": "20:27:21"}
+{"ev": "udp_first", "t": 11.49, "wall": "20:27:31", "peer": "127.0.0.1:51370", "ts": "2026-12-03T20:27:31.737", "sn": 0, "len": 189}
+{"ev": "scanmem", "t": 11.902, "wall": "20:27:32", "count": 155, "shown": 155}
+{"ev": "socket_instance", "t": 11.918, "wall": "20:27:32", "addr": "0x2f6ae2380"}
+{"ev": "latch", "t": 11.933, "wall": "20:27:32", "off68": "e0d0acf602000000800767f502000000", "off138": "a0de13f5020000000100000000000000", "off_f0": "00c068d102000000", "off_140": "01000000", "socket": "0x2f6acd0e0", "second68": "0x2f5670780", "kcp": "0x2f513dea0", "gate_open": true}
+{"ev": "identity", "t": 14.502, "wall": "20:27:34", "get_LocalEndPoint": {"ret": "0x2f5856d80", "ret_type": "System.Net.EndPoint", "exc": "0x0", "tostr": "0x1712b82b80"}, "get_RemoteEndPoint": {"ret": "0x2f5861300", "ret_type": "System.Net.EndPoint", "exc": "0x0", "tostr": "0x1712b82b40"}, "get_Handle": {"ret": "0x2f59deee0", "ret_type": "System.IntPtr", "exc": "0x0", "tostr": null, "tostr2": "0x1712b82340"}, "available": "0"}
+{"ev": "kcp_base", "t": 17.829, "wall": "20:27:38", "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "conv": "1"}
+{"ev": "ctrl_poke", "t": 20.136, "wall": "20:27:40", "port": 32099, "udptest": "[WinError 10054] 远程主机强迫关闭了一个现有的连接。", "stats0": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"}
+{"ev": "err", "t": 22.69, "wall": "20:27:42", "at": "ctrl_stats", "e": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"}
+{"ev": "poke_kcp", "t": 22.691, "wall": "20:27:42", "port": 51370}
+{"ev": "sample", "t": 35.122, "wall": "20:27:55", "i": 1, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null, "available": null, "off68": "ERR:<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"}
+{"ev": "poke_raw3", "t": 35.123, "wall": "20:27:55", "port": 51370}
+{"ev": "sample_raw3", "t": 45.602, "wall": "20:28:05", "i": 1, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 56.045, "wall": "20:28:16", "i": 2, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 66.552, "wall": "20:28:26", "i": 3, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 76.99, "wall": "20:28:37", "i": 4, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 87.473, "wall": "20:28:47", "i": 5, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "sample_raw3", "t": 97.928, "wall": "20:28:58", "i": 6, "available": null, "rcv_nxt": null, "snd_una": null, "snd_nxt": null, "conv": null}
+{"ev": "gate_side", "t": 97.928, "wall": "20:28:58", "peer_port": 51370, "push_n": 7, "ack_n": 0, "ack_t": [], "push_tail": ["2026-12-03T20:27:33.372", "2026-12-03T20:27:34.691", "2026-12-03T20:27:38.110"]}
+{"ev": "done", "t": 97.928, "wall": "20:28:58"}

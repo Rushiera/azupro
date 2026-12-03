@@ -1,0 +1,375 @@
+{
+ "paths": {
+  "A": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJP_Data\\StreamingAssets",
+  "B": "D:\\SteamLibrary\\Game\\YostarGames\\AzurPromilia\\AzurPromilia_Game\\AzurPromilia_Data\\StreamingAssets"
+ },
+ "totals": {
+  "A_files": 40137,
+  "A_bytes": 82988216197,
+  "B_files": 40171,
+  "B_bytes": 83285020374,
+  "onlyA": 8724,
+  "onlyB": 8758,
+  "both": 31413,
+  "both_same_size": 31400,
+  "both_diff_size": 13
+ },
+ "top_dirs": {
+  "A": {
+   "(root)": {
+    "files": 2,
+    "bytes": 181114
+   },
+   ".res": {
+    "files": 40130,
+    "bytes": 82985698455
+   },
+   "OriginalMetaVersions": {
+    "files": 5,
+    "bytes": 2336628
+   }
+  },
+  "B": {
+   "(root)": {
+    "files": 2,
+    "bytes": 181114
+   },
+   ".res": {
+    "files": 40164,
+    "bytes": 83282507832
+   },
+   "OriginalMetaVersions": {
+    "files": 5,
+    "bytes": 2331428
+   }
+  }
+ },
+ "both_same_size_bytes": 49938803388,
+ "diff_size_sample": [
+  [
+   ".res/default_package/BuildinCatalog.json",
+   1136619,
+   1135579
+  ],
+  [
+   "OriginalMetaVersions/AzurProto.mv.bytes",
+   258940,
+   258588
+  ],
+  [
+   ".res/raw_nostreaming_package/BuildinCatalog.bytes",
+   192729,
+   192273
+  ],
+  [
+   ".res/raw_nostreaming_package/BuildinCatalog.json",
+   485853,
+   484435
+  ],
+  [
+   ".res/static_package/BuildinCatalog.json",
+   490,
+   372
+  ],
+  [
+   ".res/raw_base_package/BuildinCatalog.bytes",
+   820,
+   718
+  ],
+  [
+   ".res/raw_base_package/BuildinCatalog.json",
+   2088,
+   1838
+  ],
+  [
+   ".res/default_package/BuildinCatalog.bytes",
+   451073,
+   450403
+  ],
+  [
+   ".res/static_package/BuildinCatalog.bytes",
+   184,
+   140
+  ],
+  [
+   "OriginalMetaVersions/Assembly-CSharp.mv.bytes",
+   2058596,
+   2053772
+  ],
+  [
+   ".res/raw_streaming_package/BuildinCatalog.json",
+   3296117,
+   3302901
+  ],
+  [
+   "OriginalMetaVersions/AzurLoader.mv.bytes",
+   5996,
+   5972
+  ],
+  [
+   ".res/raw_streaming_package/BuildinCatalog.bytes",
+   1308171,
+   1310885
+  ]
+ ],
+ "nonr_A": [
+  [
+   ".res/default_package/0release_default_package_3075915.bytes",
+   53042390
+  ],
+  [
+   ".res/default_package/0release_default_package_3075915.hash",
+   32
+  ],
+  [
+   ".res/default_package/0release_default_package_3075915.version",
+   7
+  ],
+  [
+   ".res/default_package/BuildinCatalog.bytes",
+   451073
+  ],
+  [
+   ".res/default_package/BuildinCatalog.json",
+   1136619
+  ],
+  [
+   ".res/raw_base_package/0release_raw_base_package_3075915.bytes",
+   2420
+  ],
+  [
+   ".res/raw_base_package/0release_raw_base_package_3075915.hash",
+   32
+  ],
+  [
+   ".res/raw_base_package/0release_raw_base_package_3075915.version",
+   7
+  ],
+  [
+   ".res/raw_base_package/BuildinCatalog.bytes",
+   820
+  ],
+  [
+   ".res/raw_base_package/BuildinCatalog.json",
+   2088
+  ],
+  [
+   ".res/raw_nostreaming_package/0release_raw_nostreaming_package_3075915.bytes",
+   570363
+  ],
+  [
+   ".res/raw_nostreaming_package/0release_raw_nostreaming_package_3075915.hash",
+   32
+  ],
+  [
+   ".res/raw_nostreaming_package/0release_raw_nostreaming_package_3075915.version",
+   7
+  ],
+  [
+   ".res/raw_nostreaming_package/BuildinCatalog.bytes",
+   192729
+  ],
+  [
+   ".res/raw_nostreaming_package/BuildinCatalog.json",
+   485853
+  ],
+  [
+   ".res/raw_streaming_package/0release_raw_streaming_package_3075915.bytes",
+   3868537
+  ],
+  [
+   ".res/raw_streaming_package/0release_raw_streaming_package_3075915.hash",
+   32
+  ],
+  [
+   ".res/raw_streaming_package/0release_raw_streaming_package_3075915.version",
+   7
+  ],
+  [
+   ".res/raw_streaming_package/BuildinCatalog.bytes",
+   1308171
+  ],
+  [
+   ".res/raw_streaming_package/BuildinCatalog.json",
+   3296117
+  ],
+  [
+   ".res/static_package/0release_static_package_3075915.bytes",
+   5993
+  ],
+  [
+   ".res/static_package/0release_static_package_3075915.hash",
+   32
+  ],
+  [
+   ".res/static_package/0release_static_package_3075915.version",
+   7
+  ],
+  [
+   ".res/static_package/BuildinCatalog.bytes",
+   184
+  ],
+  [
+   ".res/static_package/BuildinCatalog.json",
+   490
+  ],
+  [
+   "OriginalMetaVersions/Assembly-CSharp.mv.bytes",
+   2058596
+  ],
+  [
+   "OriginalMetaVersions/AzurFramework.mv.bytes",
+   12356
+  ],
+  [
+   "OriginalMetaVersions/AzurLoader.mv.bytes",
+   5996
+  ],
+  [
+   "OriginalMetaVersions/AzurProto.mv.bytes",
+   258940
+  ],
+  [
+   "OriginalMetaVersions/ThirdPart.mv.bytes",
+   740
+  ],
+  [
+   "UIPerformanceAutoCollectReference.json",
+   177649
+  ],
+  [
+   "UIPerformanceAutoCollectTemp.json",
+   3465
+  ]
+ ],
+ "nonr_B": [
+  [
+   ".res/default_package/00_default_package_2868078.bytes",
+   52820990
+  ],
+  [
+   ".res/default_package/00_default_package_2868078.hash",
+   32
+  ],
+  [
+   ".res/default_package/00_default_package_2868078.version",
+   7
+  ],
+  [
+   ".res/default_package/BuildinCatalog.bytes",
+   450403
+  ],
+  [
+   ".res/default_package/BuildinCatalog.json",
+   1135579
+  ],
+  [
+   ".res/raw_base_package/00_raw_base_package_2868078.bytes",
+   2132
+  ],
+  [
+   ".res/raw_base_package/00_raw_base_package_2868078.hash",
+   32
+  ],
+  [
+   ".res/raw_base_package/00_raw_base_package_2868078.version",
+   7
+  ],
+  [
+   ".res/raw_base_package/BuildinCatalog.bytes",
+   718
+  ],
+  [
+   ".res/raw_base_package/BuildinCatalog.json",
+   1838
+  ],
+  [
+   ".res/raw_nostreaming_package/00_raw_nostreaming_package_2868078.bytes",
+   568491
+  ],
+  [
+   ".res/raw_nostreaming_package/00_raw_nostreaming_package_2868078.hash",
+   32
+  ],
+  [
+   ".res/raw_nostreaming_package/00_raw_nostreaming_package_2868078.version",
+   7
+  ],
+  [
+   ".res/raw_nostreaming_package/BuildinCatalog.bytes",
+   192273
+  ],
+  [
+   ".res/raw_nostreaming_package/BuildinCatalog.json",
+   484435
+  ],
+  [
+   ".res/raw_streaming_package/00_raw_streaming_package_2868078.bytes",
+   3876457
+  ],
+  [
+   ".res/raw_streaming_package/00_raw_streaming_package_2868078.hash",
+   32
+  ],
+  [
+   ".res/raw_streaming_package/00_raw_streaming_package_2868078.version",
+   7
+  ],
+  [
+   ".res/raw_streaming_package/BuildinCatalog.bytes",
+   1310885
+  ],
+  [
+   ".res/raw_streaming_package/BuildinCatalog.json",
+   3302901
+  ],
+  [
+   ".res/static_package/00_static_package_2868078.bytes",
+   5876
+  ],
+  [
+   ".res/static_package/00_static_package_2868078.hash",
+   32
+  ],
+  [
+   ".res/static_package/00_static_package_2868078.version",
+   7
+  ],
+  [
+   ".res/static_package/BuildinCatalog.bytes",
+   140
+  ],
+  [
+   ".res/static_package/BuildinCatalog.json",
+   372
+  ],
+  [
+   "OriginalMetaVersions/Assembly-CSharp.mv.bytes",
+   2053772
+  ],
+  [
+   "OriginalMetaVersions/AzurFramework.mv.bytes",
+   12356
+  ],
+  [
+   "OriginalMetaVersions/AzurLoader.mv.bytes",
+   5972
+  ],
+  [
+   "OriginalMetaVersions/AzurProto.mv.bytes",
+   258588
+  ],
+  [
+   "OriginalMetaVersions/ThirdPart.mv.bytes",
+   740
+  ],
+  [
+   "UIPerformanceAutoCollectReference.json",
+   177649
+  ],
+  [
+   "UIPerformanceAutoCollectTemp.json",
+   3465
+  ]
+ ]
+}

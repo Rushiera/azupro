@@ -1,0 +1,52 @@
+{
+ "tdr_lua": [
+  {
+   "offset": 1107444,
+   "ctx": "ion\":\"jp\",\"language\":\"jp\",\"supportedLanguage\":[\"jp\"],\"secretId\":\"\",\"secretKey\":\"\",\"platformAppSecret\":\"18a5b14f-174c-449f-b641-6df8e2dd423f\",\"launchSecret\":\"abc123456\",\"isEnableSDK\":true,\"isInner\":false,\"waterMaskTag\":\"\",\"zoneId\":\"908\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"buildPipe\":\"1\",\"changeList\":\"3075899\",\"versionCode\":\"2646520\",\"clientTimeZoneId\":\"9\",\"serviceKeyType\":\"live\",\"configVersionPatch\":1,\"logUrl\":\"https://client-log.azurpromilia.jp/edge/clientlog/upload\",\"runtimeSettingPolicy\":{\"quality\":{\"allowQualityChange\":-1},\"feature\":{\"allowAccountFeature\":-1,\"allowMultiOpen\":-1}}}....tdr.lua.?...???-- Tencent is pleased to support the open source community by making xLua available..-- Copyright (C) 2016 THL A29 Limited, a Tencent company. All rights reserved..-- Licensed under the MIT License (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at.-- http://opensource.org/licenses/MIT.-- Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License...require \"libtdrlua\".local m = {}.for k, v in pairs(libtdrlua) do m[k] = v end.local load_metalib, load_metalib_buf, free_metalib, get_meta, table2buf, buf2table, str2table, metamaxbufsize, bufalloc, buffree, buf2str.load_metalib, m.load_metalib = m.load_metalib, nil.load_metalib_buf, m.load_metalib_buf = m.load_metalib_buf, nil.free_metalib, m.free_metalib = m.free_metalib, nil.get_meta, m.get_meta = m.get_meta, nil.table2buf, m.table2buf = m.table2buf, nil.buf2table, m.buf2table = m.buf2table, nil.str2table, m."
+  }
+ ],
+ "lua_features": {
+  "dofile": 0,
+  "require_lua": 3,
+  "local_function": 24,
+  "function_def": 0,
+  "lua_comment": 0,
+  "AssetBundle": 0
+ },
+ "funcs": [],
+ "manifest": {
+  "keys": [
+   "name",
+   "version",
+   "basis",
+   "vc",
+   "files"
+  ],
+  "name": "AZUPRO_JP",
+  "version": "1.0.2",
+  "basis": "prod/ZIP_TEMP/AZUPRO_JP_TEMP/AZUPRO_JP-1.0.2-game.zip",
+  "file_count": 40299,
+  "sample": [
+   {
+    "path": "/AntiCheatExpert/ACE-BASE.sys",
+    "hash": "14314441116453906296",
+    "size": "4125432",
+    "vc": "4otDclUWSYsqLsN+ZKWl2w=="
+   },
+   {
+    "path": "/AntiCheatExpert/ACE-Base.dat",
+    "hash": "4517775575100026530",
+    "size": "53220",
+    "vc": "54bN8Pf6afu7LppP0Fzd0Q=="
+   },
+   {
+    "path": "/AntiCheatExpert/ACE-Base64.dll",
+    "hash": "10554658579866208500",
+    "size": "69736848",
+    "vc": "5UdtvhLu6SadI8rkZFzeTg=="
+   }
+  ],
+  "has_r": 40105,
+  "has_streaming": 40137
+ }
+}

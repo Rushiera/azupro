@@ -1,0 +1,8 @@
+17:08:16 waiting for game exit (max 600s), pids=[34944]
+17:12:43 backup -> D:\Mau\WorkSpace\azupro\run\dwmapi.orig.dll sha=cd3e17aa8d0d4bc0
+17:12:43 swapped sha=df93670e90a5906c size=373760
+17:12:43 launched pid=39096
+17:13:00 agent_up at 17.1s
+17:13:02 mods_resp={"ok":true,"modules":126,"d3d9_refs":0,"file":"D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\azur_mods.txt"}
+17:13:02 mods_file size=7301 lines=131
+17:13:02 done

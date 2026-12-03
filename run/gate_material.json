@@ -1,0 +1,10 @@
+{
+ "ts": "2026-12-03T22:59:56",
+ "server_pub": "e247af381668fb55e205b20cb672ff1eba9012a616a22a57ee8bc3fce8e78a1e",
+ "client_pub": "c77a65b22fb941e9345dcadb2d932786d19fe180cd1bad576adfde9dae5d7208",
+ "crypto_version": 3,
+ "material": "a6b58b683969c69ef466bd54086e6ea2efbdf4d5734b7e981d0b90c19ad5a0959c233412f69a6ace",
+ "material_sha256": "2531d0f010c696362c8c8b2338e45a9d6a56afba4f7d96ea841fcaa5f8c4502c",
+ "c2s": "a6b58b683969c69ef466bd54086e6ea2efbdf4d5",
+ "s2c": "734b7e981d0b90c19ad5a0959c233412f69a6ace"
+}

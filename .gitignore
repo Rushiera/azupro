@@ -1,0 +1,22 @@
+# ---- azupro 兜底仓忽略面 ----
+# 判据：可从原件重建、且单件 >10 MB 的产物不入历史。
+
+# IDA 数据库与目标二进制副本（原件在 game:，库可重建）
+raw/ida-azupro/target/
+raw/ida-ace/target/
+
+# 内存转储与运行时 dump
+dump/
+
+# 启动器 asar 解包内的第三方依赖
+**/node_modules/
+
+# 运行态临时件
+**/*.tmp
+round_lock.json
+
+# 游戏目录部署副本的备份（同源，按 SHA 命名留档的除外）
+tools/CatTemp/
+
+# 调试符号（可由 rustc 重建）
+*.pdb

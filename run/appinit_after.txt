@@ -1,0 +1,8 @@
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows
+    AppInit_DLLs    REG_SZ    
+
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows
+    LoadAppInit_DLLs    REG_DWORD    0x0
+

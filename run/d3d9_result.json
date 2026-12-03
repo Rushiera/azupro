@@ -1,0 +1,17 @@
+{
+  "exit_after": 0.1,
+  "placed": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\d3d9.dll",
+  "placed_size": 143872,
+  "launched_pid": 14076,
+  "popup": {
+    "at": 8.0,
+    "hits": [
+      {
+        "title": "AzurPromiliaJP.exe - 找不到序数",
+        "pid": 1096
+      }
+    ]
+  },
+  "proxy_log_size": 1473,
+  "proxy_log": "pid=35080 LOAD tick=1 frames=19\n  #0 0x7ffea04d1f27 D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\d3d9.DLL+0x1f27\n  #1 0x7ffecf98526d C:\\WINDOWS\\System32\\ucrtbase.dll+0x2526d\n  #2 0x7ffea04e7fca D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\d3d9.DLL+0x17fca\n  #3 0x7ffea04e813b D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\d3d9.DLL+0x1813b\n  #4 0x7ffed2818b8f C:\\WINDOWS\\SYSTEM32\\ntdll.dll+0x28b8f\n  #5 0x7ffed285d63d C:\\WINDOWS\\SYSTEM32\\ntdll.dll+0x6d63d\n  #6 0x7ffed285d3ee C:\\WINDOWS\\SYSTEM32\\ntdll.dll+0x6d3ee\n  #7 0x7ffed281db1d C:\\WINDOWS\\SYSTEM32\\ntdll.dll+0x2db1d\n  #8 0x7ffed2818e30 C:\\WINDOWS\\SYSTEM32\\ntdll.dll+0x28e30\n  #9 0x7ffed28090cc C:\\WINDOWS\\SYSTEM32\\ntdll.dll+0x190cc\n  #10 0x7ffed281a74a C:\\WINDOWS\\SYSTEM32\\ntdll.dll+0x2a74a\n  #11 0x7ffd5a65e70d D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJPBase.dll+0x132e70d\n  #12 0x7ffd5a8caf95 D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJPBase.dll+0x159af95\n  #13 0x7ffecfb2bba2 C:\\WINDOWS\\System32\\KERNELBASE.dll+0x2bba2\n  #14 0x7ffd5a686f83 D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJPBase.dll+0x1356f83\n  #15 0x7ffd5a75670f D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJPBase.dll+0x142670f\n  #16 0x7ffd5a3bff84 D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJPBase.dll+0x108ff84\n  #17 0x7ffd5abe5a0a D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJPBase.dll+0x18b5a0a\n  #18 0x1400a9f1c D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJP.exe+0xa9f1c\n"
+}

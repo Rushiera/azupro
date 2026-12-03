@@ -1,0 +1,8 @@
+{"ev": "start", "t": 0.001, "wall": "22:48:31", "tag": "k69v11", "actions": "wait_agent:10,selftest", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k69.jsonl", "gate_off": 56060}
+{"ev": "act", "t": 0.002, "wall": "22:48:31", "name": "wait_agent", "arg": "10"}
+{"ev": "agent_up", "t": 0.085, "wall": "22:48:31", "pid": 39124, "ga": "0x7ffe08090000"}
+{"ev": "act_done", "t": 0.085, "wall": "22:48:31", "name": "wait_agent", "ms": 83}
+{"ev": "act", "t": 0.085, "wall": "22:48:31", "name": "selftest", "arg": ""}
+{"ev": "selftest", "t": 0.092, "wall": "22:48:31", "ok": true, "pass": true, "udp_read": 4, "tcp_read": 4, "err": "", "items": [{"name": "rxPkts", "base": 4, "now": 8, "delta": 4, "expect": 4, "ok": true}, {"name": "rxBytes", "base": 227, "now": 454, "delta": 227, "expect": 227, "ok": true}, {"name": "rx48", "base": 3, "now": 6, "delta": 3, "expect": 3, "ok": true}, {"name": "rx83", "base": 1, "now": 2, "delta": 1, "expect": 1, "ok": true}, {"name": "tcpPkts", "base": 244, "now": 245, "delta": 1, "expect": 1, "ok": true}, {"name": "rxFromNull", "base": 173, "now": 173, "delta": 0, "expect": 0, "ok": true}, {"name": "cand", "base": 248, "now": 253, "delta": 5, "expect": 5, "ok": true}]}
+{"ev": "act_done", "t": 0.092, "wall": "22:48:31", "name": "selftest", "ms": 7}
+{"ev": "done", "t": 0.092, "wall": "22:48:31", "aborted": false}

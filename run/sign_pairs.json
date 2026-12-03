@@ -1,0 +1,366 @@
+[
+ {
+  "t": "2026-12-02T21:22:54.275",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T21:26:12.971",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T21:27:22.838",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T21:35:17.313",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:03:46.408",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:10:13.010",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:12:05.375",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:29:15.041",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:41:14.124",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "927d13726cac95e0cd59ec1e6779c64ffdb1fdd7f4be1ecefe2e8ba87f226e95",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796222474,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:41:14.143",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "927d13726cac95e0cd59ec1e6779c64ffdb1fdd7f4be1ecefe2e8ba87f226e95",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796222474,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:42:22.989",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:42:49.443",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "886de0bd6dd4358671568ac83ae4d9545e9bf2a0a6918cabf61a3b502ee404cf",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796222569,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:42:49.457",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "886de0bd6dd4358671568ac83ae4d9545e9bf2a0a6918cabf61a3b502ee404cf",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796222569,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:45:55.504",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:46:11.002",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "9c0944c3ac5e70e676c621b3ab130951d218877d503ed5448ed39158dfb79b33",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796222770,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:46:11.021",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "b712e88a68b849935fcabe180e14a8a7e96774035eaaeaab6a09e2ad6f2c30d1",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796222771,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:48:26.690",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:48:42.776",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "69519ada956652e5ab8b9809ce8edc1cd3732a711cb04cd013dda16df1d10e4b",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796222922,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:48:42.789",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "69519ada956652e5ab8b9809ce8edc1cd3732a711cb04cd013dda16df1d10e4b",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796222922,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:50:01.412",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:50:18.626",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "9f9a51e95480ea2e377268cc0a9623a4b25ebf3f9a9b0c509602ea49c19e2a97",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223018,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:50:18.643",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "9f9a51e95480ea2e377268cc0a9623a4b25ebf3f9a9b0c509602ea49c19e2a97",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223018,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:54:17.712",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:55:05.603",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "7c5c31bcfd1cb58e70ef62aee46645772bf869dcc7c484d0dec7d30dce9959da",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223305,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:55:05.617",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "7c5c31bcfd1cb58e70ef62aee46645772bf869dcc7c484d0dec7d30dce9959da",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223305,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:57:07.751",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:57:25.877",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "22d3c4fe221ffddb349b1e7213ba2f30e2d2421b4b94f62e9f38c578222d8e32",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223445,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:57:25.895",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "22d3c4fe221ffddb349b1e7213ba2f30e2d2421b4b94f62e9f38c578222d8e32",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223445,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:58:12.340",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:58:31.083",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "8cf80a6789e6f4678582f56693ae8aa95ace07153cc51cf96c456350283c2f82",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223511,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:58:31.096",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "8cf80a6789e6f4678582f56693ae8aa95ace07153cc51cf96c456350283c2f82",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223511,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:59:15.962",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T22:59:34.696",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "d19333dff9508cbed4796d2f7e22dd9135c7199d3e7482af26fa3b95646dd011",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223574,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T22:59:34.712",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "d19333dff9508cbed4796d2f7e22dd9135c7199d3e7482af26fa3b95646dd011",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223574,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:00:19.325",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T23:00:41.053",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "acb785148256aa4cb9ee59d9ef36898df165fb99ee7c095616351185e3a7c3e5",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223641,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:00:41.065",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "acb785148256aa4cb9ee59d9ef36898df165fb99ee7c095616351185e3a7c3e5",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796223641,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:22:22.392",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T23:22:55.853",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "4b9934077b59143eec91d415713435cbbaf2354c4fa5808c8e2d4bbcaf887c9f",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796224975,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:22:55.869",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "4b9934077b59143eec91d415713435cbbaf2354c4fa5808c8e2d4bbcaf887c9f",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796224975,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:26:08.120",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T23:26:23.602",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "dbbcfceca333717f49e598845da8e4f2c1cd407bb8a1d727b8c4325163dd5e0e",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796225183,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:26:23.620",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "dbbcfceca333717f49e598845da8e4f2c1cd407bb8a1d727b8c4325163dd5e0e",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796225183,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:30:13.010",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T23:31:34.493",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "da6d098b603d72800214974807eeef3bc5e9494b2715e29d1cb36eedbe2b0b85",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796225494,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:31:34.510",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "da6d098b603d72800214974807eeef3bc5e9494b2715e29d1cb36eedbe2b0b85",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796225494,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:32:29.296",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T23:32:45.241",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "de6d358b5d1563809f2d67d5ce028c6d98dd1a708e6c4bb3b721f454474e481b",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796225565,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:32:45.257",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "de6d358b5d1563809f2d67d5ce028c6d98dd1a708e6c4bb3b721f454474e481b",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796225565,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:38:54.257",
+  "path": "/version-a/version/client/v1_0/getcdn",
+  "sign": "38e226f953ef4dba114e9f93a3363be973deed9e28ed8900a35eb571ab243c9a",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":null,\"jobName\":null,\"version\":null,\"hotVersion\":null,\"timestamp\":0,\"udid\":null,\"account\":null,\"mac\":null,\"lang\":\"jp\",\"subchannel\":null,\"serverTag\":0}",
+  "len": 187
+ },
+ {
+  "t": "2026-12-02T23:39:30.962",
+  "path": "/version-a/version/client/v1_0/patch",
+  "sign": "1bf528ac4c53c5ddacbcae979210e13c10f40836be155f8c15ca3150bb49b7e0",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796225970,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ },
+ {
+  "t": "2026-12-02T23:39:30.984",
+  "path": "/version-a/version/client/v1_0/predownloadconf",
+  "sign": "1bf528ac4c53c5ddacbcae979210e13c10f40836be155f8c15ca3150bb49b7e0",
+  "body": "{\"zoneId\":908,\"buildPipe\":1,\"channel\":\"alpha_debug\",\"jobName\":\"P3.Daily.PC.JP.OB1.0.Release\",\"version\":\"1.0.0.16\",\"hotVersion\":\"3075915.3075915.3075915.3075915.3075915\",\"timestamp\":1796225970,\"udid\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"account\":\"\",\"mac\":null,\"lang\":\"jp\",\"subchannel\":\"\",\"serverTag\":0}",
+  "len": 308
+ }
+]

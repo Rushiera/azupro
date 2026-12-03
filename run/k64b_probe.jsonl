@@ -1,0 +1,67 @@
+{"ev": "start", "t": 0.0, "wall": "20:06:04", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64.jsonl"}
+{"ev": "agent_up", "t": 7.088, "wall": "20:06:11", "pid": 32980, "uptime_ms": 2821}
+{"ev": "client_log", "t": 8.291, "wall": "20:06:12", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_2006_12.log"}
+{"ev": "platform_login", "t": 33.132, "wall": "20:06:37", "ok": true}
+{"ev": "klass", "t": 34.715, "wall": "20:06:39", "kcp_socket": "0xe0eb6680", "kcp": "0xe198eb40", "attempts": 1}
+{"ev": "udp_first", "t": 41.584, "wall": "20:06:46", "peer": "127.0.0.1:61825", "ts": "2026-12-03T20:06:45.997"}
+{"ev": "kcp_found", "t": 42.051, "wall": "20:06:46", "addr": "0x1586d4578"}
+{"ev": "socket_instance", "t": 42.945, "wall": "20:06:47", "addr": "0x2f4342e00"}
+{"ev": "latch0", "t": 42.947, "wall": "20:06:47", "off68": "70404bf50200000080b722f402000000", "socket": "0x2f54b4070", "off138": "d0a065f4020000000100000000000000"}
+{"ev": "worker_task", "t": 42.947, "wall": "20:06:47", "value": "0x2f43d9120"}
+{"ev": "worker_alive", "t": 42.948, "wall": "20:06:47", "ret": null, "ret_type": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available_base", "t": 42.949, "wall": "20:06:47", "socket": "0x2f54b4070", "ret": null, "ret_type": null, "exc": null}
+{"ev": "poke_written", "t": 42.949, "wall": "20:06:47", "port": 61825, "sn": 0}
+{"ev": "available", "t": 43.1, "wall": "20:06:47", "i": 1, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 43.115, "wall": "20:06:47", "i": 1, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 43.267, "wall": "20:06:47", "i": 2, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 43.437, "wall": "20:06:47", "i": 3, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 43.608, "wall": "20:06:48", "i": 4, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 43.624, "wall": "20:06:48", "i": 4, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 43.794, "wall": "20:06:48", "i": 5, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 43.966, "wall": "20:06:48", "i": 6, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "latch", "t": 43.983, "wall": "20:06:48", "i": 6, "off68": "70404bf50200000080b722f402000000", "off138": "d0a065f4020000000100000000000000"}
+{"ev": "available", "t": 44.152, "wall": "20:06:48", "i": 7, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 44.168, "wall": "20:06:48", "i": 7, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 44.338, "wall": "20:06:48", "i": 8, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 44.489, "wall": "20:06:48", "i": 9, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 44.664, "wall": "20:06:49", "i": 10, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 44.699, "wall": "20:06:49", "i": 10, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 44.85, "wall": "20:06:49", "i": 11, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 45.024, "wall": "20:06:49", "i": 12, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "latch", "t": 45.04, "wall": "20:06:49", "i": 12, "off68": "70404bf50200000080b722f402000000", "off138": "d0a065f4020000000100000000000000"}
+{"ev": "available", "t": 45.208, "wall": "20:06:49", "i": 13, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 45.226, "wall": "20:06:49", "i": 13, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 45.377, "wall": "20:06:49", "i": 14, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 45.548, "wall": "20:06:50", "i": 15, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 45.72, "wall": "20:06:50", "i": 16, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 45.739, "wall": "20:06:50", "i": 16, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 45.89, "wall": "20:06:50", "i": 17, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 46.04, "wall": "20:06:50", "i": 18, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "latch", "t": 46.064, "wall": "20:06:50", "i": 18, "off68": "70404bf50200000080b722f402000000", "off138": "d0a065f4020000000100000000000000"}
+{"ev": "available", "t": 46.215, "wall": "20:06:50", "i": 19, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 46.389, "wall": "20:06:50", "i": 20, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 46.405, "wall": "20:06:50", "i": 20, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 46.557, "wall": "20:06:51", "i": 21, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 46.73, "wall": "20:06:51", "i": 22, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 46.882, "wall": "20:06:51", "i": 23, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 47.034, "wall": "20:06:51", "i": 24, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 47.036, "wall": "20:06:51", "i": 24, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "latch", "t": 47.036, "wall": "20:06:51", "i": 24, "off68": "00000000000000000000000000000000", "off138": "00000000000000000100000000000000"}
+{"ev": "available", "t": 47.187, "wall": "20:06:51", "i": 25, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 47.339, "wall": "20:06:51", "i": 26, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 47.509, "wall": "20:06:52", "i": 27, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 47.678, "wall": "20:06:52", "i": 28, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 47.725, "wall": "20:06:52", "i": 28, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 47.897, "wall": "20:06:52", "i": 29, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 48.049, "wall": "20:06:52", "i": 30, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "latch", "t": 48.05, "wall": "20:06:52", "i": 30, "off68": "00000000000000000000000000000000", "off138": "00000000000000000100000000000000"}
+{"ev": "available", "t": 48.225, "wall": "20:06:52", "i": 31, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 48.271, "wall": "20:06:52", "i": 31, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 48.442, "wall": "20:06:52", "i": 32, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 48.614, "wall": "20:06:53", "i": 33, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 48.766, "wall": "20:06:53", "i": 34, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "kcp_fields", "t": 48.768, "wall": "20:06:53", "i": 34, "rcv_nxt": "3784894912", "snd_una": "0", "snd_nxt": "385911939", "nrcv_buf": null, "nsnd_buf": null}
+{"ev": "available", "t": 48.942, "wall": "20:06:53", "i": 35, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "available", "t": 49.093, "wall": "20:06:53", "i": 36, "ret": null, "exc": null, "err": "Expecting value: line 1 column 1 (char 0)"}
+{"ev": "latch", "t": 49.112, "wall": "20:06:53", "i": 36, "off68": "00000000000000000000000000000000", "off138": "00000000000000000100000000000000"}
+{"ev": "done", "t": 49.112, "wall": "20:06:53"}

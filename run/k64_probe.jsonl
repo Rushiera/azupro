@@ -1,0 +1,47 @@
+{"ev": "start", "t": 0.0, "wall": "20:02:11", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64.jsonl"}
+{"ev": "agent_up", "t": 11.104, "wall": "20:02:22", "pid": 35832, "ga": "0x7ffd1d850000", "uptime_ms": 6856}
+{"ev": "client_log", "t": 11.105, "wall": "20:02:22", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_1958_11.log"}
+{"ev": "platform_login", "t": 11.113, "wall": "20:02:22", "ok": true}
+{"ev": "err", "t": 14.138, "wall": "20:02:25", "at": "scan_KcpSocket", "e": "timed out"}
+{"ev": "err", "t": 17.158, "wall": "20:02:28", "at": "scan_Kcp", "e": "timed out"}
+{"ev": "klass", "t": 17.158, "wall": "20:02:28", "kcp_socket": null, "kcp": null}
+{"ev": "fail", "t": 17.158, "wall": "20:02:28", "why": "klass_missing"}
+{"ev": "start", "t": 0.0, "wall": "20:03:19", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64.jsonl"}
+{"ev": "agent_up", "t": 6.59, "wall": "20:03:26", "pid": 32384, "ga": "0x7ffd1d850000", "uptime_ms": 2900}
+{"ev": "client_log", "t": 8.093, "wall": "20:03:28", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_2003_27.log"}
+{"ev": "platform_login", "t": 32.126, "wall": "20:03:52", "ok": true}
+{"ev": "klass", "t": 33.701, "wall": "20:03:53", "kcp_socket": "0xe0ec7110", "kcp": "0xe19aeb70", "attempts": 1}
+{"ev": "gate_log_tail_start", "t": 33.702, "wall": "20:03:53", "off": 530}
+{"ev": "udp_first", "t": 77.361, "wall": "20:04:37", "peer": "127.0.0.1:57015", "ts": "2026-12-03T20:04:37.330", "sn": 0}
+{"ev": "udpstats_base", "t": 77.361, "wall": "20:04:37", "ok": true, "calls": 454, "udp": 0, "fromGate": 0, "fromTest": 0, "fromOther": 0, "len32": 0, "len33": 0, "len36": 0, "len189": 0, "lenOther": 0, "small": 0, "cand": 67, "candKcp": 0, "lastLen": 0, "lastPort": 0, "logged": 0}
+{"ev": "poke_written", "t": 77.361, "wall": "20:04:37", "port": 57015}
+{"ev": "udpstats", "t": 77.362, "wall": "20:04:37", "i": 1, "calls": 455, "udp": 0, "fromGate": 0, "cand": 68, "candKcp": 0, "len36": 0, "len189": 0, "lenOther": 0, "lastLen": 0}
+{"ev": "scanmem_kcpsocket", "t": 77.789, "wall": "20:04:37", "count": 155, "hits": ["0xb04d780", "0xb04d7e0", "0x4026fba8", "0xe0ec6fe0", "0xe0ec7150", "0xe0ec7158", "0xe0ec7188", "0xe0ec7380", "0x1586b9af0", "0x1586b9b60", "0x1586b9bd0", "0x1586b9c40"]}
+{"ev": "socket_found", "t": 78.364, "wall": "20:04:38", "addr": "0x2f521c380", "m_Conv": "1"}
+{"ev": "latch", "t": 78.365, "wall": "20:04:38", "addr": "0x2f521c380", "off68": "606bf5f40200000040c1b3f502000000", "off138": "605bd1f4020000000100000000000000"}
+{"ev": "mem_head", "t": 78.365, "wall": "20:04:38", "addr": "0x2f521c380", "hex": "1071ece0000000000000000000000000000000000000000000900ef502000000"}
+{"ev": "udpstats", "t": 78.566, "wall": "20:04:38", "i": 2, "calls": 769, "udp": 0, "fromGate": 0, "cand": 362, "candKcp": 0, "len36": 0, "len189": 0, "lenOther": 0, "lastLen": 0}
+{"ev": "scanmem_kcpsocket", "t": 78.824, "wall": "20:04:38", "count": 155, "hits": ["0xb04d780", "0xb04d7e0", "0x4026fba8", "0xe0ec6fe0", "0xe0ec7150", "0xe0ec7158", "0xe0ec7188", "0xe0ec7380", "0x1586b9af0", "0x1586b9b60", "0x1586b9bd0", "0x1586b9c40"]}
+{"ev": "socket_found", "t": 79.357, "wall": "20:04:39", "addr": "0x2f521c380", "m_Conv": "1"}
+{"ev": "latch", "t": 79.359, "wall": "20:04:39", "addr": "0x2f521c380", "off68": "606bf5f40200000040c1b3f502000000", "off138": "605bd1f4020000000100000000000000"}
+{"ev": "mem_head", "t": 79.359, "wall": "20:04:39", "addr": "0x2f521c380", "hex": "1071ece0000000000000000000000000000000000000000000900ef502000000"}
+{"ev": "udpstats", "t": 79.56, "wall": "20:04:39", "i": 3, "calls": 1070, "udp": 0, "fromGate": 0, "cand": 661, "candKcp": 0, "len36": 0, "len189": 0, "lenOther": 0, "lastLen": 0}
+{"ev": "scanmem_kcpsocket", "t": 79.792, "wall": "20:04:39", "count": 155, "hits": ["0xb04d780", "0xb04d7e0", "0x4026fba8", "0xe0ec6fe0", "0xe0ec7150", "0xe0ec7158", "0xe0ec7188", "0xe0ec7380", "0x1586b9af0", "0x1586b9b60", "0x1586b9bd0", "0x1586b9c40"]}
+{"ev": "socket_found", "t": 80.603, "wall": "20:04:40", "addr": "0x2f521c380", "m_Conv": "1"}
+{"ev": "latch", "t": 80.62, "wall": "20:04:40", "addr": "0x2f521c380", "off68": "606bf5f40200000040c1b3f502000000", "off138": "605bd1f4020000000100000000000000"}
+{"ev": "mem_head", "t": 80.62, "wall": "20:04:40", "addr": "0x2f521c380", "hex": "1071ece0000000000000000000000000000000000000000000900ef502000000"}
+{"ev": "udpstats", "t": 80.821, "wall": "20:04:40", "i": 4, "calls": 1371, "udp": 0, "fromGate": 0, "cand": 959, "candKcp": 0, "len36": 0, "len189": 0, "lenOther": 0, "lastLen": 0}
+{"ev": "scanmem_kcpsocket", "t": 81.067, "wall": "20:04:41", "count": 155, "hits": ["0xb04d780", "0xb04d7e0", "0x4026fba8", "0xe0ec6fe0", "0xe0ec7150", "0xe0ec7158", "0xe0ec7188", "0xe0ec7380", "0x1586b9af0", "0x1586b9b60", "0x1586b9bd0", "0x1586b9c40"]}
+{"ev": "socket_found", "t": 81.631, "wall": "20:04:41", "addr": "0x2f521c380", "m_Conv": "1"}
+{"ev": "latch", "t": 81.631, "wall": "20:04:41", "addr": "0x2f521c380", "off68": "606bf5f40200000040c1b3f502000000", "off138": "605bd1f4020000000100000000000000"}
+{"ev": "mem_head", "t": 81.631, "wall": "20:04:41", "addr": "0x2f521c380", "hex": "1071ece0000000000000000000000000000000000000000000900ef502000000"}
+{"ev": "udpstats", "t": 81.855, "wall": "20:04:41", "i": 5, "calls": 1676, "udp": 0, "fromGate": 0, "cand": 1261, "candKcp": 0, "len36": 0, "len189": 0, "lenOther": 0, "lastLen": 0}
+{"ev": "scanmem_kcpsocket", "t": 82.087, "wall": "20:04:42", "count": 155, "hits": ["0xb04d780", "0xb04d7e0", "0x4026fba8", "0xe0ec6fe0", "0xe0ec7150", "0xe0ec7158", "0xe0ec7188", "0xe0ec7380", "0x1586b9af0", "0x1586b9b60", "0x1586b9bd0", "0x1586b9c40"]}
+{"ev": "socket_found", "t": 82.638, "wall": "20:04:42", "addr": "0x2f521c380", "m_Conv": "1"}
+{"ev": "latch", "t": 82.639, "wall": "20:04:42", "addr": "0x2f521c380", "off68": "00000000000000000000000000000000", "off138": "00000000000000000100000000000000"}
+{"ev": "mem_head", "t": 82.639, "wall": "20:04:42", "addr": "0x2f521c380", "hex": "1071ece000000000000000000000000001000000000000000000000000000000"}
+{"ev": "scanmem_kcp", "t": 83.091, "wall": "20:04:43", "count": 98, "tail": ["0x1586d4a78", "0x1586d4a98", "0x1586d4aa8", "0x2f4d15b60"]}
+{"ev": "kcp_instance", "t": 83.165, "wall": "20:04:43", "addr": "0x1586d4aa8", "snd_una": "0", "snd_nxt": "385911939", "rcv_nxt": "3785026032", "state": "1483552624"}
+{"ev": "kcp_instance", "t": 83.183, "wall": "20:04:43", "addr": "0x2f4d15b60", "snd_una": "0", "snd_nxt": "1", "rcv_nxt": "0", "state": "0"}
+{"ev": "udpstats_end", "t": 83.196, "wall": "20:04:43", "ok": true, "calls": 2029, "udp": 0, "fromGate": 0, "fromTest": 0, "fromOther": 0, "len32": 0, "len33": 0, "len36": 0, "len189": 0, "lenOther": 0, "small": 0, "cand": 1590, "candKcp": 0, "lastLen": 0, "lastPort": 0, "logged": 0}
+{"ev": "done", "t": 83.196, "wall": "20:04:43"}

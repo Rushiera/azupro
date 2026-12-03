@@ -1,0 +1,18 @@
+{
+ "Azur.QuickStart.BypassLogin.Once_h4006807324": {
+  "value": 1,
+  "type": 4
+ },
+ "Azur.QuickStart.DirectSmallScene.Once_h3894889497": {
+  "value": 1,
+  "type": 4
+ },
+ "Azur.QuickStart.Diagnostics.Enabled_h3462283363": {
+  "value": 1,
+  "type": 4
+ },
+ "Azur.QuickStart.Startup.PlayClickUtcTicks_h1345668825": {
+  "value": "639318219485902208",
+  "type": 1
+ }
+}

@@ -1,0 +1,5 @@
+
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\AzurPromiliaJP.exe
+    GlobalFlag    REG_DWORD    0x100
+    VerifierDlls    REG_SZ    early_patch.dll
+

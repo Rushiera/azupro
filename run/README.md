@@ -1,0 +1,74 @@
+﻿# run/ — 实验脚本与产物索引
+
+> 基线：2026-12-03 22:20 · 279 项 · 全部一次性脚本平铺（**不移动、不删**：`F-推理现场/` 的「复跑」段按路径引用它们）
+> 这页回答：现役件是哪几个、某个前缀属于哪条线、要改探针从哪抄。
+> 判据：找任何一件，本页三步内命中；找不到就去 `_archive`（不存在）或判例里查路径。
+
+---
+
+## 一、现役件（改动这些才会影响当前实验）
+
+| 件 | 作用 | 判据 / 用法 |
+|:--|:--|:--|
+| **`round.py`** | 实验轮现场检查 + 占轮 + 探针结果收敛 | `status` / `preflight` / `claim` / `release` / `report <jsonl>`；口径表 → `ccbp:L3/azupro/G-观测面.md` |
+| **`probe.py`** | 统一探针骨架（阶段机 + 动作列表）——一轮可验多假设 | `--tag X --actions "wait_engine,stats,wait_round,instance,kcp,poke:k48,sleep:3,stats,log,judge:rxPkts>=1"`；输出 `<tag>_probe.jsonl` |
+| **`deploy_agent.py`** | 部署 agent dll：游戏在跑则拒 + 原子写 tmp→replace + SHA 核对 + 备份 + `deploy_log.jsonl` | `--ver v10` / `--dry` / `--restore` / `--wait 100` |
+| **`selftest_host.py`** | 离线口径自检：独立进程加载 agent dll 跑 `selftest`（不占 32001、不起游戏） | `--ver v10 [--wait 90]`；判据 = `GET /` 的 pid == 本进程 pid 且 `pass:true` |
+| `gate_server.py` | 正式闸：TCP 32001 + UDP KCP + 5001 解析 + 5014 应答 + GCM 加解密 + poke 热触发 | `--reply-token --gcm-echo --udp-login --log run/gate_<tag>.jsonl` |
+| `gate_crypto.py` | 握手与帧库：X25519 / HKDF / GateGcmCipher / 5001·5014 编解码 | `selftest_gate_e2e.py` 自测 6/6 |
+| `gate_server_x25519.json` | 服务端密钥对（**持久**：客户端重连不能换 pub） | 删掉 = 换钥，客户端会 `MatchesKey` 失败 |
+| `gate_material.json` | 最近一次派生出的 40 B material | 双向加解密对账 |
+| `gate_poke.json` | gate 的热触发口（改文件 → 同一 socket 发包） | 字段 `tag/host/port/hex/count/interval_ms` |
+| `token_body.hex` | 5014 应答体（gate 每次热读，改体不必重启） | `gen_token_body_v2.py` 生成 |
+| `obf_key.hex` | 体混淆 127 B keystream | 反解 5001 用 |
+| `k65e_probe.py` | 最新探针（v7 口径：`rxPkts`/`rxBytes`/`rxFromNull` + 同轮 Kcp 双读） | 一轮一 jsonl；用 `round.py report` 收敛 |
+| `probe_server.py` | 本地探针（8443）：`resources.assets` 29 处 URL 指向它 | `probe_requests.jsonl` 记全部请求 |
+| `hosts_block.py` | ACE/遥测域名屏蔽（6 域名，幂等 + revert + 备份） | `apply` / `revert` / `add` |
+| `close_msgbox.py` | 关 ACE 弹窗（宿主是 csrss，进程杀不掉） | `PostMessage` 枚举 `#32770` |
+| `elevate_run.py` + `elevated_helper.py` | 一次 UAC 常驻提权 helper（18780） | 收尾用 `closer.py` |
+
+---
+
+## 二、前缀 → 线（找东西第一跳）
+
+| 前缀 / 形态 | 属于哪条线 | 状态 |
+|:--|:--|:--|
+| `k63_*` `k64*` `k65*` `kcp_*` | 探针族（每轮一版，硬编码路径逐步收敛） | 历史；现役 = `k65e_probe.py` |
+| `gate_*` | 闸族（`gate_probe.py` → `gate_kcp_probe.py` → `gate_server.py`） | 现役 = `gate_server.py` |
+| `gate_k*.jsonl` `k65e_probe.jsonl` `kcp_watch.jsonl` | 一轮一文件的事件日志 | 判定记录的原始证据 |
+| `kcp_netstat_*.txt` | 每轮 UDP 表快照（含 peer pid） | 到达性判据的旁证 |
+| `meta_*` | `global-metadata.dat` 结构探索 | 历史（metadata 加密，转运行时） |
+| `pe_*` `disasm_at` `find_*` `hex_*` `bin_header` | PE / 字节级静态分析 | 通用小工具，可复用 |
+| `analyze_5001_fields` `body_analyze` `deobf*` `parse_real_5001` | 帧体反混淆与字段分析 | 可复用 |
+| `prefs_*` `quickstart*` `set_launch_options` `unity_prefs_hash` | Unity PlayerPrefs / QuickStart 调试开关 | 已判 `empty`（release 不生效） |
+| `early_patch*` `install_appinit` `install_devoverride` `appinit_state` `devoverride_state` `ifeo_state` `uninstall_*` `cleanup_*` `verify_b` | 早期注入通道（AppInit / IFEO / DevOverride） | **已废**（`windows-injection-channels-fail` 判例） |
+| `d3d9_proxy*` `d3d9_result.json` `watcher_d3d9` | d3d9 代理 + PEB 伪装 | **线关闭**（壳 `+0x22d5499` 栈溢出崩） |
+| `dwmapi*.dll` `swap_mods.py` `wait_mods.py` `watcher_mods.py` | 注入 agent 部署/替换/等就绪 | 现役路线（部署件在 `agent/`，本目录的是历史副本） |
+| `read_*` `tail_*` `grep_*` `log_*` `print_player_log_range` `jsonl_last` `range.py` `wait_log.py` `timeline.py` `ticks_to_time` | 日志取证小件 | **高频**，缺了就手写 grep |
+| `scan_*` `find_obj` `find_instance` `mem_scan` `update*` | 内存扫描与符号定位 | 部分被 agent `scan`/`scanmem` 取代 |
+| `sdk_*` `sign_*` `crack_client_sign` `extract_sign_pairs` | SDK / 签名面 | 已闭环（`client_sign` 复现） |
+| `ace_scan` `ace_survey` `integrity_probe` `proc_integrity` | ACE 分型与完整性 | ACE 线已收口（改字节 route rejected） |
+| `screen_grab_test` `pil-grab.png` `shot-*.png` | 屏幕取证 | 一次性 |
+| `send_udp` `udp_send*` `net_sample` | UDP 手工发包 | 被 `gate_poke.json` 取代 |
+| `frida_check` `frida_recon` | Frida 探测 | 未采用 |
+| `*.dll/.pdb/.lib/.exp` | 本地编译产物副本 | 权威在 `agent/` |
+
+---
+
+## 三、新探针怎么写（从现役件抄，不复制整份）
+
+1. 文件头先写**三态判据**（`arrived` / `read_then_dropped` / `inconclusive`）——不允许跑完再解释数据。
+2. 复用 `round.py` 的现场检查，不重复探测端口/进程。
+3. 计数器只取 `G-观测面.md §二` 表里 ✅ 的字段；用 ❌ 的字段等于自带假 0。
+4. 窗口内多假设写成时间片（范式：`k63_multi.py` 依次喂 plain / sign / self），不要一次游戏只验一个。
+5. 输出统一 `run/<tag>_probe.jsonl`，事件名沿用 `start/s/agent_up/platform_login/klass/udp_first/latch/sample/stats_final/gate_side/verdict/done/fail`——这样 `round.py report` 直接能收敛。
+
+---
+
+## 四、清理判据（什么时候可以删）
+
+- 判例 / 推理现场「复跑」段引用了 → **不删**。
+- 已被现役件完全取代且无判定记录引用 → 可移入 `run/_archive/`（同轮在 `F-推理现场/_index.md` 对应行加注）。
+- 一次性的日志 / 截图 / 编译中间件（`*.pdb`/`*.lib`/`*.exp`/`mods_out.txt`）→ 可清，产物权威在 `agent/`。
+
+**当前不清理**：279 项里绝大多数被判定记录引用，清理成本高于收益；先用本页做索引。

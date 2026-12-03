@@ -1,0 +1,15 @@
+{
+  "steps": [
+    "kill rc=1",
+    "renamed dwmapi.dll -> dwmapi.dll.bak",
+    "launched pid=1500",
+    "game process detected at 0.2s",
+    "popup=null started=True",
+    "kill rc=128",
+    "restored dwmapi.dll"
+  ],
+  "launched_pid": 1500,
+  "game_started_at": 0.2,
+  "ordinal_popup": null,
+  "game_started": true
+}

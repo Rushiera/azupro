@@ -1,0 +1,21 @@
+{
+  "game_exited_after": 262.2,
+  "swapped_sha": "df93670e90a5906c",
+  "swapped_size": 373760,
+  "launched_pid": 39096,
+  "agent_state": "{\"ok\":true,\"pid\":32304,\"uptime_ms\":9875,\"module\":\"D:\\\\SteamLibrary\\\\Game\\\\YostarGames\\\\AZUPRO_JP\\\\dwmapi.dll\",\"game_assembly\":\"0x7ffd1d850000\",\"unity_player\":\"0x7ffd4f5d0000\"}",
+  "agent_up": true,
+  "mods_resp": "{\"ok\":true,\"modules\":126,\"d3d9_refs\":0,\"file\":\"D:\\\\SteamLibrary\\\\Game\\\\YostarGames\\\\AZUPRO_JP\\\\azur_mods.txt\"}",
+  "mods_file_size": 7301,
+  "mods_head": [
+    "modules=126",
+    "d3d9_refs=0",
+    "--- MODULES ---",
+    "0x140000000\tD:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJP.exe",
+    "0x7ffed27f0000\tC:\\WINDOWS\\SYSTEM32\\ntdll.dll",
+    "0x7ffed23d0000\tC:\\WINDOWS\\System32\\KERNEL32.DLL"
+  ],
+  "d3d9_section": [
+    "--- D3D9 ---"
+  ]
+}

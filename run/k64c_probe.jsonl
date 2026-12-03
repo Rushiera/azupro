@@ -1,0 +1,76 @@
+{"ev": "start", "t": 0.0, "wall": "20:07:54", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64.jsonl"}
+{"ev": "agent_up", "t": 10.582, "wall": "20:08:04", "pid": 38776}
+{"ev": "client_log", "t": 12.586, "wall": "20:08:06", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_2008_06.log"}
+{"ev": "platform_login", "t": 37.025, "wall": "20:08:31", "ok": true}
+{"ev": "klass", "t": 38.584, "wall": "20:08:32", "kcp_socket": "0xe0ec21e0", "kcp": "0xe198ecc0", "attempts": 1}
+{"ev": "fail", "t": 108.631, "wall": "20:09:42", "why": "no_udp_round"}
+{"ev": "start", "t": 0.0, "wall": "20:09:58", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64.jsonl"}
+{"ev": "agent_up", "t": 7.086, "wall": "20:10:05", "pid": 36116}
+{"ev": "client_log", "t": 8.297, "wall": "20:10:06", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_2010_06.log"}
+{"ev": "platform_login", "t": 32.743, "wall": "20:10:31", "ok": true}
+{"ev": "klass", "t": 34.302, "wall": "20:10:32", "kcp_socket": "0xe0eaca20", "kcp": "0xe198eb40", "attempts": 1}
+{"ev": "fail", "t": 104.342, "wall": "20:11:42", "why": "no_udp_round"}
+{"ev": "start", "t": 0.0, "wall": "20:12:17", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64.jsonl"}
+{"ev": "agent_up", "t": 7.084, "wall": "20:12:24", "pid": 18292}
+{"ev": "client_log", "t": 8.687, "wall": "20:12:25", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_2012_25.log"}
+{"ev": "platform_login", "t": 33.526, "wall": "20:12:50", "ok": true}
+{"ev": "klass", "t": 35.115, "wall": "20:12:52", "kcp_socket": "0xe0ead0a0", "kcp": "0xe198eb40", "attempts": 1}
+{"ev": "waiting_round", "t": 35.115, "wall": "20:12:52"}
+{"ev": "waiting_round", "t": 55.123, "wall": "20:13:12"}
+{"ev": "waiting_round", "t": 75.134, "wall": "20:13:32"}
+{"ev": "waiting_round", "t": 95.144, "wall": "20:13:52"}
+{"ev": "waiting_round", "t": 115.156, "wall": "20:14:12"}
+{"ev": "udp_first", "t": 118.411, "wall": "20:14:15", "peer": "127.0.0.1:53095"}
+{"ev": "socket_instance", "t": 119.286, "wall": "20:14:16", "addr": "0x2f562da80"}
+{"ev": "latch0", "t": 119.287, "wall": "20:14:16", "off68": "101a08f50200000040e175f402000000", "off138": "60db64f5020000000100000000000000"}
+{"ev": "linked", "t": 119.287, "wall": "20:14:16", "socket": "0x2f5081a10", "kcp": "0x2f564db60"}
+{"ev": "kcp_conv", "t": 119.288, "wall": "20:14:16", "value": "1", "addr": "0x2f564db60"}
+{"ev": "available_base", "t": 119.356, "wall": "20:14:16", "socket": "0x2f5081a10", "ret": "0", "raw": "OK method=get_Available argc=0 ret_type=System.Int32 ret=0 exc=0x0"}
+{"ev": "kcp_base", "t": 119.373, "wall": "20:14:16", "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1"}
+{"ev": "poke1_sn1", "t": 119.373, "wall": "20:14:16", "port": 53095}
+{"ev": "poke2_sn0", "t": 119.874, "wall": "20:14:16", "port": 53095}
+{"ev": "sample", "t": 120.322, "wall": "20:14:17", "i": 1, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "101a08f50200000040e175f402000000"}
+{"ev": "sample", "t": 120.775, "wall": "20:14:17", "i": 2, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "101a08f50200000040e175f402000000"}
+{"ev": "sample", "t": 121.229, "wall": "20:14:18", "i": 3, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "101a08f50200000040e175f402000000"}
+{"ev": "sample", "t": 121.685, "wall": "20:14:18", "i": 4, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "101a08f50200000040e175f402000000"}
+{"ev": "sample", "t": 122.114, "wall": "20:14:19", "i": 5, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "101a08f50200000040e175f402000000"}
+{"ev": "sample", "t": 122.561, "wall": "20:14:19", "i": 6, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "101a08f50200000040e175f402000000"}
+{"ev": "sample", "t": 123.0, "wall": "20:14:20", "i": 7, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 123.443, "wall": "20:14:20", "i": 8, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 123.87, "wall": "20:14:20", "i": 9, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 124.331, "wall": "20:14:21", "i": 10, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 124.772, "wall": "20:14:21", "i": 11, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 125.259, "wall": "20:14:22", "i": 12, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 125.711, "wall": "20:14:22", "i": 13, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "gate_inbound", "t": 125.711, "wall": "20:14:22", "n": 7, "last": [{"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:14:15.630"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:14:15.929"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:14:16.379"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:14:17.058"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:14:18.080"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:14:19.599"}]}
+{"ev": "done", "t": 125.711, "wall": "20:14:22"}
+{"ev": "start", "t": 0.0, "wall": "20:15:49", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k64.jsonl"}
+{"ev": "agent_up", "t": 12.58, "wall": "20:16:02", "pid": 37484}
+{"ev": "client_log", "t": 14.184, "wall": "20:16:03", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_2016_03.log"}
+{"ev": "platform_login", "t": 39.025, "wall": "20:16:28", "ok": true}
+{"ev": "klass", "t": 40.604, "wall": "20:16:30", "kcp_socket": "0xe0e93f40", "kcp": "0xe196eb10", "attempts": 1}
+{"ev": "waiting_round", "t": 40.605, "wall": "20:16:30"}
+{"ev": "udp_first", "t": 44.101, "wall": "20:16:33", "peer": "127.0.0.1:49414"}
+{"ev": "socket_instance", "t": 45.123, "wall": "20:16:34", "addr": "0x2f45c6540"}
+{"ev": "latch0", "t": 45.124, "wall": "20:16:34", "off68": "5011bc111700000080071df402000000", "off138": "d08063f4020000000100000000000000"}
+{"ev": "linked", "t": 45.124, "wall": "20:16:34", "socket": "0x1711bc1150", "kcp": "0x2f46380d0"}
+{"ev": "kcp_conv", "t": 45.125, "wall": "20:16:34", "value": "1", "addr": "0x2f46380d0"}
+{"ev": "available_base", "t": 45.201, "wall": "20:16:34", "socket": "0x1711bc1150", "ret": "0", "raw": "OK method=get_Available argc=0 ret_type=System.Int32 ret=0 exc=0x0"}
+{"ev": "kcp_base", "t": 45.218, "wall": "20:16:34", "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1"}
+{"ev": "poke1_sn1", "t": 45.218, "wall": "20:16:34", "port": 49414}
+{"ev": "poke2_sn0", "t": 45.719, "wall": "20:16:35", "port": 49414}
+{"ev": "sample", "t": 46.182, "wall": "20:16:35", "i": 1, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "5011bc111700000080071df402000000"}
+{"ev": "sample", "t": 46.589, "wall": "20:16:36", "i": 2, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "5011bc111700000080071df402000000"}
+{"ev": "sample", "t": 47.027, "wall": "20:16:36", "i": 3, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "5011bc111700000080071df402000000"}
+{"ev": "sample", "t": 47.433, "wall": "20:16:37", "i": 4, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "5011bc111700000080071df402000000"}
+{"ev": "sample", "t": 47.854, "wall": "20:16:37", "i": 5, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "5011bc111700000080071df402000000"}
+{"ev": "sample", "t": 48.324, "wall": "20:16:38", "i": 6, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "0", "off68": "5011bc111700000080071df402000000"}
+{"ev": "sample", "t": 48.74, "wall": "20:16:38", "i": 7, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 49.191, "wall": "20:16:38", "i": 8, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 49.659, "wall": "20:16:39", "i": 9, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 50.156, "wall": "20:16:39", "i": 10, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 50.577, "wall": "20:16:40", "i": 11, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 51.042, "wall": "20:16:40", "i": 12, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "sample", "t": 51.539, "wall": "20:16:41", "i": 13, "rcv_nxt": "0", "snd_una": "0", "snd_nxt": "1", "available": "null", "off68": "00000000000000000000000000000000"}
+{"ev": "gate_inbound", "t": 51.539, "wall": "20:16:41", "n": 7, "last": [{"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:16:33.949"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:16:34.250"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:16:34.699"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:16:35.380"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:16:36.400"}, {"cmd": 81, "sn": 0, "len": 189, "t": "2026-12-03T20:16:37.920"}]}
+{"ev": "done", "t": 51.539, "wall": "20:16:41"}

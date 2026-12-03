@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\Mau\WorkSpace\azupro\tools\probe_mods.py", line 150, in <module>
+    main()
+  File "D:\Mau\WorkSpace\azupro\tools\probe_mods.py", line 127, in main
+    mods = enum_modules(pid)
+           ^^^^^^^^^^^^^^^^^
+  File "D:\Mau\WorkSpace\azupro\tools\probe_mods.py", line 24, in enum_modules
+    raise OSError(f"OpenProcess failed err={ctypes.get_last_error()}")
+OSError: OpenProcess failed err=87

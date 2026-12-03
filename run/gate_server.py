@@ -1,0 +1,581 @@
+# -*- coding: utf-8 -*-
+"""azupro gate 服务端 v1：KCP 应答 + Gate 握手（X25519/HKDF）+ GCM 帧收发。
+
+v0.9.9 升级（todo #54）：
+- 启动加载/生成服务端 X25519 密钥对（run/gate_server_x25519.json 持久，重连 pub 不变）
+- 5001 CSEnterGame → 解析 clientPublicKey（字段 43）/ cryptoVersion（字段 27）
+- 回 5014 SCEnterGameToken：字段 5 crypto_version=3 + 字段 7 server_public_key=真 32 B
+- 按 D §七 公式算 40 B material（c2s||s2c），落 run/gate_material.json
+- flag&4（GCM）帧 → GateGcmCipher.Open 解密（D §八），`gcm_open_ok` 为判据
+
+用法：python gate_server.py [--reply-token] [--gcm-echo] [--ack-only]
+判据：客户端加密帧可解 = 日志出现 gcm_open_ok（含明文 msgId/body）。
+"""
+import json
+import os
+import socket
+import struct
+import subprocess
+import sys
+import threading
+import time
+
+import gate_crypto as gc
+
+LOG = r"D:\Mau\WorkSpace\azupro\run\gate_server.jsonl"
+RUN_DIR = os.path.dirname(os.path.abspath(__file__))
+for _i, _a in enumerate(sys.argv):
+    if _a == "--log" and _i + 1 < len(sys.argv):
+        LOG = os.path.abspath(sys.argv[_i + 1])
+os.makedirs(os.path.dirname(LOG), exist_ok=True)
+LOCK = threading.Lock()
+
+CMD_PUSH = 81
+CMD_ACK = 82
+CMD_WASK = 83
+CMD_WINS = 84
+PREFIX = 8
+HDR = 24
+REPLY = "--reply" in sys.argv
+REPLY_TOKEN = "--reply-token" in sys.argv
+# --reply-chain：5014 之后再连发 5015 SCEnterGameType + 5011 SCEnterGameCallbackStart
+# （假设：客户端 5014 派生换钥后在等服务器下发后续消息，10 s 无数据即 ShowNetCommonTip）
+REPLY_CHAIN = "--reply-chain" in sys.argv
+# --reply-enter-game：5014 之后再发一帧 SCEnterGame（msgId=5001，GCM 封装）。
+# 依据：DealGameEnter/OutterEnterGame 的入参类 = Protocal.Cs.SCEnterGame（槽 0x191346270 实读）；
+# SCEnterGame 在 CSProtoIDType 枚举里无独立项 → 复用 CSProtoEnterGame=5001；字段号 pbmeta 实读 1..14。
+REPLY_ENTER_GAME = "--reply-enter-game" in sys.argv
+GCM_ECHO = "--gcm-echo" in sys.argv
+# --udp-login：UDP 1001（CSProtoLogin）业务应答——回 SCLogin(1001) KCP PUSH（InitializeListener 实读 1001 监听）
+UDP_LOGIN = "--udp-login" in sys.argv
+TOKEN_FILE = os.path.join(RUN_DIR, "token_body.hex")  # --token-file 时热读（兼容旧实验）
+
+KEY_FILE = os.path.join(RUN_DIR, "obf_key.hex")
+try:
+    OBF_KEY = bytes.fromhex(open(KEY_FILE, encoding="utf-8").read().strip())
+except Exception:
+    OBF_KEY = b""
+
+SRV_KEY_FILE = os.path.join(RUN_DIR, "gate_server_x25519.json")
+MATERIAL_FILE = os.path.join(RUN_DIR, "gate_material.json")
+POKE_FILE = os.path.join(RUN_DIR, "gate_poke.json")
+
+
+def load_server_handshake():
+    """服务端 X25519 密钥对：持久化，重启 pub 不变（客户端重连不能换钥）。"""
+    try:
+        obj = json.load(open(SRV_KEY_FILE, encoding="utf-8"))
+        priv = bytes.fromhex(obj["priv"])
+        h = gc.Handshake(priv)
+        if h.pub.hex() == obj.get("pub"):
+            return h
+    except Exception:
+        pass
+    h = gc.Handshake()
+    with open(SRV_KEY_FILE, "w", encoding="utf-8") as f:
+        json.dump({"priv": h.priv.hex(), "pub": h.pub.hex(),
+                   "created": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
+    return h
+
+
+SERVER_HS = load_server_handshake()
+
+
+def log(rec):
+    rec["t"] = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime()) + (".%03d" % (int(time.time() * 1000) % 1000))
+    with LOCK:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def parse_kcp(b):
+    """返回 (前缀长度, conv, cmd, frg, wnd, ts, sn, una, ln, payload) 或 None。"""
+    for off in (PREFIX, 0):
+        if len(b) < off + HDR:
+            continue
+        conv, cmd, frg, wnd, ts, sn, una, ln = struct.unpack("<IBBHIIII", b[off:off + HDR])
+        if cmd not in (CMD_PUSH, CMD_ACK, CMD_WASK, CMD_WINS):
+            continue
+        if off + HDR + ln != len(b):
+            continue
+        return off, conv, cmd, frg, wnd, ts, sn, una, ln, b[off + HDR:]
+    return None
+
+
+def pb_varint(v):
+    out = bytearray()
+    while True:
+        b = v & 0x7F
+        v >>= 7
+        if v:
+            out.append(b | 0x80)
+        else:
+            out.append(b)
+            return bytes(out)
+
+
+def sc_enter_game_body():
+    """SCEnterGame（5001 响应体）：字段 6 player_id + 7 server_token（pbmeta 实读 hit=14）。
+    为什么复用 5001：CSProtoIDType 是 CS+SC 统一枚举，SCEnterGame 无独立 ID → 请求/响应同 ID；
+    分发走「未命中监听器 → 按 msgId 匹配待响应缓存 → 调 EnterGameCallback」这条路径。"""
+    b = b"\x30" + pb_varint(10001)      # 6 player_id = 10001
+    b += b"\x3a\x0b" + b"local-token"   # 7 server_token = "local-token"
+    return b
+
+
+def enter_game_callback_body():
+    """SCEnterGameCallbackStart(5011) 最小体：字段号按声明顺序推断（1..5）+ 两个未知字段占位。
+    判据：客户端收到后不再 10 s 超时，或发出新包。字段号错则被当未知字段忽略（行为不变）。"""
+    now = int(time.time() * 1000)
+    b = b"\x08\x00"                    # 1 reconnect = false
+    b += b"\x10" + pb_varint(10001)    # 2 playerId
+    b += b"\x18\x00"                   # 3 crcRandIndex = 0
+    b += b"\x20" + pb_varint(now)      # 4 serverTime = now(ms)
+    b += b"\x28\x00"                   # 5 timeOffset = 0
+    b += b"\x38\x00\x40\x00"           # 7/8 未知字段占位（拉长到 ≥18B）
+    return b
+
+
+def sc_enter_game_type_body():
+    """5015 SCEnterGameType：字段 1 enter_type（pbmeta 实读，仅此 1 个字段）。"""
+    return b"\x08\x01"
+
+
+def sc_enter_game_body():
+    """SCEnterGame（5001 的响应）：字段号 pbmeta 实读 1 data(PlayerData) / 2 reconnect / 3 time_zone /
+    4 time / 5 time_msec / 6 player_id / 7 server_token / 8 rc4_key / 9 ntf_seq / 10 req_seq /
+    11 line_id / 12 server_id / 13 node_id / 14 global_zone_id。最小体给 6/7/11/12/13。"""
+    b = b"\x30" + pb_varint(10001)                 # 6 player_id = 10001
+    tok = b"local-token"
+    b += b"\x3a" + bytes([len(tok)]) + tok         # 7 server_token
+    b += b"\x58\x01"                               # 11 line_id = 1
+    b += b"\x62\x02" + b"jp"                       # 12 server_id = "jp"
+    b += b"\x6a\x02" + b"n1"                       # 13 node_id = "n1"
+    return b
+
+
+def sc_login_body():
+    """SCLogin（1001 响应）：字段类型经运行时 `fields` 实读（2026-12-03 23:00 轮）：
+    1 open_id: System.String · 2 pid: System.Nullable<System.UInt32> ·
+    3 server_token: System.String · 4 guid: System.Nullable<System.UInt32> ·
+    5 sign: System.Nullable<System.UInt64>。
+    tag 取 pbmeta 顺序索引 1..5 —— 同机制在 SCEnterGameToken 上已被客户端接受（5014 守卫字节 1/1/1 实锤）。
+    取值沿用 SDK 登录面已验值（LOGIN_UID=10001 / LOGIN_TOKEN=local-token）；sign 补 0（不省略）。"""
+    b = b"\x0a\x05" + b"10001"          # 1 open_id (string)
+    b += b"\x10" + pb_varint(10001)     # 2 pid (uint32)
+    b += b"\x1a\x0b" + b"local-token"   # 3 server_token (string)
+    b += b"\x20" + pb_varint(10001)     # 4 guid (uint32)
+    b += b"\x28" + pb_varint(0)         # 5 sign (uint64)
+    return b
+
+
+def load_token_body():
+    """5014 体：默认动态生成（真 serverPub）；--token-file 时从文件热读（旧实验兼容）。"""
+    if "--token-file" in sys.argv:
+        try:
+            with open(TOKEN_FILE, encoding="utf-8") as f:
+                return bytes.fromhex(f.read().strip())
+        except Exception:
+            pass
+    return gc.build_token_body(SERVER_HS.pub)
+
+
+SIG_PAD = 18  # 头部 = 4(len)+1(flag)+2(msgId)+18 = 25 = Translator.HeaderLength（运行时 statics 实读）
+
+
+def obfuscate(buf):
+    """Translator.Obfuscate：buf[7:] 逐字节 XOR key[(i + len/3 - 7) % keyLen]（原地）。"""
+    n = len(buf)
+    if not OBF_KEY or n <= 7:
+        return buf
+    v35 = n // 3 - 7
+    k = len(OBF_KEY)
+    for i in range(7, n):
+        buf[i] ^= OBF_KEY[(i + v35) % k]
+    return buf
+
+
+def deobfuscate(buf):
+    b = bytearray(buf)
+    return bytes(obfuscate(b))
+
+
+def build_tcp_frame(msg_id, body=b"", tail=None):
+    """TCP 明文帧：[u32 BE packetLength][1B flag][u16 BE msgId][18B 头尾][body]，整帧混淆（从 offset 7）。"""
+    if tail is None or len(tail) != SIG_PAD:
+        tail = b"\x00" * SIG_PAD
+    inner = struct.pack(">BH", 0, msg_id) + tail + body
+    ln = 4 + len(inner)
+    if ln < 25:
+        inner += b"\x00" * (25 - ln)
+    pkt = bytearray(struct.pack(">I", 4 + len(inner)) + inner)
+    return bytes(obfuscate(pkt))
+
+
+def build_plain_frame(msg_id, body=b"", tail=None):
+    """未混淆的明文帧（供 GCM Seal 用；头部 25 B）。"""
+    if tail is None or len(tail) != SIG_PAD:
+        tail = b"\x00" * SIG_PAD
+    inner = struct.pack(">BH", 0, msg_id) + tail + body
+    ln = 4 + len(inner)
+    if ln < 25:
+        inner += b"\x00" * (25 - ln)
+    return bytes(struct.pack(">I", 4 + len(inner)) + inner)
+
+
+def persist_material(client_pub, material, crypto_version):
+    """material 落盘（本地离线服自造会话密钥，仅取证用；报告只写位置与指纹）。"""
+    import hashlib
+    rec = {
+        "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "server_pub": SERVER_HS.pub.hex(),
+        "client_pub": client_pub.hex(),
+        "crypto_version": crypto_version,
+        "material": material.hex(),
+        "material_sha256": hashlib.sha256(material).hexdigest(),
+        "c2s": material[0:20].hex(),
+        "s2c": material[20:40].hex(),
+    }
+    with LOCK:
+        with open(MATERIAL_FILE, "w", encoding="utf-8") as f:
+            json.dump(rec, f, ensure_ascii=False, indent=1)
+    return rec["material_sha256"]
+
+
+def handle_tcp_data(conn, d, st):
+    """单个 TCP 连接的数据处理：GCM 帧解密 / 明文帧解析 + 5014 应答。"""
+    peer = st["peer"]
+    if len(d) < 25:
+        log({"ev": "tcp_short", "peer": peer, "len": len(d), "hex": d.hex()})
+        return
+    flag = d[4]
+    if flag & 4:
+        # ---- GCM 帧：不经过 Translator XOR（UnPackHeader: flag&4 → GCM 解密分支） ----
+        if st["rx"] is None:
+            log({"ev": "gcm_no_key", "peer": peer, "len": len(d), "hex": d[:96].hex()})
+            return
+        try:
+            plain = st["rx"].open(d)
+        except Exception as e:
+            log({"ev": "gcm_open_fail", "peer": peer, "len": len(d),
+                 "counter": int.from_bytes(d[25:33], "big"), "err": "%s: %s" % (type(e).__name__, e),
+                 "hex": d[:96].hex()})
+            return
+        ln = int.from_bytes(plain[0:4], "big")
+        mid = int.from_bytes(plain[5:7], "big")
+        body = plain[25:]
+        log({"ev": "gcm_open_ok", "peer": peer, "frame_len": len(d), "plain_len": ln,
+             "counter": int.from_bytes(d[25:33], "big"), "msgId": mid,
+             "body_len": len(body), "body": body.hex()[:800],
+             "tail": plain[7:25].hex()})
+        # 回一个同 msgId 的加密帧（可构造判据；--gcm-echo 显式开启）
+        if GCM_ECHO and st["tx"] is not None:
+            if mid == 0x1396:
+                ans_body = load_token_body()
+            elif mid == 0x1393:
+                ans_body = enter_game_callback_body()
+            else:
+                ans_body = b""
+            ans = st["tx"].seal(build_plain_frame(mid, ans_body, plain[7:25]))
+            try:
+                conn.sendall(ans)
+                log({"ev": "gcm_sent", "peer": peer, "msgId": mid, "len": len(ans),
+                     "counter": int.from_bytes(ans[25:33], "big")})
+            except OSError as e:
+                log({"ev": "gcm_send_fail", "peer": peer, "err": str(e)})
+        return
+    # ---- 明文帧：先反解 Translator XOR 再解析 ----
+    plain = deobfuscate(d)
+    ln = int.from_bytes(plain[0:4], "big")
+    mid = int.from_bytes(plain[5:7], "big")
+    if ln != len(plain) or not (25 <= ln <= 1048576):
+        log({"ev": "tcp_bad_frame", "peer": peer, "len": len(d), "declared": ln, "hex": d.hex()})
+        return
+    log({"ev": "tcp_data", "peer": peer, "len": len(d), "flag": flag, "msgId": mid,
+         "body_len": len(plain) - 25, "body": plain[25:].hex()[:1200]})
+    if mid == 5001:
+        info = gc.parse_enter_game(bytes(plain[25:]))
+        cp = info["client_public_key"]
+        if cp is not None:
+            material = SERVER_HS.derive(cp)
+            st["client_pub"] = cp
+            st["material"] = material
+            st["rx"] = gc.GcmDirection.server_recv(material)
+            st["tx"] = gc.GcmDirection.server_send(material)
+            fp = persist_material(cp, material, info["crypto_version"])
+            log({"ev": "key_derived", "peer": peer, "crypto_version": info["crypto_version"],
+                 "client_pub": cp.hex(), "server_pub": SERVER_HS.pub.hex(),
+                 "material_sha256": fp, "file": MATERIAL_FILE})
+        else:
+            log({"ev": "enter_game_no_pub", "peer": peer, "crypto_version": info["crypto_version"]})
+    if REPLY_TOKEN and mid == 5001 and not st["answered"]:
+        st["answered"] = True
+        tail = bytes(plain[7:25])
+        body = load_token_body()
+        parts = [build_tcp_frame(0x1396, body, tail)]
+        if REPLY_ENTER_GAME:
+            # 5014 之后补发 SCEnterGame(5001)：客户端 5014 已 ChangeEncryptKey → 用 tx 方向 GCM 封装。
+            eg = sc_enter_game_body()
+            if st["tx"] is not None:
+                parts.append(st["tx"].seal(build_plain_frame(5001, eg, tail)))
+                # 进游戏三件套：SCEnterGame(5001) → SCEnterGameType(5015) → SCEnterGameCallbackStart(5011)
+                # 依据：DealGameEnter 在 sub_183F131C0(102,…) 为 0 时只记 (19,0) 不进场景；
+                # 5015 enter_type / 5011 callback 是这条链的后两环（InitListeners 实读监听 5011/5014/5015）。
+                parts.append(st["tx"].seal(build_plain_frame(5015, sc_enter_game_type_body(), tail)))
+                parts.append(st["tx"].seal(build_plain_frame(5011, enter_game_callback_body(), tail)))
+            else:
+                parts.append(build_tcp_frame(5001, eg, tail))
+                parts.append(build_tcp_frame(5015, sc_enter_game_type_body(), tail))
+                parts.append(build_tcp_frame(5011, enter_game_callback_body(), tail))
+        if REPLY_CHAIN:
+            # 5014 之后客户端已 ChangeEncryptKey：后续帧按 GCM（flag&4）发。
+            # 明文帧（flag=0）走的是未加密路径，客户端可能不把它当握手后续处理。
+            if st["tx"] is not None:
+                parts.append(st["tx"].seal(build_plain_frame(0x1397, sc_enter_game_type_body(), tail)))
+                # 5011 换成 5001 + SCEnterGame（dealGameEnter 的入参类；无监听器 → 走待响应缓存）
+                parts.append(st["tx"].seal(build_plain_frame(0x1389, sc_enter_game_body(), tail)))
+            else:
+                parts.append(build_tcp_frame(0x1397, sc_enter_game_type_body(), tail))
+                parts.append(build_tcp_frame(0x1389, sc_enter_game_body(), tail))
+        ans = b"".join(parts)
+        if REPLY_CHAIN and st["tx"] is not None:
+            # 心跳实验：5014 后每 2 s 发一个 GCM 5015，持续 12 s。
+            # 判据：客户端是否保持连接（10 s 空闲断线假设）或发出新包。
+            def _beat(conn=conn, tx=st["tx"], tl=tail):
+                for i in range(6):
+                    time.sleep(2.0)
+                    try:
+                        b = tx.seal(build_plain_frame(0x1397, sc_enter_game_type_body(), tl))
+                        conn.sendall(b)
+                        log({"ev": "beat_sent", "n": i + 1, "len": len(b)})
+                    except Exception as e:
+                        log({"ev": "beat_fail", "n": i + 1, "err": str(e)})
+                        return
+            threading.Thread(target=_beat, daemon=True).start()
+        try:
+            conn.sendall(ans)
+            log({"ev": "tcp_ack_sent", "peer": peer, "msgId": 5014, "len": len(ans),
+                 "frames": len(parts),
+                 "server_pub": SERVER_HS.pub.hex(), "body_len": len(body), "hex": ans.hex()})
+        except OSError as e:
+            log({"ev": "tcp_ack_fail", "peer": peer, "err": str(e)})
+    elif REPLY and not st["answered"]:
+        # 旧 --reply 行为：回 5011 SCEnterGameCallbackStart（非握手实验，保留兼容）
+        st["answered"] = True
+        ans = build_tcp_frame(0x1393, enter_game_callback_body(), bytes(plain[7:25]))
+        try:
+            conn.sendall(ans)
+            log({"ev": "tcp_ack_sent", "peer": peer, "msgId": 5011, "len": len(ans), "hex": ans.hex()})
+        except OSError as e:
+            log({"ev": "tcp_ack_fail", "peer": peer, "err": str(e)})
+
+
+def poke_watch(sock):
+    """gate→目标 poke：轮询 gate_poke.json（mtime/size 变化即触发），用绑定 32001 的同一 UDP socket 发包。
+    判据：游戏内 udpstats.fromGate 增量 == count（包到达并被读）或 0（网络层/未到）。
+    JSON 字段：tag / host / port / hex / count / interval_ms。"""
+    last = None
+    try:
+        _st = os.stat(POKE_FILE)
+        last = (_st.st_mtime_ns, _st.st_size)  # 启动时占位：避免重启即重放上一发 poke
+    except FileNotFoundError:
+        pass
+    while True:
+        try:
+            stt = os.stat(POKE_FILE)
+            sig = (stt.st_mtime_ns, stt.st_size)
+            if sig != last:
+                try:
+                    with open(POKE_FILE, encoding="utf-8") as f:
+                        obj = json.load(f)
+                except Exception:
+                    time.sleep(0.2)
+                    continue
+                last = sig
+                tag = str(obj.get("tag", ""))
+                host = str(obj.get("host", "127.0.0.1"))
+                port = int(obj.get("port", 32099))
+                payload = bytes.fromhex(str(obj.get("hex", "00")))
+                count = max(1, int(obj.get("count", 1)))
+                interval = float(obj.get("interval_ms", 100)) / 1000.0
+                for i in range(count):
+                    try:
+                        sock.sendto(payload, (host, port))
+                        log({"ev": "poke_sent", "tag": tag, "target": "%s:%d" % (host, port),
+                             "n": i + 1, "len": len(payload)})
+                    except OSError as e:
+                        log({"ev": "poke_err", "tag": tag, "n": i + 1, "err": str(e)})
+                    if interval > 0:
+                        time.sleep(interval)
+        except FileNotFoundError:
+            pass
+        except Exception as e:
+            log({"ev": "poke_watch_err", "err": "%s: %s" % (type(e).__name__, e)})
+        time.sleep(0.2)
+
+
+def build_seg(conv, cmd, frg, wnd, ts, sn, una, payload=b"", off=PREFIX):
+    body = struct.pack("<IBBHIIII", conv, cmd, frg, wnd, ts, sn, una, len(payload)) + payload
+    return b"\x00" * off + body
+
+
+_SNAP_DONE = {}
+
+
+def _udp_snapshot(peer):
+    """首个 1001：快照 UDP 表（找客户端 KCP socket 本地端口）。判据：peer 端口出现在表里 = socket 绑定。"""
+    try:
+        r = subprocess.run(["netstat", "-ano", "-p", "udp"], capture_output=True, text=True,
+                           encoding="mbcs", errors="replace", timeout=5)
+        rows = [ln.strip() for ln in (r.stdout or "").splitlines() if ln.strip().upper().startswith("UDP")]
+        path = os.path.join(RUN_DIR, "kcp_netstat_%s.txt" % time.strftime("%H%M%S"))
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(rows))
+        port = peer[1]
+        hits = [x for x in rows if (":%d " % port) in x]
+        log({"ev": "udp_snapshot", "peer": "%s:%d" % peer, "file": path, "rows": len(rows),
+             "peer_port_in_table": len(hits) > 0, "peer_rows": hits[:4]})
+    except Exception as e:
+        log({"ev": "udp_snapshot_err", "err": "%s: %s" % (type(e).__name__, e)})
+
+
+def udp_loop(sock, ack_only):
+    peer = None
+    max_sn = -1
+    probed = False
+    ack_seq = 0  # 我方 ACK 段的 sn 计数器（kcp2k 用 sn 做段标识/RTT，恒 0 会被当重复段）
+    reply_sn = 0  # 我方 SCLogin PUSH 段序号（连续递增；与 ACK 段分开计）
+    replied = {}  # peer -> set(已回复的客户端 sn)：同一 push 的 1.5x 重传只回一条 SCLogin
+    while True:
+        try:
+            data, addr = sock.recvfrom(65535)
+        except OSError as e:
+            # 10054 = 上一个 sendto 打到无人监听端口后收到的 ICMP 端口不可达（Windows 特性）：
+            # 不是致命错误，继续收。其它 OSError 记一行日志后继续，让线程存活可观测。
+            log({"ev": "udp_recv_err", "errno": getattr(e, "errno", None), "err": str(e)})
+            time.sleep(0.05)
+            continue
+        peer = addr
+        p = parse_kcp(data)
+        if p is None:
+            log({"ev": "udp_unknown", "peer": "%s:%d" % addr, "len": len(data), "hex": data[:64].hex()})
+            continue
+        off, conv, cmd, frg, wnd, ts, sn, una, ln, payload = p
+        log({
+            "ev": "udp", "peer": "%s:%d" % addr, "off": off, "len": len(data),
+            "conv": conv, "cmd": cmd, "frg": frg, "wnd": wnd, "ts": ts, "sn": sn, "una": una,
+            "plen": ln, "payload": payload.hex()[:2000],
+        })
+        if cmd in (CMD_PUSH, CMD_WASK, CMD_WINS):
+            max_sn = max(max_sn, sn)
+            ts_now = int(time.time() * 1000) & 0xFFFFFFFF
+            # 客户端 KCP = kcp2k（类族 `kcp2k.Kcp`：ParseAck/ParseUna/ParseFastack/AckPush/Input/Flush）。
+            # 标准 KCP 的 ACK 段把「被确认的 sn」放在 **payload 内 4 字节小端**；空 payload 的 ACK
+            # 在标准实现里等于什么都没确认 → 客户端继续 1.5× 退避重传（2026-12-03 实测 6 次后退线）。
+            ack_seq += 1
+            # 16 B sn 列表（4 个被确认 sn）：段长 20+16=36，命中客户端钩子特征长度 len36，
+            # 用来把「ACK 到达客户端」从「未到达 / 到达但非特征长度」里分离出来。
+            ack_pl = struct.pack("<IIII", sn, sn, sn, sn)
+            ack = build_seg(conv, CMD_ACK, 0, 256, ts_now, ack_seq, max_sn + 1, ack_pl, off)
+            sock.sendto(ack, addr)
+            log({"ev": "ack_sent", "peer": "%s:%d" % addr, "una": max_sn + 1,
+                 "ack_payload_sn": sn, "seg_sn": ack_seq, "plen": len(ack_pl)})
+            if cmd == CMD_PUSH and payload and not _SNAP_DONE.get(peer):
+                # 首个 1001：抓 UDP 表快照，判「客户端 KCP socket 的本地端口 == gate 看到的 peer 端口」
+                try:
+                    _p0 = deobfuscate(payload)
+                    if int.from_bytes(_p0[5:7], "big") == 1001:
+                        _SNAP_DONE[peer] = True
+                        threading.Thread(target=_udp_snapshot, args=(peer,), daemon=True).start()
+                except Exception:
+                    pass
+            # 探针包已撤（原：1 B payload 的 ACK + 4 B 空体 PUSH）。理由：长度非 4 倍数的小端 sn 列表
+            # 在 kcp2k 里是坏包，会污染「ACK 是否被消费」的判据。见 F-推理现场/2026-12-03_kcp-login-line-5s-split/ §五。
+        if UDP_LOGIN and cmd == CMD_PUSH and payload:
+            # UDP 1001（CSProtoLogin）业务应答：解 Translator XOR → 若是 1001 帧 → 回 SCLogin(1001) KCP PUSH。
+            # 两条纪律（2026-12-03 轮，todo #67）：
+            #   ① 同一 sn 的 push 只回一条——客户端 1.5x 重传 6 次（sn 相同），否则回 6 条重复段全被丢；
+            #   ② 回复段 sn 连续递增（kcp2k 用 sn 做段标识，恒 0 = 重复段 → 只消费 1 条）。
+            try:
+                plain = deobfuscate(payload)
+                mid = int.from_bytes(plain[5:7], "big")
+                if mid == 1001:
+                    seen = replied.setdefault(addr, set())
+                    if sn in seen:
+                        log({"ev": "udp_login_dup", "peer": "%s:%d" % addr, "sn": sn})
+                    else:
+                        seen.add(sn)
+                        reply_sn += 1
+                        frame = build_tcp_frame(1001, sc_login_body())
+                        seg = build_seg(conv, CMD_PUSH, 0, 256, ts_now, reply_sn, max_sn + 1, frame, off)
+                        sock.sendto(seg, addr)
+                        log({"ev": "udp_login_reply", "peer": "%s:%d" % addr, "seg_sn": reply_sn,
+                             "sn_acked": sn, "seg_len": len(seg), "frame_len": len(frame), "msgId": 1001})
+            except Exception as e:
+                log({"ev": "udp_login_reply_err", "err": "%s: %s" % (type(e).__name__, e)})
+
+
+def tcp_loop(sock):
+    while True:
+        try:
+            c, addr = sock.accept()
+        except OSError:
+            return
+        log({"ev": "tcp_accept", "peer": "%s:%d" % addr})
+
+        def serve(conn=c, peer=addr):
+            st = {"peer": "%s:%d" % peer, "answered": False, "material": None,
+                  "rx": None, "tx": None, "client_pub": None}
+            try:
+                conn.settimeout(1.0)
+                t0 = time.time()
+                while time.time() - t0 < 60:
+                    try:
+                        d = conn.recv(65535)
+                    except socket.timeout:
+                        continue
+                    except OSError:
+                        break
+                    if not d:
+                        log({"ev": "tcp_eof", "peer": st["peer"]})
+                        break
+                    try:
+                        handle_tcp_data(conn, d, st)
+                    except Exception as e:
+                        log({"ev": "tcp_handler_err", "peer": st["peer"],
+                             "err": "%s: %s" % (type(e).__name__, e)})
+            finally:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
+                log({"ev": "tcp_closed", "peer": st["peer"]})
+
+        threading.Thread(target=serve, daemon=True).start()
+
+
+def main():
+    ack_only = "--ack-only" in sys.argv
+    u = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    u.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    u.bind(("127.0.0.1", 32001))
+    try:
+        # 关掉 SIO_UDP_CONNRESET：poke 打到没人监听的端口会回 ICMP 端口不可达，
+        # 默认下一次 recvfrom 抛 10054 → 旧实现直接 return，UDP 线程静默死亡（2026-12-03 20:27 实测）。
+        u.ioctl(getattr(socket, "SIO_UDP_CONNRESET", -1744830452), False)
+    except Exception:
+        pass
+    t = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    t.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    t.bind(("127.0.0.1", 32001))
+    t.listen(8)
+    log({"ev": "listen", "tcp": 32001, "udp": 32001, "ack_only": ack_only,
+         "reply_token": REPLY_TOKEN, "gcm_echo": GCM_ECHO,
+         "server_pub": SERVER_HS.pub.hex(), "key_file": SRV_KEY_FILE})
+    threading.Thread(target=tcp_loop, args=(t,), daemon=True).start()
+    threading.Thread(target=poke_watch, args=(u,), daemon=True).start()
+    udp_loop(u, ack_only)
+
+
+if __name__ == "__main__":
+    main()

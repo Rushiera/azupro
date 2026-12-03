@@ -1,0 +1,18 @@
+{
+  "steps": [],
+  "mode": "keep_dwm",
+  "mjlog_before": 9,
+  "launched_pid": 34192,
+  "started_at": 0.2,
+  "ordinal_popup": {
+    "at": 9.0,
+    "hits": [
+      {
+        "title": "AzurPromiliaJP.exe - 找不到序数",
+        "pid": 1096
+      }
+    ]
+  },
+  "game_started": true,
+  "new_mjlog": []
+}

@@ -1,0 +1,52 @@
+{
+ "api_paths": [
+  "/api/launcher/advanced/config",
+  "/api/launcher/advanced/game/download/cdn",
+  "/api/open/api/config"
+ ],
+ "kw_paths": [
+  "/api/launcher/advanced/config",
+  "/api/launcher/advanced/game/download/cdn",
+  "/api/open/api/config"
+ ],
+ "spawn_ctx": [
+  "t fsModule = require(\"node:fs\");\\nconst utils$1 = require(\"@launcher/utils\");\\nconst path$1 = require(\"path\");\\nconst node_child_process = require(\"node:child_process\");\\nconst diskInfo = require(\"node-disk-info\");\\nconst axios = require(\"axios\");\\nconst proxyAgent = require(\"proxy-agent\");\\nconst fsExtra = require(\"fs",
+  ");\\nconst utils$1 = require(\"@launcher/utils\");\\nconst path$1 = require(\"path\");\\nconst node_child_process = require(\"node:child_process\");\\nconst diskInfo = require(\"node-disk-info\");\\nconst axios = require(\"axios\");\\nconst proxyAgent = require(\"proxy-agent\");\\nconst fsExtra = require(\"fs-extra\");\\nconst constant = req",
+  "\\n          eachExeFiles(filePath);\\n        } else if (file.isFile() && pathModule.extname(file.name).toLowerCase() === \".exe\") {\\n          EXEList.push(file.name);\\n        }\\n      }\\n    };\\n    if (existGameFolder) {\\n      let count = 0;\\n      const timer = setInterval(async () => {\\n        if (count > 7",
+  "dule.readFileSync(clickCodePath, { encoding: \"utf-8\" }).trim();\\n    const pattern = /^.*?_install_(.*?)_\\d+\\.\\d+\\.\\d+.*\\.exe$/;\\n    const match = name.match(pattern);\\n    try {\\n      if (match) {\\n        const hash = match[1];\\n        fsModule.writeFileSync(clickCodePathUserData, hash, { encoding: \"utf-",
+  " {\\n      const hash = fsModule.readFileSync(clickCodePath, { encoding: \"utf-8\" }).trim();\\n      const pattern = /^(.*?)\\.exe$/;\\n      const match = hash.match(pattern);\\n      if (match) {\\n        const hash2 = match[1];\\n        fsModule.unlinkSync(clickCodePath);\\n        Logger.info(\"clickcode load\", `c",
+  " return !!res;\\n};\\nconst disksInfo = [];\\nfunction getPowerShell() {\\n  return new Promise((resolve, reject) => {\\n    node_child_process.exec('powershell -Command \"$PSVersionTable.PSVersion\"', (error, _stdout, _stderr) => {\\n      if (error) {\\n        Logger.error(\"no powershell ENV\", `${error}`);\\n        const poss",
+  ";\\n};\\nconst disksInfo = [];\\nfunction getPowerShell() {\\n  return new Promise((resolve, reject) => {\\n    node_child_process.exec('powershell -Command \"$PSVersionTable.PSVersion\"', (error, _stdout, _stderr) => {\\n      if (error) {\\n        Logger.error(\"no powershell ENV\", `${error}`);\\n        const possible",
+  "t || \"C:\\\\Windows\",\\n            \"System32\",\\n            \"WindowsPowerShell\",\\n            \"v1.0\",\\n            \"powershell.exe\"\\n          ),\\n          pathModule.join(\\n            process.env.ProgramFiles || \"C:\\\\Program Files\",\\n            \"PowerShell\",\\n            \"7\",\\n            \"pwsh.exe\"\\n          )",
+  "           process.env.ProgramFiles || \"C:\\\\Program Files\",\\n            \"PowerShell\",\\n            \"7\",\\n            \"pwsh.exe\"\\n          ),\\n          pathModule.join(\\n            process.env?.[\"ProgramFiles(x86)\"] || \"C:\\\\Program Files (x86)\",\\n            \"PowerShell\",\\n            \"7\",\\n            \"pwsh.",
+  "ss.env?.[\"ProgramFiles(x86)\"] || \"C:\\\\Program Files (x86)\",\\n            \"PowerShell\",\\n            \"7\",\\n            \"pwsh.exe\"\\n          )\\n        ];\\n        for (const p of possiblePaths) {\\n          if (fsModule.existsSync(p)) {\\n            resolve(p);\\n            return;\\n          }\\n        }\\n        ",
+  ")) {\\n            resolve(p);\\n            return;\\n          }\\n        }\\n        Logger.error(\"no powershell\", \"powershell.exe not found\");\\n        reject(\"powershell not found\");\\n        return void 0;\\n      } else {\\n        resolve(\"powershell\");\\n      }\\n    });\\n  });\\n}\\nasync function initDiskInfo() {\\n ",
+  "_.Free}}, @{Name=\"Used\";Expression={$_.Used}}, @{Name=\"Total\";Expression={$_.Used + $_.Free}}';\\n    const stdout = node_child_process.execSync(command, { encoding: \"utf8\", shell: powershellPath });\\n    const lines = stdout.trim().split(\"\\n\").filter((line) => line.trim() !== \"\");\\n    const headers = lines[0].trim"
+ ],
+ "entropy": {
+  "GameAssembly.il2cpp(off=22859264)": 6.557,
+  "GameAssembly.text(off=1024)": 6.498,
+  "Base.tvm0(off=7546880)": 7.61,
+  "Base.text(off=1024)": 5.911
+ },
+ "buildin_catalog_head": "{\n    \"FileVersion\": \"1.0.0\",\n    \"PackageName\": \"default_package\",\n    \"PackageVersion\": \"3075915\",\n    \"Wrappers\": [\n        {\n            \"BundleGUID\": \"006iwep27zienxygbz9ziw\",\n            \"FileName\": \"006iwep27zienxygbz9ziw.r\"\n        },\n        {\n            \"BundleGUID\": \"00sabsouj8zdtniljbmgw\",\n            \"FileName\": \"00sabsouj8zdtniljbmgw.r\"\n        },\n        {\n            \"BundleGUID\": \"01dhhudrtujsr4qph6nfq\",\n            \"FileName\": \"01dhhudrtujsr4qph6nfq.r\"\n        },\n        {\n            \"BundleGUID\": \"02l9yguzl3xsr1jigbchg\",\n            \"FileName\": \"02l9yguzl3xsr1jigbchg.r\"\n        },\n        {\n            \"BundleGUID\": \"02ytos0psak17voavkaipw\",\n            \"FileName\": \"02ytos0psak17voavkaipw.r\"\n        },\n        {\n            \"BundleGUID\": \"03tejaacpcewn0ho5hjuww\",\n            \"FileName\": \"03tejaacpcewn0ho5hjuww.r\"\n        },\n        {\n            \"BundleGUID\": \"03yrgq9gsv4qh2l1mqgkq\",\n            \"FileName\": \"03yrgq9gsv4qh2l1mqgkq.r\"\n        },\n        {\n            \"BundleGUID\": \"04oefpey2rf9nxzaddpw\",\n            \"FileName\": \"04oefpey2rf9nxzaddpw.r\"\n        },\n        {\n            \"BundleGUID\": \"04u7n0tv7yedajkq86j8oq\",\n            \"FileName\": \"04u7n0tv7yedaj",
+ "resources_assets_urls": [
+  "http://opensource.org/licenses/MIT",
+  "http://www.adobe.com/),",
+  "http://www.apache.org/licenses/LICENSE-2.0",
+  "https://ap-southeast-1.log.aliyuncs.com",
+  "https://azurpromilia.jp/contact",
+  "https://client-log.azurpromilia.jp/edge/clientlog/upload",
+  "https://discord.gg/VM9cWJ9rjH",
+  "https://jp-sdk-api-bk.yostarplat.com",
+  "https://jp-sdk-api.yostarplat.com",
+  "https://sdk-callback.yo-star.com",
+  "https://test-version-all-p3-cn-ob1.manjuu.com",
+  "https://version-back.azurpromilia.jp",
+  "https://version.azurpromilia.jp",
+  "https://webusstatic.yo-star.com/sdk/android/azurpromilia/jp/jp.html",
+  "https://www.google.com",
+  "https://www.unityproxima.com",
+  "https://www.unityproxima.com/docs"
+ ]
+}

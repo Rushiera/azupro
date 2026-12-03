@@ -1,0 +1,106 @@
+{
+ "appconfig_offset": 1104180,
+ "before_hex": "27000000000000c80000010000c800001e00000000000000090000003132372e302e302e311d09000001000009000000617070436f6e666967000000bc0c0000",
+ "after_tail": "070000007464722e6c756100840c0000efbbbf2d2d2054656e63656e7420697320706c656173656420746f20737570706f727420746865206f70656e20736f75",
+ "appconfig_end": 1107440,
+ "json_len": 3260,
+ "manifest_ra": [
+  {
+   "path": "/AzurPromiliaJP_Data/resources.assets",
+   "hash": "1529694363138637640",
+   "size": "48578276",
+   "vc": "Dq9gjCic3hhMSgn5ffx3gw=="
+  },
+  {
+   "path": "/AzurPromiliaJP_Data/resources.assets.resS",
+   "hash": "9814655696649065674",
+   "size": "49031136",
+   "vc": "hLWiL3eU7DNfHxfRrabfCQ=="
+  }
+ ],
+ "manifest_data_hits": [
+  "/AzurPromiliaJP_Data/Plugins/x86_64/API-MS-Win-core-file-l2-1-0.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/AVProMovieCapture.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/AVProVideo.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/AVProVideoWinRT.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/AkMotion.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/AkSoundEngine.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/Audio360.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/AudioOutputDetectorNative.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/AudioPluginAVProMovieCapture.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/CrashSight64.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/ECE_VHACD.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/Live2DCubismCore.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/MasteringSuite.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/NetworkDiagnosis.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/System.Private.CoreLib.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/UnityUnsafeNativeMallocETW.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/Vuplex WebView.vuplex",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/chrome_100_percent.pak",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/chrome_200_percent.pak",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/chrome_elf.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/d3dcompiler_47.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/dxcompiler.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/dxil.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/icudtl.dat",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/libEGL.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/libGLESv2.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/libcef.dll",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/locales/af.pak",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/locales/am.pak",
+  "/AzurPromiliaJP_Data/Plugins/x86_64/VuplexWebViewChromium/locales/ar.pak"
+ ],
+ "manifest_data_count": 40281,
+ "hash_version_files": {
+  "default_package/0release_default_package_3075915.hash": {
+   "size": 32,
+   "hex": "3563306633613735643637346135396564316131656662366561336338303365",
+   "txt": "5c0f3a75d674a59ed1a1efb6ea3c803e"
+  },
+  "default_package/0release_default_package_3075915.version": {
+   "size": 7,
+   "hex": "33303735393135",
+   "txt": "3075915"
+  },
+  "raw_streaming_package/0release_raw_streaming_package_3075915.hash": {
+   "size": 32,
+   "hex": "6664376664623536383566353765343534393235663736643034666639383439",
+   "txt": "fd7fdb5685f57e454925f76d04ff9849"
+  },
+  "raw_streaming_package/0release_raw_streaming_package_3075915.version": {
+   "size": 7,
+   "hex": "33303735393135",
+   "txt": "3075915"
+  },
+  "raw_nostreaming_package/0release_raw_nostreaming_package_3075915.hash": {
+   "size": 32,
+   "hex": "3533396130303934376333643936653235306430376261313133393638323066",
+   "txt": "539a00947c3d96e250d07ba11396820f"
+  },
+  "raw_nostreaming_package/0release_raw_nostreaming_package_3075915.version": {
+   "size": 7,
+   "hex": "33303735393135",
+   "txt": "3075915"
+  },
+  "raw_base_package/0release_raw_base_package_3075915.hash": {
+   "size": 32,
+   "hex": "3537363562666138663334353630653464363366343761373564333932376131",
+   "txt": "5765bfa8f34560e4d63f47a75d3927a1"
+  },
+  "raw_base_package/0release_raw_base_package_3075915.version": {
+   "size": 7,
+   "hex": "33303735393135",
+   "txt": "3075915"
+  },
+  "static_package/0release_static_package_3075915.hash": {
+   "size": 32,
+   "hex": "3330616233303335316239383038663939656164353065383866376234643336",
+   "txt": "30ab30351b9808f99ead50e88f7b4d36"
+  },
+  "static_package/0release_static_package_3075915.version": {
+   "size": 7,
+   "hex": "33303735393135",
+   "txt": "3075915"
+  }
+ }
+}

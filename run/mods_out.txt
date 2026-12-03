@@ -1,0 +1,4 @@
+pid=32116 EnumModules ok=True total=152 err=299
+   C:\WINDOWS\System32\bcrypt.dll
+   C:\WINDOWS\System32\bcryptprimitives.dll
+   C:\WINDOWS\SYSTEM32\version.dll

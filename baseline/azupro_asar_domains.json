@@ -1,0 +1,78 @@
+{
+ "package.json": {
+  "urls": [
+   "https://azurpromilia.com/jp/"
+  ],
+  "domains": []
+ },
+ "out/main/index.js": {
+  "urls": [
+   "https://ap-southeast-1.log.aliyuncs.com",
+   "https://api-launcher-jp.yo-star.com"
+  ],
+  "domains": [
+   "api-launcher-jp.yo-star.com",
+   "utils.is.dev"
+  ]
+ },
+ "out/renderer/assets/Download-6875e253.js": {
+  "urls": [
+   "http://www.w3.org/2000/svg"
+  ],
+  "domains": [
+   "www.w3.org"
+  ]
+ },
+ "out/renderer/assets/GameControl-2fb5e684.js": {
+  "urls": [
+   "https://azurpromilia.com/jp/"
+  ],
+  "domains": []
+ },
+ "out/renderer/assets/loading1-e4776c75.js": {
+  "urls": [
+   "http://www.w3.org/2000/svg"
+  ],
+  "domains": [
+   "www.w3.org"
+  ]
+ },
+ "out/renderer/assets/main-4217f8b0.js": {
+  "urls": [
+   "http://underscorejs.org/LICENSE",
+   "http://www.w3.org/2000/svg",
+   "https://cdn.aihelp.net/webchatv3/aihelp.js",
+   "https://github.com/vuejs/router/issues/1315",
+   "https://github.com/vuejs/router/issues/328#issuecomment-649481567",
+   "https://lodash.com/",
+   "https://lodash.com/license",
+   "https://npms.io/search?q=ponyfill.",
+   "https://openjsf.org/"
+  ],
+  "domains": [
+   "cdn.aihelp.net",
+   "www.w3.org"
+  ]
+ },
+ "out/renderer/assets/windowDrag-fc7999b5.js": {
+  "urls": [
+   "http://www.w3.org/1999/xlink",
+   "http://www.w3.org/2000/svg",
+   "https://api-launcher-jp.yo-star.com",
+   "https://github.com/microsoft/rushstack/issues/1050"
+  ],
+  "domains": [
+   "api-launcher-jp.yo-star.com",
+   "instance.appcontext.app",
+   "www.w3.org"
+  ]
+ },
+ "out/renderer/main/index.html": {
+  "urls": [
+   "https://cdn.aihelp.net"
+  ],
+  "domains": [
+   "cdn.aihelp.net"
+  ]
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "AzurPromiliaJP.exe": {
+  "size": 816976,
+  "urls": [
+   "http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt0E",
+   "http://cacerts.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crt0_",
+   "http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C",
+   "http://crl.sectigo.com/SectigoPublicCodeSigningCAEVR36.crl0",
+   "http://crl.sectigo.com/SectigoPublicCodeSigningRootR46.crl0",
+   "http://crl3.digicert.com/DigiCertAssuredIDRootCA.crl0",
+   "http://crl3.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crl0",
+   "http://crl3.digicert.com/DigiCertTrustedRootG4.crl0",
+   "http://crt.sectigo.com/SectigoPublicCodeSigningCAEVR36.crt0#",
+   "http://crt.sectigo.com/SectigoPublicCodeSigningRootR46.p7c0#",
+   "http://ocsp.digicert.com0A",
+   "http://ocsp.digicert.com0C",
+   "http://ocsp.digicert.com0]",
+   "http://ocsp.sectigo.com0",
+   "http://ocsp.sectigo.com0,",
+   "http://schemas.microsoft.com/SMI/2005/WindowsSettings",
+   "http://schemas.microsoft.com/SMI/2016/WindowsSettings",
+   "https://sectigo.com/CPS0"
+  ],
+  "url_count": 18,
+  "domain_count": 6,
+  "key_domains": []
+ },
+ "AzurPromiliaJPBase.dll": {
+  "size": 38673736,
+  "urls": [
+   "http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt0E",
+   "http://cacerts.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crt0",
+   "http://cacerts.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crt0_",
+   "http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C",
+   "http://crl3.digicert.com/DigiCertAssuredIDRootCA.crl0",
+   "http://crl3.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0S",
+   "http://crl3.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crl0",
+   "http://crl3.digicert.com/DigiCertTrustedRootG4.crl0",
+   "http://crl4.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0",
+   "http://ocsp.digicert.com0",
+   "http://ocsp.digicert.com0A",
+   "http://ocsp.digicert.com0C",
+   "http://ocsp.digicert.com0]",
+   "http://www.digicert.com/CPS0",
+   "https://curl.se/docs/alt-svc.html",
+   "https://curl.se/docs/hsts.html",
+   "https://curl.se/docs/http-cookies.html"
+  ],
+  "url_count": 17,
+  "domain_count": 10,
+  "key_domains": []
+ },
+ "GameAssembly.dll": {
+  "size": 311160832,
+  "urls": [
+   "http://.css",
+   "http://.jpg",
+   "http://Descriptionrelatively",
+   "http://UA-Compatible",
+   "http://according",
+   "http://addEventListenerresponsible",
+   "http://applicationslink",
+   "http://ator",
+   "http://cript",
+   "http://dictionaryperceptionrevolutionfoundationpx;height:successfulsupportersmillenniumhis",
+   "http://encoding=",
+   "http://familiar",
+   "http://html4/loose.dtd",
+   "http://imEnglish",
+   "http://interested",
+   "http://interpreted",
+   "http://iparticipation",
+   "http://link",
+   "http://mathematicsmargin-top:eventually",
+   "http://navigation",
+   "http://option",
+   "http://s;text-align:centerfont-weight:",
+   "http://site_name",
+   "http://staticsuggested",
+   "http://style=",
+   "http://whether",
+   "http://www-//W3C//DTD",
+   "http://www.",
+   "http://www./div",
+   "http://www.C//DTD",
+   "http://www.a",
+   "http://www.css",
+   "http://www.hortcut",
+   "http://www.icon",
+   "http://www.interpretation",
+   "http://www.language=",
+   "http://www.style=",
+   "http://www.text-decoration:underthe",
+   "http://www.w3.org/shortcut",
+   "http://www.wencodeURIComponent(",
+   "http://www.years",
+   "http://xt/css",
+   "https://www.World",
+   "https://www.recent"
+  ],
+  "url_count": 44,
+  "domain_count": 12,
+  "key_domains": [
+   "steamworks.net"
+  ]
+ },
+ "UnityPlayer.dll": {
+  "size": 31934976,
+  "urls": [
+   "https://curl.se/docs/alt-svc.html",
+   "https://curl.se/docs/hsts.html",
+   "https://curl.se/docs/http-cookies.html",
+   "https://www.microsoft.com/en-ca/p/hevc-video-extensions-from-device-manufacturer/9n4wgh0z6vhq",
+   "https://www.microsoft.com/en-us/p/hevc-video-extensions/9nmzlz57r3t7",
+   "https://www.microsoft.com/en-us/search/result.aspx?q=Media+Feature+Pack"
+  ],
+  "url_count": 6,
+  "domain_count": 9,
+  "key_domains": []
+ },
+ "baselib.dll": {
+  "size": 248832,
+  "urls": [],
+  "url_count": 0,
+  "domain_count": 0,
+  "key_domains": []
+ },
+ "game-launcher-config.json": {
+  "size": 210,
+  "urls": [],
+  "url_count": 0,
+  "domain_count": 0,
+  "key_domains": []
+ },
+ "manifest.json": {
+  "size": 8754998,
+  "urls": [],
+  "url_count": 0,
+  "domain_count": 1,
+  "key_domains": []
+ },
+ "AZUPRO_JP_Gamelauncher/resources/app.asar": {
+  "missing": true
+ },
+ "AzurPromiliaJP_Data/app.info": {
+  "size": 23,
+  "urls": [],
+  "url_count": 0,
+  "domain_count": 0,
+  "key_domains": []
+ },
+ "AzurPromiliaJP_Data/boot.config": {
+  "size": 854,
+  "urls": [],
+  "url_count": 0,
+  "domain_count": 0,
+  "key_domains": []
+ },
+ "AzurPromiliaJP_Data/RuntimeInitializeOnLoads.json": {
+  "size": 10831,
+  "urls": [],
+  "url_count": 0,
+  "domain_count": 0,
+  "key_domains": []
+ },
+ "AzurPromiliaJP_Data/ScriptingAssemblies.json": {
+  "size": 6737,
+  "urls": [],
+  "url_count": 0,
+  "domain_count": 0,
+  "key_domains": []
+ }
+}
