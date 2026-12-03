@@ -1,0 +1,10 @@
+{"ev": "start", "t": 0.001, "wall": "23:45:46", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k70d.jsonl"}
+{"ev": "agent_up", "t": 0.071, "wall": "23:45:46", "pid": 38100, "ga": "0x7ffe08090000"}
+{"ev": "klass_scan", "t": 0.108, "wall": "23:45:46", "keyword": "SCEnterGame", "count": 4, "klass": "0x45000d00", "names": ["Protocal.Cs.SCEnterGame", "Protocal.Cs.SCEnterGameToken", "Protocal.Cs.SCEnterGameCallbackStart", "Protocal.Cs.SCEnterGameType"]}
+{"ev": "check_scan", "t": 0.146, "wall": "23:45:46", "items": [{"cls": "Microsoft.Win32.RegistryKeyPermissionCheck", "ns": null, "ptr": "0x43f5fb50"}, {"cls": "System.Text.NormalizationCheck", "ns": null, "ptr": "0xe1b127a0"}, {"cls": "Check", "ns": null, "ptr": "0x43f65fb0"}, {"cls": "System.ComponentModel.SyntaxCheck", "ns": null, "ptr": "0xe1ba2f30"}, {"cls": "System.ComponentModel.Design.CheckoutException", "ns": null, "ptr": "0xe1ba7ae0"}, {"cls": "System.Xml.XmlAsyncCheckReader", "ns": null, "ptr": "0xe1be7b50"}, {"cls": "System.Xml.XmlAsyncCheckReaderWithNS", "ns": null, "ptr": "0xe1be7fe0"}, {"cls": "System.Xml.XmlAsyncCheckReaderWithLineInfo", "ns": null, "ptr": "0xe1be84a0"}, {"cls": "System.Xml.XmlAsyncCheckReaderWithLineInfoNS", "ns": null, "ptr": "0xe1be8990"}, {"cls": "System.Xml.XmlAsyncCheckReaderWithLineInfoNSSchema", "ns": null, "ptr": "0xe1be8eb0"}, {"cls": "System.Xml.XmlAsyncCheckWriter", "ns": null, "ptr": "0xe1be9440"}, {"cls": "System.Xml.Schema.FacetsChecker", "ns": null, "ptr": "0xe1c22da0"}]}
+{"ev": "invoked", "t": 0.18, "wall": "23:45:46", "method": "SdkLoginin"}
+{"ev": "gate_ack", "t": 40.264, "wall": "23:46:26", "seen": false, "dt": 40.08}
+{"ev": "scanmem", "t": 43.326, "wall": "23:46:29", "round": 0, "err": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"}
+{"ev": "scanmem", "t": 46.382, "wall": "23:46:32", "round": 1, "err": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"}
+{"ev": "scanmem", "t": 49.458, "wall": "23:46:35", "round": 2, "err": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"}
+{"ev": "done", "t": 49.458, "wall": "23:46:35"}

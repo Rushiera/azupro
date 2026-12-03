@@ -144,8 +144,13 @@ def sc_enter_game_type_body():
 def sc_enter_game_body():
     """SCEnterGame（5001 的响应）：字段号 pbmeta 实读 1 data(PlayerData) / 2 reconnect / 3 time_zone /
     4 time / 5 time_msec / 6 player_id / 7 server_token / 8 rc4_key / 9 ntf_seq / 10 req_seq /
-    11 line_id / 12 server_id / 13 node_id / 14 global_zone_id。最小体给 6/7/11/12/13。"""
-    b = b"\x30" + pb_varint(10001)                 # 6 player_id = 10001
+    11 line_id / 12 server_id / 13 node_id / 14 global_zone_id。最小体给 1/6/7/11/12/13。
+    字段 1 data = `0A 02 1A 00`（PlayerData{ heros_info(3): PlayerHerosInfo{} }）：
+    SkillService.EnterGameHandler 三层解引用 data(+32) → herosInfo(+40) → battleInfos(+40)，
+    data 为 null 才整段跳过；给出空 PlayerHerosInfo 后 battleInfos 已是空 List（new 后即就绪）
+    → 0 次循环、不 NRE。依据 D §十 · F/2026-12-03_playerdata-structure/（tag=3 引历史 pbmeta，conditional）。"""
+    b = b"\x0a\x02\x1a\x00"                        # 1 data(PlayerData) = { 3 heros_info: {} }
+    b += b"\x30" + pb_varint(10001)                 # 6 player_id = 10001
     tok = b"local-token"
     b += b"\x3a" + bytes([len(tok)]) + tok         # 7 server_token
     b += b"\x58\x01"                               # 11 line_id = 1

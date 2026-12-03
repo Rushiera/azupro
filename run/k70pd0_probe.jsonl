@@ -1,0 +1,4 @@
+{"ev": "start", "t": 0.001, "wall": "23:45:07", "tag": "k70pd0", "actions": "wait_agent:120,wait_engine:200", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k70d.jsonl"}
+{"ev": "agent_up", "t": 7.093, "wall": "23:45:14", "pid": 38100, "ga": "0x7ffe08090000"}
+{"ev": "platform_login", "t": 36.13, "wall": "23:45:43", "path": "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1203_2345_16.log", "size": 114463}
+{"ev": "done", "t": 36.13, "wall": "23:45:43"}
