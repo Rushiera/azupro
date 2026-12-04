@@ -15,6 +15,10 @@ dump/
 **/*.tmp
 round_lock.json
 
+# Python 字节码缓存（importlib 产物，0 价值且每次运行都变）
+**/__pycache__/
+*.pyc
+
 # 游戏目录部署副本的备份（同源，按 SHA 命名留档的除外）
 tools/CatTemp/
 

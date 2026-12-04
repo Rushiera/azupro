@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
-"""azupro gate k155 副本：#103 帧序/字段对齐 + #105 11055（不改主文件 gate_server.py）。
+"""azupro gate k155 副本（⚠ 已被主文件吸收：#118a 2026-12-05——只看不跑）：
+本副本的帧序 / seq·pushSeq / 5001 字段 2·9·10·14 / 11055 `scene_mode.txt` 热读已并入
+`gate_server.py`（真机 PASS×11，见 `F/2026-12-05_gate-118-merge-four-criteria/`）。
+保留目的只有一个：`k155_selftest.py gate_k155` 的回归对照。**不要再拿它跑实验轮**——
+主文件才是唯一现役 gate。
+
+azupro gate k155 副本：#103 帧序/字段对齐 + #105 11055（不改主文件 gate_server.py）。
 
 k155（2026-12-04 上工-7）：按 LurukaPS `game.js::loginPackets` 对齐 5001 应答——
   帧序 5014(握手 unshift) → 5011 → [5015 仅 reconnect, enter_type=3] → 5001；

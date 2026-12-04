@@ -8,6 +8,7 @@
 用法：py-run workspace:azupro/run/k155_selftest.py
 退出码：0 = 全过；1 = 有失败
 """
+import json
 import os
 import struct
 import sys
@@ -21,8 +22,16 @@ except Exception:
     pass
 
 import gate_crypto as gc  # noqa: E402
-import gate_k155 as g  # noqa: E402
 import k155_frames_check as chk  # noqa: E402
+
+# 被测模块：#118 起默认测主文件 gate_server.py；传 gate_k155 复跑历史副本（回归用）。
+MOD_NAME = "gate_server"
+for _a in sys.argv[1:]:
+    if not _a.startswith("--"):
+        MOD_NAME = _a
+        break
+import importlib  # noqa: E402
+g = importlib.import_module(MOD_NAME)
 
 
 def pb_varint(v):
@@ -65,7 +74,56 @@ def run_case(reconnect):
     return ok, wire, meta
 
 
+class _FakeConn:
+    """假 socket：只记录 sendall 收到什么，不落网络。"""
+
+    def __init__(self):
+        self.buf = b""
+
+    def sendall(self, b):
+        self.buf += bytes(b)
+
+    def close(self):
+        pass
+
+
+def handler_case():
+    """handler 级自检（todo #119）：走 handle_tcp_data 的**发送行**——「拼接 + sendall + 落日志」全链。
+    判例 `bytes-join-bytes-selftest-gap`：只测 builder 不测发送行时，`b"".join(bytes)` 这类错会全绿漏过。
+    判据：① 假 conn 收到非空字节；② 日志里 tcp_ack_sent.hex == 假 conn 收到的字节；
+          ③ 用 k155_frames_check 对这份日志复算 == PASS。"""
+    g.LOG = os.path.join(RUN_DIR, "k155_handler_selftest.jsonl")
+    open(g.LOG, "w", encoding="utf-8").close()
+    g.REPLY_TOKEN = True
+    g.REPLY_ENTER_GAME = True
+    g.REPLY_CHAIN = False
+    g.AB_DATA = False
+    cli = gc.Handshake()
+    tail = struct.pack(">H", 0) + struct.pack(">I", 5) + struct.pack(">I", 2) + b"\x11" * 8
+    body = req_body(False, ntf_seq=4, pub=cli.pub)
+    frame = g.build_tcp_frame(5001, body, tail)
+    st = {"peer": "selftest-handler", "rx": None, "tx": None,
+          "answered": False, "client_pub": None, "material": None}
+    conn = _FakeConn()
+    g.handle_tcp_data(conn, frame, st)
+    logs = [json.loads(x) for x in open(g.LOG, encoding="utf-8") if x.strip()]
+    ack = next((r for r in logs if r.get("ev") == "tcp_ack_sent"), None)
+    ok_send = bool(conn.buf) and ack is not None and ack.get("hex") == conn.buf.hex()
+    req = next((r for r in logs if r.get("ev") == "enter_game_req"), None)
+    ok_chk = False
+    if ack and req:
+        ok, msgs, _ = chk.check_ack(ack, req)
+        ok_chk = ok
+        if not ok:
+            print("   - handler chk: %s" % msgs[:2])
+    print("%s|handler-send|sendall=%dB|log_matches=%s|checker=%s"
+          % ("PASS" if (ok_send and ok_chk) else "FAIL", len(conn.buf),
+             ok_send, ok_chk))
+    return ok_send and ok_chk
+
+
 def main():
+    print("mod=%s" % MOD_NAME)
     ok_all = True
     ok1, wire1, meta1 = run_case(False)
     ok2, wire2, meta2 = run_case(True)
@@ -89,6 +147,9 @@ def main():
     sm_ok = mb == b"\x08\x06"
     print("%s|scenemode body(mode=6)=%s" % ("PASS" if sm_ok else "FAIL", mb.hex()))
     ok_all &= sm_ok
+    # #119：发送行覆盖（handler → build_login_frames → sendall → 日志 → checker）
+    ok4 = handler_case()
+    ok_all &= ok4
     print("== %s" % ("ALL_PASS" if ok_all else "HAS_FAIL"))
     return 0 if ok_all else 1
 

@@ -11,6 +11,7 @@ v0.9.9 升级（todo #54）：
 用法：python gate_server.py [--reply-token] [--gcm-echo] [--ack-only]
 判据：客户端加密帧可解 = 日志出现 gcm_open_ok（含明文 msgId/body）。
 """
+import hashlib
 import json
 import os
 import socket
@@ -64,7 +65,16 @@ GCM_ECHO = "--gcm-echo" in sys.argv
 # （LurukaPS `src/handlers/world.js:385` on('EnterWorldMap') → worldSync → push CSProtoWorldMapSync + return {}）。
 # 体从 run/worldmap_notify.hex 热读（改文件即换体，不必重启 gate——换 gate 体等于踢客户端，见判例）。
 WORLDMAP = "--worldmap" in sys.argv
+# 缺省体路径 = 共享死名（会被并行的其它会话覆盖，判例 2026-12-04_gate-body-dead-filename-overwritten）。
 WORLDMAP_FILE = os.path.join(RUN_DIR, "worldmap_notify.hex")
+# --wm-body-file <path>：9103 的体改从该文件热读（todo #114）。每轮用带 tag 的独立文件名，
+# 不再落共享名——否则「推出去的体不是本轮生成的那份」会让整轮判据作废（2026-12-04 701 轮已发生）。
+# 推帧日志同时记两个校验值：body_sha256（二进制体）与 src_file_sha256（文件原始字节，与 file-hash 同口径），
+# 判据 = 日志 src_file_sha256 与该轮生成文件的 file-hash 一致。
+WM_BODY_FILE = None
+for _i, _a in enumerate(sys.argv):
+    if _a == "--wm-body-file" and _i + 1 < len(sys.argv):
+        WM_BODY_FILE = os.path.abspath(sys.argv[_i + 1])
 # --wm-nobattle：只推 9103，不推战斗同步（默认推 10006）。
 # --wm-objbattle：额外推 10009 SCObjBattleInfoSync。默认**不推**——理由（本轮实测）：
 #   客户端 10009 的消费方是 Lua（`ui/auxiliary/serverListener.socket_10009` →
@@ -88,6 +98,15 @@ SCENE_MODE = None
 for _i, _a in enumerate(sys.argv):
     if _a == "--scene-mode" and _i + 1 < len(sys.argv):
         SCENE_MODE = int(sys.argv[_i + 1])
+# --data-file <path>：SCEnterGame 字段 1（PlayerData）体热读（hex 一行，含 `0a <len>` 包装）。
+# 为什么需要：编队数据（PlayerData.group_mgrs，字段 20）只能由服务端下发；内建默认 `0a 02 1a 00`
+# 只给空 heros_info，客户端 LoadPlayerTask 取不到主控实体 → `playerManager.lua:131` index nil。
+# 体生成器：run/mk_sc_enter_data.py（字段号实读 dump.cs:2220831/2202172/2210671/2210570/2210513）。
+# 日志记 data_sha256：与生成物对账，防「推的不是我生成的那份」（2026-12-05 共享文件事故同形）。
+DATA_FILE = None
+for _i, _a in enumerate(sys.argv):
+    if _a == "--data-file" and _i + 1 < len(sys.argv):
+        DATA_FILE = os.path.abspath(sys.argv[_i + 1])
 # --wm-mode-file：从 run/scene_mode.txt 热读 mode（每连接读一次）——一轮里换 mode 不必重启 gate。
 # #118 收敛：这是 k155 副本（gate_k155.py::load_scene_mode）的做法，并入主文件；只在显式给旗标时启用，
 # 不改既有默认行为（不给旗标时仍只有 --wm-mode-seq / --scene-mode 会发 11055）。
@@ -237,6 +256,16 @@ def sc_enter_game_body(reconnect=False, ntf_seq=0, req_seq=0, global_zone_id=908
     data_head 仅供 `--ab-data` 阳性对照改 data 前缀（B 组 `0a 00` = 空 PlayerData，已知必 NRE）。"""
     if data_head is None:
         data_head = b"\x0a\x02\x1a\x00"
+        # --data-file：热读一份 hex 体（含字段 1 包装），用于下发编队等 PlayerData 内容
+        if DATA_FILE:
+            try:
+                with open(DATA_FILE, encoding="utf-8") as _f:
+                    data_head = bytes.fromhex(_f.read().strip())
+                log({"ev": "data_file_used", "file": DATA_FILE, "len": len(data_head),
+                     "sha256": hashlib.sha256(data_head).hexdigest()[:16]})
+            except Exception as _e:
+                log({"ev": "data_file_fail", "file": DATA_FILE, "err": str(_e)})
+                data_head = b"\x0a\x02\x1a\x00"
     b = data_head                                   # 1 data(PlayerData) = { 3 heros_info: {} }
     b += b"\x10" + bytes([1 if reconnect else 0])   # 2 reconnect（回显请求字段 6；#103）
     b += b"\x18\x08"                               # 3 time_zone = 8（东八区）
@@ -359,17 +388,29 @@ def load_token_body():
 
 
 def load_worldmap_body():
-    """9103 WorldMapNotify 体：从 run/worldmap_notify.hex 热读（缺省空 = 不推）。
+    """9103 WorldMapNotify 体 + 来源校验信息（todo #114）。
+
+    路径：`--wm-body-file <path>` 显式给则用它；不给则用老的共享名 run/worldmap_notify.hex
+    （共享名会被并行会话覆盖 → 判例 2026-12-04_gate-body-dead-filename-overwritten）。
+    返回 (body, src)：src = path / ok / file_sha256（**文件原始字节**，与 `file-hash` 同口径）/
+    size / mtime；读失败时 ok=False + err、body 为空（= 不推 9103）。
+    日志里的 body_sha256 另对**二进制体**算——两者合起来才能证明「推出去的就是本轮算的那份」。
 
     字段号出处 proto/lua/proto/WorldMap.proto:428：1 cmd / 2 creator_id / 3 map_id /
     4 notify_id / 5 player_id / 6 map_info(WorldMap) / 9 chats / 10 zone_id /
     11 client_trans_data / 13 area_id / 14 area_line / 15 extra_data / 16 boss_refresh_infos。
     cmd 取值 WorldMapCmdType：WMCT_ENTER=256（dump.cs 2291245）/ WMCT_RELOAD_WORLD_FLOW=49。"""
+    path = WM_BODY_FILE or WORLDMAP_FILE
     try:
-        with open(WORLDMAP_FILE, encoding="utf-8") as f:
-            return bytes.fromhex(f.read().strip())
-    except Exception:
-        return b""
+        with open(path, "rb") as f:
+            raw = f.read()
+        body = bytes.fromhex(raw.decode("utf-8").strip())
+        return body, {"path": path, "ok": True,
+                      "file_sha256": hashlib.sha256(raw).hexdigest(), "size": len(raw),
+                      "mtime": time.strftime("%Y-%m-%d %H:%M:%S",
+                                             time.localtime(os.path.getmtime(path)))}
+    except Exception as e:
+        return b"", {"path": path, "ok": False, "err": "%s: %s" % (type(e).__name__, e)}
 
 
 def send_scene_mode(conn, tx, tail, mode):
@@ -545,7 +586,7 @@ def handle_tcp_data(conn, d, st):
         # ② `OnSyncWorldMapData` 只在 `cmd == 49 || cmd == 256` 进 EnterSceneInternal，末句置 inScene=true
         # ③ LurukaPS `src/handlers/world.js:385` EnterWorldMap → worldSync(推 9103) + syncBattle → return {}
         if WORLDMAP and mid == 9100 and st["tx"] is not None:
-            wb = load_worldmap_body()
+            wb, wb_src = load_worldmap_body()
             # 场景内保活 / mode 探针都绑「最近一次有效连接」：60 s 重连后旧连接已关，
             # 必须在 skip 判定之前更新，否则后台线程还在往死连接发（OSError 刷日志）。
             if not WM_LIVE["t0"]:
@@ -558,7 +599,7 @@ def handle_tcp_data(conn, d, st):
                      "mode_every": WM_MODE_EVERY, "five": WM_FIVE})
             if WM_SENT[0] and not WM_EVERY:
                 log({"ev": "worldmap_skip", "peer": peer, "n_sent": WM_SENT[0],
-                     "why": "只推一次/进程（--wm-every 可每连接重推）"})
+                     "why": "只推一次/进程（--wm-every 可每连接重推）", "src": wb_src})
                 return
             if wb:
                 # 五帧全序（参考实现 worldSync publish()）：9105 → 9126 → 9103 → 11055 → 9147。
@@ -577,10 +618,14 @@ def handle_tcp_data(conn, d, st):
                     fr = st["tx"].seal(build_plain_frame(9103, wb, plain[7:25]))
                     conn.sendall(fr)
                     WM_SENT[0] += 1
+                    # body_sha256 对二进制体算；src.file_sha256 对文件原始字节算（= file-hash 口径）。
+                    # 判据（todo #114）：本条 src.file_sha256 == 本轮生成文件的 file-hash。
                     log({"ev": "worldmap_sent", "peer": peer, "msgId": 9103, "len": len(fr),
-                         "body_len": len(wb), "body": wb.hex()[:600], "n_sent": WM_SENT[0]})
+                         "body_len": len(wb), "body": wb.hex()[:600],
+                         "body_sha256": hashlib.sha256(wb).hexdigest(),
+                         "src": wb_src, "n_sent": WM_SENT[0]})
                 except OSError as e:
-                    log({"ev": "worldmap_fail", "peer": peer, "err": str(e)})
+                    log({"ev": "worldmap_fail", "peer": peer, "err": str(e), "src": wb_src})
                 # 11055 SceneModeChange{mode}：紧跟 9103（参考实现 worldSync：9103 → 11055）
                 # mode 选取序：--wm-mode-seq 首值（后续由 wm_live_loop 轮换探针）→ --scene-mode → --wm-mode-file 热读。
                 _mode = WM_MODE_SEQ[0] if WM_MODE_SEQ else SCENE_MODE
@@ -597,7 +642,7 @@ def handle_tcp_data(conn, d, st):
                     except OSError as e:
                         log({"ev": "wm_checkpoint_fail", "peer": peer, "err": str(e)})
             else:
-                log({"ev": "worldmap_empty", "peer": peer})
+                log({"ev": "worldmap_empty", "peer": peer, "src": wb_src})
             if WM_BATTLE:
                 _frames = [(10006, "SCHeroAttrInfoSync")]
                 if WM_OBJBATTLE:
@@ -621,7 +666,8 @@ def handle_tcp_data(conn, d, st):
     log({"ev": "tcp_data", "peer": peer, "len": len(d), "flag": flag, "msgId": mid,
          "body_len": len(plain) - 25, "body": plain[25:].hex()[:1200]})
     if mid == 5001:
-        info = gc.parse_enter_game(bytes(plain[25:]))
+        # 字段 41 = crypto_version / 27 = device_grade（判例 csenter-game-field27-device-grade）
+        info = parse_enter_game_fields(bytes(plain[25:]))
         cp = info["client_public_key"]
         if cp is not None:
             material = SERVER_HS.derive(cp)
@@ -631,67 +677,68 @@ def handle_tcp_data(conn, d, st):
             st["tx"] = gc.GcmDirection.server_send(material)
             fp = persist_material(cp, material, info["crypto_version"])
             log({"ev": "key_derived", "peer": peer, "crypto_version": info["crypto_version"],
+                 "device_grade": info["device_grade"],
                  "client_pub": cp.hex(), "server_pub": SERVER_HS.pub.hex(),
                  "material_sha256": fp, "file": MATERIAL_FILE})
         else:
-            log({"ev": "enter_game_no_pub", "peer": peer, "crypto_version": info["crypto_version"]})
+            log({"ev": "enter_game_no_pub", "peer": peer,
+                 "crypto_version": info["crypto_version"], "device_grade": info["device_grade"]})
     if REPLY_TOKEN and mid == 5001 and not st["answered"]:
         st["answered"] = True
         tail = bytes(plain[7:25])
         body = load_token_body()
-        parts = [build_tcp_frame(0x1396, body, tail)]
+        data_head = None
         ab = 0  # --ab-data 轮次：0=未启用 / 1=A（0A 02 1A 00）/ 2=B（0A 00）
+        # 请求字段先落一条（不论是否发后续帧）：k155_frames_check 拿它做交叉校验
+        t_req = parse_tail(tail)
+        ent = parse_enter_game_fields(bytes(plain[25:]))
+        log({"ev": "enter_game_req", "peer": peer,
+             "reconnect": ent["reconnect"], "ntf_seq": ent["ntf_seq"],
+             "crypto_version": ent["crypto_version"], "device_grade": ent["device_grade"],
+             "seq": t_req["seq"], "push_seq": t_req["push_seq"], "error": t_req["error"]})
         if REPLY_ENTER_GAME:
-            # 5014 之后补发 SCEnterGame(5001)：客户端 5014 已 ChangeEncryptKey → 用 tx 方向 GCM 封装。
-            eg = sc_enter_game_body()
+            # #103：帧序 / seq·pushSeq / 字段 2·9·10·14 全部由 build_login_frames 决定（契约见该函数）。
+            #   5014(未加密) → 5011 → [5015 仅 reconnect, enter_type=3] → 5001(GCM, 末位)
             if AB_DATA:
                 AB_N[0] += 1
                 ab = 1 if AB_N[0] == 1 else 2
                 if ab == 2:
-                    # 阳性对照：data 段（前 4 字节 0a 02 1a 00）换成空 PlayerData `0a 00`，其余字段不动
-                    eg = b"\x0a\x00" + eg[4:]
-                log({"ev": "ab_data", "n": AB_N[0], "ab": ab, "data_head": eg[:4].hex(),
-                     "peer": peer})
-            if st["tx"] is not None:
-                parts.append(st["tx"].seal(build_plain_frame(5001, eg, tail)))
-                # 进游戏三件套：SCEnterGame(5001) → SCEnterGameType(5015) → SCEnterGameCallbackStart(5011)
-                # 依据：DealGameEnter 在 sub_183F131C0(102,…) 为 0 时只记 (19,0) 不进场景；
-                # 5015 enter_type / 5011 callback 是这条链的后两环（InitListeners 实读监听 5011/5014/5015）。
-                parts.append(st["tx"].seal(build_plain_frame(5015, sc_enter_game_type_body(), tail)))
-                parts.append(st["tx"].seal(build_plain_frame(5011, enter_game_callback_body(), tail)))
-            else:
-                parts.append(build_tcp_frame(5001, eg, tail))
-                parts.append(build_tcp_frame(5015, sc_enter_game_type_body(), tail))
-                parts.append(build_tcp_frame(5011, enter_game_callback_body(), tail))
+                    # 阳性对照：data 段换成空 PlayerData `0a 00`，其余字段不动
+                    data_head = b"\x0a\x00"
+                log({"ev": "ab_data", "n": AB_N[0], "ab": ab,
+                     "data_head": (data_head or b"\x0a\x02\x1a\x00").hex(), "peer": peer})
+            ans, meta = build_login_frames(bytes(plain[25:]), tail, body, st["tx"],
+                                           data_head=data_head)
+            order, sent = meta["order"], meta["sent"]
+        else:
+            ans = build_tcp_frame(0x1396, body, tail)
+            order, sent = [0x1396], []
         if REPLY_CHAIN:
-            # 5014 之后客户端已 ChangeEncryptKey：后续帧按 GCM（flag&4）发。
-            # 明文帧（flag=0）走的是未加密路径，客户端可能不把它当握手后续处理。
+            # 旧实验（已判死，保留兼容）：5014 之后客户端已 ChangeEncryptKey → 后续帧按 GCM 发
             if st["tx"] is not None:
-                parts.append(st["tx"].seal(build_plain_frame(0x1397, sc_enter_game_type_body(), tail)))
-                # 5011 换成 5001 + SCEnterGame（dealGameEnter 的入参类；无监听器 → 走待响应缓存）
-                parts.append(st["tx"].seal(build_plain_frame(0x1389, sc_enter_game_body(), tail)))
+                ans += st["tx"].seal(build_plain_frame(0x1397, sc_enter_game_type_body(), tail))
+                ans += st["tx"].seal(build_plain_frame(0x1389, sc_enter_game_body(), tail))
             else:
-                parts.append(build_tcp_frame(0x1397, sc_enter_game_type_body(), tail))
-                parts.append(build_tcp_frame(0x1389, sc_enter_game_body(), tail))
-        ans = b"".join(parts)
-        if REPLY_CHAIN and st["tx"] is not None:
-            # 心跳实验：5014 后每 2 s 发一个 GCM 5015，持续 12 s。
-            # 判据：客户端是否保持连接（10 s 空闲断线假设）或发出新包。
-            def _beat(conn=conn, tx=st["tx"], tl=tail):
-                for i in range(6):
-                    time.sleep(2.0)
-                    try:
-                        b = tx.seal(build_plain_frame(0x1397, sc_enter_game_type_body(), tl))
-                        conn.sendall(b)
-                        log({"ev": "beat_sent", "n": i + 1, "len": len(b)})
-                    except Exception as e:
-                        log({"ev": "beat_fail", "n": i + 1, "err": str(e)})
-                        return
-            threading.Thread(target=_beat, daemon=True).start()
+                ans += build_tcp_frame(0x1397, sc_enter_game_type_body(), tail)
+                ans += build_tcp_frame(0x1389, sc_enter_game_body(), tail)
+            order = order + [0x1397, 0x1389]
+            if st["tx"] is not None:
+                # 心跳实验：5014 后每 2 s 发一个 GCM 5015，持续 12 s。
+                def _beat(conn=conn, tx=st["tx"], tl=tail):
+                    for i in range(6):
+                        time.sleep(2.0)
+                        try:
+                            b = tx.seal(build_plain_frame(0x1397, sc_enter_game_type_body(), tl))
+                            conn.sendall(b)
+                            log({"ev": "beat_sent", "n": i + 1, "len": len(b)})
+                        except Exception as e:
+                            log({"ev": "beat_fail", "n": i + 1, "err": str(e)})
+                            return
+                threading.Thread(target=_beat, daemon=True).start()
         try:
             conn.sendall(ans)
             log({"ev": "tcp_ack_sent", "peer": peer, "msgId": 5014, "len": len(ans),
-                 "frames": len(parts), "ab": ab,
+                 "frames": len(order), "order": order, "sent": sent, "ab": ab,
                  "server_pub": SERVER_HS.pub.hex(), "body_len": len(body), "hex": ans.hex()})
         except OSError as e:
             log({"ev": "tcp_ack_fail", "peer": peer, "err": str(e)})
@@ -893,8 +940,19 @@ def tcp_loop(sock):
 def main():
     ack_only = "--ack-only" in sys.argv
     u = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    u.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    u.bind(("127.0.0.1", 32001))
+    # 2026-12-05：原为 SO_REUSEADDR —— 两个 gate 可同时绑 32001，客户端连接被静默分裂。
+    # 本轮实测：我方 gate 只收到 `tcp_accept → tcp_eof`，客户端 5001 打到了并行会话的 gate，
+    # 两边日志都「看起来没收到包」，实际是两个进程在分食同一个端口。
+    # 改 SO_EXCLUSIVEADDRUSE：第二个 gate 直接 bind 失败并退出 → 事故变显式。
+    if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+        u.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+    else:
+        u.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try:
+        u.bind(("127.0.0.1", 32001))
+    except OSError as e:
+        print("ERR|PORT_TAKEN|32001/UDP 已被另一个 gate 占用：%s" % e, file=sys.stderr)
+        return 3
     try:
         # 关掉 SIO_UDP_CONNRESET：poke 打到没人监听的端口会回 ICMP 端口不可达，
         # 默认下一次 recvfrom 抛 10054 → 旧实现直接 return，UDP 线程静默死亡（2026-12-03 20:27 实测）。
@@ -902,16 +960,26 @@ def main():
     except Exception:
         pass
     t = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    t.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    t.bind(("127.0.0.1", 32001))
+    if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+        t.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+    else:
+        t.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try:
+        t.bind(("127.0.0.1", 32001))
+    except OSError as e:
+        print("ERR|PORT_TAKEN|32001/TCP 已被另一个 gate 占用：%s" % e, file=sys.stderr)
+        return 3
     t.listen(8)
     log({"ev": "listen", "tcp": 32001, "udp": 32001, "ack_only": ack_only,
          "reply_token": REPLY_TOKEN, "gcm_echo": GCM_ECHO,
-         "server_pub": SERVER_HS.pub.hex(), "key_file": SRV_KEY_FILE})
+         "server_pub": SERVER_HS.pub.hex(), "key_file": SRV_KEY_FILE,
+         # todo #114：启动即回显「这一进程读的是哪一份体」——并行会话覆盖共享名时可一眼看出。
+         "worldmap": WORLDMAP, "wm_body_file": WM_BODY_FILE or WORLDMAP_FILE,
+         "wm_five": WM_FIVE, "wm_mode_seq": WM_MODE_SEQ, "wm_keep": WM_KEEP})
     threading.Thread(target=tcp_loop, args=(t,), daemon=True).start()
     threading.Thread(target=poke_watch, args=(u,), daemon=True).start()
     udp_loop(u, ack_only)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
