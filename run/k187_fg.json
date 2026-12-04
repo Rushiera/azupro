@@ -1,0 +1,19 @@
+{
+ "t": "2026-12-05 06:16:54",
+ "title_query": "AzurPromiliaJP",
+ "foreground": {
+  "hwnd": 5505712,
+  "text": "CatTemp - 文件资源管理器",
+  "pid": 39504,
+  "proc": "\"explorer.exe\",\"39504\",\"Console\",\"1\",\"388,192 K\""
+ },
+ "game": {
+  "hwnd": 16718954,
+  "text": "AzurPromiliaJP",
+  "pid": 37560
+ },
+ "is_game_foreground": false,
+ "fg_visible": true,
+ "game_visible": true,
+ "game_minimized": false
+}

@@ -1,0 +1,224 @@
+{
+ "tag": "r1",
+ "t0": "2026-12-05 06:14:09",
+ "inject": null,
+ "steps": [
+  {
+   "t": 0.15,
+   "msg": "agent probe",
+   "alive": true,
+   "info": "ok"
+  },
+  {
+   "t": 0.36,
+   "msg": "bool selftest",
+   "empty": true,
+   "empty_src": "hdr+16",
+   "nonempty": true,
+   "non_src": "hdr+16"
+  },
+  {
+   "t": 0.36,
+   "msg": "statics InputManager",
+   "ok": false,
+   "n": 0,
+   "ignoreLock": null,
+   "guard": {
+    "s_playerMoveFocusGuardActive": null,
+    "s_playerMoveFocusGuardEpoch": null,
+    "s_playerMoveFocusGuardRefocusedFrame": null,
+    "s_playerMoveFocusGuardMapChangedFrame": null,
+    "s_playerMoveFocusGuardSuppressedCount": null,
+    "s_playerMoveFocusGuardPhysicalPassCount": null,
+    "s_playerMoveFocusGuardLastLogFrame": null,
+    "s_playerMoveFocusGuardReleaseNotBeforeTime": null
+   }
+  },
+  {
+   "t": 0.36,
+   "msg": "PlayerMoveActionNames",
+   "parsed": null,
+   "raw": null
+  },
+  {
+   "t": 0.99,
+   "msg": "map",
+   "type": 2,
+   "type_name": "MainInputMap",
+   "name": "BlanketInput",
+   "alt": 0
+  },
+  {
+   "t": 1.0,
+   "msg": "chain",
+   "AzurWorld": {
+    "ok": true,
+    "fields": 142
+   },
+   "playerMgr": "0x170f7a8240",
+   "PlayerDataCenter": "0x170f7eff60",
+   "MyPlayerData": "0x170f748b00"
+  },
+  {
+   "t": 1.21,
+   "msg": "locks",
+   "playerMouseLock": {
+    "value": null,
+    "type": null,
+    "error": "class_not_found"
+   },
+   "IsInputLocked": {
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0"
+   },
+   "ignoreLock_statics": null
+  },
+  {
+   "t": 1.42,
+   "msg": "diagnostic",
+   "value": "<short_read 0/330>"
+  },
+  {
+   "t": 2.05,
+   "msg": "isPressed baseline",
+   "ret": "0",
+   "hdr": "000000000000000000000000000000000000000000000000",
+   "value": false,
+   "src": "hdr+16",
+   "exc": "0x0",
+   "ret_type": "System.Boolean"
+  }
+ ],
+ "readings": {
+  "tool_selftest": {
+   "IsNullOrEmpty_empty": {
+    "ret": "1",
+    "hdr": "000000000000000001000000000000000000000000000000",
+    "value": true,
+    "src": "hdr+16"
+   },
+   "IsNullOrEmpty_x": {
+    "ret": "1",
+    "hdr": "000000000000000001000000000000000000000000000000",
+    "value": true,
+    "src": "hdr+16"
+   }
+  },
+  "statics_InputManager": {
+   "ok": false,
+   "image": null,
+   "field_count": 0,
+   "guard": {
+    "s_playerMoveFocusGuardActive": null,
+    "s_playerMoveFocusGuardEpoch": null,
+    "s_playerMoveFocusGuardRefocusedFrame": null,
+    "s_playerMoveFocusGuardMapChangedFrame": null,
+    "s_playerMoveFocusGuardSuppressedCount": null,
+    "s_playerMoveFocusGuardPhysicalPassCount": null,
+    "s_playerMoveFocusGuardLastLogFrame": null,
+    "s_playerMoveFocusGuardReleaseNotBeforeTime": null
+   },
+   "ignoreLock": null,
+   "PlayerMoveActionNames_raw": null
+  },
+  "PlayerMoveActionNames": {
+   "parsed": null,
+   "raw": null
+  },
+  "map": {
+   "currentInputMapType": {
+    "ret": "0x17d121be00",
+    "hdr": "000000000000000002000000000000000000000000000000",
+    "value": 2,
+    "src": "hdr+16",
+    "name": "MainInputMap"
+   },
+   "GetCurrentInputMapType": {
+    "ret": "0x17d121bd60",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": 0,
+    "src": "hdr+16"
+   },
+   "GetCurrentInputMapName": {
+    "ret": "0x170a06bf40",
+    "ptr": "0x170a06bf40",
+    "value": "BlanketInput"
+   }
+  },
+  "chain": {
+   "AzurWorld": {
+    "ok": true,
+    "fields": 142
+   },
+   "playerMgr": "0x170f7a8240",
+   "PlayerDataCenter": "0x170f7eff60",
+   "MyPlayerData": "0x170f748b00"
+  },
+  "locks": {
+   "playerMouseLock": {
+    "value": null,
+    "type": null,
+    "error": "class_not_found"
+   },
+   "IsInputLocked": {
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0"
+   },
+   "ignoreLock_statics": null
+  },
+  "diagnostic": {
+   "ret": "0x17d1214730",
+   "ptr": "0x17d1214730",
+   "value": "<short_read 0/330>",
+   "exc": "0x0"
+  },
+  "keyboard": {
+   "current": {
+    "ret": "0x2c028c6c0",
+    "ptr": "0x2c028c6c0"
+   },
+   "wKey": {
+    "ret": null,
+    "ptr": "0x2c02cb540"
+   },
+   "isPressed_baseline": {
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "ret_type": "System.Boolean"
+   }
+  }
+ },
+ "verdict": {
+  "map_type": 2,
+  "map_type_name": "MainInputMap",
+  "map_name": "BlanketInput",
+  "map_is_main": true,
+  "isPressed_baseline": false,
+  "pressed_during_hold": null,
+  "guard": {
+   "s_playerMoveFocusGuardActive": null,
+   "s_playerMoveFocusGuardEpoch": null,
+   "s_playerMoveFocusGuardRefocusedFrame": null,
+   "s_playerMoveFocusGuardMapChangedFrame": null,
+   "s_playerMoveFocusGuardSuppressedCount": null,
+   "s_playerMoveFocusGuardPhysicalPassCount": null,
+   "s_playerMoveFocusGuardLastLogFrame": null,
+   "s_playerMoveFocusGuardReleaseNotBeforeTime": null
+  },
+  "ignoreLock": null,
+  "playerMouseLock": null,
+  "IsInputLocked": false,
+  "action_names": null,
+  "diagnostic": "<short_read 0/330>",
+  "bool_selftest_ok": false
+ }
+}

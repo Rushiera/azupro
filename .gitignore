@@ -35,3 +35,15 @@ raw/external/il2cppdumper/
 
 # MMap 整卷解码产物（28.8 MB；k157_mmap_index.py 可从 .r 原件 + key 重建）
 raw/table-decoded/
+
+# 外部下载包（zip 归档；解出物已在 raw/external/<name>/，原件可从来源重新下载）
+# 2026-12-05 QualityCheck BLOCK：raw/external/_zips/蓝色星原简体汉化独立版.zip = 685.94 MB
+raw/external/_zips/
+
+# 外部分发包「解出物」：可从 raw/external/_zips 的归档重新解包（payload 内 .r/asar/bytes 单件最大 137 MB）
+# 2026-12-05 总量体检：单这两项 800+ MB，使待入库总量 1300 MB 超 500 MB 线
+raw/external/zhcn_patch_r3_3219598/
+raw/external/nofog_jp_3219598/
+
+# 配置解码产物（.dec = 原件 + key 解码结果，可重建；142.64 MB）
+tables/Config/*.dec.bytes

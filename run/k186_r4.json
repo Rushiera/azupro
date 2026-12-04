@@ -1,0 +1,269 @@
+{
+ "tag": "r4",
+ "t0": "2026-12-05 06:25:00",
+ "inject": null,
+ "steps": [
+  {
+   "t": 0.19,
+   "msg": "agent probe",
+   "alive": true,
+   "info": "ok"
+  },
+  {
+   "t": 0.61,
+   "msg": "bool selftest",
+   "empty": true,
+   "empty_src": "hdr+16",
+   "x_isnullorws": false,
+   "non_src": "hdr+16"
+  },
+  {
+   "t": 0.62,
+   "msg": "statics InputManager",
+   "n": 118,
+   "text_len": 4305,
+   "ignoreLock": "false",
+   "guard": {
+    "s_playerMoveFocusGuardActive": "true",
+    "s_playerMoveFocusGuardEpoch": "11",
+    "s_playerMoveFocusGuardRefocusedFrame": "-1",
+    "s_playerMoveFocusGuardMapChangedFrame": "32889",
+    "s_playerMoveFocusGuardSuppressedCount": "0",
+    "s_playerMoveFocusGuardPhysicalPassCount": "0",
+    "s_playerMoveFocusGuardLastLogFrame": "-1",
+    "s_playerMoveFocusGuardReleaseNotBeforeTime": "inf"
+   }
+  },
+  {
+   "t": 0.62,
+   "msg": "PlayerMoveActionNames",
+   "names": null,
+   "len": null
+  },
+  {
+   "t": 2.54,
+   "msg": "map",
+   "type": 2,
+   "type_name": "MainInputMap",
+   "name": "BlanketInput",
+   "instance": {
+    "m_CurrentInputMapType": {
+     "value": "0xa06bf4000000000",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_CacheInputMapType": {
+     "value": "0x2",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_currentActionMapName": {
+     "value": null,
+     "type": null,
+     "error": null
+    },
+    "m_playerInput": {
+     "value": "0x171585eb40",
+     "type": "UnityEngine.InputSystem.PlayerInput",
+     "error": null
+    }
+   }
+  },
+  {
+   "t": 2.54,
+   "msg": "chain",
+   "AzurWorld_fields": 144,
+   "playerMgr": "0x170f7a8240",
+   "PlayerDataCenter": "0x170f7eff60",
+   "MyPlayerData": "0x170f748b00"
+  },
+  {
+   "t": 2.54,
+   "msg": "locks",
+   "ignoreLock": "false",
+   "playerMouseLock": {
+    "status": "blocked",
+    "why": "需要 Lens.Gameplay.Modules.BigWorld.PlayerData 实例；MyPlayerData 是 Azur.Gameplay.PlayerModule 体系（不同类）",
+    "candidates": [
+     "反编译 PlayerInputSystem.OnManualUpdate 看 IsInputLocked 参数来源",
+     "scanmem klass=Lens...PlayerData（有 AV 风险，需先验对象头）"
+    ]
+   }
+  },
+  {
+   "t": 2.78,
+   "msg": "diagnostic",
+   "value": "active=True,epoch=11,refocusFrame=-1,mapFrame=32967,settleRemaining=Infinity,hasAction=False,rawAxis=(0.00, 0.00),wasd=(False,False,False,False),leftStick=(0.00, 0.00)"
+  },
+  {
+   "t": 3.42,
+   "msg": "isPressed baseline",
+   "ret": "0",
+   "hdr": "0000000000000000000000000000000000002d96b41b78b1",
+   "value": false,
+   "src": "hdr+16",
+   "exc": "0x0",
+   "ret_type": "System.Boolean"
+  }
+ ],
+ "readings": {
+  "tool_selftest": {
+   "IsNullOrEmpty_empty": {
+    "ret": "1",
+    "hdr": "000000000000000001000000000000000000000000000000",
+    "value": true,
+    "src": "hdr+16"
+   },
+   "IsNullOrWhiteSpace_x": {
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": false,
+    "src": "hdr+16"
+   }
+  },
+  "statics_InputManager": {
+   "field_count": 118,
+   "text_len": 4305,
+   "guard": {
+    "s_playerMoveFocusGuardActive": "true",
+    "s_playerMoveFocusGuardEpoch": "11",
+    "s_playerMoveFocusGuardRefocusedFrame": "-1",
+    "s_playerMoveFocusGuardMapChangedFrame": "32889",
+    "s_playerMoveFocusGuardSuppressedCount": "0",
+    "s_playerMoveFocusGuardPhysicalPassCount": "0",
+    "s_playerMoveFocusGuardLastLogFrame": "-1",
+    "s_playerMoveFocusGuardReleaseNotBeforeTime": "inf"
+   },
+   "ignoreLock": "false",
+   "PlayerMoveActionNames_raw": "null"
+  },
+  "PlayerMoveActionNames": {
+   "parsed": null,
+   "raw": "null"
+  },
+  "map": {
+   "currentInputMapType": {
+    "ret": "0x1710c7ce80",
+    "hdr": "00000000000000000200000000000000000079758b8141fa",
+    "value": 2,
+    "src": "hdr+16",
+    "name": "MainInputMap"
+   },
+   "series": [
+    2,
+    0,
+    0
+   ],
+   "series_names": [
+    "MainInputMap",
+    "BlanketInputMap",
+    "BlanketInputMap"
+   ],
+   "foreground": {
+    "GetForegroundWindow": 5505712,
+    "game_hwnd": 16718954,
+    "is_game_foreground": false
+   },
+   "GetCurrentInputMapType": {
+    "ret": "0x1710cdfd00",
+    "hdr": "000000000000000000000000000000000800a7ae6a195717",
+    "value": 0,
+    "src": "hdr+16"
+   },
+   "GetCurrentInputMapName": {
+    "ret": "0x170a06bf40",
+    "ptr": "0x170a06bf40",
+    "value": "BlanketInput"
+   },
+   "GetSelfInstance": {
+    "ret": "0x171585ed80",
+    "ptr": "0x171585ed80"
+   },
+   "instance_fields": {
+    "m_CurrentInputMapType": {
+     "value": "0xa06bf4000000000",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_CacheInputMapType": {
+     "value": "0x2",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_currentActionMapName": {
+     "value": null,
+     "type": null,
+     "error": null
+    },
+    "m_playerInput": {
+     "value": "0x171585eb40",
+     "type": "UnityEngine.InputSystem.PlayerInput",
+     "error": null
+    }
+   }
+  },
+  "chain": {
+   "AzurWorld_fields": 144,
+   "playerMgr": "0x170f7a8240",
+   "PlayerDataCenter": "0x170f7eff60",
+   "MyPlayerData": "0x170f748b00"
+  },
+  "locks": {
+   "ignoreLock": "false",
+   "playerMouseLock": {
+    "status": "blocked",
+    "why": "需要 Lens.Gameplay.Modules.BigWorld.PlayerData 实例；MyPlayerData 是 Azur.Gameplay.PlayerModule 体系（不同类）",
+    "candidates": [
+     "反编译 PlayerInputSystem.OnManualUpdate 看 IsInputLocked 参数来源",
+     "scanmem klass=Lens...PlayerData（有 AV 风险，需先验对象头）"
+    ]
+   }
+  },
+  "diagnostic": {
+   "ret": "0x17cc8fd450",
+   "ptr": "0x17cc8fd450",
+   "value": "active=True,epoch=11,refocusFrame=-1,mapFrame=32967,settleRemaining=Infinity,hasAction=False,rawAxis=(0.00, 0.00),wasd=(False,False,False,False),leftStick=(0.00, 0.00)",
+   "exc": "0x0"
+  },
+  "keyboard": {
+   "current": {
+    "ret": "0x2c028c6c0",
+    "ptr": "0x2c028c6c0"
+   },
+   "wKey_ptr": "0x2c02cb540",
+   "isPressed_baseline": {
+    "ret": "0",
+    "hdr": "0000000000000000000000000000000000002d96b41b78b1",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "ret_type": "System.Boolean"
+   }
+  }
+ },
+ "verdict": {
+  "map_type": 2,
+  "map_type_name": "MainInputMap",
+  "map_name": "BlanketInput",
+  "map_is_main": true,
+  "map_name_consistent": false,
+  "isPressed_baseline": false,
+  "pressed_during_hold": null,
+  "guard": {
+   "s_playerMoveFocusGuardActive": "true",
+   "s_playerMoveFocusGuardEpoch": "11",
+   "s_playerMoveFocusGuardRefocusedFrame": "-1",
+   "s_playerMoveFocusGuardMapChangedFrame": "32889",
+   "s_playerMoveFocusGuardSuppressedCount": "0",
+   "s_playerMoveFocusGuardPhysicalPassCount": "0",
+   "s_playerMoveFocusGuardLastLogFrame": "-1",
+   "s_playerMoveFocusGuardReleaseNotBeforeTime": "inf"
+  },
+  "ignoreLock": "false",
+  "playerMouseLock": null,
+  "playerMouseLock_status": "blocked",
+  "action_names": null,
+  "diagnostic": "active=True,epoch=11,refocusFrame=-1,mapFrame=32967,settleRemaining=Infinity,hasAction=False,rawAxis=(0.00, 0.00),wasd=(False,False,False,False),leftStick=(0.00, 0.00)",
+  "bool_selftest_ok": true
+ }
+}
