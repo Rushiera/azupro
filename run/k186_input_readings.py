@@ -428,7 +428,10 @@ def pm_post(hwnd, vk, up=False):
     else:
         lp = 0x00000001 | (scan << 16)
         msg = 0x0100
-    return bool(user32.PostMessageW(hwnd, msg, vk, lp))
+    ctypes.set_last_error(0)
+    ok = bool(user32.PostMessageW(hwnd, msg, vk, lp))
+    err = ctypes.get_last_error()
+    return ok, err
 
 
 def main():
@@ -572,16 +575,16 @@ def main():
             guard_before = read_guard(fields)
             idle_before = read_idle(mpd) if mpd else None
             pos_before = read_pos(mpd) if mpd else None
-            down = pm_post(hwnd, VK, up=False)
-            log("post WM_KEYDOWN", ok=down)
+            down, down_err = pm_post(hwnd, VK, up=False)
+            log("post WM_KEYDOWN", ok=down, err=down_err)
             samples = []
             interval = max(0.02, (HOLD_MS / 1000.0) / SAMPLES)
             for k in range(SAMPLES):
                 time.sleep(interval)
                 s = read_ispressed(kc) if kc else {"value": None}
                 samples.append({"i": k, "isPressed": s.get("value"), "src": s.get("src"), "ret": s.get("ret")})
-            up = pm_post(hwnd, VK, up=True)
-            log("post WM_KEYUP", ok=up)
+            up, up_err = pm_post(hwnd, VK, up=True)
+            log("post WM_KEYUP", ok=up, err=up_err)
             time.sleep(0.3)
             after = read_ispressed(kc) if kc else {"value": None}
             fields2, _ = statics_fields(NS_IM, CLS_IM)
@@ -593,7 +596,8 @@ def main():
             phys_before = as_int((guard_before or {}).get("s_playerMoveFocusGuardPhysicalPassCount") or 0) or 0
             phys_after = as_int((guard_after or {}).get("s_playerMoveFocusGuardPhysicalPassCount") or 0) or 0
             inject_rec = {
-                "hwnd": hwnd, "vk": VK, "down_ok": down, "up_ok": up,
+                "hwnd": hwnd, "vk": VK, "down_ok": down, "down_err": down_err,
+                "up_ok": up, "up_err": up_err,
                 "samples": samples,
                 "isPressed_after": after,
                 "guard_before": guard_before, "guard_after": guard_after,
