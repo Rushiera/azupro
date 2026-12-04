@@ -1,0 +1,14 @@
+{
+ "ts": "2026-12-05 03:48:05",
+ "vk": 87,
+ "ms": 4000,
+ "hwnd": 6095304,
+ "game_pid": 34780,
+ "scan": 17,
+ "foreground_at_start": false,
+ "post_down": true,
+ "post_up": true,
+ "held_ms": 4001,
+ "foreground_at_end": false,
+ "ok": true
+}

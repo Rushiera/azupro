@@ -281,3 +281,68 @@ REQ {'cmd': 'close', 'pid': 37916} -> {'ok': True, 'pid': 37916, 'windows': 5, '
 REQ {'cmd': 'kill', 'pid': 9564} -> {'ok': True, 'pid': 9564}
 REQ {'cmd': 'kill', 'pid': 22928} -> {'ok': True, 'pid': 22928}
 REQ {'cmd': 'kill', 'pid': 32580} -> {'ok': True, 'pid': 32580}
+REQ {'cmd': 'keydown', 'vk': 87} -> {'ok': False, 'error': "unknown cmd: 'keydown'"}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'key', 'vk': 27, 'times': 1} -> {'ok': True, 'vk': 27, 'times': 1}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'click', 'x': 960, 'y': 540} -> {'ok': True, 'client': [960, 540], 'screen': [960, 540]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'key', 'vk': 87, 'times': 1} -> {'ok': True, 'vk': 87, 'times': 1}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6095304, 'foreground': False}
+REQ {'cmd': 'kill', 'pid': 34780} -> {'ok': True, 'pid': 34780}

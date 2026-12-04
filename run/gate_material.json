@@ -1,10 +1,10 @@
 {
- "ts": "2026-12-05T03:14:20",
+ "ts": "2026-12-05T03:48:47",
  "server_pub": "e247af381668fb55e205b20cb672ff1eba9012a616a22a57ee8bc3fce8e78a1e",
- "client_pub": "3e64b7dbad30a88be70852c7e66ede6e46b7548e46a8d6adef20b6742beb1946",
+ "client_pub": "36a338c58802abe54b0295336513cf0d9347bf67c79730279226b16a197d1f71",
  "crypto_version": 3,
- "material": "74a756f477063a0a2e8c9e5bf0ad5944ddd894b1cfe4a12069cdf38cc2e465aff0d53c03d22ce50e",
- "material_sha256": "4e5ffc69719f4fbf620f5874525592202c712792fb56b0f9cd3815f9893d738d",
- "c2s": "74a756f477063a0a2e8c9e5bf0ad5944ddd894b1",
- "s2c": "cfe4a12069cdf38cc2e465aff0d53c03d22ce50e"
+ "material": "0a20fcbbe8b6aa2c50dd2a1f0e9dfbd4569dd938bd5648ce07fd0feaa561da1e6fe2b066fae4d5a1",
+ "material_sha256": "4a46c8bb02ed15a36f6c614fb3ea3d5b7f9c30dc9891a1c3194605f6e9500bee",
+ "c2s": "0a20fcbbe8b6aa2c50dd2a1f0e9dfbd4569dd938",
+ "s2c": "bd5648ce07fd0feaa561da1e6fe2b066fae4d5a1"
 }
