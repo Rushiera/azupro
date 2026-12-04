@@ -65,6 +65,10 @@ GCM_ECHO = "--gcm-echo" in sys.argv
 # 体从 run/worldmap_notify.hex 热读（改文件即换体，不必重启 gate——换 gate 体等于踢客户端，见判例）。
 WORLDMAP = "--worldmap" in sys.argv
 WORLDMAP_FILE = os.path.join(RUN_DIR, "worldmap_notify.hex")
+# --wm-nobattle：只推 9103，不推战斗同步（默认推）。用途 = 一轮里出事时二分「是 9103 还是 10006/10009」。
+# 依据：LurukaPS `src/handlers/world.js:385` EnterWorldMap → worldSync(推 9103) + syncBattle → return {}；
+# syncBattle（`src/battle.js:277`）推 CSProtoHeroAttrInfoSync(10006) + CSProtoObjBattleInfoSync(10009)。
+WM_BATTLE = "--wm-nobattle" not in sys.argv
 # --udp-login：UDP 1001（CSProtoLogin）业务应答——回 SCLogin(1001) KCP PUSH（InitializeListener 实读 1001 监听）
 UDP_LOGIN = "--udp-login" in sys.argv
 TOKEN_FILE = os.path.join(RUN_DIR, "token_body.hex")  # --token-file 时热读（兼容旧实验）
@@ -304,7 +308,10 @@ def handle_tcp_data(conn, d, st):
              "body_len": len(body), "body": body.hex()[:800],
              "tail": plain[7:25].hex()})
         # 回一个同 msgId 的加密帧（可构造判据；--gcm-echo 显式开启）
-        if GCM_ECHO and st["tx"] is not None:
+        # 🔴 9100 例外：9100 的应答是 ProtoNullRsp（空体），进场景靠服务端主动推 9103
+        # （SceneService.Create 注册 9103 → OnSyncWorldMapData；见 reports/wm3）。开 --worldmap 时
+        # 不再对 9100 做同 ID echo——回 echo 是错形状，客户端白等 60 s 回登录页。
+        if GCM_ECHO and st["tx"] is not None and not (WORLDMAP and mid == 9100):
             if mid == 0x1396:
                 ans_body = load_token_body()
             elif mid == 0x1393:
@@ -319,6 +326,11 @@ def handle_tcp_data(conn, d, st):
             except OSError as e:
                 log({"ev": "gcm_send_fail", "peer": peer, "err": str(e)})
         # --worldmap：9100 CSEnterWorldMap → 推 9103 CSProtoWorldMapSync（WorldMapNotify，体热读）
+        # + 战斗同步（10006 SCHeroAttrInfoSync / 10009 SCObjBattleInfoSync；体空 = 列表空，合法 protobuf）
+        # 依据（三段，均实读）：① `SceneService.Create` 里 `Register(9103, OnSyncWorldMapData)`
+        #   与 `Register(9104, …)`（reports/wm3/pseudo/SceneService__Create.c，同 MethodInfo 槽 qword_19106AB88）
+        # ② `OnSyncWorldMapData` 只在 `cmd == 49 || cmd == 256` 进 EnterSceneInternal，末句置 inScene=true
+        # ③ LurukaPS `src/handlers/world.js:385` EnterWorldMap → worldSync(推 9103) + syncBattle → return {}
         if WORLDMAP and mid == 9100 and st["tx"] is not None:
             wb = load_worldmap_body()
             if wb:
@@ -331,6 +343,15 @@ def handle_tcp_data(conn, d, st):
                     log({"ev": "worldmap_fail", "peer": peer, "err": str(e)})
             else:
                 log({"ev": "worldmap_empty", "peer": peer})
+            if WM_BATTLE:
+                for _mid, _proto in ((10006, "SCHeroAttrInfoSync"), (10009, "SCObjBattleInfoSync")):
+                    try:
+                        fr = st["tx"].seal(build_plain_frame(_mid, b"", plain[7:25]))
+                        conn.sendall(fr)
+                        log({"ev": "wm_battle_sent", "peer": peer, "msgId": _mid,
+                             "proto": _proto, "len": len(fr)})
+                    except OSError as e:
+                        log({"ev": "wm_battle_fail", "peer": peer, "msgId": _mid, "err": str(e)})
         return
     # ---- 明文帧：先反解 Translator XOR 再解析 ----
     plain = deobfuscate(d)
