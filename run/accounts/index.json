@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "active": "10001",
+  "accounts": [
+    {
+      "id": "10001",
+      "label": "default",
+      "kind": "player",
+      "stage": "home",
+      "updated": "2026-12-05 01:35:00"
+    },
+    {
+      "id": "t-home700",
+      "label": "test-700",
+      "kind": "test",
+      "stage": "test",
+      "updated": "2026-12-05 01:35:08"
+    }
+  ]
+}

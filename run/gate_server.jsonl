@@ -1582,3 +1582,9 @@
 {"ev": "tcp_ack_sent", "peer": "127.0.0.1:58572", "msgId": 5014, "len": 87, "frames": 1, "server_pub": "e247af381668fb55e205b20cb672ff1eba9012a616a22a57ee8bc3fce8e78a1e", "body_len": 62, "hex": "0000005700139623265e2a262b4023212444466564667479245424654533224720442022637b5d4255262b2429767b72564660143d061fdc79e35e720e9f33a421e628d1159e7ac9f626f830c90f17cdafe9d5cbc6cc59", "t": "2026-12-03T19:59:04.224"}
 {"ev": "tcp_eof", "peer": "127.0.0.1:58572", "t": "2026-12-03T19:59:14.174"}
 {"ev": "tcp_closed", "peer": "127.0.0.1:58572", "t": "2026-12-03T19:59:14.174"}
+{"ev": "account_used", "id": "10002", "player_id": 10002, "stage": "home", "len": 135, "sha256": "309955d96b3cbf21", "t": "2026-12-05T01:34:31.258"}
+{"ev": "account_used", "id": "10002", "player_id": 10002, "stage": "home", "len": 135, "sha256": "309955d96b3cbf21", "t": "2026-12-05T01:34:37.973"}
+{"ev": "account_used", "id": "10002", "player_id": 10002, "stage": "test", "len": 135, "sha256": "309955d96b3cbf21", "t": "2026-12-05T01:34:55.979"}
+{"ev": "account_used", "id": "10002", "player_id": 10002, "stage": "test", "len": 135, "sha256": "309955d96b3cbf21", "t": "2026-12-05T01:44:05.565"}
+{"ev": "account_used", "id": "10002", "player_id": 10002, "stage": "test", "len": 135, "sha256": "309955d96b3cbf21", "t": "2026-12-05T01:44:38.460"}
+{"ev": "account_used", "id": "10002", "player_id": 10002, "stage": "test", "len": 135, "sha256": "309955d96b3cbf21", "t": "2026-12-05T01:47:09.158"}

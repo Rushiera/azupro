@@ -1,0 +1,7149 @@
+{
+"10000": {
+"desc": "创建战斗",
+"name": "CSProtoBattleCreate",
+"req": "cs.CSBattleCreate",
+"rsp": "cs.SCBattleCreate",
+"status": "request-schema-unregistered"
+},
+"10005": {
+"desc": "英雄战斗数据同步",
+"name": "CSProtoBattleHeroInfoSync",
+"req": "",
+"rsp": "cs.SCFightHeroInfoSync",
+"status": "no-request-schema"
+},
+"10006": {
+"desc": "英雄属性数据同步",
+"name": "CSProtoHeroAttrInfoSync",
+"req": "",
+"rsp": "cs.SCHeroAttrInfoSync",
+"status": "no-request-schema"
+},
+"10007": {
+"desc": "特殊对战属性数据同步",
+"name": "CSProtoKiboDuelAttrInfoSync",
+"req": "",
+"rsp": "cs.KiboDuelAllPetAttrInfo",
+"status": "no-request-schema"
+},
+"10008": {
+"desc": "英雄血量等战斗数据同步 不要再用这个了 换成10009",
+"name": "CSProtoHeroBattleInfoSync",
+"req": "",
+"rsp": "cs.SCHeroBattleInfoSync",
+"status": "no-request-schema"
+},
+"10009": {
+"desc": "对象血量等战斗数据同步",
+"name": "CSProtoObjBattleInfoSync",
+"req": "",
+"rsp": "cs.SCObjBattleInfoSync",
+"status": "no-request-schema"
+},
+"1001": {
+"desc": "登录游戏",
+"name": "CSProtoLogin",
+"req": "cs.CSLogin",
+"rsp": "cs.SCLogin",
+"status": "transport-core-declared"
+},
+"10010": {
+"desc": "对象血量等转阶段战斗数据同步",
+"name": "CSProtoObjBattlePhaseInfoSync",
+"req": "",
+"rsp": "cs.SCObjBattlePhaseInfoSync",
+"status": "no-request-schema"
+},
+"1002": {
+"desc": "登出游戏，目前只在机器人上使用",
+"name": "CSProtoLogout",
+"req": "",
+"rsp": "",
+"status": "transport-core-declared"
+},
+"10201": {
+"desc": "料理台烹饪料理",
+"name": "CSProtoCookRequest",
+"req": "cs.CSCookRequest",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10202": {
+"desc": "装备台制造装备",
+"name": "CSProtoProductOrnamentStart",
+"req": "cs.CSProductOrnament",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10205": {
+"desc": "熔炉熔炼装备",
+"name": "CSProtoSmeltOrnament",
+"req": "cs.CSSmeltOrnament",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10300": {
+"desc": "获取称号列表",
+"name": "CSProtoTitleGetList",
+"req": "",
+"rsp": "cs.TitleList",
+"status": "registered-local"
+},
+"10301": {
+"desc": "修改称号",
+"name": "CSProtoTitleChange",
+"req": "cs.CSChangeTitle",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10400": {
+"desc": "活动数据主推",
+"name": "CSProtoActivitySync",
+"req": "",
+"rsp": "cs.ActivitySync",
+"status": "no-request-schema"
+},
+"10403": {
+"desc": "签到完成显示 参数是活动id game_events.csv",
+"name": "CSProtoActivityDailySign",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10404": {
+"desc": "奇波对战活动战斗唯一id game_event_kibo_duel.csv",
+"name": "CSProtoActivityKiboDuelStart",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10405": {
+"desc": "活动奖励领取",
+"name": "CSProtoActivityReward",
+"req": "cs.CSActivityReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10406": {
+"desc": "活动提交道具",
+"name": "CSProtoActivitySubmitItem",
+"req": "cs.CSActivitySubmitItem",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10407": {
+"desc": "开启奇波旅行团",
+"name": "CSProtoStartKiboTour",
+"req": "cs.CSStartKiboTour",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10408": {
+"desc": "奇波旅行团奖励领取",
+"name": "CSProtoKiboTourReward",
+"req": "cs.CSKiboTourReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10409": {
+"desc": "取消奇波旅行团",
+"name": "CSProtoKiboTourCancel",
+"req": "cs.CSKiboTourCancel",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10410": {
+"desc": "开启训练开局选择请求",
+"name": "CSProtoActivityGrowUpStartSelectReq",
+"req": "cs.CSActivityGrowUpStartSelectReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10411": {
+"desc": "游历事件选择请求",
+"name": "CSProtoActivityGrowUpEventSelectReq",
+"req": "cs.CSActivityGrowUpEventSelectReq",
+"rsp": "cs.SCActivityGrowUpEventSelectRsp",
+"status": "registered-local"
+},
+"10412": {
+"desc": "养成行动训练休息请求",
+"name": "CSProtoActivityGrowUpRestReq",
+"req": "cs.CSActivityGrowUpRestReq",
+"rsp": "cs.CSActivityGrowUpRestRsp",
+"status": "registered-local"
+},
+"10413": {
+"desc": "养成行动训练请求",
+"name": "CSProtoActivityGrowUpTrainReq",
+"req": "cs.CSActivityGrowUpTrainReq",
+"rsp": "cs.SCActivityGrowUpTrainRsp",
+"status": "registered-local"
+},
+"10414": {
+"desc": "养成行动放弃养成请求",
+"name": "CSProtoActivityGrowUpResetReq",
+"req": "cs.CSActivityGrowUpResetReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10417": {
+"desc": "养成玩法属性变更主推",
+"name": "CSProtoActivityGrowUpAttrChangeSync",
+"req": "",
+"rsp": "cs.ActivityGrowUpAttrChangeSync",
+"status": "no-request-schema"
+},
+"10419": {
+"desc": "养成行动休息交互结果提交请求",
+"name": "CSProtoActivityGrowUpRestInteractSubmitReq",
+"req": "cs.CSActivityGrowUpRestInteractSubmitReq",
+"rsp": "cs.CSActivityGrowUpRestRsp",
+"status": "registered-local"
+},
+"10420": {
+"desc": "养成行动局外养成数据",
+"name": "CSProtoActivityGrowUpExcultivationReq",
+"req": "cs.CSActivityGrowUpExcultivationReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10421": {
+"desc": "同步养成活动局外数据",
+"name": "CSProtoSyncGrowupExcultivationData",
+"req": "",
+"rsp": "cs.SyncGrowupExcultivationData",
+"status": "no-request-schema"
+},
+"10422": {
+"desc": "同步养成活动局内协助角色数据",
+"name": "CSProtoSyncGrowupTrainAssistCharData",
+"req": "",
+"rsp": "cs.SyncGrowupTrainAssistCharData",
+"status": "no-request-schema"
+},
+"10423": {
+"desc": "同步养成活动训练数据",
+"name": "CSProtoSyncGrowUpTrainOptionData",
+"req": "",
+"rsp": "cs.SyncGrowUpTrainOptionData",
+"status": "no-request-schema"
+},
+"10424": {
+"desc": "养成结局图鉴数据主动推送",
+"name": "CSProtoActivityGrowUpEndQuerySync",
+"req": "",
+"rsp": "cs.SCActivityGrowUpEndQueryRsp",
+"status": "no-request-schema"
+},
+"10425": {
+"desc": "养成活动跨天通知",
+"name": "CSProtoActivityGrowUpDayChangeSync",
+"req": "",
+"rsp": "cs.SCActivityGrowUpDayChangeSync",
+"status": "no-request-schema"
+},
+"10426": {
+"desc": "同步养成活动局外协助角色数据",
+"name": "CSProtoSyncGrowupExcultivationAssistCharData",
+"req": "",
+"rsp": "cs.SyncGrowupExcultivationAssistCharData",
+"status": "no-request-schema"
+},
+"10427": {
+"desc": "养成行动游历事件提前结束请求",
+"name": "CSProtoActivityGrowUpEventFinishReq",
+"req": "cs.CSActivityGrowUpEventFinishReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10428": {
+"desc": "版本签到完成显示 参数是活动id game_events.csv",
+"name": "CSProtoActivityVersionSign",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10429": {
+"desc": "同步信用卡数据",
+"name": "CSProtoSyncGrowupCreditCardData",
+"req": "",
+"rsp": "cs.SyncGrowupCreditCardData",
+"status": "no-request-schema"
+},
+"10430": {
+"desc": "关注有礼领奖",
+"name": "CSProtoActivityFollowReward",
+"req": "cs.CSActivityFollowReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10431": {
+"desc": "活动条件满足提前解锁",
+"name": "CSProtoActivityConditionOpen",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10432": {
+"desc": "异业分享奖励领取",
+"name": "CSProtoActivityRewardAppShare",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "request-schema-unregistered"
+},
+"10433": {
+"desc": "养成行动游历断线重连请求",
+"name": "CSProtoActivityGrowUpEventInfoReq",
+"req": "cs.CSActivityGrowUpEventInfoReq",
+"rsp": "cs.SCActivityGrowUpEventInfoRsp",
+"status": "registered-local"
+},
+"10434": {
+"desc": "同步养成商店数据",
+"name": "CSProtoSyncGrowupShopData",
+"req": "",
+"rsp": "cs.SyncGrowupShopData",
+"status": "no-request-schema"
+},
+"10435": {
+"desc": "千代商店购买请求",
+"name": "CSProtoActivityGrowUpShopBuyReq",
+"req": "cs.CSActivityGrowUpShopBuyReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10436": {
+"desc": "通缉令主推",
+"name": "CSProtoSyncGrowupShopEventData",
+"req": "",
+"rsp": "cs.SyncGrowupShopEventData",
+"status": "no-request-schema"
+},
+"10437": {
+"desc": "养成活动请求进入局内",
+"name": "CSProtoActivityGrowUpEnterReq",
+"req": "cs.CSActivityGrowUpEnterReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10438": {
+"desc": "千代摸头",
+"name": "CSProtoActivityGrowUpTouchHeadReq",
+"req": "cs.CSActivityGrowUpTouchHeadReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10441": {
+"desc": "首次分享奖励领取，参数是分享类型 1图片 2视频 3活动 4抽卡",
+"name": "CSProtoShareFirstReward",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10442": {
+"desc": "首次分享奖励领取状态主推",
+"name": "CSProtoShareFirstRewardSync",
+"req": "",
+"rsp": "cs.SCShareFirstRewardSync",
+"status": "no-request-schema"
+},
+"10500": {
+"desc": "复刷活动关卡数据主推",
+"name": "CSProtoRepeatEventSync",
+"req": "",
+"rsp": "cs.SCRepeatEventSync",
+"status": "no-request-schema"
+},
+"10501": {
+"desc": "复刷活动数据变更，以level为单位",
+"name": "CSProtoRepeatEventLevelModify",
+"req": "",
+"rsp": "cs.SCRepeatEventLevelModify",
+"status": "no-request-schema"
+},
+"10502": {
+"desc": "请求进入复刷关卡",
+"name": "CSProtoRepeatEventEnterLevelReq",
+"req": "cs.CSRepeatEventEnterLevelReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10503": {
+"desc": "请求重新开始复刷关卡",
+"name": "CSProtoRepeatEventReEnterLevelReq",
+"req": "cs.CSRepeatEventEnterLevelReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10504": {
+"desc": "复刷活动任务变更",
+"name": "CSProtoRepeatEventTaskModify",
+"req": "",
+"rsp": "cs.SCRepeatEventTaskSync",
+"status": "no-request-schema"
+},
+"10505": {
+"desc": "复刷活动任务数据主推",
+"name": "CSProtoRepeatEventTaskSync",
+"req": "",
+"rsp": "cs.SCRepeatEventTaskSync",
+"status": "no-request-schema"
+},
+"10507": {
+"desc": "复刷活动奖励",
+"name": "CSProtoRepeatEventGetTaskReward",
+"req": "cs.CSRepeatedUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10508": {
+"desc": "复刷首通奖励",
+"name": "CSProtoRepeatEventFirstPassReward",
+"req": "",
+"rsp": "cs.RepeatEventFirstPassReward",
+"status": "no-request-schema"
+},
+"10600": {
+"desc": "解锁信息推送",
+"name": "CSProtoUnLockSync",
+"req": "",
+"rsp": "cs.SCUnLockSync",
+"status": "no-request-schema"
+},
+"10610": {
+"desc": "创建肉鸽",
+"name": "CSProtoRogueLikeCreateRogue",
+"req": "cs.CSRogueLikeCreateRogue",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10611": {
+"desc": "进入下一房间",
+"name": "CSProtoRogueLikeEnterRoom",
+"req": "cs.CSRogueLikeEnterRoom",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10612": {
+"desc": "肉鸽编队数据主推",
+"name": "CSProtoRogueLikeHeroInfoSync",
+"req": "",
+"rsp": "cs.SCRogueLikeHeroInfoSync",
+"status": "no-request-schema"
+},
+"10613": {
+"desc": "肉鸽地图数据主推",
+"name": "CSProtoRogueLikeGraphInfoSync",
+"req": "",
+"rsp": "cs.SCRogueGraphInfoSync",
+"status": "no-request-schema"
+},
+"10614": {
+"desc": "肉鸽外围数据主推",
+"name": "CSProtoRogueLikeGraphExtraInfoSync",
+"req": "",
+"rsp": "cs.SCRogueGraphExtraInfoSync",
+"status": "no-request-schema"
+},
+"10615": {
+"desc": "肉鸽副本结算数据",
+"name": "CSProtoRogueLikeDungeonEndSync",
+"req": "",
+"rsp": "cs.SCRogueLikeDungeonEndSync",
+"status": "no-request-schema"
+},
+"10616": {
+"desc": "肉鸽系统强制退出并结算",
+"name": "CSProtoRogueLikeRogueQuit",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10617": {
+"desc": "肉鸽圣器圣物数据同步",
+"name": "CSProtoRogueLikeCarpDragonSync",
+"req": "",
+"rsp": "cs.SCRogueLikeCarpDragonSync",
+"status": "no-request-schema"
+},
+"10618": {
+"desc": "圣物圣器奖励数据",
+"name": "CSProtoRogueLikeCarpDragonReward",
+"req": "",
+"rsp": "cs.SCRogueLikeCarpDragonReward",
+"status": "no-request-schema"
+},
+"10619": {
+"desc": "请求选择圣物圣器奖励",
+"name": "CSProtoRogueLikeCarpDragonRwdSelectReq",
+"req": "cs.CSRogueLikeCarpDragonRwdSelectReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10620": {
+"desc": "请求选择圣物圣器奖励返回",
+"name": "CSProtoRogueLikeCarpDragonRwdSelectRsp",
+"req": "",
+"rsp": "cs.SCRogueLikeCarpDragonRwdSelectRsp",
+"status": "no-request-schema"
+},
+"10621": {
+"desc": "请求局内商店信息",
+"name": "CSProtoRogueLikeShopInfo",
+"req": "cs.CSRogueLikeShopInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10622": {
+"desc": "局内商店购买请求",
+"name": "CSProtoRogueLikeShopBuy",
+"req": "cs.CSRogueLikeBuy",
+"rsp": "cs.SCRogueLikeBuy",
+"status": "request-schema-unregistered"
+},
+"10623": {
+"desc": "肉鸽事件数据同步",
+"name": "CSProtoRogueLikeEventSync",
+"req": "",
+"rsp": "cs.SCRogueLikeEventSync",
+"status": "no-request-schema"
+},
+"10624": {
+"desc": "肉鸽事件选择请求",
+"name": "CSProtoRogueLikeEventSelectReq",
+"req": "cs.CSRogueLikeEventSelectReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10625": {
+"desc": "肉鸽事件选择返回",
+"name": "CSProtoRogueLikeEventSelectRsp",
+"req": "",
+"rsp": "cs.SCRogueLikeEventSelectRsp",
+"status": "no-request-schema"
+},
+"10626": {
+"desc": "肉鸽事件触发下个效果",
+"name": "CSProtoRogueLikeEventTriggerNextReq",
+"req": "cs.CSRogueLikeEventTriggerNextReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10628": {
+"desc": "肉鸽局内玩法定时器开始计时��回",
+"name": "CSProtoRogueLikePlayableTimerStartRsp",
+"req": "",
+"rsp": "cs.SCRogueLikePlayableTimerStartRsp",
+"status": "no-request-schema"
+},
+"10629": {
+"desc": "肉鸽地图动态数据",
+"name": "CSProtoRogueLikeGraphInfoUpdate",
+"req": "",
+"rsp": "cs.SCRogueGraphInfoUpdate",
+"status": "no-request-schema"
+},
+"10630": {
+"desc": "肉鸽阵容数据",
+"name": "CSProtoRogueLikeTeamSync",
+"req": "",
+"rsp": "cs.CSRogueTeam",
+"status": "no-request-schema"
+},
+"10631": {
+"desc": "肉鸽圣物圣器同步数据",
+"name": "CSProtoRogueLikeItemSync",
+"req": "",
+"rsp": "cs.RogueItemSync",
+"status": "no-request-schema"
+},
+"10632": {
+"desc": "肉鸽圣物圣器添加数据",
+"name": "CSProtoRogueLikeItemAdd",
+"req": "",
+"rsp": "cs.RogueItemSync",
+"status": "no-request-schema"
+},
+"10633": {
+"desc": "肉鸽圣物圣器剧情等，奖励数据同步",
+"name": "CSProtoRogueLikeRewardRecordSync",
+"req": "",
+"rsp": "cs.RogueRewardRecordSync",
+"status": "no-request-schema"
+},
+"10634": {
+"desc": "客户端申请按类型领奖",
+"name": "CSProtoRogueLikeRewardReq",
+"req": "cs.CSRogueLikeRewardReq",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"10635": {
+"desc": "肉鸽剧情同步数据",
+"name": "CSProtoRogueLikeGatherSync",
+"req": "",
+"rsp": "cs.RogueGatherSync",
+"status": "no-request-schema"
+},
+"10636": {
+"desc": "肉鸽剧情添加数据",
+"name": "CSProtoRogueLikeGatherAdd",
+"req": "",
+"rsp": "cs.RogueGatherSync",
+"status": "no-request-schema"
+},
+"10637": {
+"desc": "肉鸽积分同步",
+"name": "CSProtoRogueLikeScoreSync",
+"req": "",
+"rsp": "cs.RogueLikeScoreSync",
+"status": "no-request-schema"
+},
+"10638": {
+"desc": "肉鸽积分领奖周期刷新通知",
+"name": "CSProtoRogueLikeScoreRewardRefreshNtf",
+"req": "",
+"rsp": "cs.RogueLikeScoreRewardRefreshNtf",
+"status": "no-request-schema"
+},
+"10639": {
+"desc": "客户端申请按id领奖",
+"name": "CSProtoRogueLikeRewardSingleReq",
+"req": "cs.CSRogueLikeRewardSingleReq",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"10640": {
+"desc": "肉鸽圣物圣器剧情等，奖励数据同步",
+"name": "CSProtoRogueLikeRewardRecordModify",
+"req": "",
+"rsp": "cs.RogueRewardRecordSync",
+"status": "no-request-schema"
+},
+"10641": {
+"desc": "激活肉鸽技能树节点",
+"name": "CSProtoRogueLikeActivitySkill",
+"req": "cs.CSUint32",
+"rsp": "cs.CSUint32",
+"status": "request-schema-unregistered"
+},
+"10642": {
+"desc": "重置肉鸽技能树",
+"name": "CSProtoRogueLikeResetSkillTree",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10643": {
+"desc": "请求肉鸽阵容数据",
+"name": "CSProtoRogueLikeTeamReq",
+"req": "",
+"rsp": "cs.CSRogueTeam",
+"status": "request-schema-unregistered"
+},
+"10644": {
+"desc": "请求肉鸽阵容数据存档",
+"name": "CSProtoRogueLikeTeamSaveReq",
+"req": "cs.CSRogueTeam",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10645": {
+"desc": "请求肉鸽复活角色",
+"name": "CSProtoRogueLikeRecoverHeroReq",
+"req": "cs.CSRogueLikeRecoverHero",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10646": {
+"desc": "重置肉鸽道具选择列表",
+"name": "CSProtoRogueLikeRefreshSelection",
+"req": "cs.RogueRefreshhSelection",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10647": {
+"desc": "肉鸽局内商店信息同步",
+"name": "CSProtoRogueLikeShopInfoSync",
+"req": "",
+"rsp": "cs.SCRogueLikeShopInfo",
+"status": "no-request-schema"
+},
+"10648": {
+"desc": "肉鸽副本请求继续（暂离）",
+"name": "CSProtoRogueLikeDungeonPauseReq",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10649": {
+"desc": "肉鸽副本请求恢复",
+"name": "CSProtoRogueLikeDungeonResumeReq",
+"req": "cs.RogueDungeonResumeData",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10650": {
+"desc": "肉鸽副本存档摘要信息",
+"name": "CSProtoRogueLikeDungeonResumeSync",
+"req": "",
+"rsp": "cs.RogueDungeonStorageDataSync",
+"status": "no-request-schema"
+},
+"10651": {
+"desc": "同步实时carp权重",
+"name": "CSProtoRogueLikeRealTimeCarpWeight",
+"req": "",
+"rsp": "cs.RogueRealTimeCarpWeight",
+"status": "no-request-schema"
+},
+"10652": {
+"desc": "同步实时奖励红点",
+"name": "CSProtoRogueLikeCommonRewardRedpoint",
+"req": "",
+"rsp": "cs.RogueCommonRewardRedpoint",
+"status": "no-request-schema"
+},
+"10700": {
+"desc": "跑马灯数据同步",
+"name": "CSProtoPaomaLightNotify",
+"req": "",
+"rsp": "cs.SCPaomaLightSync",
+"status": "no-request-schema"
+},
+"10701": {
+"desc": "公告系统同步",
+"name": "CSProtoAnnouncementNotify",
+"req": "",
+"rsp": "cs.SCAnnounceSync",
+"status": "no-request-schema"
+},
+"10705": {
+"desc": "客户端战斗信息同步",
+"name": "CSProtoBattleInfoReduce",
+"req": "cs.BattleInfoReduce",
+"rsp": "",
+"status": "registered-local"
+},
+"10706": {
+"desc": "客户端战斗信息同步广播",
+"name": "SCProtoBattleInfoReduceNtf",
+"req": "",
+"rsp": "cs.BattleInfoReduce",
+"status": "no-request-schema"
+},
+"10707": {
+"desc": "客户端战斗信息同步",
+"name": "CSProtoBattleInfo",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "no-request-schema"
+},
+"10709": {
+"desc": "进入战斗通知",
+"name": "CSProtoFightStart",
+"req": "cs.CSFightInfo",
+"rsp": "cs.SCFightInfo",
+"status": "request-schema-unregistered"
+},
+"10712": {
+"desc": "战斗逃跑",
+"name": "CSProtoFightEscape",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "no-request-schema"
+},
+"10713": {
+"desc": "战斗结束推送",
+"name": "CSProtoFightFinish",
+"req": "",
+"rsp": "cs.SCFightFinish",
+"status": "no-request-schema"
+},
+"10714": {
+"desc": "抓宠",
+"name": "CSProtoCatchPet",
+"req": "cs.CSCatchPet",
+"rsp": "cs.SCCatchPet",
+"status": "registered-local"
+},
+"10715": {
+"desc": "通知事件信息",
+"name": "CSProtoWorldEventInfo",
+"req": "",
+"rsp": "cs.SCWorldEventInfo",
+"status": "no-request-schema"
+},
+"10716": {
+"desc": "设置步骤",
+"name": "CSProtoWorldEventStep",
+"req": "cs.CSWorldEventStep",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10717": {
+"desc": "客户端主动trigger",
+"name": "CSProtoWorldEventTrigger",
+"req": "cs.CSWorldEventTrigger",
+"rsp": "cs.SCWorldEventInfo",
+"status": "registered-local"
+},
+"10718": {
+"desc": "当前场景所有事件状态通知 进入场景会通知",
+"name": "CSProtoWorldAllEventInfo",
+"req": "",
+"rsp": "cs.SCWorldAllEventInfoNtf",
+"status": "no-request-schema"
+},
+"10719": {
+"desc": "上报地图创建者处于的zone状态",
+"name": "CSProtoWorldZoneStateChange",
+"req": "cs.CSWorldZoneStateChange",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10721": {
+"desc": "复活指定hero",
+"name": "CSProtoReviveHero",
+"req": "cs.CSReviveHero",
+"rsp": "",
+"status": "registered-local"
+},
+"10725": {
+"desc": "战斗超时通知 客户端到服务器",
+"name": "CSProtoFightOutTime",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10726": {
+"desc": "客户端上报break条",
+"name": "CSProtoFightBreak",
+"req": "cs.CSFightBreak",
+"rsp": "",
+"status": "registered-local"
+},
+"10727": {
+"desc": "战斗技能cd和技能产生的buf通知  现在还有个大世界buf，另外的消息",
+"name": "CSProtoFightSkillNtf",
+"req": "",
+"rsp": "cs.SCFightSkillNtf",
+"status": "no-request-schema"
+},
+"10729": {
+"desc": "杀怪奖励 ",
+"name": "CSProtoFightReward",
+"req": "",
+"rsp": "cs.SCFightReward",
+"status": "no-request-schema"
+},
+"10730": {
+"desc": "战���开始时间",
+"name": "CSProtoFightBeginTime",
+"req": "",
+"rsp": "cs.SCFightBeginTime",
+"status": "no-request-schema"
+},
+"10731": {
+"desc": "客户端护盾信息",
+"name": "CSProtoShieldInfo",
+"req": "cs.CSShieldInfo",
+"rsp": "",
+"status": "registered-local"
+},
+"10732": {
+"desc": "服务器护盾信息通知",
+"name": "CSProtoShieldInfoNtf",
+"req": "",
+"rsp": "cs.SCShieldInfo",
+"status": "no-request-schema"
+},
+"10733": {
+"desc": "ai改变",
+"name": "CSProtoAIOwnerNtf",
+"req": "",
+"rsp": "cs.AIOwnerInfo",
+"status": "no-request-schema"
+},
+"10735": {
+"desc": "广播ai等信息",
+"name": "CSProtoAITreeInfoNtf",
+"req": "",
+"rsp": "cs.AITreeInfo",
+"status": "no-request-schema"
+},
+"10737": {
+"desc": "同步怪物所处情景",
+"name": "CSProtoMonsterSceneChange",
+"req": "cs.CSMonsterScene",
+"rsp": "",
+"status": "registered-local"
+},
+"10738": {
+"desc": "救助请求",
+"name": "CSProtoRescueObj",
+"req": "cs.CSRescueObj",
+"rsp": "",
+"status": "registered-local"
+},
+"10739": {
+"desc": "救助同步",
+"name": "CSProtoRescueObjNtf",
+"req": "",
+"rsp": "cs.SCRescueObjNtf",
+"status": "no-request-schema"
+},
+"10740": {
+"desc": "奇波外围对战数据同步",
+"name": "CSProtoKiboDuelGroupInfoSync",
+"req": "",
+"rsp": "cs.PlayerKiboDuelBase",
+"status": "no-request-schema"
+},
+"10747": {
+"desc": "奇波对战战中数据同步",
+"name": "CSProtoKiboDuelFightingInfoSync",
+"req": "",
+"rsp": "cs.KiboDuelFightingInfo",
+"status": "no-request-schema"
+},
+"10749": {
+"desc": "召唤奇波",
+"name": "CSProtoKiboSummonSync",
+"req": "",
+"rsp": "cs.CSKiboSummonSyncInfo",
+"status": "no-request-schema"
+},
+"10751": {
+"desc": "请求特殊奇波对战编队数据",
+"name": "CSProtoKiboDuelGetGroup",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10752": {
+"desc": "奇波对决地区奖励",
+"name": "CSProtoKiboDuelGetAreaReward",
+"req": "cs.CSKiboDuelGetAreaReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10753": {
+"desc": "同步奇波对战行为树运行状态",
+"name": "CSProtoKiboDuelBTTreeRunning",
+"req": "cs.CSKiboDuelBTTreeRunning",
+"rsp": "",
+"status": "registered-local"
+},
+"10754": {
+"desc": "客户删除端护盾信息",
+"name": "CSProtoShieldInfoDel",
+"req": "cs.CSShieldInfoDel",
+"rsp": "",
+"status": "registered-local"
+},
+"10755": {
+"desc": "客户删除端护盾信息广播",
+"name": "SCProtoShieldInfoDelNtf",
+"req": "",
+"rsp": "cs.CSShieldInfoDel",
+"status": "no-request-schema"
+},
+"10756": {
+"desc": "奇波对战战斗统计同步",
+"name": "CSProtoKiboDuelStatsSync",
+"req": "",
+"rsp": "cs.KiboDuelStats",
+"status": "no-request-schema"
+},
+"10757": {
+"desc": "奇波对战击杀事件",
+"name": "CSProtoKiboDuelKillEvent",
+"req": "",
+"rsp": "cs.KiboDuelKillEvent",
+"status": "no-request-schema"
+},
+"10760": {
+"desc": "",
+"name": "WorldPlayerSwitchSvrReq",
+"req": "",
+"rsp": "",
+"status": "request-schema-unknown"
+},
+"10770": {
+"desc": "获取问卷地址 邮件guid",
+"name": "CSProtoGetQuestionLink",
+"req": "cs.CSUint64",
+"rsp": "cs.CSGetQuestionLink",
+"status": "registered-local"
+},
+"10771": {
+"desc": "领取NDay活跃奖励",
+"name": "CSProtoGetNDayReward",
+"req": "cs.CSNDayRewardReq",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"10772": {
+"desc": "NDay活动信息同步",
+"name": "SCProtoNDayInfoSync",
+"req": "",
+"rsp": "cs.SCNDayInfoSync",
+"status": "no-request-schema"
+},
+"10781": {
+"desc": "采集工具背包数据同步",
+"name": "CSProtoCollectToolsSync",
+"req": "",
+"rsp": "cs.AllCollectToolInfo",
+"status": "no-request-schema"
+},
+"10783": {
+"desc": "同步其他玩家状态消息",
+"name": "CSProtoMultiPlayerSync",
+"req": "",
+"rsp": "cs.MapViewPlayerInfoList",
+"status": "no-request-schema"
+},
+"10784": {
+"desc": "昼夜天气同步",
+"name": "CSProtoDayWeatherSync",
+"req": "cs.CSDayWeatherSync",
+"rsp": "cs.SCDayWeatherSync",
+"status": "registered-local"
+},
+"10785": {
+"desc": "世界时间同步",
+"name": "CSProtoWorldTimeSync",
+"req": "cs.CSWorldTimeSync",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10786": {
+"desc": "时间暂停",
+"name": "CSProtoGamePause",
+"req": "cs.CSGamePauseReq",
+"rsp": "cs.CSGamePauseRsp",
+"status": "registered-local"
+},
+"10790": {
+"desc": "变身数据同步",
+"name": "CSProtoTransformSync",
+"req": "",
+"rsp": "cs.CSTransformSync",
+"status": "no-request-schema"
+},
+"10791": {
+"desc": "开始变身 enemy.csv",
+"name": "CSProtoTransformStart",
+"req": "cs.CSTransformStart",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10792": {
+"desc": "结束变身",
+"name": "CSProtoTransformEnd",
+"req": "cs.CSTransformEnd",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10793": {
+"desc": "移动ntf",
+"name": "CSProtoWorldMapMoveNtf",
+"req": "",
+"rsp": "cs.MoveMsg",
+"status": "no-request-schema"
+},
+"10795": {
+"desc": "buf改变ntf",
+"name": "CSProtoBufChangeNtf",
+"req": "",
+"rsp": "cs.SCBufChange",
+"status": "no-request-schema"
+},
+"10796": {
+"desc": "技能释放ntf",
+"name": "CSProtoSkillReleaseNtf",
+"req": "",
+"rsp": "cs.SCSkillRelease",
+"status": "no-request-schema"
+},
+"10797": {
+"desc": "客户端上报break条ntf",
+"name": "CSProtoFightBreakNtf",
+"req": "",
+"rsp": "cs.SCFightBreak",
+"status": "no-request-schema"
+},
+"10798": {
+"desc": "普通战斗自动战斗状态同步",
+"name": "CSProtoBattleAutoFightSync",
+"req": "cs.CSBattleAutoFightSync",
+"rsp": "",
+"status": "registered-local"
+},
+"10799": {
+"desc": "剧情杀",
+"name": "CSProtoStoryKill",
+"req": "cs.StoryKillReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10800": {
+"desc": "技能改变通知",
+"name": "CSProtoSkillChgNtf",
+"req": "",
+"rsp": "cs.SkillChg",
+"status": "no-request-schema"
+},
+"10802": {
+"desc": "宠物变身",
+"name": "CSProtoPetTransformReq",
+"req": "cs.CSPetTransformReq",
+"rsp": "cs.CSPetTransformRsq",
+"status": "request-schema-unregistered"
+},
+"10803": {
+"desc": "变身宠物数据变化同步",
+"name": "CSProtoPetTransformNtf",
+"req": "",
+"rsp": "cs.CSPetTransformRsq",
+"status": "no-request-schema"
+},
+"10804": {
+"desc": "灵子剧情记录",
+"name": "CSProtoLiZiStoryRecored",
+"req": "cs.CSLiZiStoryRecored",
+"rsp": "cs.SCLiZiStoryRecored",
+"status": "registered-local"
+},
+"10805": {
+"desc": "前后端obj仇恨增量数据同步",
+"name": "CSProtoObjHatredIncSync",
+"req": "cs.CSObjHatredChange",
+"rsp": "cs.SCObjHatredChange",
+"status": "registered-local"
+},
+"10806": {
+"desc": "前后端player仇恨增量数据同步",
+"name": "CSProtoPlayerHatredIncSync",
+"req": "cs.CSObjHatredChange",
+"rsp": "cs.SCObjHatredChange",
+"status": "registered-local"
+},
+"10807": {
+"desc": "前后端仇恨重置数据同步",
+"name": "CSProtoHatredResetSync",
+"req": "cs.CSHatredReset",
+"rsp": "cs.SCHatredReset",
+"status": "registered-local"
+},
+"10808": {
+"desc": "场景仇恨数据同步",
+"name": "SCProtoWorldHatredSync",
+"req": "",
+"rsp": "cs.SCWorldHatredSync",
+"status": "no-request-schema"
+},
+"10809": {
+"desc": "场景仇恨数据同步",
+"name": "CSProtoHatredResetToHomeSync",
+"req": "cs.CSHatredResetToHome",
+"rsp": "cs.SCHatredResetToHome",
+"status": "registered-local"
+},
+"10850": {
+"desc": "发起场景投票",
+"name": "CSProtoWorldVotingStartReq",
+"req": "cs.CSWorldVotingStartReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10851": {
+"desc": "投票状态数据同步",
+"name": "SCProtoWorldVotingSync",
+"req": "",
+"rsp": "cs.SCWorldVotingSync",
+"status": "no-request-schema"
+},
+"10852": {
+"desc": "请求场景投票",
+"name": "CSProtoWorldVotingReq",
+"req": "cs.CSWorldVotingReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"10853": {
+"desc": "投票关闭",
+"name": "SCProtoWorldVotingCloseSync",
+"req": "",
+"rsp": "cs.SCWorldVotingCloseSync",
+"status": "no-request-schema"
+},
+"10872": {
+"desc": "AI控制",
+"name": "CSProtoControlMapAI",
+"req": "cs.CSControlMapAI",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"10900": {
+"desc": "反作弊上行透传数据",
+"name": "CSProtoAceUpload",
+"req": "cs.AceData",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"10901": {
+"desc": "反作弊下行透传数据",
+"name": "CSProtoAceDownLoad",
+"req": "",
+"rsp": "cs.AceData",
+"status": "no-request-schema"
+},
+"10902": {
+"desc": "反作弊登录票据",
+"name": "CSProtoAceServerTicket",
+"req": "",
+"rsp": "cs.AceData",
+"status": "no-request-schema"
+},
+"10903": {
+"desc": "家园内容审核结果",
+"name": "CSProtoHomeBuildsCheck",
+"req": "",
+"rsp": "cs.CSHomeBuildsCheck",
+"status": "no-request-schema"
+},
+"10904": {
+"desc": "客户端收到反作弊登录票据的回执 u32=0成功 非0失败",
+"name": "CSProtoAceTicketAck",
+"req": "cs.CSUint32",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"10911": {
+"desc": "反作弊上行透传数据1",
+"name": "CSProtoAceUploadData1",
+"req": "cs.AceAntiData1",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"10912": {
+"desc": "反作弊上行透传数据2",
+"name": "CSProtoAceUploadData2",
+"req": "cs.AceAntiData2",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"10913": {
+"desc": "反作弊上行透传数据4",
+"name": "CSProtoAceUploadData4",
+"req": "cs.AceAntiData4",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"10914": {
+"desc": "反作弊下行透传特征数据",
+"name": "SCProtoAceDownLoadData",
+"req": "",
+"rsp": "cs.AceLightFeature",
+"status": "no-request-schema"
+},
+"10915": {
+"desc": "要求客户端上传ACE数据",
+"name": "SCProtoAceDataReq",
+"req": "",
+"rsp": "cs.ReqAceAntiData",
+"status": "no-request-schema"
+},
+"11001": {
+"desc": "教学关卡记录数据同步",
+"name": "CSProtoTeachInfoSync",
+"req": "",
+"rsp": "cs.CSRepeatedUint32",
+"status": "no-request-schema"
+},
+"11002": {
+"desc": "开始教学关卡",
+"name": "CSProtoTeachStart",
+"req": "cs.TeachingStart",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11010": {
+"desc": "快捷生产开始",
+"name": "CSProtoSimpleProductStart",
+"req": "cs.CSProductStart",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11011": {
+"desc": "快捷生产取消",
+"name": "CSProtoSimpleProductCancel",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11014": {
+"desc": "快捷生产结束",
+"name": "CSProtoSimpleProductFinish",
+"req": "",
+"rsp": "cs.SCSimpleProductInfo",
+"status": "no-request-schema"
+},
+"11020": {
+"desc": "奇波图鉴数据主推",
+"name": "CSProtoPetHandbookInfoSync",
+"req": "",
+"rsp": "cs.SCPetHandbookInfoSync",
+"status": "no-request-schema"
+},
+"11021": {
+"desc": "奇波图鉴奖励领取",
+"name": "CSProtoPetHandbookRewardGet",
+"req": "cs.CSPetHandbookRewardReq",
+"rsp": "cs.SCPetHandbookRewardRsp",
+"status": "registered-local"
+},
+"11023": {
+"desc": "奇波图鉴调查报告奖励领取",
+"name": "SCProtoPetHandbookReportReward",
+"req": "",
+"rsp": "cs.SCPetHandbookReportRewardSync",
+"status": "no-request-schema"
+},
+"11025": {
+"desc": "阅读物图鉴数据主推",
+"name": "CSProtoReadHandbookInfoSync",
+"req": "",
+"rsp": "cs.SCReadHandbookInfoSync",
+"status": "no-request-schema"
+},
+"11027": {
+"desc": "阅读物图鉴阅读",
+"name": "CSProtoReadHandbookRead",
+"req": "cs.ReadHandbookId",
+"rsp": "cs.ReadHandbookId",
+"status": "registered-local"
+},
+"11030": {
+"desc": "获取抓宠信息",
+"name": "CSProtoGetCatchPetInfo",
+"req": "cs.CSGetCatchPetInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11031": {
+"desc": "同步抓宠信息",
+"name": "CSProtoSyncCatchPetInfo",
+"req": "",
+"rsp": "cs.SCGetCatchPetInfo",
+"status": "no-request-schema"
+},
+"11032": {
+"desc": "领取专属奇波",
+"name": "CSProtoPetGetCharKibo",
+"req": "cs.CSPetGetCharKibo",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"11035": {
+"desc": "spawner交互数据同步",
+"name": "CSProtoSpawnerInteractSync",
+"req": "",
+"rsp": "cs.CSSpawnerInteractSync",
+"status": "no-request-schema"
+},
+"11036": {
+"desc": "spawner交互数据增量通知",
+"name": "CSProtoSpawnerInteractNtf",
+"req": "",
+"rsp": "cs.CSSpawnerInteractNtf",
+"status": "no-request-schema"
+},
+"11045": {
+"desc": "aoi同步玩家视野",
+"name": "CSProtoMapViewSync",
+"req": "",
+"rsp": "cs.MapViewSync",
+"status": "no-request-schema"
+},
+"11046": {
+"desc": "获取玩家具体信息",
+"name": "CSProtoMapViewGetPlayerInfo",
+"req": "cs.MapViewPlayerIdList",
+"rsp": "cs.MapViewPlayerInfoList",
+"status": "request-schema-unregistered"
+},
+"11048": {
+"desc": "玩家实体(坐骑 pet hero)状态变化广播",
+"name": "CSProtoMapViewStatusChangeBc",
+"req": "",
+"rsp": "cs.MapViewStatusChange",
+"status": "no-request-schema"
+},
+"11049": {
+"desc": "客户端状态变化",
+"name": "CSProtoFsmChange",
+"req": "cs.CSFsmInfo",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11050": {
+"desc": "客户端状态变化广播",
+"name": "CSProtoFsmChangeBc",
+"req": "",
+"rsp": "cs.CSFsmInfo",
+"status": "no-request-schema"
+},
+"11052": {
+"desc": "广播切换主控英雄",
+"name": "CSProtoSwitchGroupControlBC",
+"req": "",
+"rsp": "cs.SwitchGroupControlBC",
+"status": "no-request-schema"
+},
+"11053": {
+"desc": "广播玩家世界状态改变",
+"name": "CSProtoWorldStatusChangeBC",
+"req": "",
+"rsp": "cs.PlayerWorldStatusChangeBC",
+"status": "no-request-schema"
+},
+"11054": {
+"desc": "广播宠物切换",
+"name": "CSProtoPetChangeBC",
+"req": "",
+"rsp": "cs.PetChangeBC",
+"status": "no-request-schema"
+},
+"11055": {
+"desc": "场景模式切换",
+"name": "CSProtoSceneModeChange",
+"req": "",
+"rsp": "cs.SceneModeChange",
+"status": "no-request-schema"
+},
+"11056": {
+"desc": "属性变更上传",
+"name": "CSProtoAttributeUpdate",
+"req": "cs.AttributeUpdateList",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11057": {
+"desc": "广播属性变更",
+"name": "CSProtoAttributeUpdateBC",
+"req": "",
+"rsp": "cs.AttributeUpdateList",
+"status": "no-request-schema"
+},
+"11058": {
+"desc": "怪物通用数据更新",
+"name": "CSProtoWorldObjCommonValueListSync",
+"req": "cs.WorldObjCommonValueListSync",
+"rsp": "",
+"status": "registered-local"
+},
+"11059": {
+"desc": "切换主控英雄结束",
+"name": "CSProtoSwitchGroupControlEnd",
+"req": "cs.SwitchGroupControlEnd",
+"rsp": "",
+"status": "registered-local"
+},
+"11060": {
+"desc": "广播切换主控英雄结束",
+"name": "CSProtoSwitchGroupControlEndBC",
+"req": "",
+"rsp": "cs.SwitchGroupControlEnd",
+"status": "no-request-schema"
+},
+"11061": {
+"desc": "宠物进出场表现相关没什么服务器逻辑",
+"name": "CSProtoSwitchPetAction",
+"req": "cs.SwitchPetAction",
+"rsp": "",
+"status": "registered-local"
+},
+"11062": {
+"desc": "宠物进出场表现相关没什么服务器逻辑",
+"name": "CSProtoSwitchPetActionBC",
+"req": "",
+"rsp": "cs.SwitchPetAction",
+"status": "no-request-schema"
+},
+"11063": {
+"desc": "对象进入视野",
+"name": "SCProtoObjAppearNtf",
+"req": "",
+"rsp": "cs.SCObjAppear",
+"status": "no-request-schema"
+},
+"11064": {
+"desc": "批量对象进入视野",
+"name": "SCProtoBatchObjAppearNtf",
+"req": "",
+"rsp": "cs.SCBatchObjAppear",
+"status": "no-request-schema"
+},
+"11065": {
+"desc": "批量对象离开视野",
+"name": "SCProtoBatchObjDisappearNtf",
+"req": "",
+"rsp": "cs.SCBatchObjDisappear",
+"status": "no-request-schema"
+},
+"11066": {
+"desc": "对象离开视野",
+"name": "SCProtoObjDisappearNtf",
+"req": "",
+"rsp": "cs.SCObjDisappear",
+"status": "no-request-schema"
+},
+"11067": {
+"desc": "对象控制权限添加",
+"name": "SCProtoControlChangeByAddNtf",
+"req": "",
+"rsp": "cs.SCControlChangeByAdd",
+"status": "no-request-schema"
+},
+"11068": {
+"desc": "对象控制权限删除",
+"name": "SCProtoControlChangeByDelNtf",
+"req": "",
+"rsp": "cs.SCControlChangeByDel",
+"status": "no-request-schema"
+},
+"11069": {
+"desc": "批量对象控制权限改变",
+"name": "SCProtoBatchControlOwnerChangeNtf",
+"req": "",
+"rsp": "cs.SCBatchControlOwnerChange",
+"status": "no-request-schema"
+},
+"11070": {
+"desc": "怪物通用数据推送",
+"name": "CSProtoWorldObjCommonValueListNtf",
+"req": "",
+"rsp": "cs.WorldObjCommonValueListSync",
+"status": "no-request-schema"
+},
+"11071": {
+"desc": "客户端动画状态变化",
+"name": "CSProtoAnimatorSyncInfo",
+"req": "cs.CSAnimatorSyncInfo",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11072": {
+"desc": "客户端动画状态变化广播",
+"name": "CSProtoAnimatorSyncInfoSync",
+"req": "",
+"rsp": "cs.CSAnimatorSyncInfo",
+"status": "no-request-schema"
+},
+"11073": {
+"desc": "玩家状态上传",
+"name": "CSProtoStateUpdate",
+"req": "cs.StateUpdate",
+"rsp": "",
+"status": "registered-local"
+},
+"11074": {
+"desc": "玩家状态推送",
+"name": "CSProtoStateUpdateBC",
+"req": "",
+"rsp": "cs.StateUpdate",
+"status": "no-request-schema"
+},
+"11075": {
+"desc": "查找未完成状态物件",
+"name": "CSProtoFindUnCompletedWorldObj",
+"req": "cs.CSFindUnCompletedWorldObj",
+"rsp": "cs.SCFindUnCompletedWorldObj",
+"status": "registered-local"
+},
+"11076": {
+"desc": "玩家外观信息变更",
+"name": "CSProtoSwitchAppearBC",
+"req": "",
+"rsp": "cs.SwitchAppearBC",
+"status": "no-request-schema"
+},
+"11077": {
+"desc": "大世界物件搜索",
+"name": "CSProtoWorldObjSearch",
+"req": "cs.CSWorldObjSearchReq",
+"rsp": "cs.SCWorldObjSearchRsp",
+"status": "registered-local"
+},
+"11078": {
+"desc": "请求视野内对象出现信息",
+"name": "CSProtoObjAppearReq",
+"req": "cs.CSObjAppearReq",
+"rsp": "cs.SCBatchObjAppear",
+"status": "request-schema-unregistered"
+},
+"11100": {
+"desc": "技能释放",
+"name": "CSProtoSkillStart",
+"req": "cs.CSSkillStart",
+"rsp": "",
+"status": "registered-local"
+},
+"11101": {
+"desc": "技能释放同步",
+"name": "SCProtoSkillStartSync",
+"req": "",
+"rsp": "cs.SyncSSkillStart",
+"status": "no-request-schema"
+},
+"11102": {
+"desc": "技能停止",
+"name": "CSProtoSkillStop",
+"req": "cs.CSSkillStop",
+"rsp": "",
+"status": "registered-local"
+},
+"11103": {
+"desc": "技能停止同步",
+"name": "CSProtoSkillStopSync",
+"req": "",
+"rsp": "cs.SyncSkillStop",
+"status": "no-request-schema"
+},
+"11104": {
+"desc": "创建召唤物",
+"name": "CSProtoCreateSummon",
+"req": "cs.CSCreateSummon",
+"rsp": "",
+"status": "registered-local"
+},
+"11106": {
+"desc": "创建召唤物",
+"name": "CSProtoRemoveSummon",
+"req": "cs.CSRemoveSummon",
+"rsp": "",
+"status": "registered-local"
+},
+"11107": {
+"desc": "创建召唤物同步",
+"name": "CSProtoRemoveSummonSync",
+"req": "",
+"rsp": "cs.SyncRemoveSummon",
+"status": "no-request-schema"
+},
+"11108": {
+"desc": "创建子弹",
+"name": "CSProtoCreateBullet",
+"req": "cs.CSBulletCreate",
+"rsp": "",
+"status": "registered-local"
+},
+"11109": {
+"desc": "创建子弹同步",
+"name": "CSProtoCreateBulletSync",
+"req": "",
+"rsp": "cs.SyncBulletCreate",
+"status": "no-request-schema"
+},
+"11110": {
+"desc": "子弹状态改变",
+"name": "CSProtoBulletActionChange",
+"req": "cs.CSBulletActionChange",
+"rsp": "",
+"status": "registered-local"
+},
+"11111": {
+"desc": "子弹状态改变同步",
+"name": "CSProtoBulletActionChangeSync",
+"req": "",
+"rsp": "cs.SyncCBulletActionChange",
+"status": "no-request-schema"
+},
+"11113": {
+"desc": "元素同步",
+"name": "SCProtoElementInfoSync",
+"req": "",
+"rsp": "cs.SyncElementInfo",
+"status": "no-request-schema"
+},
+"11115": {
+"desc": "伤害同步",
+"name": "SCProtoDamageInfoSync",
+"req": "",
+"rsp": "cs.SCDamageInfo",
+"status": "no-request-schema"
+},
+"11117": {
+"desc": "伤害飘字效果同步",
+"name": "SCProtoDamageTextSync",
+"req": "",
+"rsp": "cs.SyncDamageText",
+"status": "no-request-schema"
+},
+"11118": {
+"desc": "上传闪避成功",
+"name": "CSProtoDamageDoge",
+"req": "cs.CSDamageDoge",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11119": {
+"desc": "闪避成功同步",
+"name": "SCProtoDamageDogeSync",
+"req": "",
+"rsp": "cs.SyncDamageDoge",
+"status": "no-request-schema"
+},
+"11120": {
+"desc": "上传完美闪避",
+"name": "CSProtoWitchTime",
+"req": "cs.CSWitchTimeReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"11121": {
+"desc": "上报技能效果已经完成",
+"name": "CSProtoSkillEffectDone",
+"req": "cs.CSSkillEffectDone",
+"rsp": "",
+"status": "registered-local"
+},
+"11122": {
+"desc": "技能镜头坐标同步",
+"name": "CSProtoSkillTimelinePosInfo",
+"req": "cs.SkillTimelinePosInfo",
+"rsp": "",
+"status": "registered-local"
+},
+"11123": {
+"desc": "技能镜头坐标同步",
+"name": "SCProtoSkillTimelinePosInfo",
+"req": "",
+"rsp": "cs.SkillTimelinePosInfo",
+"status": "no-request-schema"
+},
+"11124": {
+"desc": "元素数据同步",
+"name": "SCProtoElementDataSync",
+"req": "",
+"rsp": "cs.SCElementDataSync",
+"status": "no-request-schema"
+},
+"11125": {
+"desc": "添加元素同步",
+"name": "SCProtoAddElementSync",
+"req": "",
+"rsp": "cs.SCAddElementInfo",
+"status": "no-request-schema"
+},
+"11126": {
+"desc": "删除元素同步",
+"name": "SCProtoDelElementSync",
+"req": "",
+"rsp": "cs.SCDelElementInfo",
+"status": "no-request-schema"
+},
+"11127": {
+"desc": "属性变更同步",
+"name": "SCProtoServerAttrbuteChangeSync",
+"req": "",
+"rsp": "cs.SyncBattleAttrbuteChange",
+"status": "no-request-schema"
+},
+"11129": {
+"desc": "伤害飘字效果同步",
+"name": "SCProtoHealTextInfoSync",
+"req": "",
+"rsp": "cs.SyncHealTextInfo",
+"status": "no-request-schema"
+},
+"11131": {
+"desc": "buff添加同步",
+"name": "SCProtoAddBuffInfoSync",
+"req": "",
+"rsp": "cs.SCAddBuffInfo",
+"status": "no-request-schema"
+},
+"11132": {
+"desc": "属性变更上报",
+"name": "CSProtoBattleAttrbuteChange",
+"req": "cs.CSBattleAttrbuteChange",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11133": {
+"desc": "属性变更广播",
+"name": "SCProtoBattleAttrbuteChangeSync",
+"req": "",
+"rsp": "cs.SyncBattleAttrbuteChange",
+"status": "no-request-schema"
+},
+"11134": {
+"desc": "改变的全量属性下发",
+"name": "SCProtoBattleAttrbuteNtf",
+"req": "",
+"rsp": "cs.SCBattleAttrbute",
+"status": "no-request-schema"
+},
+"11135": {
+"desc": "实体全量信息下发",
+"name": "SCProtoBattleEntitySyncInfoNtf",
+"req": "",
+"rsp": "cs.SCBattleEntitySyncInfo",
+"status": "no-request-schema"
+},
+"11137": {
+"desc": "共鸣残响效果同步",
+"name": "SCProtoStackEffectSync",
+"req": "",
+"rsp": "cs.SyncStackEffect",
+"status": "no-request-schema"
+},
+"11138": {
+"desc": "AI黑板同步",
+"name": "CSProtoBlackboardUpdate",
+"req": "cs.CSBlackboardUpdate",
+"rsp": "",
+"status": "registered-local"
+},
+"11139": {
+"desc": "改变的enity当前仇恨值",
+"name": "CSProtoBattleHateListInfoChange",
+"req": "cs.HateListInfoChange",
+"rsp": "",
+"status": "registered-local"
+},
+"11140": {
+"desc": "",
+"name": "SCProtoBattleHateListSync",
+"req": "",
+"rsp": "cs.HateListInfoChange",
+"status": "no-request-schema"
+},
+"11141": {
+"desc": "",
+"name": "SCMonsterGroupWallActivesSync",
+"req": "",
+"rsp": "cs.SCMonsterGroupWallActives",
+"status": "no-request-schema"
+},
+"11142": {
+"desc": "",
+"name": "SCMonsterGroupWallInactivesSync",
+"req": "",
+"rsp": "cs.SCMonsterGroupWallInactives",
+"status": "no-request-schema"
+},
+"11143": {
+"desc": "",
+"name": "CSReboundBulletReq",
+"req": "cs.CSReboundBullet",
+"rsp": "",
+"status": "registered-local"
+},
+"11144": {
+"desc": "",
+"name": "SCReboundBulletRsp",
+"req": "",
+"rsp": "cs.CSReboundBullet",
+"status": "no-request-schema"
+},
+"11145": {
+"desc": "",
+"name": "CSReboundBulletNtfReq",
+"req": "cs.SCReboundBulletNtf",
+"rsp": "",
+"status": "registered-local"
+},
+"11146": {
+"desc": "",
+"name": "SCReboundBulletNtfRsp",
+"req": "",
+"rsp": "cs.SCReboundBulletNtf",
+"status": "no-request-schema"
+},
+"11147": {
+"desc": "",
+"name": "SCServerRemoveSummonNtfRsp",
+"req": "",
+"rsp": "cs.SCServerRemoveSummon",
+"status": "no-request-schema"
+},
+"11148": {
+"desc": "创建召唤物",
+"name": "SCProtoCreateSummon",
+"req": "",
+"rsp": "cs.SCCreateSummon",
+"status": "no-request-schema"
+},
+"11149": {
+"desc": "单人场景服务器物件批量进入",
+"name": "SCProtoNormalWorldBatchObjAppearSync",
+"req": "",
+"rsp": "cs.SCBatchObjAppear",
+"status": "no-request-schema"
+},
+"11150": {
+"desc": "宠物技能Q失败查询",
+"name": "CSProtoSkillFailVec",
+"req": "cs.CSSkillGetFailVec",
+"rsp": "",
+"status": "registered-local"
+},
+"11151": {
+"desc": "宠物技能Q失败查询",
+"name": "SCProtoSkillFailVec",
+"req": "",
+"rsp": "cs.SCSkillGetFailVec",
+"status": "no-request-schema"
+},
+"11152": {
+"desc": "增加元素链节点",
+"name": "CSProtoAddElementBattleLinkNode",
+"req": "cs.AddElementBattleLinkNode",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11153": {
+"desc": "同步增加元素链节点",
+"name": "SCProtoAddElementBattleLinkNodeSync",
+"req": "",
+"rsp": "cs.AddElementBattleLinkNode",
+"status": "no-request-schema"
+},
+"11154": {
+"desc": "删除元素链节点",
+"name": "CSProtoDelElementBattleLinkNode",
+"req": "cs.DelElementBattleLinkNode",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11155": {
+"desc": "同步删除元素链节点",
+"name": "SCProtoDelElementBattleLinkNodeSync",
+"req": "",
+"rsp": "cs.DelElementBattleLinkNode",
+"status": "no-request-schema"
+},
+"11156": {
+"desc": "更新元素链节点",
+"name": "CSProtoUpdateElementBattleLinkNode",
+"req": "cs.UpdateElementBattleLinkNode",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11157": {
+"desc": "同步更新元素链节点",
+"name": "SCProtoUpdateElementBattleLinkNodeSync",
+"req": "",
+"rsp": "cs.UpdateElementBattleLinkNode",
+"status": "no-request-schema"
+},
+"11158": {
+"desc": "增加子弹链节点",
+"name": "CSProtoAddBulletBattleLinkNode",
+"req": "cs.AddBulletBattleLinkNode",
+"rsp": "",
+"status": "registered-local"
+},
+"11159": {
+"desc": "同步增加子弹链节点",
+"name": "SCProtoAddBulletBattleLinkNodeSync",
+"req": "",
+"rsp": "cs.AddBulletBattleLinkNode",
+"status": "no-request-schema"
+},
+"11160": {
+"desc": "删除子弹链节点",
+"name": "CSProtoDelBulletBattleLinkNode",
+"req": "cs.DelBulletBattleLinkNode",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11161": {
+"desc": "同步删除子弹链节点",
+"name": "SCProtoDelBulletBattleLinkNodeSync",
+"req": "",
+"rsp": "cs.DelBulletBattleLinkNode",
+"status": "no-request-schema"
+},
+"11162": {
+"desc": "更新子弹链节点",
+"name": "CSProtoUpdateBulletBattleLinkNode",
+"req": "cs.UpdateBulletBattleLinkNode",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11163": {
+"desc": "同步更新子弹链节点",
+"name": "SCProtoUpdateBulletBattleLinkNodeSync",
+"req": "",
+"rsp": "cs.UpdateBulletBattleLinkNode",
+"status": "no-request-schema"
+},
+"11164": {
+"desc": "EntityDebug GM属性编辑全量同步",
+"name": "SCProtoEntityDebugBattleAttrbuteSync",
+"req": "",
+"rsp": "cs.SCBattleAttrbute",
+"status": "no-request-schema"
+},
+"11201": {
+"desc": "DispatchEvent同步",
+"name": "SCProtoDispatchEvent",
+"req": "",
+"rsp": "cs.DispatchEventMsg",
+"status": "no-request-schema"
+},
+"11203": {
+"desc": "MediaPackPlay同步",
+"name": "SCProtoMediaPackPlay",
+"req": "",
+"rsp": "cs.MediaPackPlayMsg",
+"status": "no-request-schema"
+},
+"11205": {
+"desc": "CustomMediaPackPlay同步",
+"name": "SCProtoCustomMediaPackPlay",
+"req": "",
+"rsp": "cs.CustomMediaPackPlayMsg",
+"status": "no-request-schema"
+},
+"11207": {
+"desc": "DissolveEntity同步",
+"name": "SCProtoDissolveEntity",
+"req": "",
+"rsp": "cs.DissolveEntityMsg",
+"status": "no-request-schema"
+},
+"11208": {
+"desc": "SetPrefabEffectActive",
+"name": "CSProtoSetPrefabEffectActive",
+"req": "cs.SetPrefabEffectActiveMsg",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11209": {
+"desc": "SetPrefabEffectActive同步",
+"name": "SCProtoSetPrefabEffectActive",
+"req": "",
+"rsp": "cs.SetPrefabEffectActiveMsg",
+"status": "no-request-schema"
+},
+"11211": {
+"desc": "PlayVoice同步",
+"name": "SCProtoPlayVoice",
+"req": "",
+"rsp": "cs.PlayVoiceMsg",
+"status": "no-request-schema"
+},
+"11213": {
+"desc": "SetPerformAction同步",
+"name": "SCProtoSetPerformAction",
+"req": "",
+"rsp": "cs.SetPerformActionMsg",
+"status": "no-request-schema"
+},
+"11215": {
+"desc": "StopPerformAction同步",
+"name": "SCProtoStopPerformAction",
+"req": "",
+"rsp": "cs.StopPerformActionMsg",
+"status": "no-request-schema"
+},
+"11216": {
+"desc": "合击请求 返回值0 释放 1非释放",
+"name": "CSProtoCombineAttackBegin",
+"req": "cs.CSCombineAttack",
+"rsp": "cs.CSUint32",
+"status": "registered-local"
+},
+"11217": {
+"desc": "合击开始广播",
+"name": "SCProtoCombineAttackBeginNtf",
+"req": "",
+"rsp": "cs.CSCombineAttack",
+"status": "no-request-schema"
+},
+"11218": {
+"desc": "合击结束上报",
+"name": "CSProtoCombineAttackEnd",
+"req": "cs.CSCombineAttack",
+"rsp": "",
+"status": "registered-local"
+},
+"11219": {
+"desc": "合击结束广播",
+"name": "SCProtoCombineAttackEndNtf",
+"req": "",
+"rsp": "cs.CSCombineAttack",
+"status": "no-request-schema"
+},
+"11220": {
+"desc": "结束救助",
+"name": "CSProtoRescueCancel",
+"req": "",
+"rsp": "",
+"status": "registered-local"
+},
+"11221": {
+"desc": "行为树纯表现相关",
+"name": "CSProtoPresentationMsgs",
+"req": "cs.PresentationMsgs",
+"rsp": "",
+"status": "registered-local"
+},
+"11222": {
+"desc": "行为树纯表现相关广播",
+"name": "SCProtoPresentationMsgsNtf",
+"req": "",
+"rsp": "cs.PresentationMsgs",
+"status": "no-request-schema"
+},
+"11223": {
+"desc": " 抓捕卡预扣/返还",
+"name": "CSProtoCatchPetCard",
+"req": "cs.CSCatchPetCard",
+"rsp": "cs.SCCatchPetCard",
+"status": "registered-local"
+},
+"11224": {
+"desc": "客户端抓捕表现结束",
+"name": "CSProtoCatchPetPlayOver",
+"req": "cs.CSCatchPetPlayOver",
+"rsp": "cs.SCCatchPetPlayOver",
+"status": "registered-local"
+},
+"11225": {
+"desc": "通知服务器删除子弹绑定key",
+"name": "CSProtoCatchKeyExpireNtf",
+"req": "",
+"rsp": "cs.CSCatchKeyExpireNtf",
+"status": "no-request-schema"
+},
+"11226": {
+"desc": "结束救助广播",
+"name": "CSProtoRescueCancelBC",
+"req": "",
+"rsp": "cs.CSUint32",
+"status": "no-request-schema"
+},
+"11227": {
+"desc": "团队合击倒计时开始",
+"name": "SCProtoTeamCombineAttackTimerBegin",
+"req": "",
+"rsp": "cs.TeamCombineAttackTimerBegin",
+"status": "no-request-schema"
+},
+"11228": {
+"desc": "团队合击倒计时结束",
+"name": "SCProtoTeamCombineAttackTimerEnd",
+"req": "",
+"rsp": "cs.TeamCombineAttackTimerEnd",
+"status": "no-request-schema"
+},
+"11229": {
+"desc": "请求团队合击",
+"name": "CSProtoTeamCombineAttackBegin",
+"req": "cs.ReqTeamCombineAttackBegin",
+"rsp": "cs.RspTeamCombineAttackBegin",
+"status": "request-schema-unregistered"
+},
+"11230": {
+"desc": "团队合击结果广播",
+"name": "SCProtoTeamCombineAttackBeginSync",
+"req": "",
+"rsp": "cs.RspTeamCombineAttackBegin",
+"status": "no-request-schema"
+},
+"11231": {
+"desc": "Combo开始",
+"name": "CSProtoComboStart",
+"req": "cs.CSComboStart",
+"rsp": "",
+"status": "registered-local"
+},
+"11232": {
+"desc": "Combo结束",
+"name": "CSProtoComboEnd",
+"req": "cs.CSComboEnd",
+"rsp": "",
+"status": "registered-local"
+},
+"11233": {
+"desc": "上报完美格挡",
+"name": "CSProtoPerfectDefense",
+"req": "cs.CSPerfectDefense",
+"rsp": "",
+"status": "registered-local"
+},
+"11234": {
+"desc": "单人世界请求尝试创建obj",
+"name": "CSProtoTryCreateWorldObj",
+"req": "cs.CSTryCreateWorldObj",
+"rsp": "cs.SCTryCreateWorldObj",
+"status": "registered-local"
+},
+"11235": {
+"desc": "协同技能请求",
+"name": "CSProtoCoopSkillReq",
+"req": "cs.CSCoopSkillReq",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11236": {
+"desc": "协同技能结果广播",
+"name": "SCProtoCoopSkillNtf",
+"req": "",
+"rsp": "cs.SCCoopSkillRsp",
+"status": "no-request-schema"
+},
+"11237": {
+"desc": "单人世界请求尝试删除obj",
+"name": "CSProtoTryDeleteWorldObj",
+"req": "cs.CSRepeatedUint64",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11238": {
+"desc": "break合击倒计时开始",
+"name": "SCProtoBreakCombineAttackTimerBegin",
+"req": "",
+"rsp": "cs.BreakCombineAttackTimerBegin",
+"status": "no-request-schema"
+},
+"11239": {
+"desc": "break合击倒计时结束",
+"name": "SCProtoBreakCombineAttackTimerEnd",
+"req": "",
+"rsp": "cs.BreakCombineAttackTimerEnd",
+"status": "no-request-schema"
+},
+"11240": {
+"desc": "请求break合击",
+"name": "CSProtoBreakCombineAttackBegin",
+"req": "cs.ReqBreakCombineAttackBegin",
+"rsp": "",
+"status": "registered-local"
+},
+"11241": {
+"desc": "break合击结果广播",
+"name": "SCProtoBreakCombineAttackBeginSync",
+"req": "",
+"rsp": "cs.RspBreakCombineAttackBegin",
+"status": "no-request-schema"
+},
+"11242": {
+"desc": "全部break合击结果广播",
+"name": "SCProtoBreakCombineAttackFinishSync",
+"req": "",
+"rsp": "cs.RspBreakCombineAttackFinish",
+"status": "no-request-schema"
+},
+"11243": {
+"desc": "break合击技能开始",
+"name": "SCProtoBreakCombineSkillAttackStartSync",
+"req": "",
+"rsp": "cs.RspBreakCombineSkillAttackStart",
+"status": "no-request-schema"
+},
+"11244": {
+"desc": "玩家break合击技能上报结束",
+"name": "CSProtoBreakCombineAttackPlayerEnd",
+"req": "cs.ReqBreakCombineAttackPlayerEnd",
+"rsp": "",
+"status": "registered-local"
+},
+"11246": {
+"desc": "技能移动点上报",
+"name": "CSProtoReportSKillVector3",
+"req": "cs.CSReportSKillVector3",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11247": {
+"desc": "技能移动点同步",
+"name": "SCProtoSkillMovePointSync",
+"req": "",
+"rsp": "cs.SCSkillMovePointSync",
+"status": "no-request-schema"
+},
+"11250": {
+"desc": "声望列表同步",
+"name": "CSProtoReputationInfo",
+"req": "",
+"rsp": "cs.SCReputationInfoSync",
+"status": "no-request-schema"
+},
+"11255": {
+"desc": "药剂信息同步",
+"name": "SCProtoMedicineInfo",
+"req": "",
+"rsp": "cs.SCMedicineInfoSync",
+"status": "no-request-schema"
+},
+"11260": {
+"desc": "信息同步",
+"name": "SCProtoHomeGlobalBonus",
+"req": "",
+"rsp": "cs.SCHomeGlobalBonusInfo",
+"status": "no-request-schema"
+},
+"11270": {
+"desc": "副本流程开始剧情",
+"name": "SCProtoPlayerStoryStart",
+"req": "",
+"rsp": "cs.SCPlayerStoryStart",
+"status": "no-request-schema"
+},
+"11271": {
+"desc": "副本流程剧情请求结束",
+"name": "CSProtoPlayerStoryStop",
+"req": "cs.CSPlayerStoryStop",
+"rsp": "",
+"status": "registered-local"
+},
+"11272": {
+"desc": "副本流程剧情结束同步",
+"name": "SCProtoPlayerStoryStop",
+"req": "",
+"rsp": "cs.SCPlayerStoryStop",
+"status": "no-request-schema"
+},
+"11400": {
+"desc": "地图难度信息同步 ",
+"name": "SCProtoWorldDifficultyInfo",
+"req": "",
+"rsp": "cs.SCWorldDifficultyInfoSync",
+"status": "no-request-schema"
+},
+"11401": {
+"desc": "地图难度切换",
+"name": "CSProtoWorldDifficultySwitch",
+"req": "cs.WorldDifficultyInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11402": {
+"desc": "地图红点设置",
+"name": "CSProtoWorldDifficultyRedPointSet",
+"req": "cs.CSRepeatedUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11412": {
+"desc": "timeline播放信息广播",
+"name": "CSProtoTimelinePlayNtf",
+"req": "",
+"rsp": "cs.TimelinePlayNtf",
+"status": "no-request-schema"
+},
+"11449": {
+"desc": "请求推送深渊主界面数据 ",
+"name": "CSProtoAbyssData",
+"req": "cs.CSAbyssData",
+"rsp": "cs.SCAbyssData",
+"status": "registered-local"
+},
+"11450": {
+"desc": "深渊主界面数据推送 ",
+"name": "SCProtoAbyssData",
+"req": "",
+"rsp": "cs.SCAbyssData",
+"status": "no-request-schema"
+},
+"11451": {
+"desc": "请求挑战深渊某关卡 ",
+"name": "CSProtoAbyssChallenge",
+"req": "cs.CSAbyssChallenge",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11452": {
+"desc": "请求领取通关奖励 ",
+"name": "CSProtoAbyssGetPassReward",
+"req": "cs.CSAbyssGetPassReward",
+"rsp": "cs.SCAbyssGetPassReward",
+"status": "registered-local"
+},
+"11453": {
+"desc": "请求领取星级奖励 ",
+"name": "CSProtoAbyssGetStarReward",
+"req": "cs.CSAbyssGetStarReward",
+"rsp": "cs.SCAbyssGetStarReward",
+"status": "registered-local"
+},
+"11454": {
+"desc": "活动入口处请求深渊信息 ",
+"name": "CSProtoAbyssGlobalView",
+"req": "cs.CSAbyssGlobalView",
+"rsp": "cs.SCAbyssGlobalView",
+"status": "registered-local"
+},
+"11455": {
+"desc": "深渊主界面数据推送 ",
+"name": "SCProtoAbyssGlobalView",
+"req": "",
+"rsp": "cs.SCAbyssGlobalView",
+"status": "no-request-schema"
+},
+"11456": {
+"desc": "深渊某一关卡数据更新 ",
+"name": "SCProtoAbyssLevelInfoUpdate",
+"req": "",
+"rsp": "cs.SCAbyssLevelInfoUpdate",
+"status": "no-request-schema"
+},
+"11457": {
+"desc": "重新挑战当前关卡 ",
+"name": "CSProtoAbyssChallengeRetry",
+"req": "cs.CSAbyssChallengeRetry",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11458": {
+"desc": "继续挑战深渊某关卡 ",
+"name": "CSProtoAbyssChallengeNext",
+"req": "cs.CSAbyssChallengeNext",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11459": {
+"desc": "重置挑战深渊某关卡 ",
+"name": "CSProtoAbyssChallengeReset",
+"req": "cs.CSAbyssChallengeReset",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11460": {
+"desc": "深渊编队数据主推",
+"name": "CSProtoAbyssHeroInfoSync",
+"req": "",
+"rsp": "cs.SCAbyssHeroInfoSync",
+"status": "no-request-schema"
+},
+"11461": {
+"desc": "深渊副本结算数据",
+"name": "CSProtoAbyssDungeonEndSync",
+"req": "",
+"rsp": "cs.SCAbyssDungeonEndSync",
+"status": "no-request-schema"
+},
+"11462": {
+"desc": "到达任务点触发深渊副本真正开始 ",
+"name": "CSProtoAbyssChallengeRealStart",
+"req": "cs.CSAbyssChallengeRealStart",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11463": {
+"desc": "退出挑战深渊某副本 ",
+"name": "CSProtoAbyssChallengeQuit",
+"req": "cs.CSAbyssChallengeQuit",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11464": {
+"desc": "深渊副本数据主推",
+"name": "SCProtoAbyssDungeonInfoSync",
+"req": "",
+"rsp": "cs.SCAbyssDungeonInfoSync",
+"status": "no-request-schema"
+},
+"11465": {
+"desc": "深渊副本怪buff数据主推",
+"name": "SCProtoAbyssDungeonMonsterBuffSync",
+"req": "",
+"rsp": "cs.SCAbyssDungeonMonsterBuffSync",
+"status": "no-request-schema"
+},
+"11466": {
+"desc": "深渊副本守护生物血量数据主推",
+"name": "SCProtoAbyssDungeonEnemyHpSync",
+"req": "",
+"rsp": "cs.SCAbyssDungeonEnemyHpSync",
+"status": "no-request-schema"
+},
+"11467": {
+"desc": "深渊Boss出场动画播放通知",
+"name": "SCProtoAbyssBossIntro",
+"req": "",
+"rsp": "cs.SCAbyssBossIntro",
+"status": "no-request-schema"
+},
+"11468": {
+"desc": "客户端上报深渊Boss出场动画播放完成",
+"name": "CSProtoAbyssBossIntroDone",
+"req": "cs.CSAbyssBossIntroDone",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11500": {
+"desc": "巢穴外围数据推送 ",
+"name": "SCProtoNestCoopSiteData",
+"req": "",
+"rsp": "cs.NestCoopSiteData",
+"status": "no-request-schema"
+},
+"11502": {
+"desc": "巢穴召唤奇波同步",
+"name": "CSProtoNestCoopKiboSummonSync",
+"req": "",
+"rsp": "cs.NestCoopSummonInfo",
+"status": "no-request-schema"
+},
+"11503": {
+"desc": "巢穴副本状态同步",
+"name": "SCProtoNestCoopInfoSync",
+"req": "",
+"rsp": "cs.NestCoopInfo",
+"status": "no-request-schema"
+},
+"11505": {
+"desc": "巢穴副本初始化信息同步",
+"name": "SCProtoNestCoopCampaignSync",
+"req": "",
+"rsp": "cs.SCNestCoopCampaign",
+"status": "no-request-schema"
+},
+"11507": {
+"desc": "巢穴 npc + 自己的 cost 信息同步",
+"name": "SCProtoNestCoopCostSync",
+"req": "",
+"rsp": "cs.NestCoopCostInfo",
+"status": "no-request-schema"
+},
+"11508": {
+"desc": "巢穴 npc + 自己的卡牌信息同步",
+"name": "SCProtoNestCoopCardsSync",
+"req": "",
+"rsp": "cs.NestCoopCards",
+"status": "no-request-schema"
+},
+"11509": {
+"desc": "新玩家加入时向其他玩家同步奇波属性",
+"name": "SCProtoNestCoopGroupSync",
+"req": "",
+"rsp": "cs.NestCoopGroup",
+"status": "no-request-schema"
+},
+"11511": {
+"desc": "巢穴玩家状态变更",
+"name": "SCProtoNestCoopPlayerStateSync",
+"req": "",
+"rsp": "cs.NestCoopPlayerStateInfo",
+"status": "no-request-schema"
+},
+"11520": {
+"desc": "巢穴战斗统计信息同步",
+"name": "SCProtoNestCoopFightStatsSync",
+"req": "",
+"rsp": "cs.NestCoopStat",
+"status": "no-request-schema"
+},
+"11521": {
+"desc": "巢穴星结信息同步",
+"name": "SCProtoNestCoopStarlinkSync",
+"req": "",
+"rsp": "cs.NestCoopStarlinkResult",
+"status": "no-request-schema"
+},
+"11522": {
+"desc": "副本玩法玩家世界 buff 信息同步",
+"name": "SCProtoMapWorldBuffSync",
+"req": "",
+"rsp": "cs.MapPlayerWorldBuffSync",
+"status": "no-request-schema"
+},
+"11523": {
+"desc": "巢穴中立区域状态同步",
+"name": "SCProtoNestNeutralAreaSync",
+"req": "",
+"rsp": "cs.NestCoopNeutralAreaSync",
+"status": "no-request-schema"
+},
+"11524": {
+"desc": "巢穴通关星级同步",
+"name": "SCProtoNestCoopStarCountSync",
+"req": "",
+"rsp": "cs.NestCoopStarCount",
+"status": "no-request-schema"
+},
+"11525": {
+"desc": "炸弹水花副本信息同步",
+"name": "SCProtoPopperPartyCampaignSync",
+"req": "",
+"rsp": "cs.PopperPartyCampaignInfo",
+"status": "no-request-schema"
+},
+"11526": {
+"desc": "炸弹水花副本状态同步",
+"name": "SCProtoPopperPartyStateSync",
+"req": "",
+"rsp": "cs.PopperPartyStateInfo",
+"status": "no-request-schema"
+},
+"11527": {
+"desc": "炸弹水花副本玩家状态同步",
+"name": "SCProtoPopperPartyPlayerStateSync",
+"req": "",
+"rsp": "cs.PopperPartyPlayerStateInfo",
+"status": "no-request-schema"
+},
+"11528": {
+"desc": "炸弹水花副本转移炸弹",
+"name": "CSProtoPopperPartyTransferBomp",
+"req": "cs.PopperPartyTransferBompReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"11529": {
+"desc": "炸弹水花副本炸弹信息同步",
+"name": "SCProtoPopperPartyBompSync",
+"req": "",
+"rsp": "cs.PopperPartyBompInfo",
+"status": "no-request-schema"
+},
+"11530": {
+"desc": "炸弹水花副本技能同步",
+"name": "SCProtoPopperPartySkillSync",
+"req": "",
+"rsp": "cs.PopperPartySkill",
+"status": "no-request-schema"
+},
+"11531": {
+"desc": "副本物件状态同步",
+"name": "CSProtoDungeonItemSync",
+"req": "",
+"rsp": "cs.BattleEntitySyncInfo",
+"status": "no-request-schema"
+},
+"11532": {
+"desc": "炸弹水花选择角色",
+"name": "CSProtoPopperPartyChangeHero",
+"req": "cs.PopperPartyChangeHeroReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"11533": {
+"desc": "炸弹水花玩家数据同步",
+"name": "SCProtoPopperPartyOutsideDataSync",
+"req": "",
+"rsp": "cs.PopperPartyOutsideData",
+"status": "no-request-schema"
+},
+"11534": {
+"desc": "服务器提示信息",
+"name": "SCProtoToastNotify",
+"req": "",
+"rsp": "cs.ToastNotify",
+"status": "no-request-schema"
+},
+"11535": {
+"desc": "炸弹水花玩家玩法状态同步",
+"name": "CSProtoPopperPartyGetSettlement",
+"req": "",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11536": {
+"desc": "炸弹水花结算信息同步",
+"name": "SCProtoPopperPartySettlementSync",
+"req": "",
+"rsp": "cs.PopperPartySettlementSync",
+"status": "no-request-schema"
+},
+"11539": {
+"desc": "炸弹水花匹配信息同步",
+"name": "SCProtoPopperPartyMatchSync",
+"req": "",
+"rsp": "cs.PopperPartyMatchSync",
+"status": "no-request-schema"
+},
+"11540": {
+"desc": "炸弹水花玩家玩法状态同步",
+"name": "SCProtoPopperPartyPlayStateSync",
+"req": "",
+"rsp": "cs.PopperPartyPlayerPlayStateSync",
+"status": "no-request-schema"
+},
+"11541": {
+"desc": "炸弹水花副本收集卡牌",
+"name": "CSProtoPopperPartyTakeCard",
+"req": "cs.PopperPartyTakeCardReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"11542": {
+"desc": "炸弹水花副本保持活跃",
+"name": "CSProtoPopperPartyKeepalive",
+"req": "",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11543": {
+"desc": "炸弹水花玩家挂机同步",
+"name": "CSProtoPopperPartyMonitorSync",
+"req": "",
+"rsp": "cs.PopperPartyMonitorSync",
+"status": "no-request-schema"
+},
+"11544": {
+"desc": "炸弹水花玩家被禁通知",
+"name": "CSProtoPopperPartyKickNotify",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "no-request-schema"
+},
+"11600": {
+"desc": "材料副本关卡列表信息同步",
+"name": "SCProtoDungeonMaterialInfoSync",
+"req": "",
+"rsp": "cs.SCDungeonMaterialInfoSync",
+"status": "no-request-schema"
+},
+"11700": {
+"desc": "奇波对决PVP全量同步",
+"name": "SCProtoKiboDuelPVPAllInfoSync",
+"req": "",
+"rsp": "cs.SCKiboDuelPVPAllInfo",
+"status": "no-request-schema"
+},
+"11701": {
+"desc": "奇波对决编队",
+"name": "CSProtoKiboDuelGroupChange",
+"req": "cs.CSChangeKiboDuelGroupInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11702": {
+"desc": "奇波对战设置当前出战编队",
+"name": "CSProtoSetKiboDuelCurGroup",
+"req": "cs.CSSetKiboDuelCurGroup",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11703": {
+"desc": "奇波对战PVP战斗状态信息同步",
+"name": "SCProtoKiboDuelPVPFightInfo",
+"req": "",
+"rsp": "cs.KiboDuelPVPFightInfo",
+"status": "no-request-schema"
+},
+"11704": {
+"desc": "Entity开始移动",
+"name": "SCProtoEntityStartMove",
+"req": "",
+"rsp": "cs.SCEntityMove",
+"status": "no-request-schema"
+},
+"11705": {
+"desc": "Entity结束移动",
+"name": "SCProtoEntityStopMove",
+"req": "",
+"rsp": "cs.SCEntityMove",
+"status": "no-request-schema"
+},
+"11706": {
+"desc": "奇波行进开始",
+"name": "SCProtoKiboStartMove",
+"req": "",
+"rsp": "cs.SCKiboMove",
+"status": "no-request-schema"
+},
+"11707": {
+"desc": "奇波行进结束",
+"name": "SCProtoKiboStopMove",
+"req": "",
+"rsp": "cs.SCKiboMove",
+"status": "no-request-schema"
+},
+"11708": {
+"desc": "行为树debug信息同步",
+"name": "SCProtoServerBTTreeDebugSync",
+"req": "",
+"rsp": "cs.ServerBTTreeDebugSync",
+"status": "no-request-schema"
+},
+"11709": {
+"desc": "奇波对决编队",
+"name": "CSProtoKiboDuelGroupInfo",
+"req": "",
+"rsp": "cs.SCKiboDuelGroup",
+"status": "no-request-schema"
+},
+"11710": {
+"desc": "奇波类战斗投降协议",
+"name": "CSProtoKiboDuelSurrender",
+"req": "cs.ProtoNullRsp",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11800": {
+"desc": "奇波擂台玩法信息同步",
+"name": "SCProtoKiboDuelArenaInfoSync",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaInfo",
+"status": "no-request-schema"
+},
+"11801": {
+"desc": "玩家奇波擂台属性同步",
+"name": "SCProtoKiboDuelSingleInfoSync",
+"req": "",
+"rsp": "cs.KiboDuelPVPPlayerInfo",
+"status": "no-request-schema"
+},
+"11802": {
+"desc": "奇波擂台首发阶段选牌信息",
+"name": "SCProtoKiboDuelArenaFirstInfoSync",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaFirstInfo",
+"status": "no-request-schema"
+},
+"11803": {
+"desc": "奇波擂台首发阶段确认信息",
+"name": "SCProtoKiboDuelArenaFirstConfirmInfoSync",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaFirstConfirmInfo",
+"status": "no-request-schema"
+},
+"11804": {
+"desc": "奇波擂台手牌信息",
+"name": "SCProtoKiboDuelArenaCardInfoSync",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaCardInfo",
+"status": "no-request-schema"
+},
+"11805": {
+"desc": "奇波擂台积分信息",
+"name": "SCProtoKiboDuelArenaScoreInfoSync",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaScoreInfo",
+"status": "no-request-schema"
+},
+"11806": {
+"desc": "奇波擂台结算信息",
+"name": "SCProtoKiboDuelArenaResultInfoSync",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaResultInfo",
+"status": "no-request-schema"
+},
+"11807": {
+"desc": "奇波擂台演出信息",
+"name": "SCProtoKiboDuelArenaStingerInfoSync",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaStingerInfo",
+"status": "no-request-schema"
+},
+"11810": {
+"desc": "奇波擂台从手牌中召唤奇波上场",
+"name": "CSProtoKiboDuelArenaSummonReq",
+"req": "cs.CSKiboDuelArenaSummonReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11811": {
+"desc": "奇波擂台出场状态切换",
+"name": "SCProtoKiboInFightChange",
+"req": "",
+"rsp": "cs.SCKiboInFightChange",
+"status": "no-request-schema"
+},
+"11812": {
+"desc": "奇波擂台首发阶段选择奇波",
+"name": "CSProtoKiboDuelArenaSetFirstReq",
+"req": "cs.CSKiboDuelArenaSetFirstReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11813": {
+"desc": "奇波擂台首发阶段确认选择",
+"name": "CSProtoKiboDuelArenaFirstConfirmReq",
+"req": "cs.CSKiboDuelArenaFirstConfirmReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11814": {
+"desc": "奇波擂台行动值同步",
+"name": "SCProtoKiboDuelArenaActionPointSync",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaActionPointSync",
+"status": "no-request-schema"
+},
+"11815": {
+"desc": "开始播放奇波召唤动作",
+"name": "SCProtoKiboDuelPlaySummonActionStart",
+"req": "",
+"rsp": "cs.KiboDuelPlaySummonAction",
+"status": "no-request-schema"
+},
+"11816": {
+"desc": "播放奇波召唤动作结束",
+"name": "CSProtoKiboDuelPlaySummonActionFinish",
+"req": "cs.KiboDuelPlaySummonAction",
+"rsp": "",
+"status": "registered-local"
+},
+"11818": {
+"desc": "通知切换模式",
+"name": "CSProtoMiniGameChangeModeNtf",
+"req": "",
+"rsp": "cs.MiniGameChangeModeNtf",
+"status": "no-request-schema"
+},
+"11820": {
+"desc": "创建队伍",
+"name": "CSProtoTeamV2CreateTeam",
+"req": "cs.TeamV2CreateTeamReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11821": {
+"desc": "解散队伍",
+"name": "CSProtoTeamV2DismissTeam",
+"req": "cs.TeamV2DismissTeamReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11823": {
+"desc": "队伍信息变更",
+"name": "CSProtoTeamV2TeamUpdateNotify",
+"req": "",
+"rsp": "cs.TeamV2TeamUpdateNotify",
+"status": "no-request-schema"
+},
+"11825": {
+"desc": "成员信息变更",
+"name": "CSProtoTeamV2MemberUpdateNotify",
+"req": "",
+"rsp": "cs.TeamV2MemberUpdateNotify",
+"status": "no-request-schema"
+},
+"11826": {
+"desc": "成员离开队伍",
+"name": "CSProtoTeamV2MemberLeaveNotify",
+"req": "",
+"rsp": "cs.TeamV2MemberLeaveNotify",
+"status": "no-request-schema"
+},
+"11827": {
+"desc": "邀请入队",
+"name": "CSProtoTeamV2InviteJoinTeam",
+"req": "cs.TeamV2InviteJoinTeamReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11828": {
+"desc": "邀请入队(废弃)",
+"name": "CSProtoTeamV2InviteJoinTeamNotify",
+"req": "",
+"rsp": "cs.TeamV2InviteJoinTeamNotify",
+"status": "no-request-schema"
+},
+"11829": {
+"desc": "回复邀请入队",
+"name": "CSProtoTeamV2ReplyInviteJoin",
+"req": "cs.TeamV2ReplyInviteJoinReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11830": {
+"desc": "玩家设置保存",
+"name": "CSProtoSetSetting",
+"req": "cs.GameClientSetting",
+"rsp": "",
+"status": "registered-local"
+},
+"11831": {
+"desc": "玩家设置增量更新",
+"name": "CSProtoUpdateSetting",
+"req": "cs.GameClientSetting",
+"rsp": "",
+"status": "registered-local"
+},
+"11832": {
+"desc": "申请入队(废弃)",
+"name": "CSProtoTeamV2ApplyEnterTeamNotify",
+"req": "",
+"rsp": "cs.TeamV2ApplyEnterTeamNotify",
+"status": "no-request-schema"
+},
+"11833": {
+"desc": "离开队伍",
+"name": "CSProtoTeamV2LeaveTeam",
+"req": "cs.TeamV2LeaveTeamReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11834": {
+"desc": "踢出成员",
+"name": "CSProtoTeamV2KickoutMember",
+"req": "cs.TeamV2KickoutMemberReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11835": {
+"desc": "开始匹配",
+"name": "CSProtoTeamV2StartMatch",
+"req": "cs.TeamV2StartMatchReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11836": {
+"desc": "取消匹配",
+"name": "CSProtoTeamV2CancelMatch",
+"req": "cs.TeamV2CancelMatchReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11837": {
+"desc": "匹配同步",
+"name": "CSProtoTeamV2MatchNotify",
+"req": "",
+"rsp": "cs.TeamV2MatchNotify",
+"status": "no-request-schema"
+},
+"11839": {
+"desc": "开始切换目标",
+"name": "CSProtoTeamV2StartChangeTarget",
+"req": "cs.TeamV2StartChangeTargetReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11840": {
+"desc": "开始切换目标(废弃)",
+"name": "CSProtoTeamV2StartChangeTargetNotify",
+"req": "",
+"rsp": "cs.TeamV2StartChangeTargetNotify",
+"status": "no-request-schema"
+},
+"11841": {
+"desc": "投票切换目标",
+"name": "CSProtoTeamV2VoteChangeTarget",
+"req": "cs.TeamV2VoteChangeTargetReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11842": {
+"desc": "投票切换目标(废弃)",
+"name": "CSProtoTeamV2VoteChangeTargetNotify",
+"req": "",
+"rsp": "cs.TeamV2VoteChangeTargetNotify",
+"status": "no-request-schema"
+},
+"11843": {
+"desc": "切换目标(废弃)",
+"name": "CSProtoTeamV2ChangeTargetNotify",
+"req": "",
+"rsp": "cs.TeamV2ChangeTargetNotify",
+"status": "no-request-schema"
+},
+"11844": {
+"desc": "开始准备",
+"name": "CSProtoTeamV2StartPrepare",
+"req": "cs.TeamV2StartPrepareReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11845": {
+"desc": "取消切换目标",
+"name": "CSProtoTeamV2CancelChangeTarget",
+"req": "cs.TeamV2CancelChangeTargetReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11846": {
+"desc": "准备",
+"name": "CSProtoTeamV2Prepare",
+"req": "cs.TeamV2PrepareReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11848": {
+"desc": "开始通知(废弃)",
+"name": "CSProtoTeamV2StartNotify",
+"req": "",
+"rsp": "cs.TeamV2StartNotify",
+"status": "no-request-schema"
+},
+"11849": {
+"desc": "拒绝邀请入队(废弃)",
+"name": "CSProtoTeamV2RejectInviteJoinNotify",
+"req": "",
+"rsp": "cs.TeamV2RejectInviteJoinNotify",
+"status": "no-request-schema"
+},
+"11850": {
+"desc": "不切场景重新开始多人副本",
+"name": "CSProtoMultiCampaignRestart",
+"req": "cs.ProtoNullRsp",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11852": {
+"desc": "奇波擂台重开请求",
+"name": "CSProtoArenaRestartConfirm",
+"req": "cs.CSKiboDuelArenaRestartConfirm",
+"rsp": "cs.CSKiboDuelArenaRestartConfirm",
+"status": "registered-local"
+},
+"11853": {
+"desc": "奇波擂台重开回复",
+"name": "SCProtoArenaRestartConfirm",
+"req": "",
+"rsp": "cs.CSKiboDuelArenaRestartConfirm",
+"status": "no-request-schema"
+},
+"11854": {
+"desc": "世界邀请",
+"name": "CSProtoTeamV2WorldInvite",
+"req": "cs.TeamV2WorldInviteReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11855": {
+"desc": "玩家退出擂台",
+"name": "SCProtoKiboDuelArenaPlayerQuit",
+"req": "",
+"rsp": "cs.CSUint32",
+"status": "no-request-schema"
+},
+"11856": {
+"desc": "取消队伍匹配",
+"name": "CSProtoTeamV2CancelTeamMatch",
+"req": "cs.TeamV2CancelTeamMatchReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11857": {
+"desc": "开始队伍匹配",
+"name": "CSProtoTeamV2StartTeamMatch",
+"req": "cs.TeamV2StartTeamMatchReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11858": {
+"desc": "更新队伍限制",
+"name": "CSProtoTeamV2UpdateLimit",
+"req": "cs.TeamV2UpdateTeamLimitReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11859": {
+"desc": "邀请信息同步",
+"name": "CSProtoTeamV2InviteSync",
+"req": "",
+"rsp": "cs.TeamV2InviteSync",
+"status": "no-request-schema"
+},
+"11860": {
+"desc": "获取排名详情",
+"name": "CSProtoGetRankDetail",
+"req": "cs.GetRankDetailReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11861": {
+"desc": "获取排名详情",
+"name": "CSProtoGetRankDetailNtf",
+"req": "",
+"rsp": "cs.GetRankDetailRsp",
+"status": "no-request-schema"
+},
+"11862": {
+"desc": "同步段位信息",
+"name": "SCProtoMatchedRankSync",
+"req": "",
+"rsp": "cs.SCMatchRankSync",
+"status": "no-request-schema"
+},
+"11863": {
+"desc": "领取段位奖励",
+"name": "CSProtoMatchRankGetReward",
+"req": "cs.CSMatchRankGetReward",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11864": {
+"desc": "奇波擂台同步赛季信息",
+"name": "SCProtoKiboDuelArenaCompetitionSeasonSync",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaCompetitionSeasonSync",
+"status": "no-request-schema"
+},
+"11865": {
+"desc": "开始排位赛匹配",
+"name": "CSProtoCompetitionStartMatch",
+"req": "cs.CompetitionStartMatch",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11867": {
+"desc": "邀请创建队伍",
+"name": "CSProtoTeamV2Invite",
+"req": "cs.TeamV2InviteReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11868": {
+"desc": "取消邀请创建队伍",
+"name": "CSProtoTeamV2CancelInvite",
+"req": "cs.TeamV2CancelInviteReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11869": {
+"desc": "回复邀请创建队伍",
+"name": "CSProtoTeamV2ReplyInvite",
+"req": "cs.TeamV2ReplyInviteReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11870": {
+"desc": "申请入队",
+"name": "CSProtoTeamV2ApplyEnterTeam",
+"req": "cs.TeamV2ApplyEnterTeamReq",
+"rsp": "",
+"status": "registered-local"
+},
+"11871": {
+"desc": "奇波擂台自动战斗状态",
+"name": "CSProtoKiboDuelArenaAutoFightSync",
+"req": "cs.CSKiboDuelArenaAutoFightSync",
+"rsp": "",
+"status": "registered-local"
+},
+"11873": {
+"desc": "奇波擂台PVE敌方召唤",
+"name": "CSProtoPVEEnemySummonReq",
+"req": "cs.CSKiboDuelArenaSummonReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11874": {
+"desc": "奇波擂台玩家信息同步",
+"name": "CSProtoKiboDuelArenaPlayerBaseInfo",
+"req": "",
+"rsp": "cs.SCKiboDuelArenaPlayerBaseInfo",
+"status": "no-request-schema"
+},
+"11875": {
+"desc": "奇波释放入场技",
+"name": "CSProtoKiboCastUltraSkill",
+"req": "cs.CSKiboCastUltraSkill",
+"rsp": "",
+"status": "registered-local"
+},
+"11876": {
+"desc": "召唤演出同步",
+"name": "SCProtoSummonTimelinePlaySync",
+"req": "",
+"rsp": "cs.SummonTimelinePlaySync",
+"status": "no-request-schema"
+},
+"11877": {
+"desc": "技能暂停同步",
+"name": "SCProtoKiboDuelSkillPauseSync",
+"req": "",
+"rsp": "cs.KiboDuelSkillPauseSync",
+"status": "no-request-schema"
+},
+"11880": {
+"desc": "同步旅途数据",
+"name": "SCProtoJourneySync",
+"req": "",
+"rsp": "cs.SCJourneySync",
+"status": "no-request-schema"
+},
+"11881": {
+"desc": "前端旅途追踪",
+"name": "CSProtoJourneyClientTrace",
+"req": "cs.CSJourneyTrace",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11882": {
+"desc": "领取旅途积分奖励",
+"name": "CSProtoJourneyReceivePointReward",
+"req": "cs.ProtoNullRsp",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"11883": {
+"desc": "领取旅途大奖奖励",
+"name": "CSProtoJourneyReceiveSpecialReward",
+"req": "cs.CSRepeatedUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"11901": {
+"desc": "英雄皮肤数据",
+"name": "SCProtoHeroSkinMessageSync",
+"req": "",
+"rsp": "cs.SCHeroSkinMessageSync",
+"status": "no-request-schema"
+},
+"11902": {
+"desc": "英雄皮肤解锁通知",
+"name": "SCProtoHeroSkinUnLockSync",
+"req": "",
+"rsp": "cs.SCHeroSkinUnlockSync",
+"status": "no-request-schema"
+},
+"11903": {
+"desc": "英雄更换皮肤",
+"name": "CSProtoHeroUpdateSkin",
+"req": "cs.CSUpdateSkin",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11904": {
+"desc": "请求刷新角色元素",
+"name": "CSProtoRequestHeroElement",
+"req": "cs.CSRepeatedUint64",
+"rsp": "",
+"status": "registered-local"
+},
+"11912": {
+"desc": "奇波星魂系统升级",
+"name": "CSProtoKiboStarLinkSoulUpdate",
+"req": "cs.CSUint64",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"11913": {
+"desc": "奇波训练系统",
+"name": "CSProtoKiboTrain",
+"req": "cs.CSPetTrainReq",
+"rsp": "cs.SCPetTrainRsp",
+"status": "registered-local"
+},
+"11914": {
+"desc": "奇波抓捕概率",
+"name": "CSProtoKiboCatchProbability",
+"req": "cs.CSCatchPetProbability",
+"rsp": "cs.SCCatchPetProbability",
+"status": "registered-local"
+},
+"11921": {
+"desc": "获取排名详情",
+"name": "CSProtoGetRankList",
+"req": "cs.GetRankListReq",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"11922": {
+"desc": "获取排名详情",
+"name": "CSProtoGetRankListNtf",
+"req": "",
+"rsp": "cs.GetRankListRsp",
+"status": "no-request-schema"
+},
+"11931": {
+"desc": "切换采集建筑产物",
+"name": "CSProtoHomeCollectBuildSwitchProduct",
+"req": "cs.CSCollectSwitchProduct",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"18000": {
+"desc": "battlepass全量数据",
+"name": "SCProtoBattlePassSync",
+"req": "",
+"rsp": "cs.SCBattlePassSync",
+"status": "no-request-schema"
+},
+"18001": {
+"desc": "领取等级奖励",
+"name": "CSProtoBattlePassGetLevelReward",
+"req": "cs.CSBattlePassGetLevelReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"18002": {
+"desc": "领取任务奖励",
+"name": "CSProtoBattlePassGetTaskReward",
+"req": "cs.CSBattlePassGetTaskReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"18003": {
+"desc": "一键领取所有任务经验",
+"name": "CSProtoBattlePassGetAllTaskReward",
+"req": "",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"18004": {
+"desc": "一键领取所有等级奖励",
+"name": "CSProtoBattlePassGetAllLevelReward",
+"req": "",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"18005": {
+"desc": "经验等信息",
+"name": "SCProtoBattlePassLevelExpPaySync",
+"req": "",
+"rsp": "cs.SCBattlePassLevelExpPaySync",
+"status": "no-request-schema"
+},
+"18006": {
+"desc": "任务变更",
+"name": "SCProtoBattlePassBatchTaskSync",
+"req": "",
+"rsp": "cs.SCBattlePassBatchTaskSync",
+"status": "no-request-schema"
+},
+"18007": {
+"desc": "等级奖励变更",
+"name": "SCProtoBattlePassLevelRewardSync",
+"req": "",
+"rsp": "cs.SCBattlePassLevelRewardSync",
+"status": "no-request-schema"
+},
+"18008": {
+"desc": "购买通行证成功时推送",
+"name": "SCProtoBattlePassPayRewards",
+"req": "",
+"rsp": "cs.SCBattlePassPayRewards",
+"status": "no-request-schema"
+},
+"18010": {
+"desc": "通行证等级购买",
+"name": "CSProtoBattlePassBuyLevel",
+"req": "cs.CSUint32",
+"rsp": "cs.SCBattlePassLevelExpPaySync",
+"status": "registered-local"
+},
+"18011": {
+"desc": "选择灵子",
+"name": "CSProtoBattlePassSelectSoulEssence",
+"req": "cs.CSRepeatedUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"18020": {
+"desc": "月卡信息同步",
+"name": "SCProtoMonthlyCardInfoSync",
+"req": "",
+"rsp": "cs.SCMonthlyCardInfoSync",
+"status": "no-request-schema"
+},
+"18021": {
+"desc": "月卡领取奖励，只为做标记",
+"name": "CSProtoMonthlyCardReward",
+"req": "cs.CSMonthlyCardReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"18030": {
+"desc": "拉取钻石商城的商品列表",
+"name": "CSProtoPlayerMallGetDiamondGoodsList",
+"req": "cs.CSPlayerMallGetDiamondGoodsList",
+"rsp": "cs.SCPlayerMallGetDiamondGoodsList",
+"status": "registered-local"
+},
+"18031": {
+"desc": "购买钻石商城的商品",
+"name": "CSProtoPlayerMallBuyDiamondGoods",
+"req": "cs.CSPlayerMallBuyDiamondGoods",
+"rsp": "cs.SCPlayerMallBuyDiamondGoods",
+"status": "registered-local"
+},
+"18032": {
+"desc": "拉取付费商城的商品列表",
+"name": "CSProtoPlayerMallGetPayGoodsList",
+"req": "cs.CSPlayerMallGetPayGoodsList",
+"rsp": "cs.SCPlayerMallGetPayGoodsList",
+"status": "registered-local"
+},
+"18033": {
+"desc": "使用付费钻石购买付费商城的商品",
+"name": "CSProtoPlayerMallBuyPayGoods",
+"req": "cs.CSPlayerMallBuyPayGoods",
+"rsp": "cs.SCPlayerMallBuyPayGoods",
+"status": "registered-local"
+},
+"18034": {
+"desc": "创建商城付费订单",
+"name": "CSProtoPlayerMallCreatePayOrder",
+"req": "cs.CSPlayerMallCreatePayOrder",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"18035": {
+"desc": "异步返回商城付费订单",
+"name": "SCProtoPlayerMallCreatePayOrderNtf",
+"req": "",
+"rsp": "cs.SCPlayerMallCreatePayOrderNtf",
+"status": "no-request-schema"
+},
+"18036": {
+"desc": "付费商城发货ntf",
+"name": "SCProtoPlayerMallPaySuccessNtf",
+"req": "",
+"rsp": "cs.SCPlayerMallPaySuccessNtf",
+"status": "no-request-schema"
+},
+"18037": {
+"desc": "创建非商城途径订单",
+"name": "CSProtoNonMallCreatePayOrder",
+"req": "cs.CSNonMallCreatePayOrder",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"18038": {
+"desc": "创建非商城途径订单异步返回",
+"name": "SCProtoNonMallCreatePayOrderNtf",
+"req": "",
+"rsp": "cs.SCNonMallCreatePayOrderNtf",
+"status": "no-request-schema"
+},
+"18039": {
+"desc": "非商城途径推送的购买成功消息",
+"name": "SCProtoPlayerNoMallPaySuccessNtf",
+"req": "",
+"rsp": "cs.SCPlayerNoMallPaySuccessNtf",
+"status": "no-request-schema"
+},
+"18040": {
+"desc": "��手礼包信息同步",
+"name": "SCProtoMallNovicePackSync",
+"req": "",
+"rsp": "cs.NovicePackInfo",
+"status": "no-request-schema"
+},
+"18041": {
+"desc": "新手礼包领取奖励",
+"name": "CSProtoMallGetNovicePackReward",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"18042": {
+"desc": "直购钻石包协议拉取商品列表",
+"name": "CSProtoPlayerMallGetRechargeDiamond",
+"req": "",
+"rsp": "cs.SCPlayerMallGetRechargeDiamond",
+"status": "registered-local"
+},
+"18043": {
+"desc": "直购钻石包协议 购买后推送",
+"name": "SCProtoPlayerMallGetRechargeDiamondNtf",
+"req": "",
+"rsp": "cs.SCPlayerMallGetRechargeDiamond",
+"status": "no-request-schema"
+},
+"18045": {
+"desc": "红点信息ntf",
+"name": "SCProtoMallReddotSync",
+"req": "",
+"rsp": "cs.MallReddotInfo",
+"status": "no-request-schema"
+},
+"18046": {
+"desc": "设置红点信息",
+"name": "CSProtoMallReddotSet",
+"req": "cs.MallReddotInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"18047": {
+"desc": "付费钻石与免费钻石转换",
+"name": "CSProtoMallExchangeDiamond",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"18048": {
+"desc": "获取发货弹窗信息",
+"name": "CSProtoGetRechargePopupData",
+"req": "",
+"rsp": "cs.RechargePopupData",
+"status": "registered-local"
+},
+"18049": {
+"desc": "",
+"name": "SCProtoTodoNoSense4",
+"req": "",
+"rsp": "cs.TodoNoSense3",
+"status": "no-request-schema"
+},
+"18050": {
+"desc": "欠债数据sync",
+"name": "SCProtoMallDebtPackSync",
+"req": "",
+"rsp": "cs.DebtPackInfo",
+"status": "no-request-schema"
+},
+"18051": {
+"desc": "",
+"name": "CSProtoTodoNoSense5",
+"req": "cs.CSRepeatedUint32",
+"rsp": "cs.Rewards",
+"status": "request-schema-unregistered"
+},
+"18052": {
+"desc": "追踪奇波req",
+"name": "CSProtoTrackPetReq",
+"req": "cs.CSTrackPetReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"18053": {
+"desc": "追踪奇波rsp",
+"name": "CSProtoTrackPetRsp",
+"req": "",
+"rsp": "cs.CSTrackPetRsp",
+"status": "no-request-schema"
+},
+"18060": {
+"desc": "前端自定义数据保存",
+"name": "CSProtoSetClientCustomOptions",
+"req": "cs.ClientCustomOptions",
+"rsp": "",
+"status": "registered-local"
+},
+"19001": {
+"desc": "保存玩家背景图信息",
+"name": "CSProtoSaveEscBackgroundInfo",
+"req": "cs.CSSaveEscBackground",
+"rsp": "cs.CSUint32",
+"status": "registered-local"
+},
+"19002": {
+"desc": "玩家背景图信息ntf",
+"name": "SCProtoEscBackgroundInfo",
+"req": "",
+"rsp": "cs.EscBackgrounInfo",
+"status": "no-request-schema"
+},
+"19003": {
+"desc": "玩家背景图解锁信息ntf",
+"name": "SCProtoEscBackgroundUnlockBgs",
+"req": "",
+"rsp": "cs.EscBackgroundUnlockInfo",
+"status": "no-request-schema"
+},
+"19101": {
+"desc": "玩家客户端日志上传",
+"name": "CSProtoUploadClientLog",
+"req": "cs.CSUploadClientLog",
+"rsp": "cs.SCUploadClientLog",
+"status": "request-schema-unregistered"
+},
+"19901": {
+"desc": "gm命令",
+"name": "CSProtoGMCommand",
+"req": "cs.GMCommand",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"19902": {
+"desc": "批量gm命令",
+"name": "CSProtoGMCommands",
+"req": "cs.GMCommands",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"19903": {
+"desc": "gm命令推送",
+"name": "CSProtoGMCommandsSync",
+"req": "",
+"rsp": "cs.GMCommandSync",
+"status": "no-request-schema"
+},
+"19904": {
+"desc": "调试信息推送",
+"name": "SCProtoServerDebugInfoNtf",
+"req": "",
+"rsp": "cs.ServerDebugInfo",
+"status": "no-request-schema"
+},
+"19905": {
+"desc": "配置热更通知",
+"name": "SCProtoConfReloadEventNotify",
+"req": "",
+"rsp": "cs.ConfReloadEventNotify",
+"status": "no-request-schema"
+},
+"19906": {
+"desc": "服务器调试日志推送",
+"name": "SCProtoServerDebugMsgNtf",
+"req": "",
+"rsp": "cs.ServerDebugInfo",
+"status": "no-request-schema"
+},
+"19999": {
+"desc": "客户端最大协议",
+"name": "CSProtoMaxClientProto",
+"req": "",
+"rsp": "",
+"status": "no-request-schema"
+},
+"5001": {
+"desc": "进入游戏",
+"name": "CSProtoEnterGame",
+"req": "cs.CSEnterGame",
+"rsp": "cs.SCEnterGame",
+"status": "transport-core-declared"
+},
+"5003": {
+"desc": " 返回登录界面(只有推送 无请求 下同)",
+"name": "CSProtoRetrun2Login",
+"req": "",
+"rsp": "cs.Kickout",
+"status": "no-request-schema"
+},
+"5004": {
+"desc": "玩家下线",
+"name": "CSProtoOffline",
+"req": "",
+"rsp": "",
+"status": "transport-core-declared"
+},
+"5005": {
+"desc": "踢玩家下线",
+"name": "CSProtoKickOffline",
+"req": "",
+"rsp": "cs.Kickout",
+"status": "no-request-schema"
+},
+"5006": {
+"desc": "跳过引导",
+"name": "CSProtoSkipGuide",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"5008": {
+"desc": "服务器主动下发玩家发生变化的数据",
+"name": "CSProtoSyncPlayerData",
+"req": "",
+"rsp": "cs.PlayerData",
+"status": "no-request-schema"
+},
+"5010": {
+"desc": "玩家自定义数据(捏脸和改名)",
+"name": "CSProtoPlayerCustomData",
+"req": "cs.CSPlayerCustomData",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"5011": {
+"desc": "进入游戏回调开始 只有玩家id和时间相关",
+"name": "CSProtoEnterGameCallbackStart",
+"req": "",
+"rsp": "cs.SCEnterGameCallbackStart",
+"status": "no-request-schema"
+},
+"5012": {
+"desc": "排队信息",
+"name": "CSProtoInQueue",
+"req": "",
+"rsp": "cs.SCInQueue",
+"status": "no-request-schema"
+},
+"5013": {
+"desc": "des 加密 key 通知",
+"name": "CSProtoDesKeyNtf",
+"req": "",
+"rsp": "cs.SCDesKeyNtf",
+"status": "no-request-schema"
+},
+"5014": {
+"desc": "des 加密 key 通知",
+"name": "CSProtoEnterGameToken",
+"req": "",
+"rsp": "cs.SCEnterGameToken",
+"status": "no-request-schema"
+},
+"5015": {
+"desc": "重连通知",
+"name": "CSProtoEnterGameType",
+"req": "",
+"rsp": "cs.SCEnterGameType",
+"status": "no-request-schema"
+},
+"5020": {
+"desc": "Debug信息打印",
+"name": "CSProtoCommonNoticeNtf",
+"req": "",
+"rsp": "cs.CommonNotice",
+"status": "no-request-schema"
+},
+"5022": {
+"desc": "排队中",
+"name": "CSProtoLoginInQueue",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "no-request-schema"
+},
+"5023": {
+"desc": "玩家换装修改",
+"name": "CSProtoPlayerClothesInfoChange",
+"req": "cs.ClothesInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"5024": {
+"desc": "平台(PS5)黑名单账号列表上报",
+"name": "CSProtoPlatformBlacklistSync",
+"req": "cs.CSPlatformBlacklistSync",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"5025": {
+"desc": "平台账号(PS5等)好友/黑名单AccountId批量反查PlayerId",
+"name": "CSProtoPlatformFriendQuery",
+"req": "cs.CSPlatformFriendQueryReq",
+"rsp": "cs.CSPlatformFriendQueryRsp",
+"status": "request-schema-unregistered"
+},
+"503": {
+"desc": "ping包",
+"name": "CSProtoPing",
+"req": "cs.CSPing",
+"rsp": "cs.SCPing",
+"status": "transport-core-declared"
+},
+"504": {
+"desc": "消息回收包",
+"name": "CSProtoRecycle",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "transport-core-declared"
+},
+"5100": {
+"desc": "查询玩家信息(指定一个或多个玩家)",
+"name": "CSProtoPlayerInfo",
+"req": "cs.PlayerQueryReq",
+"rsp": "cs.PlayerBasicInfos",
+"status": "registered-local"
+},
+"5101": {
+"desc": "服务器主动通知跨天通知",
+"name": "CSProtoDayChanged",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "no-request-schema"
+},
+"5104": {
+"desc": "玩家立牌组件背包信息",
+"name": "CSProtoStandPlatesBagInfo",
+"req": "",
+"rsp": "cs.AllStandPlatesBagInfo",
+"status": "no-request-schema"
+},
+"5105": {
+"desc": "玩家名片装扮页签表",
+"name": "CSProtoPlayerCardDressInfo",
+"req": "",
+"rsp": "cs.CardDressListInfo",
+"status": "no-request-schema"
+},
+"5106": {
+"desc": "物品过期 自动兑换 (纯展示用)",
+"name": "CSProtoItemExpireChangeNtf",
+"req": "",
+"rsp": "cs.ExpireChange",
+"status": "no-request-schema"
+},
+"5200": {
+"desc": "时间Id化列表",
+"name": "CSProtoSyncCommonTimeConf",
+"req": "",
+"rsp": "cs.CommonTimeConf",
+"status": "no-request-schema"
+},
+"5900": {
+"desc": "获取邮箱摘要",
+"name": "CSProtoGetMailboxSummary",
+"req": "cs.CSGetMailboxSummary",
+"rsp": "cs.SCGetMailboxSummary",
+"status": "registered-local"
+},
+"5901": {
+"desc": "分页拉取邮件",
+"name": "CSProtoListMails",
+"req": "cs.CSListMails",
+"rsp": "cs.SCListMails",
+"status": "registered-local"
+},
+"5902": {
+"desc": "同步邮箱增量",
+"name": "CSProtoSyncMailbox",
+"req": "cs.CSSyncMailbox",
+"rsp": "cs.SCSyncMailbox",
+"status": "registered-local"
+},
+"5903": {
+"desc": "标记邮件已读",
+"name": "CSProtoMailRead",
+"req": "cs.CSMailRead",
+"rsp": "cs.SCMailRead",
+"status": "registered-local"
+},
+"5904": {
+"desc": "设置邮件收藏",
+"name": "CSProtoMailFavorite",
+"req": "cs.CSMailFavorite",
+"rsp": "cs.SCMailFavorite",
+"status": "registered-local"
+},
+"5905": {
+"desc": "删除邮件",
+"name": "CSProtoMailDelete",
+"req": "cs.CSMailDelete",
+"rsp": "cs.SCMailDelete",
+"status": "registered-local"
+},
+"5906": {
+"desc": "领取邮件附件",
+"name": "CSProtoMailClaim",
+"req": "cs.CSMailClaim",
+"rsp": "cs.SCMailClaim",
+"status": "registered-local"
+},
+"5907": {
+"desc": "邮箱增量通知",
+"name": "SCProtoMailboxDelta",
+"req": "",
+"rsp": "cs.SCMailboxDelta",
+"status": "no-request-schema"
+},
+"5908": {
+"desc": "启动一键领取邮件",
+"name": "CSProtoStartMailClaimAll",
+"req": "cs.CSStartMailClaimAll",
+"rsp": "cs.SCStartMailClaimAll",
+"status": "registered-local"
+},
+"5909": {
+"desc": "一键领取邮件批次通知",
+"name": "SCProtoMailClaimAllUpdate",
+"req": "",
+"rsp": "cs.SCMailClaimAllUpdate",
+"status": "no-request-schema"
+},
+"5981": {
+"desc": "快速编队",
+"name": "CSProtoQuickChangeGroupInfo",
+"req": "cs.CSQuickChangeGroup",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"5982": {
+"desc": "世界编队切换",
+"name": "CSProtoSwitchWorldGroup",
+"req": "cs.CSSwitchGroup",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"5983": {
+"desc": "世界编队控制的hero切换",
+"name": "CSProtoSwitchWorldGroupControl",
+"req": "cs.CSSwitchGroupControl",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"5984": {
+"desc": "世界编队主控名字",
+"name": "CSProtoChangeGroupName",
+"req": "cs.CSChangeGroupName",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"5985": {
+"desc": "星愈力主推",
+"name": "CSProtoChargeSync",
+"req": "",
+"rsp": "cs.GroupCharge",
+"status": "no-request-schema"
+},
+"5986": {
+"desc": "星愈力回血主推",
+"name": "CSProtoChargeHpSync",
+"req": "",
+"rsp": "cs.ChargeHp",
+"status": "no-request-schema"
+},
+"5987": {
+"desc": "试用编队切换",
+"name": "CSProtoTrialGroupChange",
+"req": "cs.CSTrialGroupChange",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"5988": {
+"desc": "试用数据",
+"name": "CSProtoTrialDatas",
+"req": "",
+"rsp": "cs.CSTrialDatas",
+"status": "no-request-schema"
+},
+"5989": {
+"desc": "获取试用编队参数是养成活动activityId",
+"name": "CSProtoGetTrialGroup",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6001": {
+"desc": "升级英雄",
+"name": "CSProtoLvUpHero",
+"req": "cs.CSLvUpHero",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6007": {
+"desc": "升级英雄技能",
+"name": "CSProtoLvUpSkill",
+"req": "cs.CSLvUpSkill",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6008": {
+"desc": "英雄升星 hero_guid",
+"name": "CSProtoStarUpHero",
+"req": "cs.CSUint64",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"6011": {
+"desc": "穿戴宠物",
+"name": "CSProtoWearPet",
+"req": "cs.CSWearPet",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6012": {
+"desc": "获得某个英雄的全部好感度奖励",
+"name": "CSProtoGotFavorReward",
+"req": "cs.CSUint64",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6013": {
+"desc": "同步英雄资料数据",
+"name": "CSProtoCharDataUpdateHero",
+"req": "cs.SCCharDataSync",
+"rsp": "cs.SCCharDataRsp",
+"status": "registered-local"
+},
+"6014": {
+"desc": "获得英雄已读资料数据",
+"name": "CSProtoCharDataGetAll",
+"req": "",
+"rsp": "cs.SCCharDataAll",
+"status": "registered-local"
+},
+"6015": {
+"desc": "更新解锁的英雄资料数据",
+"name": "CSProtoCharDataSync",
+"req": "",
+"rsp": "cs.SCCharDataSync",
+"status": "no-request-schema"
+},
+"6016": {
+"desc": "装备符文",
+"name": "CSProtoHeroRuneEquip",
+"req": "cs.CSHeroRuneEquip",
+"rsp": "cs.SCHeroRuneAttrChange",
+"status": "registered-local"
+},
+"6017": {
+"desc": "符文等级升级",
+"name": "CSProtoHeroRuneLevelUp",
+"req": "cs.CSHeroRuneLevelUp",
+"rsp": "cs.SCHeroRuneAttrChange",
+"status": "registered-local"
+},
+"6018": {
+"desc": "合成星赐",
+"name": "CSProtoComposeRune",
+"req": "cs.CSComposeRune",
+"rsp": "cs.SCComposeRuneRsp",
+"status": "registered-local"
+},
+"6019": {
+"desc": "临阶度奖励获取",
+"name": "CSProtoHeroRankReward",
+"req": "cs.CSHeroRankReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6020": {
+"desc": "穿戴饰品",
+"name": "CSProtoMoveOrnament",
+"req": "cs.CSMoveOrnament",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6021": {
+"desc": "升级饰品 guid",
+"name": "CSProtoUpgradeOrnament",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6022": {
+"desc": "设置饰品锁定状态",
+"name": "CSProtoSetLockOrnament",
+"req": "cs.CSSetLockOrnament",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6027": {
+"desc": "卸下饰品",
+"name": "CSProtoRemoveOrnament",
+"req": "cs.CSRemoveOrnament",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6028": {
+"desc": "一键穿戴灵子装备",
+"name": "CSProtoQuickWear",
+"req": "cs.CSQuickWear",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6029": {
+"desc": "增量更新饰品背包数据",
+"name": "CSProtoUpdateOrnament",
+"req": "",
+"rsp": "cs.SCUpdateOrnament",
+"status": "no-request-schema"
+},
+"6030": {
+"desc": "使用道具",
+"name": "CSProtoUseItem",
+"req": "cs.CSUseItem",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6031": {
+"desc": "主推所有饰品数据",
+"name": "CSProtoAllEquipOrnamentSync",
+"req": "",
+"rsp": "cs.SCGetAllEquipOrnament",
+"status": "no-request-schema"
+},
+"6032": {
+"desc": "转换道具",
+"name": "CSProtoExchangeItem",
+"req": "cs.CSExchangeItemReq",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6033": {
+"desc": "装备同调",
+"name": "CSProtoEnhanceOrnament",
+"req": "cs.CSEnhanceOrnament",
+"rsp": "cs.SCEnhanceOrnament",
+"status": "request-schema-unregistered"
+},
+"6034": {
+"desc": "装备生星",
+"name": "CSProtoOrnamentGradeUp",
+"req": "cs.CSOrnamentGradeUp",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6035": {
+"desc": "饰品继承",
+"name": "CSProtoOrnamentInherit",
+"req": "cs.CSOrnamentInherit",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6037": {
+"desc": "装备推荐",
+"name": "CSProtoOrnamentRecommendListSync",
+"req": "",
+"rsp": "cs.SCOrnamentRecommendListSync",
+"status": "no-request-schema"
+},
+"6038": {
+"desc": "批量使用道具",
+"name": "CSProtoBatchUseItem",
+"req": "cs.CSBatchUseItem",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6046": {
+"desc": "穿戴灵子",
+"name": "CSProtoMoveSoulEssence",
+"req": "cs.CSMoveSoulEssence",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6047": {
+"desc": "升级灵子",
+"name": "CSProtoComposeSoulEssence",
+"req": "cs.CSComposeSoulEssence",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6048": {
+"desc": "设定灵子锁定状态",
+"name": "CSProtoSetLockSoulEssence",
+"req": "cs.CSSetLockSoulEssence",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6050": {
+"desc": "灵子升星",
+"name": "CSProtoRisingStarSoulEssence",
+"req": "cs.CSRisingStarSoulEssence",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6051": {
+"desc": "分解灵髓",
+"name": "CSProtoDecomposeSoulEssence",
+"req": "cs.CSDecomposeSoulEssence",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6055": {
+"desc": "英雄定弦提升 hero_guid",
+"name": "CSProtoGradeUpHero",
+"req": "cs.CSUint64",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6060": {
+"desc": "设置剧情",
+"name": "CSProtoSetStoryId",
+"req": "cs.CSSetStory",
+"rsp": "cs.CSUint32",
+"status": "registered-local"
+},
+"6061": {
+"desc": "剧情数据",
+"name": "CSProtoStorySync",
+"req": "",
+"rsp": "cs.SCStorySync",
+"status": "no-request-schema"
+},
+"6070": {
+"desc": "获取商店数据",
+"name": "CSProtoShopInfoReq",
+"req": "cs.CSShopInfoReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6071": {
+"desc": "购买商店商品",
+"name": "CSProtoShopBuyItems",
+"req": "cs.CSShopBuyItems",
+"rsp": "cs.SCShopBuyItems",
+"status": "registered-local"
+},
+"6072": {
+"desc": "商店数据同步",
+"name": "SCProtoShopInfoSync",
+"req": "",
+"rsp": "cs.SCShopInfoSync",
+"status": "no-request-schema"
+},
+"6073": {
+"desc": "显示商店商品",
+"name": "CSProtoListShopArrayItems",
+"req": "cs.CSListShopItemsArray",
+"rsp": "cs.SCListShopItemsArray",
+"status": "registered-local"
+},
+"6074": {
+"desc": "商店红点交互",
+"name": "CSProtoShopGoodsTipReq",
+"req": "cs.CSShopGoodsTipReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6075": {
+"desc": "商店红点信息同步",
+"name": "SCProtoShopGoodsTipSync",
+"req": "",
+"rsp": "cs.SCShopGoodsTipSync",
+"status": "no-request-schema"
+},
+"6076": {
+"desc": "商店下次刷新时间通知",
+"name": "SCProtoShopRefreshTimeNtf",
+"req": "",
+"rsp": "cs.ShopRefreshTimeNtf",
+"status": "no-request-schema"
+},
+"6078": {
+"desc": "家园各项开关选项设置",
+"name": "CSProtoHomeFieldOptionSet",
+"req": "cs.CSCropOptionSetting",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6079": {
+"desc": "家园移植",
+"name": "CSProtoFieldReplant",
+"req": "cs.CSCropRePlant",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6080": {
+"desc": "家园景观树升级",
+"name": "CSProtoHomeTreeUpgrade",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6081": {
+"desc": "玩家家园设置保存",
+"name": "CSProtoSetHomeSetting",
+"req": "cs.GameClientSetting",
+"rsp": "",
+"status": "registered-local"
+},
+"6100": {
+"desc": "家园解锁功能推送",
+"name": "CSProtoHomeUnlockSync",
+"req": "",
+"rsp": "cs.SCHomeUnlockSync",
+"status": "no-request-schema"
+},
+"6101": {
+"desc": "进入家园信息",
+"name": "CSProtoEnterHome",
+"req": "cs.CSEnterHome",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6102": {
+"desc": "家园推送",
+"name": "CSProtoHomeSync",
+"req": "",
+"rsp": "cs.SCHomeSync",
+"status": "no-request-schema"
+},
+"6105": {
+"desc": "家园放置建筑",
+"name": "CSProtoBuildLocate",
+"req": "cs.CSBuildLocate",
+"rsp": "cs.WorldMapHomeBuild",
+"status": "registered-local"
+},
+"6106": {
+"desc": "家园收纳建筑",
+"name": "CSProtoBuildUnlocate",
+"req": "cs.CSBuildUnlocate",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6110": {
+"desc": "家园生产开始",
+"name": "CSProtoProductStart",
+"req": "cs.CSProductStart",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6111": {
+"desc": "家园生产收取",
+"name": "CSProtoProductFinish",
+"req": "cs.CSProductsOps",
+"rsp": "cs.SCProductFinish",
+"status": "registered-local"
+},
+"6112": {
+"desc": "家园生产取消",
+"name": "CSProtoProductCancel",
+"req": "cs.CSProductsOps",
+"rsp": "cs.SCProductFinish",
+"status": "registered-local"
+},
+"6113": {
+"desc": "家园开垦田地",
+"name": "CSProtoFieldOpen",
+"req": "cs.CSFieldOperate",
+"rsp": "cs.WorldMapHomeBuild",
+"status": "registered-local"
+},
+"6114": {
+"desc": "家园取消开垦田地",
+"name": "CSProtoFieldClose",
+"req": "cs.SCFieldCloseReq",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6115": {
+"desc": "家园种植",
+"name": "CSProtoFieldPlant",
+"req": "cs.CSCropPlantReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6116": {
+"desc": "家园手动浇水",
+"name": "CSProtoFieldWater",
+"req": "cs.CSWaterField",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6117": {
+"desc": "家园收获",
+"name": "CSProtoFieldHarvest",
+"req": "cs.CSHomeHarvest",
+"rsp": "cs.CSHomeHarvestResult",
+"status": "registered-local"
+},
+"6118": {
+"desc": "家园去除种植 参数是build guid",
+"name": "CSProtoFieldUnplant",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6119": {
+"desc": "家园批量收获",
+"name": "CSProtoFieldHarvestList",
+"req": "cs.CSHomeHarvestList",
+"rsp": "cs.CSHomeHarvestResultList",
+"status": "registered-local"
+},
+"6131": {
+"desc": "兑换码",
+"name": "CSProtoExchangeGiftCode",
+"req": "cs.CSExchangeGiftCode",
+"rsp": "",
+"status": "registered-local"
+},
+"6133": {
+"desc": "快速操作树洞种子箱子 build guid",
+"name": "CSProtoQuickOperateSeedStore",
+"req": "cs.CSQuickAddSeed",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6134": {
+"desc": "兑换码",
+"name": "CSProtoExchangeGiftCodeNtf",
+"req": "",
+"rsp": "cs.SCExchangeGiftCode",
+"status": "no-request-schema"
+},
+"6135": {
+"desc": "修改昵称",
+"name": "CSProtoChangeName",
+"req": "cs.CSChangeName",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6136": {
+"desc": "修改签名",
+"name": "CSProtoChangeSign",
+"req": "cs.CSChangeSign",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6137": {
+"desc": "修改展示英雄",
+"name": "CSProtoChangeShowHero",
+"req": "cs.CSChangeShowHero",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6138": {
+"desc": "修改展示宠物",
+"name": "CSProtoChangeShowPet",
+"req": "cs.CSChangeShowPet",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6140": {
+"desc": "修改生日",
+"name": "CSProtoChangeBirthday",
+"req": "cs.PlayerBirthdayInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6141": {
+"desc": "修改立牌信息",
+"name": "CSProtoChangeStandPlates",
+"req": "cs.StandPlatesInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6142": {
+"desc": "设置自定义角色配件",
+"name": "CSProtoSetStandPlatesRole",
+"req": "cs.StandPlatesBagInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6143": {
+"desc": "设置情景数据",
+"name": "CSProtoChangeSceneShowcase",
+"req": "cs.CSChangeSceneShowcase",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6144": {
+"desc": "设置名片展示方式0 立牌 1 场景",
+"name": "CSProtoChangeShowcaseType",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6145": {
+"desc": "设置名片展示方案ID",
+"name": "CSProtoChangeShowcaseId",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6146": {
+"desc": "设置新老玩家标志",
+"name": "CSProtoSetNewerFlag",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6154": {
+"desc": "添加/减少田地种子",
+"name": "CSProtoOperateSeedStorehouse",
+"req": "cs.CSOperateSeedStorehouse",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6155": {
+"desc": "交换种子位置",
+"name": "CSProtoExchangeSeedLoc",
+"req": "cs.CSExchangeSeedLoc",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6156": {
+"desc": "选择自动工作宠物",
+"name": "CSProtoChoseAutoWorkPet",
+"req": "cs.CSChoseAutoWorkPet",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6157": {
+"desc": "领取收获的作物 参数是build guid",
+"name": "CSProtoGetAutoWorkCropReward",
+"req": "cs.CSUint32",
+"rsp": "cs.SCGetAutoWorkCropReward",
+"status": "registered-local"
+},
+"6158": {
+"desc": "设置家园昵称",
+"name": "CSProtoSetHomeName",
+"req": "cs.CSChangeName",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6160": {
+"desc": "玩家主动收取宠物牧场生产掉落",
+"name": "CSProtoRanchPlayerGetReward",
+"req": "cs.CSHomeRanchPlayerGetReward",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6161": {
+"desc": "派驻宠物自动拾取宠物牧场生产掉落",
+"name": "CSProtoRanchPetAutoGetReward",
+"req": "cs.CSHomeRanchPetAutoGetReward",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6162": {
+"desc": "操作牧场自动工作宠物",
+"name": "CSProtoRanchSetPetOption",
+"req": "cs.CSHomeRanchSetPetOption",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6163": {
+"desc": "领取储藏的牧场产出 blockid HomeBlock表",
+"name": "CSProtoRanchGetStoreReward",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6170": {
+"desc": "家园手动浇水结束",
+"name": "CSProtoWaterFinish",
+"req": "cs.CSWaterField",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6180": {
+"desc": "创建野外buff建筑",
+"name": "CSProtoCreatBuffBuild",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"6182": {
+"desc": "家园订单数据同步",
+"name": "CSProtoHomeOrderSync",
+"req": "",
+"rsp": "cs.SCHomeOrderSync",
+"status": "no-request-schema"
+},
+"6185": {
+"desc": "清单列表增加",
+"name": "CSProtoAddHomeMaterialWishList",
+"req": "cs.HomeMaterialWishlist",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6186": {
+"desc": "清单列表删除/完成",
+"name": "CSProtoDelHomeMaterialWishList",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6187": {
+"desc": "清单列表追踪",
+"name": "CSProtoTraceHomeMaterialWishList",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6188": {
+"desc": "清单列表取消追踪",
+"name": "CSProtoUnTraceHomeMaterialWishList",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6195": {
+"desc": "图腾柱升级",
+"name": "CSProtoHomeBuildTotemUpgrade",
+"req": "cs.CSHomeBuildTotemUpgrade",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6198": {
+"desc": "设置奇波展示建筑展示奇波",
+"name": "CSProtoHomePetShowSet",
+"req": "cs.CSHomePetShowSet",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6201": {
+"desc": "取消出货箱所有道具",
+"name": "CSProtoCSCancelAllObj",
+"req": "cs.CSCancelAllObj",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6203": {
+"desc": "家园快捷栏操作",
+"name": "CSProtoHomeShortcutChange",
+"req": "cs.CSShortcutBarChange",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6204": {
+"desc": "请求家园大类科技的所有信息",
+"name": "CSProtoHomeTechnologyTypeInfo",
+"req": "cs.CSTechnologyTypeInfo",
+"rsp": "cs.SCTechnologyTypeInfo",
+"status": "registered-local"
+},
+"6205": {
+"desc": "服务器推送家园科技大类信息更新",
+"name": "CSProtoHomeTechnologyTypeSync",
+"req": "",
+"rsp": "cs.SCTechnologyTypeSync",
+"status": "no-request-schema"
+},
+"6206": {
+"desc": "家园单项科技升级",
+"name": "CSProtoHomeTechnologyLevelUp",
+"req": "cs.CSTechnologyLevelUp",
+"rsp": "cs.SCTechnologyLevelUp",
+"status": "registered-local"
+},
+"6207": {
+"desc": "第一次打开已解锁科技",
+"name": "CSProtoHomeTechnologyFirstOpen",
+"req": "cs.CSTechnologyFirstOpen",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6209": {
+"desc": "家园角色宿舍切换场景",
+"name": "CSProtoChangeHeroBackGround",
+"req": "cs.CSChangeHeroBackGround",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6210": {
+"desc": "宿舍角色入住",
+"name": "CSProtoHomeDormCheckIn",
+"req": "cs.CSHomeDormCheckInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6211": {
+"desc": "宿舍改名",
+"name": "CSProtoHomeDormChangeName",
+"req": "cs.CSHomeDormName",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6212": {
+"desc": "进入宿舍",
+"name": "CSProtoHomeDormEnter",
+"req": "cs.CSHomeDormEnter",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6213": {
+"desc": "退出宿舍",
+"name": "CSProtoHomeDormQuit",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6215": {
+"desc": "家园角色话题列表",
+"name": "SCProtoHomeHeroStoryInfoNtf",
+"req": "",
+"rsp": "cs.SCHomeHeroStoryInfo",
+"status": "no-request-schema"
+},
+"6216": {
+"desc": "家园角色话题结束奖励",
+"name": "CSProtoHomeHeroStoryReward",
+"req": "cs.CSHomeHeroStoryReward",
+"rsp": "cs.SCHomeHeroStoryReward",
+"status": "registered-local"
+},
+"6217": {
+"desc": "重连进入宿舍",
+"name": "SCProtoHomeDormReEnterNtf",
+"req": "",
+"rsp": "cs.SCDormHeroInfo",
+"status": "no-request-schema"
+},
+"6219": {
+"desc": "推送新闻相关内容",
+"name": "CSProtoHomeExchangeNewInfo",
+"req": "",
+"rsp": "cs.HomeExchangeNewInfo",
+"status": "no-request-schema"
+},
+"6220": {
+"desc": "交易所财报功能",
+"name": "CSProtoCSHistoryReport",
+"req": "cs.CSHistoryReport",
+"rsp": "cs.SCHistoryReport",
+"status": "registered-local"
+},
+"6222": {
+"desc": "交易所添加出货箱道具",
+"name": "CSProtoCSAddExchangeObj",
+"req": "cs.CSAddExchangeObj",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6223": {
+"desc": "交易所取消出货箱道具",
+"name": "CSProtoCSCancelExangeObj",
+"req": "cs.CSCancelExangeObj",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6224": {
+"desc": "交易所出货箱立即结算",
+"name": "CSProtoCSSettleImmediately",
+"req": "cs.CSSettleImmediately",
+"rsp": "cs.SCSettleImmediatelyAward",
+"status": "registered-local"
+},
+"6225": {
+"desc": "请求订单看板",
+"name": "CSProtoCSExchangeOrderBoard",
+"req": "cs.CSExchangeOrderBoard",
+"rsp": "cs.SCExchangeOrderBoard",
+"status": "registered-local"
+},
+"6226": {
+"desc": "刷新一个订单",
+"name": "CSProtoCSRefrshOneOrder",
+"req": "cs.CSRefrshOneOrder",
+"rsp": "cs.SCExchangeOrderBoard",
+"status": "registered-local"
+},
+"6227": {
+"desc": "完成一个订单",
+"name": "CSProtoCSFinishOrder",
+"req": "cs.CSFinishOrder",
+"rsp": "cs.SCExchangeOrderBoard",
+"status": "registered-local"
+},
+"6228": {
+"desc": "推送交易所数据",
+"name": "CSProtoSCHomeExchangeInfo",
+"req": "",
+"rsp": "cs.SCHomeExchangeInfo",
+"status": "no-request-schema"
+},
+"6229": {
+"desc": "推送出货箱数据",
+"name": "CSProtoSCHomeexchanceObj",
+"req": "",
+"rsp": "cs.SCExchangeObj",
+"status": "no-request-schema"
+},
+"6230": {
+"desc": "好友相关ID列表",
+"name": "CSProtoFriendSync",
+"req": "",
+"rsp": "cs.SCFriendIdList",
+"status": "no-request-schema"
+},
+"6231": {
+"desc": "操作好友数据",
+"name": "CSProtoOpFriend",
+"req": "cs.CSOpFriend",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6232": {
+"desc": "修改好友备注",
+"name": "CSProtoChangeFriendRemark",
+"req": "cs.CSChangeFriendRemark",
+"rsp": "cs.CSChangeFriendRemarkRsp",
+"status": "registered-local"
+},
+"6233": {
+"desc": "好友增量更新列表",
+"name": "CSProtoFriendIncChange",
+"req": "",
+"rsp": "cs.SCFriendIncChange",
+"status": "no-request-schema"
+},
+"6234": {
+"desc": "举报玩家",
+"name": "CSProtoReportOnPlayer",
+"req": "cs.CSReportOnPlayer",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6235": {
+"desc": "好友推荐 (前端做排序和筛除自己的好友和黑名单)",
+"name": "CSProtoFriendRecommend",
+"req": "cs.CSFriendRecommend",
+"rsp": "cs.PlayerBasicInfos",
+"status": "registered-local"
+},
+"6237": {
+"desc": "屏蔽通知",
+"name": "CSProtoFriendShieldNtf",
+"req": "",
+"rsp": "cs.SCFriendShieldNtf",
+"status": "no-request-schema"
+},
+"6505": {
+"desc": "奇波升级显示特殊信息推送",
+"name": "CSProtoLvUpPetSync",
+"req": "",
+"rsp": "cs.CSLvUpPetRsp",
+"status": "no-request-schema"
+},
+"6506": {
+"desc": "孵化宠物蛋",
+"name": "CSProtoHatchPetEgg",
+"req": "cs.CSHatchOperator",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6509": {
+"desc": "升级宠物",
+"name": "CSProtoLvUpPet",
+"req": "cs.CSLvUpPet",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6510": {
+"desc": "突破宠物 pet guid",
+"name": "CSProtoRankUpPet",
+"req": "cs.CSUint64",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6511": {
+"desc": "改变名字",
+"name": "CSProtoPetChangeName",
+"req": "cs.CSPetChangeName",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6512": {
+"desc": "删除宠物",
+"name": "CSProtoDelPet",
+"req": "cs.CSReleasePet",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6513": {
+"desc": "删除宠物蛋",
+"name": "CSProtoDelEgg",
+"req": "cs.CSReleasePetEgg",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6517": {
+"desc": "宠物信息主推",
+"name": "CSProtoPetInfoSync",
+"req": "",
+"rsp": "cs.SCPetInfoSync",
+"status": "no-request-schema"
+},
+"6518": {
+"desc": "宠物蛋信息主推",
+"name": "CSProtoPetEggInfoSync",
+"req": "",
+"rsp": "cs.SCPetEggInfoSync",
+"status": "no-request-schema"
+},
+"6519": {
+"desc": "孵化池信息主推",
+"name": "CSProtoIncubationInfoSync",
+"req": "",
+"rsp": "cs.SCIncubationInfoSync",
+"status": "no-request-schema"
+},
+"6521": {
+"desc": "宠物锁定",
+"name": "CSProtoPetLock",
+"req": "cs.CSLockPet",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6523": {
+"desc": "喂食因子果",
+"name": "CSProtoUseGeneFruitReq",
+"req": "cs.CSUseGeneFruitReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6526": {
+"desc": "创建收集建筑",
+"name": "CSProtoCollectBuildCreate",
+"req": "cs.CSCollectBuildCreate",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6529": {
+"desc": "收集建筑领取奖励",
+"name": "CSProtoCollectGetReward",
+"req": "cs.CSCollectGetReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6532": {
+"desc": "派驻宠物",
+"name": "CSProtoPetStationed",
+"req": "cs.CSPetStationed",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6533": {
+"desc": "升级宠物悟性",
+"name": "CSProtoLvUpComprehension",
+"req": "cs.CSLvUpComprehension",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6534": {
+"desc": "家园内奇波抚摸",
+"name": "CSProtoPetCaress",
+"req": "cs.CSUint64",
+"rsp": "cs.SCPetFavorAddInfo",
+"status": "registered-local"
+},
+"6536": {
+"desc": "奇波小屋锁开启关闭",
+"name": "CSProtoPetBoxLock",
+"req": "cs.CSLockPetBox",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6537": {
+"desc": "宠物饱腹值信息主推",
+"name": "CSProtoPetSatietyInfoSync",
+"req": "",
+"rsp": "cs.SCPetSatietyInfoSync",
+"status": "no-request-schema"
+},
+"6538": {
+"desc": "家园建筑同步",
+"name": "CSProtoHomeBuildLoginSync",
+"req": "",
+"rsp": "cs.SCHomeBuildInfo",
+"status": "no-request-schema"
+},
+"6539": {
+"desc": "突变次数使用",
+"name": "CSProtoUseMutationTimes",
+"req": "cs.CSUseMutationTimes",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"6540": {
+"desc": "宠物加饭",
+"name": "CSProtoAddPetFood",
+"req": "cs.CSAddPetFood",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6541": {
+"desc": "设置宠物盒信息",
+"name": "CSProtoSetPetBoxInfo",
+"req": "cs.CSSetPetBox",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6542": {
+"desc": "奇波盒子排序",
+"name": "CSProtoOrderPetBoxInfo",
+"req": "cs.CSOrderPetBox",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6543": {
+"desc": "交换宠物盒子位置",
+"name": "CSProtoExchangePetBoxId",
+"req": "cs.CSExChangeBoxId",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6544": {
+"desc": "突变选择",
+"name": "CSProtoChoseMutation",
+"req": "cs.CSChoseMutationReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"6545": {
+"desc": "装配透镜",
+"name": "CSProtoMovePetLen",
+"req": "cs.CSMovePetLenReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"6546": {
+"desc": "奇波小屋改名字",
+"name": "CSProtoPetBoxRename",
+"req": "cs.CSPetBoxRename",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6547": {
+"desc": "奇波小屋信息主推",
+"name": "CSProtoPetBoxInfoSync",
+"req": "",
+"rsp": "cs.CSPetBoxInfoSync",
+"status": "no-request-schema"
+},
+"6548": {
+"desc": "穿戴宠物装饰",
+"name": "CSProtoWearPetSkin",
+"req": "cs.CSWearPetSkinReq",
+"rsp": "cs.SCPetWearPetSkinRsp",
+"status": "registered-local"
+},
+"6549": {
+"desc": "宠物装饰信息主推",
+"name": "CSProtoPetSkinInfoSync",
+"req": "",
+"rsp": "cs.SCPetSkinInfoSync",
+"status": "no-request-schema"
+},
+"6550": {
+"desc": "奇波搬运主推",
+"name": "CSProtoPetHandingProductSync",
+"req": "",
+"rsp": "cs.SCPetHandingProduct",
+"status": "no-request-schema"
+},
+"6551": {
+"desc": "奇波进食完毕主推",
+"name": "CSProtoPetEatingFinishNotify",
+"req": "",
+"rsp": "cs.SCPetEatFinish",
+"status": "no-request-schema"
+},
+"6552": {
+"desc": "派驻奇波到家园中枢",
+"name": "CSProtoPetStationInHomeHub",
+"req": "cs.CSPetStationedHomeHub",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6553": {
+"desc": "中枢建筑位置移动",
+"name": "CSProtoChangeHomeHubPos",
+"req": "cs.CSChangeHomeHubPos",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6554": {
+"desc": "中枢一键收取",
+"name": "CSProtoGetAllBuildReward",
+"req": "cs.CSGetAllBuildRewardReq",
+"rsp": "cs.SCGetAllBuildRewardReq",
+"status": "registered-local"
+},
+"6555": {
+"desc": "家园内奇波抚摸计数",
+"name": "CSProtoPetCaressCount",
+"req": "cs.CSUint64",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6560": {
+"desc": "宠物设置坐骑轮盘位置",
+"name": "CSProtoPetSetRoulettePos",
+"req": "cs.CSSetRoulettePos",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6561": {
+"desc": "宠物从坐骑轮盘中卸下 参数是轮盘pos",
+"name": "CSProtoPetRemoveRoulettePos",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6562": {
+"desc": "操作零食袋数据",
+"name": "CSProtoOperateSnackBag",
+"req": "cs.CSOperateSnackBag",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6563": {
+"desc": "所有轮盘数据主推",
+"name": "CSProtoAllRouletteInfoSync",
+"req": "",
+"rsp": "cs.AllRouletteInfo",
+"status": "no-request-schema"
+},
+"6564": {
+"desc": "更改轮盘放置物的信息",
+"name": "CSProtoSetRouletteItem",
+"req": "cs.RouletteInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6565": {
+"desc": "坐骑信息同步",
+"name": "CSProtoRideMountInfo",
+"req": "",
+"rsp": "cs.PlayerMountInfo",
+"status": "no-request-schema"
+},
+"6566": {
+"desc": "设置自动补充饱腹值阈值",
+"name": "CSProtoSetSnackBagNum",
+"req": "cs.CSSetSnackBagNum",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6567": {
+"desc": "零食袋数据主推",
+"name": "CSProtoAllSnackBagInfoSync",
+"req": "",
+"rsp": "cs.AllSnackBagInfo",
+"status": "no-request-schema"
+},
+"6568": {
+"desc": "快捷键数据主推",
+"name": "CSProtoShortcutDataSync",
+"req": "",
+"rsp": "cs.SCShortcutBaseSync",
+"status": "no-request-schema"
+},
+"6569": {
+"desc": "快捷键设置",
+"name": "CSProtoShortcutKeySet",
+"req": "cs.CSShortcutKeySet",
+"rsp": "",
+"status": "registered-local"
+},
+"6570": {
+"desc": "零食袋自动消耗通知",
+"name": "CSProtoSnackBagCostNotify",
+"req": "",
+"rsp": "cs.SCSnackBagCostNotify",
+"status": "no-request-schema"
+},
+"6574": {
+"desc": "孵化选卡-设置单个蛋星结卡",
+"name": "CSProtoSetEggCatchCard",
+"req": "cs.CSSetEggCatchCard",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6575": {
+"desc": "批量孵化槽位完成推送",
+"name": "SCProtoBatchHatchSlotFinish",
+"req": "",
+"rsp": "cs.SCHatchSlotFinish",
+"status": "no-request-schema"
+},
+"6576": {
+"desc": "孵化选卡-设置默认星结卡",
+"name": "CSProtoSetDefaultCatchCard",
+"req": "cs.CSSetDefaultCatchCard",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6580": {
+"desc": "社交表情背包",
+"name": "SCProtoSocialEmoticonsSyncInfo",
+"req": "",
+"rsp": "cs.SCPlayerSocialEmoticonsSync",
+"status": "no-request-schema"
+},
+"6581": {
+"desc": "轮盘表情设置",
+"name": "CSProtoUpdateEmoticonsWheel",
+"req": "cs.CSUpdateEmoticonsWheel",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6582": {
+"desc": "选中表情播放",
+"name": "CSProtoSelectEmoticons",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6583": {
+"desc": "广播表情Id",
+"name": "SCProtoNotifyEmoticon",
+"req": "",
+"rsp": "cs.SCNotifyEmoticon",
+"status": "no-request-schema"
+},
+"6590": {
+"desc": "载具设置轮盘位置",
+"name": "CSProtoSetVehicleRoulettePos",
+"req": "cs.CSSetVehicleRoulettePos",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6591": {
+"desc": "载具从轮盘中卸下 参数是轮盘pos",
+"name": "CSProtoRemoveVehicleRoulettePos",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6592": {
+"desc": "载具全量同步",
+"name": "SCProtoVehicleDataSync",
+"req": "",
+"rsp": "cs.SCVehicleDataSync",
+"status": "no-request-schema"
+},
+"6600": {
+"desc": "领取每日活跃任务奖励",
+"name": "CSProtoGetActiveReward",
+"req": "cs.CSRepeatedUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6601": {
+"desc": "每日活跃信息主推",
+"name": "CSProtoDailyActiveInfoSync",
+"req": "",
+"rsp": "cs.PlayerActiveInfo",
+"status": "no-request-schema"
+},
+"6602": {
+"desc": "完成活跃任务(首次主推)",
+"name": "CSProtoActiveTaskComplete",
+"req": "",
+"rsp": "cs.SCActiveTaskComplete",
+"status": "no-request-schema"
+},
+"6603": {
+"desc": "设置语言",
+"name": "CSProtoSetLanguage",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"6610": {
+"desc": "向英雄赠送礼物/家具",
+"name": "CSProtoSendHeroGift",
+"req": "cs.CSSendHeroGift",
+"rsp": "cs.SCSendHeroGift",
+"status": "registered-local"
+},
+"6700": {
+"desc": "新手引导记录服务器推送",
+"name": "CSProtoGuidePush",
+"req": "",
+"rsp": "cs.SCGuideUpdate",
+"status": "no-request-schema"
+},
+"6701": {
+"desc": "新手引导记录",
+"name": "CSProtoGuideUpdate",
+"req": "cs.CSGuideUpdate",
+"rsp": "cs.SCGuideUpdate",
+"status": "registered-local"
+},
+"6702": {
+"desc": "领取活跃值奖励",
+"name": "CSProtoGetActiveValueReward",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"6800": {
+"desc": "爬塔推送",
+"name": "CSProtoTowerSync",
+"req": "",
+"rsp": "cs.Tower",
+"status": "no-request-schema"
+},
+"6801": {
+"desc": "爬塔积分推送",
+"name": "CSProtoTowerScoreSync",
+"req": "",
+"rsp": "cs.TowerScore",
+"status": "no-request-schema"
+},
+"9001": {
+"desc": "副本信息同步",
+"name": "CSProtoInstanceInfoSync",
+"req": "",
+"rsp": "cs.SCInstanceInfoSync",
+"status": "no-request-schema"
+},
+"9002": {
+"desc": "体力宝箱信息同步",
+"name": "CSProtoStaminaBoxSync",
+"req": "",
+"rsp": "cs.SCStaminaBoxSync",
+"status": "no-request-schema"
+},
+"9003": {
+"desc": "肉鸽宝箱信息同步",
+"name": "CSProtoRogueBoxSync",
+"req": "",
+"rsp": "cs.SCRogueLikeBoxSync",
+"status": "no-request-schema"
+},
+"9004": {
+"desc": "副本开启自动信息同步",
+"name": "CSProtoAutoFKSync",
+"req": "",
+"rsp": "cs.CSRepeatedUint32",
+"status": "no-request-schema"
+},
+"9100": {
+"desc": "进入地图",
+"name": "CSProtoEnterWorldMap",
+"req": "cs.CSEnterWorldMap",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9102": {
+"desc": "玩家主动行为",
+"name": "CSProtoWorldMapActiveBehavior",
+"req": "cs.CSActiveBehavior",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9103": {
+"desc": "大世界数据主推",
+"name": "CSProtoWorldMapSync",
+"req": "",
+"rsp": "cs.WorldMapNotify",
+"status": "no-request-schema"
+},
+"9104": {
+"desc": "大世界主推",
+"name": "CSProtoWorldMapInfoSync",
+"req": "",
+"rsp": "cs.WorldMap",
+"status": "no-request-schema"
+},
+"9105": {
+"desc": "大世界解锁主推",
+"name": "CSProtoWorldMapPointSync",
+"req": "",
+"rsp": "cs.CSRepeatedUint32",
+"status": "no-request-schema"
+},
+"9108": {
+"desc": "回到上次地图场景",
+"name": "CSProtoWorldMapReturnLast",
+"req": "cs.ProtoNullRsp",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9114": {
+"desc": "设置星脉活跃度等级",
+"name": "CSProtoWorldMapSetLevel",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"9115": {
+"desc": "星脉活跃度等级数据同步",
+"name": "CSProtoWorldMapLevelSync",
+"req": "",
+"rsp": "cs.SCLevelSync",
+"status": "no-request-schema"
+},
+"9116": {
+"desc": "玩家坐骑状态变更 参数是状态 参考枚举WorldMapPlayerMountStatusType",
+"name": "CSProtoWorldMapPlayerMountStatus",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9117": {
+"desc": "玩家状态变更",
+"name": "CSProtoWorldMapPlayerStatus",
+"req": "cs.CSChangePlayerStatus",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9118": {
+"desc": "玩家复活",
+"name": "CSProtoWorldMapPlayerRevive",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9119": {
+"desc": "玩家额外状态变更",
+"name": "CSProtoWorldMapExtraStatus",
+"req": "cs.CSChangePlayerStatus",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9120": {
+"desc": "玩家的行为",
+"name": "CSProtoWorldMapPlayerPlayerAction",
+"req": "cs.CSWorldMapPlayerPlayerAction",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9121": {
+"desc": "世界boss首通宝箱信息同步",
+"name": "CSProtoWorldBossChestInfoSync",
+"req": "",
+"rsp": "cs.SCWorldBossChestInfoNtf",
+"status": "no-request-schema"
+},
+"9122": {
+"desc": "世界boss首通宝箱领取",
+"name": "CSProtoWorldBossChestGetReq",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9124": {
+"desc": "大世界探索奖励 参数是mapid",
+"name": "CSProtoWorldMapExploreReward",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9125": {
+"desc": "大世界探索数据同步",
+"name": "CSProtoWorldExplorationSync",
+"req": "",
+"rsp": "cs.SCExplorationSync",
+"status": "no-request-schema"
+},
+"9126": {
+"desc": "地图标注信息推送",
+"name": "CSProtoWorldMapMarkListSync",
+"req": "",
+"rsp": "cs.CSWorldMapMark",
+"status": "no-request-schema"
+},
+"9127": {
+"desc": "地图标注信息记录更新",
+"name": "CSProtoWorldMapMarkAdd",
+"req": "cs.MapMarkInfo",
+"rsp": "cs.MapMarkInfo",
+"status": "registered-local"
+},
+"9128": {
+"desc": "地图标注信息记录删除 参数是标记的guid列表",
+"name": "CSProtoWorldMapMarkDel",
+"req": "cs.WorldMapMarkDel",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9129": {
+"desc": "地图追踪信息设置设置",
+"name": "CSProtoWorldMapTracePointSet",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9130": {
+"desc": "批量更新点位信息(用于进入地图后更新y坐标)",
+"name": "CSProtoWorldMapMarkUpdate",
+"req": "cs.WorldMapMarkUpdate",
+"rsp": "cs.WorldMapMarkUpdate",
+"status": "registered-local"
+},
+"9131": {
+"desc": "大世界buff数据同步",
+"name": "CSProtoWorldBuffSync",
+"req": "",
+"rsp": "cs.CSWordBuffSync",
+"status": "no-request-schema"
+},
+"9132": {
+"desc": "大世界同场景传送",
+"name": "CSProtoWorldPoint",
+"req": "cs.CSWorldMapPointTransport",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9133": {
+"desc": "大世界 worldobj 交互(领取奖励)",
+"name": "CSProtoWorldObjInteract",
+"req": "cs.CSWorldMapObjInteract",
+"rsp": "cs.SCWorldMapObjInteract",
+"status": "registered-local"
+},
+"9134": {
+"desc": "大世界 开启检查点",
+"name": "CSProtoWorldCheckpointOpen",
+"req": "cs.CSWorldCheckpointOpen",
+"rsp": "cs.CSRepeatedUint32",
+"status": "registered-local"
+},
+"9135": {
+"desc": "退出家园",
+"name": "CSProtoWorldQuitHome",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9136": {
+"desc": "大世界 worldobj 请求怪物数据",
+"name": "CSProtoWorldObjEnemyInfo",
+"req": "cs.CSWorldObjEnemyInfo",
+"rsp": "cs.SCWorldObjEnemyInfo",
+"status": "registered-local"
+},
+"9137": {
+"desc": "大世界 worldobj 首次发现 参数是obj id",
+"name": "CSProtoWorldObjDiscovery",
+"req": "cs.CSRepeatedUint32",
+"rsp": "cs.CSRepeatedUint32",
+"status": "registered-local"
+},
+"9138": {
+"desc": "乘坐电梯",
+"name": "CSProtoWorldMapTakeElevator",
+"req": "cs.CSWorldMapTakeElevator",
+"rsp": "cs.SCWorldMapTakeElevator",
+"status": "registered-local"
+},
+"9139": {
+"desc": "大世界 worldobj 通用修复",
+"name": "CSProtoWorldCommonRepair",
+"req": "cs.CSWorldMapCommonRepair",
+"rsp": "cs.SCWorldMapCommonRepair",
+"status": "registered-local"
+},
+"9140": {
+"desc": "大世界 检查区域buff",
+"name": "CSProtoWorldCheckAreaBuff",
+"req": "cs.CSWorldCheckAreaBuff",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"9141": {
+"desc": "",
+"name": "CSWorldObjAIHeroInfo",
+"req": "cs.CSWorldObjAIHeroInfoReq",
+"rsp": "cs.SCWorldObjAIHeroInfoRsp",
+"status": "registered-local"
+},
+"9142": {
+"desc": "场景伤害模式同步",
+"name": "SCProtoServerDamageModeSync",
+"req": "",
+"rsp": "cs.SCServerDamageModeSync",
+"status": "no-request-schema"
+},
+"9143": {
+"desc": "大世界 地图区域信息同步",
+"name": "CSProtoGetMaxArealine",
+"req": "cs.CSWorldGetMaxArealineReq",
+"rsp": "",
+"status": "registered-local"
+},
+"9144": {
+"desc": "大世界 地图区域信息同步",
+"name": "CSProtoMaxArealineSync",
+"req": "",
+"rsp": "cs.CSWorldMaxArealineSync",
+"status": "no-request-schema"
+},
+"9145": {
+"desc": "大世界 关闭检查点",
+"name": "CSProtoWorldCheckpointClose",
+"req": "cs.CSWorldCheckpointClose",
+"rsp": "cs.CSRepeatedUint32",
+"status": "registered-local"
+},
+"9146": {
+"desc": "进入多人主城失败",
+"name": "CSProtoEnterAreaLineResult",
+"req": "",
+"rsp": "cs.SCEnterWorldAreaLineResult",
+"status": "no-request-schema"
+},
+"9147": {
+"desc": "大世界 已激活检查点同步",
+"name": "CSProtoWorldCheckpointSync",
+"req": "",
+"rsp": "cs.SCWorldCheckpointSync",
+"status": "no-request-schema"
+},
+"9148": {
+"desc": "神瞳数据同步",
+"name": "SCProtoOculusSync",
+"req": "",
+"rsp": "cs.SCOculusSync",
+"status": "no-request-schema"
+},
+"9149": {
+"desc": "提交神瞳",
+"name": "CSProtoOculusSubmit",
+"req": "cs.CSOculusSubmit",
+"rsp": "cs.SCOculusSubmitRsp",
+"status": "registered-local"
+},
+"9150": {
+"desc": "大世界同场景传送ack",
+"name": "CSProtoWorldPointAck",
+"req": "",
+"rsp": "",
+"status": "registered-local"
+},
+"9151": {
+"desc": "地图加载完成",
+"name": "CSProtoMapLoadFinish",
+"req": "",
+"rsp": "",
+"status": "registered-local"
+},
+"9170": {
+"desc": "前端查询物件状态信息",
+"name": "CSProtoClientQueryObjInfo",
+"req": "cs.CSClientQueryObjInfo",
+"rsp": "cs.SCClientQueryObjInfo",
+"status": "registered-local"
+},
+"9180": {
+"desc": "大量奇波主推全部Records",
+"name": "SCProtoMassKiboSync",
+"req": "",
+"rsp": "cs.MassKiboSync",
+"status": "no-request-schema"
+},
+"9181": {
+"desc": "大量奇波变更新增和修改Records",
+"name": "SCProtoMassKiboModify",
+"req": "",
+"rsp": "cs.MassKiboSync",
+"status": "no-request-schema"
+},
+"9182": {
+"desc": "大量奇波变更删除Records",
+"name": "SCProtoMassKiboDelete",
+"req": "",
+"rsp": "cs.MassKiboSync",
+"status": "no-request-schema"
+},
+"9183": {
+"desc": "使用道具生成大量奇波",
+"name": "CSProtoMassKiboUseItem",
+"req": "cs.MassKiboUseItemReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"9184": {
+"desc": "服务器请求已使用点位集合",
+"name": "SCProtoMassKiboUsedPosReq",
+"req": "cs.MassKiboUsedPosReq",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9185": {
+"desc": "客户端应答已使用点位集合",
+"name": "CSProtoMassKiboUsedPosRes",
+"req": "cs.MassKiboUsedPosRes",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"9190": {
+"desc": "生态数据同步",
+"name": "CSProtoWorldEcologySync",
+"req": "",
+"rsp": "cs.SCWorldEcologySync",
+"status": "no-request-schema"
+},
+"9191": {
+"desc": "生态步骤",
+"name": "CSProtoWorldEcologyStep",
+"req": "cs.CSWorldEcologyStep",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9192": {
+"desc": "生态奖励领取",
+"name": "CSProtoWorldEcologyGetReward",
+"req": "cs.CSWorldEcologyGetReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9193": {
+"desc": "生态刷新推送",
+"name": "CSProtoWorldEcologyReset",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9198": {
+"desc": "大世界生态 刷新点信息推送",
+"name": "SCProtoDynamicObjRefreshNtf",
+"req": "",
+"rsp": "cs.SCDynamicObjInfosSync",
+"status": "no-request-schema"
+},
+"9199": {
+"desc": "大世界生态 随机点(动态)地图信息请求",
+"name": "SCProtoDynamicObjInfosReq",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9200": {
+"desc": "大世界生态 随机点(动态)地图信息推送",
+"name": "SCProtoDynamicObjInfosSync",
+"req": "",
+"rsp": "cs.SCDynamicObjInfosSync",
+"status": "no-request-schema"
+},
+"9201": {
+"desc": "服务器添加的Element同步",
+"name": "CSProtoServerElementSync",
+"req": "",
+"rsp": "cs.SCServerElementSync",
+"status": "no-request-schema"
+},
+"9202": {
+"desc": "同步随机数种子",
+"name": "CSProtoRandomSeedSync",
+"req": "",
+"rsp": "cs.SCRandomSeedSync",
+"status": "no-request-schema"
+},
+"9204": {
+"desc": "服务器添加的Element同步",
+"name": "CSProtoElementSync",
+"req": "",
+"rsp": "cs.SCElementSync",
+"status": "no-request-schema"
+},
+"9205": {
+"desc": "可暂停时钟状态同步",
+"name": "SCProtoPausableClockSync",
+"req": "",
+"rsp": "cs.SCPausableClockSync",
+"status": "no-request-schema"
+},
+"9400": {
+"desc": "玩法主推",
+"name": "CSProtoPlayableSync",
+"req": "",
+"rsp": "cs.PlayableSync",
+"status": "no-request-schema"
+},
+"9402": {
+"desc": "玩法主推GM",
+"name": "CSProtoPlayableGMSync",
+"req": "",
+"rsp": "cs.PlayableSync",
+"status": "no-request-schema"
+},
+"9403": {
+"desc": "玩法开始",
+"name": "CSProtoPlayableStart",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9404": {
+"desc": "玩法结束",
+"name": "CSProtoPlayableFinish",
+"req": "cs.CSPlayableFinish",
+"rsp": "cs.SCPlayableFinish",
+"status": "registered-local"
+},
+"9405": {
+"desc": "玩法取消",
+"name": "CSProtoPlayableCancel",
+"req": "cs.CSPlayableCancel",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9406": {
+"desc": "玩法完成步骤",
+"name": "CSProtoPlayableStep",
+"req": "cs.CSPlayableStep",
+"rsp": "cs.SCPlayableStep",
+"status": "registered-local"
+},
+"9407": {
+"desc": "玩法上传存档数据",
+"name": "CSProtoPlayableUploadSaveData",
+"req": "cs.CSPlayableUploadSaveDataReq",
+"rsp": "cs.SCPlayableUploadSaveDataRsp",
+"status": "registered-local"
+},
+"9408": {
+"desc": "玩法获得存档数据",
+"name": "CSProtoPlayableGetSaveData",
+"req": "cs.CSPlayableGetSaveDataReq",
+"rsp": "cs.SCPlayableGetSaveDataRsp",
+"status": "registered-local"
+},
+"9409": {
+"desc": "玩法获得分数奖励",
+"name": "CSProtoPlayableScoreReward",
+"req": "cs.CSPlayableScoreRewardReq",
+"rsp": "cs.SCPlayableScoreRewardRsp",
+"status": "registered-local"
+},
+"9410": {
+"desc": "玩法重置位置",
+"name": "CSProtoPlayableResetPosition",
+"req": "cs.CSPlayableResetPosition",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9500": {
+"desc": "创建副本",
+"name": "CSProtoCampaignCreate",
+"req": "cs.CSCampaignStart",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9501": {
+"desc": "单人副本重开",
+"name": "CSProtoCampaignRestart",
+"req": "cs.ProtoNullRsp",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9502": {
+"desc": "单人副本扩展信息同步",
+"name": "SCProtoCampaignExtraInfoSync",
+"req": "",
+"rsp": "cs.SCProtoCampaignExtraInfo",
+"status": "no-request-schema"
+},
+"9503": {
+"desc": "副本退出场景",
+"name": "CSProtoCampaignQuit",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9505": {
+"desc": "副本同步",
+"name": "CSProtoCampaignInfoSync",
+"req": "",
+"rsp": "cs.CampaignInfo",
+"status": "no-request-schema"
+},
+"9506": {
+"desc": "进副本场景",
+"name": "CSProtoEnterDungeonScene",
+"req": "cs.CSEnterDungeonScene",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9507": {
+"desc": "结算副本",
+"name": "CSProtoEndDungeonScene",
+"req": "cs.ChangeDungeonStatus",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9508": {
+"desc": "重进委托副本",
+"name": "CSProtoReEnterEntrust",
+"req": "cs.CSEnterEntrust",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9509": {
+"desc": "进副本后客户端loading好给服务器发消息记录真正开始时间",
+"name": "CSProtoStartDungeonClientOk",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9510": {
+"desc": "进入多人副本",
+"name": "CSProtoMultiCampaignCreate",
+"req": "cs.CSMultiCampaignStart",
+"rsp": "",
+"status": "registered-local"
+},
+"9511": {
+"desc": "退出多人副本场景",
+"name": "CSProtoMultiCampaignQuit",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9512": {
+"desc": "多人副本同步",
+"name": "CSProtoMultiCampaignInfoSync",
+"req": "",
+"rsp": "cs.SCMultiCampaignInfoSync",
+"status": "no-request-schema"
+},
+"9513": {
+"desc": "当前多人副本同步",
+"name": "CSProtoCurMultiCampaignInfoSync",
+"req": "",
+"rsp": "cs.MultiCampaignInfo",
+"status": "no-request-schema"
+},
+"9514": {
+"desc": "进入委托副本",
+"name": "CSProtoEnterEntrust",
+"req": "cs.CSEnterEntrust",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9515": {
+"desc": "领取委托副本集星奖励",
+"name": "CSProtoEntrustStarReward",
+"req": "cs.CSEntrustStarReward",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9516": {
+"desc": "委托副本数据下发",
+"name": "CSProtoEntrustInfoSync",
+"req": "",
+"rsp": "cs.SCEntrustInfoSync",
+"status": "no-request-schema"
+},
+"9517": {
+"desc": "委托副本集星奖励数据下发",
+"name": "CSProtoEntrustStarRewardSync",
+"req": "",
+"rsp": "cs.SCEntrustStarRewardSync",
+"status": "no-request-schema"
+},
+"9518": {
+"desc": "委托副本结束星星奖励数据下发",
+"name": "CSProtoEntrustOverStarRewardSync",
+"req": "",
+"rsp": "cs.OverStarRewardSync",
+"status": "no-request-schema"
+},
+"9519": {
+"desc": "委托奇波数据下发",
+"name": "CSProtoEntrustKiboInfoSync",
+"req": "",
+"rsp": "cs.SCEntrustKiboInfoSync",
+"status": "no-request-schema"
+},
+"9520": {
+"desc": "同步组队信息",
+"name": "CSProtoMatchTeamDataSync",
+"req": "",
+"rsp": "cs.CSSyncMatchTeamData",
+"status": "no-request-schema"
+},
+"9521": {
+"desc": "同步组队邀请信息",
+"name": "CSProtoInviteDataSync",
+"req": "",
+"rsp": "cs.CSSyncInviteData",
+"status": "no-request-schema"
+},
+"9522": {
+"desc": "创建队伍",
+"name": "CSProtoCreateMatchTeam",
+"req": "cs.CSCreateMatchTeam",
+"rsp": "",
+"status": "registered-local"
+},
+"9523": {
+"desc": "离开队伍  参数非0解散队伍 0不解散",
+"name": "CSProtoLeaveMatchTeam",
+"req": "cs.CSUint32",
+"rsp": "",
+"status": "registered-local"
+},
+"9524": {
+"desc": "队长踢人",
+"name": "CSProtoKickOutMatchTeam",
+"req": "cs.CSKickOutMatchTeam",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9525": {
+"desc": "玩法邀请",
+"name": "CSProtoInviteJoin",
+"req": "cs.CSInviteJoin",
+"rsp": "",
+"status": "registered-local"
+},
+"9527": {
+"desc": "回复邀请",
+"name": "CSProtoReplyInviteJoin",
+"req": "cs.CSReplyInviteJoin",
+"rsp": "",
+"status": "registered-local"
+},
+"9528": {
+"desc": "开始匹配 参数是匹配的副本id",
+"name": "CSProtoStartMatch",
+"req": "cs.CSCreateMatchTeam",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9529": {
+"desc": "取消匹配",
+"name": "CSProtoStopMatch",
+"req": "",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9530": {
+"desc": "队长开始准备确认",
+"name": "CSProtoMatchedReady",
+"req": "",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9531": {
+"desc": "队长准备确认下发",
+"name": "CSProtoMatchReadySync",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "no-request-schema"
+},
+"9532": {
+"desc": "拒绝邀请推送",
+"name": "CSProtoRejectInviteJoin",
+"req": "",
+"rsp": "cs.CSRejectInviteJoin",
+"status": "no-request-schema"
+},
+"9533": {
+"desc": "发送错误码",
+"name": "CSProtoSendErrCode",
+"req": "",
+"rsp": "cs.CSUint32",
+"status": "no-request-schema"
+},
+"9534": {
+"desc": "回复确认准备 1准备 0拒绝",
+"name": "CSProtoReplyMatchedReady",
+"req": "cs.CSUint32",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9535": {
+"desc": "回复确认准备同步",
+"name": "CSProtoReplyMatchedReadySync",
+"req": "",
+"rsp": "cs.ReplyMatchedReady",
+"status": "no-request-schema"
+},
+"9536": {
+"desc": "修改队伍目标副本  参数是目标副本",
+"name": "CSProtoChangeDungeon",
+"req": "cs.CSCreateMatchTeam",
+"rsp": "",
+"status": "registered-local"
+},
+"9537": {
+"desc": "转让队长 参数是目标playerid",
+"name": "CSProtoMatchTeamChangeCaptain",
+"req": "cs.CSUint32",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9538": {
+"desc": "转让队长下发",
+"name": "CSProtoMatchTeamChangeCaptainSync",
+"req": "",
+"rsp": "cs.CSUint32",
+"status": "no-request-schema"
+},
+"9539": {
+"desc": "队员UI状态上报",
+"name": "CSProtoMatchTeamUIStatusReq",
+"req": "cs.CSUint32",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9543": {
+"desc": "有人离队",
+"name": "CSProtoLeaveTeamSync",
+"req": "",
+"rsp": "cs.LeaveTeamSync",
+"status": "no-request-schema"
+},
+"9544": {
+"desc": "有人被踢出队 被踢人的id",
+"name": "CSProtoKickTeamSync",
+"req": "",
+"rsp": "cs.CSUint32",
+"status": "no-request-schema"
+},
+"9545": {
+"desc": "玩家状态变更同步",
+"name": "CSProtoTeamMemberDataSync",
+"req": "",
+"rsp": "cs.MatchTeamMemberData",
+"status": "no-request-schema"
+},
+"9546": {
+"desc": "更换副本目标通知",
+"name": "CSProtoChangeDungeonSync",
+"req": "",
+"rsp": "cs.ChangeDungeonSync",
+"status": "no-request-schema"
+},
+"9547": {
+"desc": "更换副本是否同意 1同意 0不同意",
+"name": "CSProtoReplyChangeDungeon",
+"req": "cs.ReplyChangeDungeon",
+"rsp": "",
+"status": "registered-local"
+},
+"9548": {
+"desc": "更换副本是否同意下发",
+"name": "CSProtoReplyChangeDungeonNtf",
+"req": "",
+"rsp": "cs.ReplyChangeDungeonSync",
+"status": "no-request-schema"
+},
+"9549": {
+"desc": "队伍解散通知",
+"name": "CSProtoTeamDimissSync",
+"req": "",
+"rsp": "cs.TeamDismissNtf",
+"status": "no-request-schema"
+},
+"9550": {
+"desc": "hp sp的通知",
+"name": "CSProtoTeamAttrSync",
+"req": "",
+"rsp": "cs.TeamAttrSync",
+"status": "no-request-schema"
+},
+"9551": {
+"desc": "申请入队 参数是目标队伍id",
+"name": "CSProtoApplyEnterTeam",
+"req": "cs.CSTeamApplyEnter",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9552": {
+"desc": "同意进队 参数是目标playerid",
+"name": "CSProtoApproveEnterTeam",
+"req": "cs.CSUint32",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9553": {
+"desc": "匹配状态通知",
+"name": "CSProtoStatusMatchSync",
+"req": "",
+"rsp": "cs.MatchStatusSync",
+"status": "no-request-schema"
+},
+"9554": {
+"desc": "申请入队",
+"name": "CSProtoApplyEnterTeamNtf",
+"req": "",
+"rsp": "cs.ApplyEnterTeamNtf",
+"status": "no-request-schema"
+},
+"9555": {
+"desc": "限时副本开放通知",
+"name": "SCProtoOpenMultiCompaignNtf",
+"req": "",
+"rsp": "cs.MultiCampaignInfo",
+"status": "no-request-schema"
+},
+"9557": {
+"desc": "催催信息同步",
+"name": "CSProtoTeamUrgeSync",
+"req": "",
+"rsp": "cs.S2CTeamUrgeSync",
+"status": "no-request-schema"
+},
+"9558": {
+"desc": "邀请成功通知",
+"name": "CSProtoInviteSuccessNtf",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "no-request-schema"
+},
+"9560": {
+"desc": "进入副本前loading通知",
+"name": "SCProtoTeamLodingNtf",
+"req": "",
+"rsp": "cs.S2CTeamLoadingNtf",
+"status": "no-request-schema"
+},
+"9561": {
+"desc": "队友在线情况变更通知",
+"name": "SCProtoTeamMemOnlineNtf",
+"req": "",
+"rsp": "cs.S2CTeamMemOnlineNtf",
+"status": "no-request-schema"
+},
+"9563": {
+"desc": "退出房间同步",
+"name": "CSProtoLeaveRoomNtf",
+"req": "",
+"rsp": "cs.CSUint32",
+"status": "no-request-schema"
+},
+"9564": {
+"desc": "界面状态上报",
+"name": "CSProtoPlayerUIStatusReq",
+"req": "cs.PlayerUIStatusData",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9565": {
+"desc": "界面状态下发",
+"name": "CSProtoPlayerUIStatusRsp",
+"req": "",
+"rsp": "cs.PlayerUIStatusData",
+"status": "no-request-schema"
+},
+"9566": {
+"desc": "多人副本ping 同步",
+"name": "CSProtoCampaignPingSync",
+"req": "",
+"rsp": "cs.CampaignPingSync",
+"status": "no-request-schema"
+},
+"9567": {
+"desc": "多人副本基础信息同步",
+"name": "CSProtoMultiCampaignBaseInfoSync",
+"req": "",
+"rsp": "cs.MultiCampaignBaseInfo",
+"status": "no-request-schema"
+},
+"9568": {
+"desc": "发送错误码，版本V2",
+"name": "CSProtoSendErrCodeV2",
+"req": "",
+"rsp": "cs.CSUint32",
+"status": "no-request-schema"
+},
+"9569": {
+"desc": "多人副本队伍设置队伍状态",
+"name": "CSProtoMultiCampaignSetTeamOptionReq",
+"req": "cs.CSSetMultiCampaignTeamOption",
+"rsp": "",
+"status": "registered-local"
+},
+"9571": {
+"desc": "组队平台 返回队伍列表",
+"name": "SCProtoTeamPlatformTeamListNtf",
+"req": "",
+"rsp": "cs.S2CPlatformTeamList",
+"status": "no-request-schema"
+},
+"9573": {
+"desc": "组队平台 返回当前队伍数量",
+"name": "SCProtoTeamPlatformFilterListNtf",
+"req": "",
+"rsp": "cs.S2CPlatformTeamCountSync",
+"status": "no-request-schema"
+},
+"9574": {
+"desc": "组队平台 加入队伍失败返回hub信息",
+"name": "CSProtoTeamPlatformApplyHubNtf",
+"req": "",
+"rsp": "cs.S2CPlatformApplyHubNtf",
+"status": "no-request-schema"
+},
+"9575": {
+"desc": "匹配状态通知",
+"name": "CSProtoInviteSuccessDataSync",
+"req": "",
+"rsp": "cs.InviteSuccessDataSync",
+"status": "no-request-schema"
+},
+"9576": {
+"desc": "多人副本队伍设置队伍状态",
+"name": "CSProtoMultiCampaignSetTeamOptionSync",
+"req": "",
+"rsp": "cs.MultiCampaignPlayerTeamOption",
+"status": "no-request-schema"
+},
+"9577": {
+"desc": "多人副本成员hp sp 属性变更同步",
+"name": "CSProtoMultiCampaignMemberAttrSync",
+"req": "",
+"rsp": "cs.TeamMemberAttr",
+"status": "no-request-schema"
+},
+"9590": {
+"desc": "多人副本同步伤害数据",
+"name": "SCProtoMultiCampaignPlayerDmgInfoSync",
+"req": "",
+"rsp": "cs.SCPlayerDmgInfoSync",
+"status": "no-request-schema"
+},
+"9591": {
+"desc": "多人副本点赞请求",
+"name": "CSProtoMultiCampaignPlayerLikeList",
+"req": "cs.CSPlayerLikeList",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9592": {
+"desc": "多人副本点赞请求广播",
+"name": "SCProtoMultiCampaignPlayerLikeListSync",
+"req": "",
+"rsp": "cs.SCPlayerLikeList",
+"status": "no-request-schema"
+},
+"9593": {
+"desc": "",
+"name": "SCTeamPlayerSettlementInfoSync",
+"req": "",
+"rsp": "cs.SCTeamPlayerSettlementInfo",
+"status": "no-request-schema"
+},
+"9594": {
+"desc": "多人副本Combo开始",
+"name": "SCProtoMultiCampaignComboStart",
+"req": "cs.ProtoNullRsp",
+"rsp": "",
+"status": "request-schema-unregistered"
+},
+"9595": {
+"desc": "多人副本Combo结束",
+"name": "SCProtoMultiCampaignComboStop",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "no-request-schema"
+},
+"9596": {
+"desc": "多人副本玩家load结束",
+"name": "CSProtoMultiCampaignPlayerLoaded",
+"req": "",
+"rsp": "",
+"status": "registered-local"
+},
+"9597": {
+"desc": "副本目标进度推送",
+"name": "CSProtoCampaignChallengeTagsNtf",
+"req": "",
+"rsp": "cs.CampaignChallengeTagsNtf",
+"status": "no-request-schema"
+},
+"9598": {
+"desc": "延迟踢出副本",
+"name": "CSProtoMultiCampaignDelayKickOutNtf",
+"req": "",
+"rsp": "cs.MultiCampaignDelayKickOut",
+"status": "no-request-schema"
+},
+"9599": {
+"desc": "副本创建失败",
+"name": "SCProtoMultiCampaignStartFailed",
+"req": "",
+"rsp": "cs.SCMultiCampaignStartFailed",
+"status": "no-request-schema"
+},
+"9600": {
+"desc": "红点状态同步",
+"name": "CSProtoRedPointSync",
+"req": "",
+"rsp": "cs.SCRedPointSync",
+"status": "no-request-schema"
+},
+"9601": {
+"desc": "红点状态设置",
+"name": "CSProtoRedPointSet",
+"req": "cs.CSRedPointSetReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9602": {
+"desc": "多人副本玩家加载界面结束",
+"name": "CSProtoMultiCampaignPlayerLoadFinish",
+"req": "",
+"rsp": "",
+"status": "registered-local"
+},
+"9603": {
+"desc": "多人副本玩家加载界面结束通知",
+"name": "CSProtoMultiCampaignPlayerLoadingPageCompleteNtf",
+"req": "",
+"rsp": "cs.CSUint32",
+"status": "no-request-schema"
+},
+"9604": {
+"desc": "多人副本玩家加载界面结束上报",
+"name": "CSProtoMultiCampaignPlayerLoadingPageComplete",
+"req": "",
+"rsp": "",
+"status": "registered-local"
+},
+"9605": {
+"desc": "多人副本玩家状态同步",
+"name": "CSProtoMultiCampaignPlayerStatusSync",
+"req": "",
+"rsp": "cs.MultiCampaignPlayerStatus",
+"status": "no-request-schema"
+},
+"9606": {
+"desc": "多人副本玩家领取宝箱奖励广播",
+"name": "SCProtoMultiCampaignRewardClaimedNtf",
+"req": "",
+"rsp": "cs.SCMultiCampaignRewardClaimedNtf",
+"status": "no-request-schema"
+},
+"9607": {
+"desc": "多人副本阶段时间",
+"name": "SCProtoMultiCampaignStatusInfo",
+"req": "",
+"rsp": "cs.MultiCampaignStatusInfo",
+"status": "request-schema-unregistered"
+},
+"9608": {
+"desc": "多人副本拉取详细统计数据",
+"name": "CSProtoMultiCampaignDetailedStats",
+"req": "",
+"rsp": "cs.SCPlayerDetailedStatsSync",
+"status": "request-schema-unregistered"
+},
+"9609": {
+"desc": "多人副本结算后信息",
+"name": "SCProtoMultiCampaignFinishInfoSync",
+"req": "",
+"rsp": "cs.MultiCampaignFinishInfo",
+"status": "request-schema-unregistered"
+},
+"9610": {
+"desc": "进入试炼副本",
+"name": "CSProtoEnterCultTrial",
+"req": "cs.CSEnterCultTrial",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9611": {
+"desc": "重进入试炼副本",
+"name": "CSProtoReEnterCultTrial",
+"req": "cs.CSEnterCultTrial",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9612": {
+"desc": "结局选择【选择试炼副本】",
+"name": "CSProtoSelectCultTrial",
+"req": "cs.CSEnterCultTrial",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9613": {
+"desc": "扫荡试炼副本",
+"name": "CSProtoSweepCultTrial",
+"req": "cs.CSEnterCultTrial",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9615": {
+"desc": "存档玩法数据",
+"name": "CSProtoArchiveGrowupData",
+"req": "cs.CSArchiveGrowupData",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9616": {
+"desc": "同步活动存档数据",
+"name": "CSProtoSyncArchiveGrowupData",
+"req": "",
+"rsp": "cs.SyncArchiveGrowupData",
+"status": "no-request-schema"
+},
+"9617": {
+"desc": "试炼关卡打完切入下个阶段",
+"name": "CSProtoCultTrialSwitchStep",
+"req": "cs.CSCultTrialSwitchStep",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9700": {
+"desc": "拉取抽卡功能卡池数据",
+"name": "CSProtoGachaData",
+"req": "",
+"rsp": "cs.SCGetGachaInfo",
+"status": "registered-local"
+},
+"9701": {
+"desc": "请求抽卡",
+"name": "CSProtoGachaDraw",
+"req": "cs.CSDoGachaReq",
+"rsp": "cs.SCDoGachaRsp",
+"status": "registered-local"
+},
+"9702": {
+"desc": "领取step奖励",
+"name": "CSProtoGachaStep",
+"req": "cs.CSUint32",
+"rsp": "cs.SCGachaRewardRsp",
+"status": "registered-local"
+},
+"9703": {
+"desc": "领取upReward奖励",
+"name": "CSProtoGachaUp",
+"req": "cs.CSUint32",
+"rsp": "cs.SCGachaRewardRsp",
+"status": "registered-local"
+},
+"9704": {
+"desc": "领取新手卡池自选奖励",
+"name": "CSProtoGachaGetNewPlayerHero",
+"req": "cs.CSGacheChooseReq",
+"rsp": "cs.SCGachaRewardRsp",
+"status": "registered-local"
+},
+"9705": {
+"desc": "请求获得抽卡记录",
+"name": "CSProtoGachaHistory",
+"req": "cs.CSGetGachaHistoryReq",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9706": {
+"desc": "抽卡记录推送",
+"name": "CSProtoGachaHistoryNtf",
+"req": "",
+"rsp": "cs.SCGachaHistoryNtf",
+"status": "no-request-schema"
+},
+"9707": {
+"desc": "设置/取消定向UP目标",
+"name": "CSProtoGachaAimTarget",
+"req": "cs.CSGachaAimTargetReq",
+"rsp": "cs.SCGachaAimTargetRsp",
+"status": "registered-local"
+},
+"9790": {
+"desc": "拥有时装数据推送",
+"name": "SCProtoClothesInfoSync",
+"req": "",
+"rsp": "cs.SCClothesInfo",
+"status": "no-request-schema"
+},
+"9805": {
+"desc": "捏脸数据上传",
+"name": "CSProtoPinchFaceDataUp",
+"req": "cs.WardrobeInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9807": {
+"desc": "删除拍照模板",
+"name": "CSProtoDeletePhotoGraphTemplet",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9808": {
+"desc": "修改拍照模板信息",
+"name": "CSProtoChangePhotoGraphTempletInfo",
+"req": "cs.PhotoGraphTempletInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9809": {
+"desc": "修改拍照模板自定义名称",
+"name": "CSProtoChangePhotoGraphTempletName",
+"req": "cs.CSChangePhotoGraphTempletName",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9810": {
+"desc": "自定义拍照模板信息同步",
+"name": "CSProtoPhotoGraphTempletSync",
+"req": "",
+"rsp": "cs.AllPhotoGraphTempletInfo",
+"status": "no-request-schema"
+},
+"9811": {
+"desc": "退出拍照场景",
+"name": "CSProtoQuitPhotoGraphScene",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9812": {
+"desc": "通用屏蔽字检测协议",
+"name": "CSProtoGeneralDirtyCheck",
+"req": "cs.GeneralDirtyCheckInfo",
+"rsp": "cs.GeneralDirtyCheckInfo",
+"status": "registered-local"
+},
+"9813": {
+"desc": "捏脸信息通知",
+"name": "SCProtoPresetWardrobeSync",
+"req": "",
+"rsp": "cs.PresetWardrobeInfo",
+"status": "no-request-schema"
+},
+"9814": {
+"desc": "捏脸信息上传",
+"name": "CSProtoPresetWardrobeReq",
+"req": "cs.WardrobeInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9815": {
+"desc": "换装预设信息通知",
+"name": "SCProtoPresetClothesInfoSync",
+"req": "",
+"rsp": "cs.PresetClothesInfo",
+"status": "no-request-schema"
+},
+"9816": {
+"desc": "换装预设信息上传",
+"name": "CSProtoPresetClothesInfoReq",
+"req": "cs.ClothesInfo",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9850": {
+"desc": "接取任务",
+"name": "CSProtoTaskAccept",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9852": {
+"desc": "完成任务",
+"name": "CSProtoTaskFinish",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9853": {
+"desc": "同步任务数据",
+"name": "CSProtoTaskSync",
+"req": "",
+"rsp": "cs.SCTaskSync",
+"status": "no-request-schema"
+},
+"9854": {
+"desc": "任务提交道具",
+"name": "CSProtoTaskSubmitItem",
+"req": "cs.CSTaskSubmitItem",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9857": {
+"desc": "前端追踪记录",
+"name": "CSProtoTaskClientTrace",
+"req": "cs.CSTaskTrace",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9858": {
+"desc": "任务提交道具",
+"name": "CSProtoTaskSubmitItemType",
+"req": "cs.CSTaskSubmitItem",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9859": {
+"desc": "任务提交道具",
+"name": "CSProtoTaskSubmitItemChoose",
+"req": "cs.CSTaskSubmitItem",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9861": {
+"desc": "任务节点前端前置记录",
+"name": "CSProtoTaskClientBefore",
+"req": "cs.CSTaskClientBefore",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9862": {
+"desc": "任务节点前端后置记录",
+"name": "CSProtoTaskClientAfter",
+"req": "cs.CSTaskClientAfter",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9863": {
+"desc": "任务条件节点前端后置记录",
+"name": "CSProtoTaskClientCondAfter",
+"req": "cs.CSTaskClientCondAfter",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9864": {
+"desc": "获取区域随机任务 参数是随机组id Task_randomgroup.csv",
+"name": "CSProtoTaskRandomArea",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9865": {
+"desc": "随机任务数据推送",
+"name": "CSProtoTaskRandomAreaSync",
+"req": "",
+"rsp": "cs.SCTaskRandomAreaSync",
+"status": "no-request-schema"
+},
+"9866": {
+"desc": "旅途子类解锁通知",
+"name": "CSProtoTaskJourneyTypeUnlock",
+"req": "",
+"rsp": "cs.SCTaskJourneyTypeUnlock",
+"status": "no-request-schema"
+},
+"9868": {
+"desc": "任务完成到最后节点通知【等于任务完成】",
+"name": "CSProtoNotifyTaskEndNode",
+"req": "",
+"rsp": "cs.CSNotifyTaskEndNode",
+"status": "no-request-schema"
+},
+"9869": {
+"desc": "完成旅途任务",
+"name": "CSProtoJourneyTaskFinish",
+"req": "cs.CSRepeatedUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9871": {
+"desc": "平台功能开关同步",
+"name": "CSProtoGMSystemCloseSync",
+"req": "",
+"rsp": "cs.SCProtoGMSystemCloseSync",
+"status": "no-request-schema"
+},
+"9881": {
+"desc": "多任务 任务节点前端前置记录",
+"name": "CSProtoMultiTaskClientBefore",
+"req": "cs.CSTaskClientParam",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9882": {
+"desc": "多任务 任务节点前端后置记录",
+"name": "CSProtoMultiTaskClientAfter",
+"req": "cs.CSTaskClientParam",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9883": {
+"desc": "多任务 任务条件节点前端后置记录",
+"name": "CSProtoMultiTaskClientCondAfter",
+"req": "cs.CSTaskClientParam",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9884": {
+"desc": "任务节点目标路点",
+"name": "CSProtoTaskNodeTargetWayPointId",
+"req": "cs.CSTaskNodeTargetWayPointId",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9900": {
+"desc": "成就数据",
+"name": "CSProtoAchievementSync",
+"req": "",
+"rsp": "cs.SCAchievementSync",
+"status": "no-request-schema"
+},
+"9901": {
+"desc": "成就完成后通知",
+"name": "CSProtoAchievementFinishNotice",
+"req": "",
+"rsp": "cs.SCAchievementFinishNotice",
+"status": "no-request-schema"
+},
+"9902": {
+"desc": "成就奖励 推送 成就id",
+"name": "CSProtoAchievementReward",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9904": {
+"desc": "前端表现记录",
+"name": "CSProtoClientBehaviourRecord",
+"req": "cs.CSClientBehaviourRecord",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9905": {
+"desc": "领取成就点数奖励",
+"name": "CSProtoGetAchievementPointReward",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9907": {
+"desc": "打开界面主推",
+"name": "CSProtoOpenPageSync",
+"req": "",
+"rsp": "cs.CSRepeatedUint32",
+"status": "no-request-schema"
+},
+"9908": {
+"desc": "打开界面反馈",
+"name": "CSProtoOpenPageResult",
+"req": "",
+"rsp": "cs.CSUint32",
+"status": "no-request-schema"
+},
+"9909": {
+"desc": "服务器通知客户端某个条件id被激活",
+"name": "SCProtoConditionRecord",
+"req": "",
+"rsp": "cs.CSRepeatedUint32",
+"status": "no-request-schema"
+},
+"9910": {
+"desc": "钓鱼图鉴主推",
+"name": "CSProtoFishSync",
+"req": "",
+"rsp": "cs.SCFishSync",
+"status": "no-request-schema"
+},
+"9911": {
+"desc": "钓鱼浴池主推",
+"name": "CSProtoFishPondSync",
+"req": "",
+"rsp": "cs.SCFishPondSync",
+"status": "no-request-schema"
+},
+"9912": {
+"desc": "钓鱼图鉴阅读 参数是fishid",
+"name": "CSProtoFishRead",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"9913": {
+"desc": "钓鱼鱼竿鱼饵设置",
+"name": "CSProtoFishSetRod",
+"req": "cs.CSFishSet",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"9914": {
+"desc": "钓鱼完成",
+"name": "CSProtoFishFinish",
+"req": "cs.CSFishFinish",
+"rsp": "cs.SCFishFinish",
+"status": "request-schema-unregistered"
+},
+"9915": {
+"desc": "钓鱼开始 参数是池塘id",
+"name": "CSProtoFishStart",
+"req": "cs.CSUint32",
+"rsp": "cs.CSUint32",
+"status": "request-schema-unregistered"
+},
+"9929": {
+"desc": "未读消息个数",
+"name": "CSProtoChatMsgCntSync",
+"req": "",
+"rsp": "cs.SCChatMsgCnt",
+"status": "no-request-schema"
+},
+"9930": {
+"desc": "聊天列表",
+"name": "CSProtoChatListSync",
+"req": "",
+"rsp": "cs.SCChatListInfo",
+"status": "no-request-schema"
+},
+"9932": {
+"desc": "聊天内容增量更改",
+"name": "CSProtoChatInfoChange",
+"req": "",
+"rsp": "cs.SCChatInfoChange",
+"status": "no-request-schema"
+},
+"9933": {
+"desc": "发送聊天内容",
+"name": "CSProtoAddChat",
+"req": "cs.CSAddChat",
+"rsp": "cs.SCAddChatRsp",
+"status": "registered-local"
+},
+"9934": {
+"desc": "删除聊���对话框",
+"name": "CSProtoDelFriendChat",
+"req": "cs.CSDelFriendChat",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9935": {
+"desc": "阅读聊天内容",
+"name": "CSProtoReadFriendChat",
+"req": "cs.CSReadFriendChat",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9937": {
+"desc": "屏蔽列表",
+"name": "CSProtoChatShieldSync",
+"req": "",
+"rsp": "cs.SCChatShieldInfo",
+"status": "no-request-schema"
+},
+"9938": {
+"desc": "主推解除聊天屏蔽",
+"name": "CSProtoDelShieldSync",
+"req": "",
+"rsp": "cs.SCDelChatShield",
+"status": "no-request-schema"
+},
+"9941": {
+"desc": "收藏聊天表情包数据更新",
+"name": "CSProtoCollectChatEmojiChange",
+"req": "cs.CSRepeatedUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9942": {
+"desc": "聊天表情包数据推送",
+"name": "CSProtoChatEmojiSync",
+"req": "",
+"rsp": "cs.AllChatEmojiInfo",
+"status": "no-request-schema"
+},
+"9943": {
+"desc": "请求聊天内容",
+"name": "CSProtoChatSyncNew",
+"req": "cs.CSChatSyncNew",
+"rsp": "cs.SCChatSyncNew",
+"status": "registered-local"
+},
+"9944": {
+"desc": "房间通知",
+"name": "CSProtoChatRoomSync",
+"req": "",
+"rsp": "cs.SCChatRoomSync",
+"status": "no-request-schema"
+},
+"9945": {
+"desc": "请求最大房间号",
+"name": "CSProtoChatRoomNum",
+"req": "cs.CSChatRoomNum",
+"rsp": "cs.SCChatRoomNum",
+"status": "registered-local"
+},
+"9946": {
+"desc": "加入世界聊天",
+"name": "CSProtoChatWorldJoin",
+"req": "cs.CSChatWorldJoin",
+"rsp": "cs.SCChatWroldJoin",
+"status": "registered-local"
+},
+"9947": {
+"desc": "聊天屏蔽操作",
+"name": "CSProtoChatShieldOp",
+"req": "cs.CSChatShieldOp",
+"rsp": "cs.SCChatShieldOp",
+"status": "registered-local"
+},
+"9948": {
+"desc": "获取聊天屏蔽列表",
+"name": "CSProtoChatGetShieldList",
+"req": "cs.CSChatGetShieldList",
+"rsp": "cs.SCChatGetShieldList",
+"status": "registered-local"
+},
+"9949": {
+"desc": "聊天气泡数据推送",
+"name": "SCProtoChatBubbleSync",
+"req": "",
+"rsp": "cs.SCChatBubbleInfo",
+"status": "no-request-schema"
+},
+"9950": {
+"desc": "更改聊天气泡",
+"name": "CSProtoChatBubbleChangeReq",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9951": {
+"desc": "聊天背景数据推送",
+"name": "SCProtoChatBackgroundSync",
+"req": "",
+"rsp": "cs.SCChatBackgroundInfo",
+"status": "no-request-schema"
+},
+"9952": {
+"desc": "更改聊天背景",
+"name": "CSProtoChatBackgroundChangeReq",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9953": {
+"desc": "获取聊天语言隔离列表",
+"name": "CSProtoChatGetIsolateList",
+"req": "cs.CSChatGetIsolateList",
+"rsp": "cs.SCChatGetIsolateList",
+"status": "registered-local"
+},
+"9954": {
+"desc": "聊天语言隔离列���推送",
+"name": "SCProtoChatIsolateListSync",
+"req": "",
+"rsp": "cs.SCChatGetIsolateList",
+"status": "no-request-schema"
+},
+"9960": {
+"desc": "购买体力",
+"name": "CSProtoBuyStamina",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9962": {
+"desc": "体力同步",
+"name": "CSProtoStaminaSync",
+"req": "",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9970": {
+"desc": "帕米通信主推",
+"name": "CSProtoPamiMailSync",
+"req": "",
+"rsp": "cs.SCPamiMailSync",
+"status": "no-request-schema"
+},
+"9971": {
+"desc": "帕米通信信件阅读",
+"name": "CSProtoPamiMailRead",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9972": {
+"desc": "帕米通信回答",
+"name": "CSProtoPamiMailChoose",
+"req": "cs.CSPamiMailChoose",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9973": {
+"desc": "帕米通信领奖",
+"name": "CSProtoPamiMailReward",
+"req": "cs.CSUint32",
+"rsp": "cs.Rewards",
+"status": "registered-local"
+},
+"9974": {
+"desc": "体力宝箱领取",
+"name": "CSProtoStaminaBoxGet",
+"req": "cs.CSStaminaBoxGet",
+"rsp": "cs.SCStaminaReward",
+"status": "registered-local"
+},
+"9975": {
+"desc": "肉鸽宝箱领取",
+"name": "CSProtoRogueBoxGet",
+"req": "cs.CSUint32",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"9976": {
+"desc": "周年统计客户端上报",
+"name": "CSProtoAnnivClientReport",
+"req": "cs.CSAnnivStatReport",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9977": {
+"desc": "周年统计查询",
+"name": "CSProtoAnnivStatQuery",
+"req": "cs.CSAnnivStatQuery",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+},
+"9978": {
+"desc": "周年统计查询结果推送",
+"name": "CSProtoAnnivStatResultNtf",
+"req": "",
+"rsp": "cs.SCAnnivStatResult",
+"status": "no-request-schema"
+},
+"9979": {
+"desc": "放弃领取体力宝箱",
+"name": "CSProtoStaminaBoxGiveUp",
+"req": "cs.CSStaminaBoxGiveUp",
+"rsp": "cs.ProtoNullRsp",
+"status": "registered-local"
+},
+"9980": {
+"desc": "周年统计测试注入",
+"name": "CSProtoAnnivTestInject",
+"req": "cs.CSAnnivTestInject",
+"rsp": "cs.ProtoNullRsp",
+"status": "request-schema-unregistered"
+}
+}

@@ -49,6 +49,17 @@ def vm(field, body):
     return tag(field, 2) + varint(len(body)) + body
 
 
+def zz(v):
+    """sint32/sint64 的 zigzag 编码（`.cs.Position` 的 x/y/z 是 sint32）。"""
+    v = int(v)
+    return (v << 1) ^ (v >> 31)
+
+
+def vs(field, value):
+    """sint32 字段（wire type 0 + zigzag）。"""
+    return tag(field, 0) + varint(zz(value))
+
+
 def build(map_id, area_id, cmd=256, creator_id=10001, player_id=10001, notify_id=10001,
           area_line=None, client_trans_data=0, zone_id=0, exists=True, players=None):
     # WorldMap（WorldMap.proto:411）
@@ -56,8 +67,30 @@ def build(map_id, area_id, cmd=256, creator_id=10001, player_id=10001, notify_id
     wm += vu(1, creator_id)             # creator_id
     wm += vu(2, map_id)                 # map_id
     wm += vu(3, 1 if exists else 0)     # exist
-    for pid in (players or []):         # players（WorldMapPlayer：1 player_id）
-        wm += vm(4, vu(1, pid))
+    for p in (players or []):           # players（WorldMapPlayer：1 id / 3 status / 5 zone / 2 move）
+        if isinstance(p, dict):
+            pu = vu(1, p.get("id") or p.get("player_id"))
+            if p.get("status") is not None:
+                pu += vu(3, int(p["status"]))          # status
+            if p.get("zone") is not None:
+                pu += vu(5, int(p["zone"]))            # zone
+            mv = p.get("move")
+            if mv:
+                mb = b""
+                pos = mv.get("pos")
+                if pos:
+                    # MoveInfo.pos = .cs.Position{sint32 x=1,y=2,z=3}（CommonMsg.proto:699/758）
+                    mb += vm(1, vs(1, pos[0]) + vs(2, pos[1]) + vs(3, pos[2]))
+                if mv.get("angle") is not None:
+                    mb += vu(3, int(mv["angle"]))
+                if mv.get("area_id") is not None:
+                    mb += vu(4, int(mv["area_id"]))
+                if mv.get("move_status") is not None:
+                    mb += vu(2, int(mv["move_status"]))
+                pu += vm(2, mb)                        # WorldMapPlayer.move（repeated MoveInfo）
+            wm += vm(4, pu)
+        else:
+            wm += vm(4, vu(1, int(p)))
     wm += vu(12, area_id)               # area_id
     if area_line is not None:
         wm += vu(13, area_line)         # area_line

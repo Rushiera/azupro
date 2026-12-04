@@ -1,0 +1,4 @@
+{"ev": "listen", "tcp": 32001, "udp": 32001, "ack_only": false, "reply_token": true, "gcm_echo": true, "server_pub": "e247af381668fb55e205b20cb672ff1eba9012a616a22a57ee8bc3fce8e78a1e", "key_file": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_server_x25519.json", "worldmap": true, "wm_body_file": "D:\\Mau\\WorkSpace\\azupro\\run\\worldmap_notify.hex", "wm_five": true, "wm_mode_seq": [], "wm_keep": 0, "account": "10001", "account_stage": "home", "account_player_id": 10001, "account_scenario": {"map_id": 701, "area_id": 701001, "scene_mode": 3}, "t": "2026-12-05T01:35:28.541"}
+{"ev": "tcp_accept", "peer": "127.0.0.1:59928", "t": "2026-12-05T01:35:28.732"}
+{"ev": "tcp_eof", "peer": "127.0.0.1:59928", "t": "2026-12-05T01:35:28.733"}
+{"ev": "tcp_closed", "peer": "127.0.0.1:59928", "t": "2026-12-05T01:35:28.741"}

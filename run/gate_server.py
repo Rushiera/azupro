@@ -22,6 +22,8 @@ import threading
 import time
 
 import gate_crypto as gc
+import accounts as acct
+import msgcat as mc
 
 LOG = r"D:\Mau\WorkSpace\azupro\run\gate_server.jsonl"
 RUN_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +62,13 @@ for _i, _a in enumerate(sys.argv):
     if _a == "--time-skew" and _i + 1 < len(sys.argv):
         TIME_SKEW = int(sys.argv[_i + 1])
 GCM_ECHO = "--gcm-echo" in sys.argv
+# 🔴 2026-12-05 观测面发现：旧 `--gcm-echo` 对**所有**上行 msgId 原样回「空体」同 ID 帧。
+# 其中 9132 `CSProtoWorldPoint`（同场景传送）被客户端连发 **2406 次**（gate_k170_account2.jsonl：
+# 9132 IN 2406 / OUT 2406），每次拿到的是空体应答 → 客户端按默认点反复传送（落水）。
+# 现语义改为：`--gcm-echo` 只回**运输层空体应答**（503 ping / 504 recycle），其余不回；
+# 需要旧的全量 echo 时显式写 `--gcm-echo-all`（实验用，日志会标 echo=all）。
+GCM_ECHO_ALL = "--gcm-echo-all" in sys.argv
+ECHO_CORE = {503, 504}
 # --worldmap：收到客户端 9100 CSEnterWorldMap 后，推 9103 CSProtoWorldMapSync（体=WorldMapNotify）。
 # 依据：coverage.json 9100 rsp=ProtoNullRsp（空体，现有 echo 已合法）；真正进场景靠服务端主动推 9103
 # （LurukaPS `src/handlers/world.js:385` on('EnterWorldMap') → worldSync → push CSProtoWorldMapSync + return {}）。
@@ -112,11 +121,40 @@ for _i, _a in enumerate(sys.argv):
 # 不改既有默认行为（不给旗标时仍只有 --wm-mode-seq / --scene-mode 会发 11055）。
 WM_MODE_FILE = "--wm-mode-file" in sys.argv
 SCENE_MODE_FILE = os.path.join(RUN_DIR, "scene_mode.txt")
+# ---- 账号层（2026-12-05 Rushiera 拍板：多账号 + 手动切换 + 测试号）----
+# 默认读 run/accounts/index.json 的 active 账号；`--no-account` 强制回到内建默认（A/B 对照用）。
+# 账号档是唯一事实源：PlayerData（5001 字段 1）/ 9103 map_id / 11055 mode 都由它派生，
+# 命令行（--data-file / --wm-body-file / --scene-mode）仍可覆盖。
+# 账号缺失或损坏只出声不静默：stderr + 日志 account_unavailable，行为回落内建默认（= 旧行为）。
+NO_ACCOUNT = "--no-account" in sys.argv
+ACCOUNT_ID = None
+for _i, _a in enumerate(sys.argv):
+    if _a == "--account" and _i + 1 < len(sys.argv):
+        ACCOUNT_ID = sys.argv[_i + 1]
+ACCOUNT = None
+if not NO_ACCOUNT:
+    try:
+        ACCOUNT = acct.load(ACCOUNT_ID)
+        if ACCOUNT is None:
+            print("WARN|account_unavailable|id=%s|回落内建默认体"
+                  % (ACCOUNT_ID or acct.active_id()), file=sys.stderr)
+    except Exception as _e:  # noqa: BLE001
+        print("WARN|account_layer_fail|%s:%s" % (type(_e).__name__, _e), file=sys.stderr)
+        ACCOUNT = None
 
 
 def load_scene_mode():
-    """返回本轮要下发的 scene_mode 行 id；None = 不发 11055。"""
+    """返回本轮要下发的 scene_mode 行 id；None = 不发 11055。
+
+    优先级：`--wm-mode-file`（文件热读）> 账号 scenario.scene_mode > None（不发）。
+    账号兜底让「测试号换场景」只改账号档，不必改命令行。
+    """
     if not WM_MODE_FILE:
+        if ACCOUNT is not None:
+            try:
+                return acct.scene_mode(ACCOUNT)
+            except Exception as _e:  # noqa: BLE001
+                log({"ev": "scene_mode_account_fail", "err": "%s:%s" % (type(_e).__name__, _e)})
         return None
     try:
         with open(SCENE_MODE_FILE, encoding="utf-8") as f:
@@ -187,6 +225,17 @@ SERVER_HS = load_server_handshake()
 
 
 def log(rec):
+    """落一行日志。**协议名自动注入**——日志就是观测面（本机视觉面不可靠，判据要从日志读）。
+
+    注入规则：rec 自己的 msgId + rec.sent[] 里每一项的 msgId；查不到名字就留 None，
+    由 `msgcat.py --stat` 的「未命名 id」显式暴露（不猜、不静默）。
+    """
+    mid = rec.get("msgId")
+    if isinstance(mid, int):
+        rec.setdefault("name", mc.name(mid))
+    for s in rec.get("sent") or ():
+        if isinstance(s, dict) and isinstance(s.get("msgId"), int):
+            s.setdefault("name", mc.name(s["msgId"]))
     rec["t"] = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime()) + (".%03d" % (int(time.time() * 1000) % 1000))
     with LOCK:
         with open(LOG, "a", encoding="utf-8") as f:
@@ -256,6 +305,18 @@ def sc_enter_game_body(reconnect=False, ntf_seq=0, req_seq=0, global_zone_id=908
     data_head 仅供 `--ab-data` 阳性对照改 data 前缀（B 组 `0a 00` = 空 PlayerData，已知必 NRE）。"""
     if data_head is None:
         data_head = b"\x0a\x02\x1a\x00"
+        # 优先级：`--data-file`（显式对照）> 账号体 > 内建默认 `0a 02 1a 00`
+        if ACCOUNT is not None and not DATA_FILE:
+            try:
+                data_head = acct.build_data(ACCOUNT)
+                log({"ev": "account_used", "id": ACCOUNT.get("id"),
+                     "player_id": ACCOUNT.get("player_id"), "stage": ACCOUNT.get("stage"),
+                     "len": len(data_head),
+                     "sha256": hashlib.sha256(data_head).hexdigest()[:16]})
+            except Exception as _e:  # noqa: BLE001
+                log({"ev": "account_build_fail", "id": ACCOUNT.get("id"),
+                     "err": "%s:%s" % (type(_e).__name__, _e)})
+                data_head = b"\x0a\x02\x1a\x00"
         # --data-file：热读一份 hex 体（含字段 1 包装），用于下发编队等 PlayerData 内容
         if DATA_FILE:
             try:
@@ -271,7 +332,8 @@ def sc_enter_game_body(reconnect=False, ntf_seq=0, req_seq=0, global_zone_id=908
     b += b"\x18\x08"                               # 3 time_zone = 8（东八区）
     b += b"\x20" + pb_varint(int(time.time()) + TIME_SKEW)     # 4 time = unix 秒（+ --time-skew）
     b += b"\x28" + pb_varint(int(time.time() * 1000) % 1000)  # 5 time_msec = 毫秒余数（0..999）
-    b += b"\x30" + pb_varint(10001)                 # 6 player_id = 10001
+    _pid = int(ACCOUNT.get("player_id")) if ACCOUNT else 10001
+    b += b"\x30" + pb_varint(_pid)                 # 6 player_id（账号层给；默认 10001）
     tok = b"local-token"
     b += b"\x3a" + bytes([len(tok)]) + tok         # 7 server_token
     b += b"\x48" + pb_varint(ntf_seq)              # 9 ntf_seq（回显请求字段 23；#103）
@@ -400,17 +462,31 @@ def load_worldmap_body():
     4 notify_id / 5 player_id / 6 map_info(WorldMap) / 9 chats / 10 zone_id /
     11 client_trans_data / 13 area_id / 14 area_line / 15 extra_data / 16 boss_refresh_infos。
     cmd 取值 WorldMapCmdType：WMCT_ENTER=256（dump.cs 2291245）/ WMCT_RELOAD_WORLD_FLOW=49。"""
+    # 账号层：未显式给 --wm-body-file 时，按账号 scenario 现生成（测试号换地图只改账号档）。
+    # src.kind="account" 与文件分支的 "file" 必须分开——否则「体哈希」会被当成「文件哈希」
+    # （判例 2026-12-05_two-hash-scopes-in-ledger）。
+    if not WM_BODY_FILE and ACCOUNT is not None:
+        try:
+            body = acct.build_wm_body(ACCOUNT)
+            return body, {"kind": "account",
+                          "path": "<account:%s:scenario>" % ACCOUNT.get("id"),
+                          "map_id": (ACCOUNT.get("scenario") or {}).get("map_id"),
+                          "ok": True, "file_sha256": hashlib.sha256(body).hexdigest(),
+                          "size": len(body), "mtime": "account"}
+        except Exception as _e:  # noqa: BLE001
+            log({"ev": "wm_body_account_fail", "err": "%s:%s" % (type(_e).__name__, _e)})
     path = WM_BODY_FILE or WORLDMAP_FILE
     try:
         with open(path, "rb") as f:
             raw = f.read()
         body = bytes.fromhex(raw.decode("utf-8").strip())
-        return body, {"path": path, "ok": True,
+        return body, {"kind": "file", "path": path, "ok": True,
                       "file_sha256": hashlib.sha256(raw).hexdigest(), "size": len(raw),
                       "mtime": time.strftime("%Y-%m-%d %H:%M:%S",
                                              time.localtime(os.path.getmtime(path)))}
     except Exception as e:
-        return b"", {"path": path, "ok": False, "err": "%s: %s" % (type(e).__name__, e)}
+        return b"", {"kind": "file", "path": path, "ok": False,
+                     "err": "%s: %s" % (type(e).__name__, e)}
 
 
 def send_scene_mode(conn, tx, tail, mode):
@@ -564,7 +640,8 @@ def handle_tcp_data(conn, d, st):
         # 🔴 9100 例外：9100 的应答是 ProtoNullRsp（空体），进场景靠服务端主动推 9103
         # （SceneService.Create 注册 9103 → OnSyncWorldMapData；见 reports/wm3）。开 --worldmap 时
         # 不再对 9100 做同 ID echo——回 echo 是错形状，客户端白等 60 s 回登录页。
-        if GCM_ECHO and st["tx"] is not None and not (WORLDMAP and mid == 9100):
+        echo_ok = GCM_ECHO_ALL or (GCM_ECHO and (mid in ECHO_CORE or mc.is_null_rsp(mid)))
+        if echo_ok and st["tx"] is not None and not (WORLDMAP and mid == 9100):
             if mid == 0x1396:
                 ans_body = load_token_body()
             elif mid == 0x1393:
@@ -971,11 +1048,20 @@ def main():
         return 3
     t.listen(8)
     log({"ev": "listen", "tcp": 32001, "udp": 32001, "ack_only": ack_only,
-         "reply_token": REPLY_TOKEN, "gcm_echo": GCM_ECHO,
+         "reply_token": REPLY_TOKEN, "gcm_echo": ("all" if GCM_ECHO_ALL else ("core" if GCM_ECHO else False)),
          "server_pub": SERVER_HS.pub.hex(), "key_file": SRV_KEY_FILE,
          # todo #114：启动即回显「这一进程读的是哪一份体」——并行会话覆盖共享名时可一眼看出。
-         "worldmap": WORLDMAP, "wm_body_file": WM_BODY_FILE or WORLDMAP_FILE,
-         "wm_five": WM_FIVE, "wm_mode_seq": WM_MODE_SEQ, "wm_keep": WM_KEEP})
+         "worldmap": WORLDMAP,
+         # 回显必须反映**真实来源**：文件 > 账号 scenario > 共享死名（否则日志会把账号轮说成文件轮）
+         "wm_body_file": (WM_BODY_FILE or
+                          ("<account:%s>" % (ACCOUNT or {}).get("id") if ACCOUNT else WORLDMAP_FILE)),
+         "wm_body_src": ("file" if WM_BODY_FILE else ("account" if ACCOUNT else "shared")),
+         "wm_five": WM_FIVE, "wm_mode_seq": WM_MODE_SEQ, "wm_keep": WM_KEEP,
+         # 账号层：起闸即锁定「这一进程按哪个账号下发」（切换账号 = 改 index.active 后重启闸）
+         "account": (ACCOUNT or {}).get("id"),
+         "account_stage": (ACCOUNT or {}).get("stage"),
+         "account_player_id": (ACCOUNT or {}).get("player_id"),
+         "account_scenario": (ACCOUNT or {}).get("scenario")})
     threading.Thread(target=tcp_loop, args=(t,), daemon=True).start()
     threading.Thread(target=poke_watch, args=(u,), daemon=True).start()
     udp_loop(u, ack_only)

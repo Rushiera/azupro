@@ -79,8 +79,16 @@ def pick_hero():
     return 101003, "fallback"
 
 
-def build(variant, conf_id, guid=None):
+def build(variant, conf_id, guid=None, player_id=None, basic=None):
+    """生成 SCEnterGame 字段 1 的完整 hex 字节（含 `0a <len>` 包装）。
+
+    参数（除前两个外全部可选，默认值 = 2026-12-05 r3 PASS 轮同构）：
+      guid       hero 实例 guid（默认 10001；PASS 轮用 72491428684506897）
+      player_id  SCEnterGame.player_id 与 PlayerBasicInfo.id（默认 10001；账号层给）
+      basic      PlayerBasicInfo 覆盖 dict（id/zone_id/name/lv/is_created/skip_guide/map_id）
+    """
     g = GUID if guid is None else int(guid)
+    pid = PLAYER_ID if player_id is None else int(player_id)
     # HeroItemInfo{1 guid · 2 hero_lv · 4 hero_rank · 7 hero_star · 16 conf_id · 19 type}
     # 4/7/19 依据 k161 轮已 PASS 的体（F/2026-12-05…）：缺 19 type / 7 alive_state 的体仍报 Lua nil。
     hero = (f_varint(1, g) + f_varint(2, 1) + f_varint(4, 1) + f_varint(7, 0)
@@ -96,9 +104,16 @@ def build(variant, conf_id, guid=None):
     gm_type1 = f_bytes(1, group1) + f_varint(3, 1) + f_varint(4, 1) + f_varint(5, 1)
     gm_type6 = f_varint(3, 1) + f_varint(4, 6) + f_varint(5, 1)   # 无 groups 的第二类管理器
 
-    # PlayerBasicInfo{1 id · 2 zone_id · 3 name · 6 lv · 31 is_created · 38 map_id}
-    basic = (f_varint(1, PLAYER_ID) + f_varint(2, 1) + f_bytes(3, b"local")
-             + f_varint(6, 1) + f_varint(31, 1) + f_varint(38, 701))
+    # PlayerBasicInfo{1 id · 2 zone_id · 3 name · 6 lv · 31 is_created · 33 skip_guide · 38 map_id}
+    # 字段号出处 dump.cs PlayerBasicInfo；31/33/38 实读见 F/2026-12-05_formation-body-and-account-forensics §3.2
+    bi = {"id": pid, "zone_id": 1, "name": "local", "lv": 1,
+          "is_created": 1, "skip_guide": 1, "map_id": 701}
+    if basic:
+        bi.update({k: v for k, v in basic.items() if v is not None})
+    basic_body = (f_varint(1, bi["id"]) + f_varint(2, bi["zone_id"])
+                  + f_bytes(3, str(bi["name"]).encode("utf-8")) + f_varint(6, bi["lv"])
+                  + f_varint(31, bi["is_created"]) + f_varint(33, bi["skip_guide"])
+                  + f_varint(38, bi["map_id"]))
 
     # GroupHero{1 hero_id · 2 hp · 3 sp · 7 alive_state}
     battle = f_varint(1, g) + f_varint(2, 1000) + f_varint(3, 100) + f_varint(7, 1)
@@ -110,8 +125,10 @@ def build(variant, conf_id, guid=None):
     elif variant == "v2":  # heros(完整 hero 项) + battle_infos + group_mgrs（= k161 PASS 同构）
         data = (f_bytes(3, heros + f_bytes(2, battle))
                 + f_bytes(20, gm_type1) + f_bytes(20, gm_type6))
+    elif variant == "v3n":  # 只有 basic_info、无编队（教程 / 新号态：is_created=0 + 编队为空）
+        data = f_bytes(1, basic_body)
     else:  # v3（默认）= v2 + basic_info（is_created / map_id 等客户端可能读的面）
-        data = (f_bytes(1, basic) + f_bytes(3, heros + f_bytes(2, battle))
+        data = (f_bytes(1, basic_body) + f_bytes(3, heros + f_bytes(2, battle))
                 + f_bytes(20, gm_type1) + f_bytes(20, gm_type6))
     return f_bytes(1, data)                       # gate 侧 data_head = 「字段 1 的完整编码」
 

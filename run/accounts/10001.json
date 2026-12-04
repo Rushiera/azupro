@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "10001",
+  "open_id": "10001",
+  "player_id": 10001,
+  "label": "default",
+  "kind": "player",
+  "stage": "home",
+  "revision": 1,
+  "created": "2026-12-05 01:35:00",
+  "updated": "2026-12-05 01:35:00",
+  "player": {
+    "guid": 72491428684506897,
+    "conf_id": 101010,
+    "name": "default",
+    "lv": 1,
+    "hero_lv": 1,
+    "hero_rank": 1,
+    "hero_star": 0,
+    "hero_type": 1,
+    "zone_id": 1
+  },
+  "scenario": {
+    "map_id": 701,
+    "area_id": 701001,
+    "scene_mode": 3
+  },
+  "events": [
+    {
+      "t": "2026-12-05 01:35:00",
+      "ev": "created kind=player stage=home"
+    }
+  ]
+}

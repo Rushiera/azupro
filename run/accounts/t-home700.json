@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "t-home700",
+  "open_id": "t-home700",
+  "player_id": 10001,
+  "label": "test-700",
+  "kind": "test",
+  "stage": "test",
+  "revision": 2,
+  "created": "2026-12-05 01:35:03",
+  "updated": "2026-12-05 01:35:08",
+  "player": {
+    "guid": 72491428684506897,
+    "conf_id": 101010,
+    "name": "test-700",
+    "lv": 1,
+    "hero_lv": 1,
+    "hero_rank": 1,
+    "hero_star": 0,
+    "hero_type": 1,
+    "zone_id": 1
+  },
+  "scenario": {
+    "map_id": 700,
+    "area_id": 701001,
+    "scene_mode": 1
+  },
+  "events": [
+    {
+      "t": "2026-12-05 01:35:03",
+      "ev": "created kind=test stage=home"
+    },
+    {
+      "t": "2026-12-05 01:35:08",
+      "ev": "set stage=test"
+    }
+  ]
+}
