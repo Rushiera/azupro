@@ -77,6 +77,42 @@ WM_BATTLE = "--wm-nobattle" not in sys.argv
 WM_OBJBATTLE = "--wm-objbattle" in sys.argv
 WM_EVERY = "--wm-every" in sys.argv
 WM_SENT = [0]
+# --scene-mode <N>：9103 之后立即推 11055 CSProtoSceneModeChange{mode}（默认关，不改既有行为）。
+# 依据：① CSProtoSceneModeChange=11055（dump.cs 2154014）；
+#   ② Protocal.Cs.SceneModeChange 体 `[ProtoMember(1, Name="mode")] public int mode`（dump.cs 2287087）；
+#   ③ 参考实现 worldSync 在 9103 之后紧跟 pushSceneMode（LurukaPS scene-mode.js:85；未解析到行则不发）。
+# 真机基线：9103 后每秒 `sceneMode不存在id为0的配置, 场景id=700, proxyType=Home`（117 条/轮）。
+# 判据：① gate `scenemode_sent` 回执；② invoke AzurWorld.get_OnlineMode（RVA 0x6315340，静态无参）
+#   由 0 变 N ⇒ 11055 被消费；③ 客户端日志行 id 由 0 变 N（链路通、值不在表）或整行消失（N 在表内）。
+SCENE_MODE = None
+for _i, _a in enumerate(sys.argv):
+    if _a == "--scene-mode" and _i + 1 < len(sys.argv):
+        SCENE_MODE = int(sys.argv[_i + 1])
+# --wm-five：9103 之前补 9105 CSProtoWorldMapPointSync / 9126 CSProtoWorldMapMarkListSync，之后补
+# 9147 CSProtoWorldCheckpointSync —— 即参考实现 worldSync 的全序（9105 → 9126 → 9103 → 11055 → 9147）。
+# 体：9105 `u32s`、9126 mark 列表、9147 checkpoint 均留空（当前无世界状态可填）。
+# 依据：LurukaPS `src/handlers/world.js` publish() L245/L246/L265/L297（9147 仅 cmd ∈ {ENTER,49}）。
+WM_FIVE = "--wm-five" in sys.argv
+# --wm-mode-seq <a,b,c>：进入场景后按顺序试 11055 的 mode 值（每 --wm-mode-every 秒换一个，默认 20）。
+# 依据：客户端对「表内不存在」的 mode 直接打 `sceneMode不存在id为N的配置, 场景id=<map>`；对有效 id 静默
+# ⇒ 用客户端报错当探针。替代「解 MMap 容器读 scene_mode 表」：TDSceneMode 是 struct，行数据只能走
+# TDBaseTable<TDataTable,TData,TKey>.GetData（泛型实例方法，不在类的 method 表，agent invoke 取不到）。
+WM_MODE_SEQ = []
+for _i, _a in enumerate(sys.argv):
+    if _a == "--wm-mode-seq" and _i + 1 < len(sys.argv):
+        WM_MODE_SEQ = [int(x) for x in sys.argv[_i + 1].split(",") if x.strip()]
+WM_MODE_EVERY = 20
+for _i, _a in enumerate(sys.argv):
+    if _a == "--wm-mode-every" and _i + 1 < len(sys.argv):
+        WM_MODE_EVERY = max(3, int(sys.argv[_i + 1]))
+# --wm-keep <秒>：进入场景后每 N 秒推一次 10006（空体，C# `BattleParser.OnSocket_10006` 安全）。
+# 用途：todo §十五 #113 —— 判「进场景后 64/82 s 客户端自行退出」是否因为「服务端停发」；存活 > 5 min 即否。
+WM_KEEP = 0
+for _i, _a in enumerate(sys.argv):
+    if _a == "--wm-keep" and _i + 1 < len(sys.argv):
+        WM_KEEP = max(3, int(sys.argv[_i + 1]))
+WM_LIVE = {"tx": None, "conn": None, "tail": None, "mode_i": [0], "n_keep": [0], "n_mode": [0],
+           "thread": False, "t0": 0.0}
 # --udp-login：UDP 1001（CSProtoLogin）业务应答——回 SCLogin(1001) KCP PUSH（InitializeListener 实读 1001 监听）
 UDP_LOGIN = "--udp-login" in sys.argv
 TOKEN_FILE = os.path.join(RUN_DIR, "token_body.hex")  # --token-file 时热读（兼容旧实验）
@@ -227,6 +263,65 @@ def load_worldmap_body():
         return b""
 
 
+def send_scene_mode(conn, tx, tail, mode):
+    """发 11055 CSProtoSceneModeChange{mode}（体 = tag1 varint）；返回是否发出。
+
+    字段出处：`Protocal.Cs.SceneModeChange` `[ProtoMember(1, Name="mode")] public int mode`（dump.cs 2287087）。
+    调用点：参考实现 worldSync 在 9103 之后紧跟 pushSceneMode（LurukaPS scene-mode.js:85 → 本函数对应 11055）。
+    """
+    try:
+        mb = b"\x08" + pb_varint(int(mode))  # tag1 varint mode
+        fr = tx.seal(build_plain_frame(11055, mb, tail))
+        with LOCK:
+            conn.sendall(fr)
+        log({"ev": "scenemode_sent", "msgId": 11055, "mode": int(mode), "len": len(fr), "body": mb.hex()})
+        return True
+    except OSError as e:
+        log({"ev": "scenemode_fail", "mode": int(mode), "err": str(e)})
+        return False
+
+
+def wm_live_loop():
+    """进入场景后的保活 + mode 探针（daemon）。
+
+    两条判据都取客户端可读的东西：
+      ① 11055 是否被接受：客户端日志 `sceneMode不存在id为0的配置, 场景id=<map>` 消失（mode 在表内）
+         或变成 `id为N`（N 不在表内）—— 客户端自己就是探针，不必解 MMap 容器读 scene_mode 表。
+      ② 存活：本线程启动后客户端仍能被 18781 读到 / gate 仍在收，超过 5 min 即
+         「#113 的 64 s / 82 s 退出与『服务端停发』无关」。
+    """
+    last_keep = 0.0
+    last_mode = 0.0
+    while True:
+        time.sleep(0.5)
+        tx, conn, tail = WM_LIVE["tx"], WM_LIVE["conn"], WM_LIVE["tail"]
+        if tx is None or conn is None:
+            continue
+        now = time.time()
+        if WM_KEEP and now - last_keep >= WM_KEEP:
+            last_keep = now
+            try:
+                fr = tx.seal(build_plain_frame(10006, b"", tail))
+                with LOCK:
+                    conn.sendall(fr)
+                WM_LIVE["n_keep"][0] += 1
+                log({"ev": "wm_keep_sent", "msgId": 10006, "n": WM_LIVE["n_keep"][0],
+                     "uptime_s": round(now - WM_LIVE["t0"], 1), "len": len(fr)})
+            except OSError as e:
+                log({"ev": "wm_keep_fail", "err": str(e), "uptime_s": round(now - WM_LIVE["t0"], 1)})
+                WM_LIVE["tx"] = None
+                continue
+        if WM_MODE_SEQ and now - last_mode >= WM_MODE_EVERY:
+            last_mode = now
+            i = WM_LIVE["mode_i"][0]
+            if i < len(WM_MODE_SEQ):
+                ok = send_scene_mode(conn, tx, tail, WM_MODE_SEQ[i])
+                WM_LIVE["mode_i"][0] = i + 1
+                WM_LIVE["n_mode"][0] += 1
+                log({"ev": "wm_mode_probe", "mode": WM_MODE_SEQ[i], "ok": ok, "idx": i + 1,
+                     "of": len(WM_MODE_SEQ), "uptime_s": round(now - WM_LIVE["t0"], 1)})
+
+
 SIG_PAD = 18  # 头部 = 4(len)+1(flag)+2(msgId)+18 = 25 = Translator.HeaderLength（运行时 statics 实读）
 
 
@@ -342,11 +437,33 @@ def handle_tcp_data(conn, d, st):
         # ③ LurukaPS `src/handlers/world.js:385` EnterWorldMap → worldSync(推 9103) + syncBattle → return {}
         if WORLDMAP and mid == 9100 and st["tx"] is not None:
             wb = load_worldmap_body()
+            # 场景内保活 / mode 探针都绑「最近一次有效连接」：60 s 重连后旧连接已关，
+            # 必须在 skip 判定之前更新，否则后台线程还在往死连接发（OSError 刷日志）。
+            if not WM_LIVE["t0"]:
+                WM_LIVE["t0"] = time.time()
+            WM_LIVE.update({"tx": st["tx"], "conn": conn, "tail": plain[7:25]})
+            if (WM_KEEP or WM_MODE_SEQ) and not WM_LIVE["thread"]:
+                WM_LIVE["thread"] = True
+                threading.Thread(target=wm_live_loop, daemon=True).start()
+                log({"ev": "wm_live_start", "keep": WM_KEEP, "mode_seq": WM_MODE_SEQ,
+                     "mode_every": WM_MODE_EVERY, "five": WM_FIVE})
             if WM_SENT[0] and not WM_EVERY:
                 log({"ev": "worldmap_skip", "peer": peer, "n_sent": WM_SENT[0],
                      "why": "只推一次/进程（--wm-every 可每连接重推）"})
                 return
             if wb:
+                # 五帧全序（参考实现 worldSync publish()）：9105 → 9126 → 9103 → 11055 → 9147。
+                # 9105/9126 体留空（当前无世界状态）；若客户端对空体报 Lua nil，按 10009 的方式记判例再降级。
+                if WM_FIVE:
+                    for _mid, _proto in ((9105, "CSProtoWorldMapPointSync"),
+                                         (9126, "CSProtoWorldMapMarkListSync")):
+                        try:
+                            fr = st["tx"].seal(build_plain_frame(_mid, b"", plain[7:25]))
+                            conn.sendall(fr)
+                            log({"ev": "wm_pre_sent", "peer": peer, "msgId": _mid,
+                                 "proto": _proto, "len": len(fr), "body_len": 0})
+                        except OSError as e:
+                            log({"ev": "wm_pre_fail", "peer": peer, "msgId": _mid, "err": str(e)})
                 try:
                     fr = st["tx"].seal(build_plain_frame(9103, wb, plain[7:25]))
                     conn.sendall(fr)
@@ -355,6 +472,19 @@ def handle_tcp_data(conn, d, st):
                          "body_len": len(wb), "body": wb.hex()[:600], "n_sent": WM_SENT[0]})
                 except OSError as e:
                     log({"ev": "worldmap_fail", "peer": peer, "err": str(e)})
+                # 11055 SceneModeChange{mode}：紧跟 9103（参考实现 worldSync：9103 → 11055）
+                # mode 选取：--wm-mode-seq 优先（首值，后续由 wm_live_loop 轮换探针），否则 --scene-mode。
+                _mode = WM_MODE_SEQ[0] if WM_MODE_SEQ else SCENE_MODE
+                if _mode is not None:
+                    send_scene_mode(conn, st["tx"], plain[7:25], _mode)
+                if WM_FIVE:
+                    try:
+                        fr = st["tx"].seal(build_plain_frame(9147, b"", plain[7:25]))
+                        conn.sendall(fr)
+                        log({"ev": "wm_checkpoint_sent", "peer": peer, "msgId": 9147,
+                             "proto": "CSProtoWorldCheckpointSync", "len": len(fr), "body_len": 0})
+                    except OSError as e:
+                        log({"ev": "wm_checkpoint_fail", "peer": peer, "err": str(e)})
             else:
                 log({"ev": "worldmap_empty", "peer": peer})
             if WM_BATTLE:
