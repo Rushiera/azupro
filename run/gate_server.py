@@ -59,6 +59,12 @@ for _i, _a in enumerate(sys.argv):
     if _a == "--time-skew" and _i + 1 < len(sys.argv):
         TIME_SKEW = int(sys.argv[_i + 1])
 GCM_ECHO = "--gcm-echo" in sys.argv
+# --worldmap：收到客户端 9100 CSEnterWorldMap 后，推 9103 CSProtoWorldMapSync（体=WorldMapNotify）。
+# 依据：coverage.json 9100 rsp=ProtoNullRsp（空体，现有 echo 已合法）；真正进场景靠服务端主动推 9103
+# （LurukaPS `src/handlers/world.js:385` on('EnterWorldMap') → worldSync → push CSProtoWorldMapSync + return {}）。
+# 体从 run/worldmap_notify.hex 热读（改文件即换体，不必重启 gate——换 gate 体等于踢客户端，见判例）。
+WORLDMAP = "--worldmap" in sys.argv
+WORLDMAP_FILE = os.path.join(RUN_DIR, "worldmap_notify.hex")
 # --udp-login：UDP 1001（CSProtoLogin）业务应答——回 SCLogin(1001) KCP PUSH（InitializeListener 实读 1001 监听）
 UDP_LOGIN = "--udp-login" in sys.argv
 TOKEN_FILE = os.path.join(RUN_DIR, "token_body.hex")  # --token-file 时热读（兼容旧实验）
@@ -195,6 +201,20 @@ def load_token_body():
     return gc.build_token_body(SERVER_HS.pub)
 
 
+def load_worldmap_body():
+    """9103 WorldMapNotify 体：从 run/worldmap_notify.hex 热读（缺省空 = 不推）。
+
+    字段号出处 proto/lua/proto/WorldMap.proto:428：1 cmd / 2 creator_id / 3 map_id /
+    4 notify_id / 5 player_id / 6 map_info(WorldMap) / 9 chats / 10 zone_id /
+    11 client_trans_data / 13 area_id / 14 area_line / 15 extra_data / 16 boss_refresh_infos。
+    cmd 取值 WorldMapCmdType：WMCT_ENTER=256（dump.cs 2291245）/ WMCT_RELOAD_WORLD_FLOW=49。"""
+    try:
+        with open(WORLDMAP_FILE, encoding="utf-8") as f:
+            return bytes.fromhex(f.read().strip())
+    except Exception:
+        return b""
+
+
 SIG_PAD = 18  # 头部 = 4(len)+1(flag)+2(msgId)+18 = 25 = Translator.HeaderLength（运行时 statics 实读）
 
 
@@ -298,6 +318,19 @@ def handle_tcp_data(conn, d, st):
                      "counter": int.from_bytes(ans[25:33], "big")})
             except OSError as e:
                 log({"ev": "gcm_send_fail", "peer": peer, "err": str(e)})
+        # --worldmap：9100 CSEnterWorldMap → 推 9103 CSProtoWorldMapSync（WorldMapNotify，体热读）
+        if WORLDMAP and mid == 9100 and st["tx"] is not None:
+            wb = load_worldmap_body()
+            if wb:
+                try:
+                    fr = st["tx"].seal(build_plain_frame(9103, wb, plain[7:25]))
+                    conn.sendall(fr)
+                    log({"ev": "worldmap_sent", "peer": peer, "msgId": 9103, "len": len(fr),
+                         "body_len": len(wb), "body": wb.hex()[:600]})
+                except OSError as e:
+                    log({"ev": "worldmap_fail", "peer": peer, "err": str(e)})
+            else:
+                log({"ev": "worldmap_empty", "peer": peer})
         return
     # ---- 明文帧：先反解 Translator XOR 再解析 ----
     plain = deobfuscate(d)

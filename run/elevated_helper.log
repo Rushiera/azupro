@@ -228,3 +228,12 @@ REQ {'cmd': 'close', 'pid': 27076} -> {'ok': True, 'pid': 27076, 'windows': 5, '
 REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
 REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 7018114, 'foreground': False}
 helper start pid=33288
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 18355940, 'foreground': True}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': False, 'error': 'game window not found'}
+REQ {'cmd': 'activate'} -> {'ok': False, 'error': 'game window not found'}
+REQ {'cmd': 'close', 'pid': 31652} -> {'ok': True, 'pid': 31652, 'windows': 2, 'posted': [True, True]}
+REQ {'cmd': 'kill', 'pid': 31652} -> {'ok': True, 'pid': 31652}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 399590, 'foreground': True}
+REQ {'cmd': 'kill', 'pid': 30856} -> {'ok': False, 'pid': 30856, 'error': 'OpenProcess 0'}
