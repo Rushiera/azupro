@@ -38,8 +38,8 @@ LOG = r"D:\Mau\WorkSpace\azupro\run\bundle_names.log"
 _lf = open(LOG, "a", encoding="utf-8")
 
 
-def log(msg):
-    """同时写 stdout 与日志文件（后台进程 stdout 可能丢）。"""
+def log(msg, **kw):
+    """同时写 stdout 与日志文件（后台进程 stdout 可能丢）；**kw 吞掉误传的 flush。"""
     print(msg, flush=True)
     _lf.write(msg + "\n")
     _lf.flush()
@@ -61,6 +61,8 @@ files = [(os.path.getsize(p), p) for p in glob.glob(os.path.join(D, "*.r"))]
 files.sort()
 total = len(files)
 todo = [(s, p) for s, p in files if os.path.basename(p) not in done]
+if len(sys.argv) > 1:
+    todo = todo[: int(sys.argv[1])]
 log("total=%d done=%d todo=%d" % (total, len(done), len(todo)), flush=True)
 
 t0 = time.time()

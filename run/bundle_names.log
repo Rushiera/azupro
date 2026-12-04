@@ -1,0 +1,19 @@
+total=9263 done=0 todo=60
+   60/   60  0.6s  100.2 pkg/s  eta 0s  err=0
+DONE errs=0 elapsed=0.6s
+total=9263 done=60 todo=9203
+  200/ 9203  2.1s  96.7 pkg/s  eta 93s  err=0
+  400/ 9203  5.0s  80.1 pkg/s  eta 110s  err=0
+  600/ 9203  7.9s  75.9 pkg/s  eta 113s  err=0
+  800/ 9203  10.5s  76.2 pkg/s  eta 110s  err=0
+ 1000/ 9203  13.4s  74.9 pkg/s  eta 110s  err=0
+ 1200/ 9203  15.9s  75.2 pkg/s  eta 106s  err=0
+ 1400/ 9203  19.4s  72.2 pkg/s  eta 108s  err=0
+ 1600/ 9203  21.9s  73.0 pkg/s  eta 104s  err=0
+ 1800/ 9203  24.5s  73.5 pkg/s  eta 101s  err=0
+ 2000/ 9203  27.1s  73.9 pkg/s  eta 97s  err=0
+ 2200/ 9203  29.6s  74.4 pkg/s  eta 94s  err=0
+ 2400/ 9203  31.7s  75.8 pkg/s  eta 90s  err=0
+ 2600/ 9203  34.3s  75.7 pkg/s  eta 87s  err=0
+ 2800/ 9203  36.6s  76.4 pkg/s  eta 84s  err=0
+ 3000/ 9203  38.8s  77.4 pkg/s  eta 80s  err=0
