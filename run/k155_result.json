@@ -1,0 +1,78 @@
+{
+ "steps": {
+  "S0": {
+   "klass_item": {
+    "cls": "Azur.Core.MMap.MMapEncrypter",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43223070"
+   },
+   "static_fields": "0x13fb76b40",
+   "ptrs": {
+    "s_AesKey": "0x2f2fbcb90",
+    "s_AesIv": "0x2f2e524c0",
+    "EncryptKeysPath": "0x2c0499d20"
+   },
+   "s_AesKey": {
+    "ptr": "0x2f2fbcb90",
+    "len": 32,
+    "hex": "c622794f63860f3c6e18132e2f08892aff235ae89110595c1f1e3092c81cf297"
+   },
+   "s_AesIv": {
+    "ptr": "0x2f2e524c0",
+    "len": 16,
+    "hex": "9774562a1898c9f71b4a3a0af29edfeb"
+   },
+   "EncryptKeysPath": "D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/AzurPromili"
+  },
+  "S1": {
+   "m_TableCacheDict": "0x2fba4db40",
+   "dict.get_Item(scene_mode)": {
+    "line": "OK method=get_Item argc=1 ret_type=TValue ret=null exc=0x1704337820 hdr=",
+    "ret_kind": null,
+    "ret": null
+   },
+   "dict.get_Item(SceneMode)": {
+    "line": "OK method=get_Item argc=1 ret_type=TValue ret=null exc=0x1704337820 hdr=",
+    "ret_kind": null,
+    "ret": null
+   },
+   "dict.get_Item(sceneMode)": {
+    "line": "OK method=get_Item argc=1 ret_type=TValue ret=null exc=0x1704337780 hdr=",
+    "ret_kind": null,
+    "ret": null
+   }
+  },
+  "S2": {
+   "get_Instance": {
+    "line": "OK method=get_Instance argc=0 ret_type=Lens.Gameplay.Modules.Azur.AzurWorld ret=0x170f898a20 exc=0x0 hdr=000000000000000080b2ea0f17000000c060481017000000",
+    "ret_kind": "ptr",
+    "ret": "0x170f898a20"
+   },
+   "get_OnlineMode": {
+    "line": "OK method=get_OnlineMode argc=0 ret_type=Protocal.Cs.SceneMode ret=0x2f55a1120 exc=0x0 hdr=000000000000000003000000000000000000000000000000"
+   },
+   "get_IsMulitPlayerOnlineMode": {
+    "line": "OK method=get_IsMulitPlayerOnlineMode argc=0 ret_type=System.Boolean ret=0 exc=0x0 hdr=000000000000000000000000000000009b712ebd7a5eb56e"
+   },
+   "get_CurWorldId": {
+    "line": "OK method=get_CurWorldId argc=0 ret_type=System.Int32 ret=701 exc=0x0 hdr=0000000000000000bd02000000000000e480006841b5fd91"
+   }
+  },
+  "S3": {
+   "CheckLocationValid": {
+    "line": "OK method=CheckLocationValid argc=1 ret_type=System.Boolean ret=0 exc=0x0 hdr=00000000000000000000000000000000619160d8f60d661c"
+   },
+   "GetLocationPackage": {
+    "line": "OK method=GetLocationPackage argc=1 ret_type=YooAsset.ResourcePackage ret=null exc=0x0 hdr="
+   }
+  },
+  "S4": {
+   "BrgDataMgr.Get": {
+    "line": "OK method=Get argc=0 ret_type=AzurEngine.Streaming.BRG.FillAll.BrgDataMgr ret=0x171348ba80 exc=0x0 hdr=0000000000000000010000000000000000dd8bf502000000",
+    "ret": "0x171348ba80"
+   },
+   "sceneLevels": "{'ok': True, 'field': 'sceneLevels', 'type': 'AzurEngine.Streaming.BRG.BrgData.SceneLevels', 'value': '0x2f58bdd00'}",
+   "_sceneLevelsHandle": "{'ok': True, 'field': '_sceneLevelsHandle', 'type': 'YooAsset.AssetHandle', 'value': '0x2f58bdf40'}"
+  }
+ }
+}
