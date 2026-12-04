@@ -1,0 +1,111 @@
+{
+ "tag": "k151",
+ "ts": "2026-12-04T23:22:00",
+ "scene": "2026-12-04 23:22 起轮 · game pid 35068（主进程）/ 壳 28096 · gate pid 33128 · agent v16hook-b · known_good dwmapi_mods_v16_b（4B10CD85…）",
+ "task": "交接件上工-16 §19.3 第 2 条：一轮只读读五组表，不发协议帧",
+ "gate": "--reply-token --reply-enter-game --gcm-echo --worldmap（worldmap_notify.hex 已置空 → worldmap_empty，不发 9103/11055）",
+ "tool_self_check": {
+  "cmd": "invoke System.String.IsNullOrEmpty args=\"str:\"",
+  "raw": "OK method=IsNullOrEmpty argc=1 ret_type=System.Boolean ret=1 exc=0x0 hdr=000000000000000001000000000000000000000000000000",
+  "verdict": "int/bool 读数可信（ret=1 + 回执带 hdr=）",
+  "note": "对照判例 2026-12-04_invoke-boxed-value-offset8；本轮部署 v16_b 已修"
+ },
+ "G5_game_table": {
+  "GetDataByDefaultInt(HOME_ID, -1)": {
+   "ret": 701,
+   "raw": "OK method=GetDataByDefaultInt argc=2 ret_type=System.Int32 ret=701 exc=0x0 hdr=0000000000000000bd020000000000000000000000000000",
+   "verdict": "verified",
+   "meaning": "game 表 HOME_ID = 701（hdr +16 int32 = 0x2bd = 701，双证）"
+  },
+  "GetStringByDefaultStr(HOME_ID, NONE)": {
+   "ret": "0x2facaa690（string 对象指针，内容未 peek）",
+   "raw": "OK method=GetStringByDefaultStr argc=2 ret_type=System.String ret=0x2facaa690 exc=0x0",
+   "verdict": "conditional",
+   "why": "未 peek 字符串内容；int 版已给 701"
+  }
+ },
+ "G2_world_type": {
+  "GetWorldType(701)": {
+   "ret": "0x2f4c856a0（boxed EWorldType）",
+   "hdr_plus16": 3,
+   "raw": "OK method=GetWorldType argc=1 ret_type=Azur.Gameplay.World.Proxy.EWorldType ret=0x2f4c856a0 exc=0x0 hdr=000000000000000003000000000000000000000000000000",
+   "verdict": "verified = EWorldType.Home(3)"
+  },
+  "GetWorldType(700)": {
+   "hdr_plus16": 3,
+   "raw": "hdr=00000000000000000300000000000000303031222c202250",
+   "verdict": "verified = Home(3)（与上一轮 ret=3 一致）"
+  }
+ },
+ "G4_area": {
+  "GetCurSceneAreaListFirstId(701)": {
+   "ret": 701001,
+   "raw": "OK method=GetCurSceneAreaListFirstId argc=1 ret_type=System.Int32 ret=701001 exc=0x0 hdr=000000000000000049b20a00000000000000000000000000",
+   "verdict": "verified（hdr +16 = 0xab249 = 701001 双证）"
+  },
+  "GetCurSceneAreaListFirstId(700)": {
+   "ret": -1,
+   "raw": "OK method=GetCurSceneAreaListFirstId argc=1 ret_type=System.Int32 ret=-1 exc=0x0 hdr=0000000000000000ffffffff000000000000000000000000",
+   "verdict": "verified = 无 area（A/B 对照；700 类型是 Home 但没有区域数据）"
+  }
+ },
+ "G3_birthpos": {
+  "GetAllIdsByMapId(701, 0)": {
+   "ret": "0x2f72d9c90（List<int>）",
+   "read": "对象 +0x18 指向 0x13dbd8ba0，该数组 max_length=0 → 空列表",
+   "verdict": "verified = pointType 0 在 map 701 无出生点",
+   "unread": "pointType 1/2 未试（本轮预算让位于 map_id/area_id）"
+  }
+ },
+ "G1_scene_mode_table": {
+  "methods": "5 个（get_tableName / get_fingerprint / OnGenData / GetFieldHeadIndex / .ctor）—— 无公开取行方法",
+  "GetInstance": "ERR method_not_found（泛型基类静态方法不在派生类的 methods 表）",
+  "statics": "{ }（泛型静态 s_Instance 不在这层）",
+  "scanmem": "klass 0xe165f5b0 · limit 4096 · 19 hits；两个托管堆候选 0x2f39a1b28 / 0x2f4899370，对象头首 8 均 = klass、次 8 = 0",
+  "getfield": "m_RowCount / m_DataOffset 均 field_not_found（只查声明类字段，不沿父类链）",
+  "verdict": "not-established",
+  "why": "容器解析需按手算偏移读泛型基类字段（m_RowCount / m_DataOffset），本轮不做（todo #102 范围）",
+  "mode_candidates": {
+   "静态": "Protocal.Cs.SceneMode 枚举：SCENE_MODE_DEFAULT=0 / SINGLE_WORLD=1 / MULTI_WORLD=2 / HOME=3 / HOME_BASE=4 / HOME_DORM=5 / … / KIBO_DUEL_PVE=19 / … 共 0..31（dump.cs 2220205–2220273）",
+   "跳表": "WorldHelper.ConvertWorldType2DefaultOnlineMode（RVA 0x64fdb90，类名本轮更正 = Lens.Gameplay.Modules.Azur.WorldHelper）：Home → 0（DEFAULT，无效）",
+   "旁证": "并行会话 23:18 轮 --scene-mode 1 → 客户端 `sceneMode不存在id为0的配置` 从 117 条/轮 降到 0 条（MJLog_2026_1204_2317_44.log 3,336 行 0 命中）⇒ 表内存在 id=1",
+   "本轮结论": "Home 应发 11055 mode=3（SCENE_MODE_HOME）；表内是否含 3 未直读，下一轮一次发一帧验证"
+  }
+ },
+ "G0_table_offset": {
+  "state": "未取（planner 脚本首轮被 OA 超时打断，手工改为逐条 invoke；GetTableOffset 未单独跑）",
+  "why_it_does_not_matter": "表值路径不依赖偏移（各表都有静态访问器）"
+ },
+ "rva_names_6": [
+  {"rva": "0x3ff0a80", "name": "Azur.Gameplay.Table.TDWorldCityTable.GetWorldType", "ptr": "0x1581e2580"},
+  {"rva": "0x3fdf0a0", "name": "Azur.Gameplay.Table.TDWorldAreaTable.GetAllArea", "ptr": "0x157ee92b8"},
+  {"rva": "0x3f11fe0", "name": "Azur.Gameplay.Table.TDGameTable.GetDataByDefaultInt", "ptr": "0x154081808"},
+  {"rva": "0x3f12490", "name": "Azur.Gameplay.Table.TDGameTable.GetStringByDefaultStr", "ptr": "0x1540818e8"},
+  {"rva": "0x6314600", "name": "Lens.Gameplay.Modules.Azur.AzurWorld.get_IsMulitPlayerOnlineMode", "ptr": "0x15402bf38"},
+  {"rva": "0x64fdb90", "name": "Lens.Gameplay.Modules.Azur.WorldHelper.ConvertWorldType2DefaultOnlineMode", "ptr": "0x1506a7560"}
+ ],
+ "conclusion": {
+  "1": "game 表 HOME_ID = 701（不是 700）",
+  "2": "700 与 701 的 GetWorldType 都是 3(Home)，但 GetCurSceneAreaListFirstId = -1 vs 701001 ⇒ 700 有类型无区域数据",
+  "3": "⇒ 上一轮 9103 用 map_id=700 卡 sceneLevels 有结构性解释：700 不是活动家园场景",
+  "4": "9103 体：map_id=701 · map_info.area_id=701001；11055 mode=3（待一轮验证）"
+ },
+ "offline_bodies": {
+  "9103_WorldMapNotify": {
+   "fields": "1 cmd=256 · 2 creator_id=10001 · 3 map_id=701 · 4 notify_id=10001 · 5 player_id=10001 · 6 map_info{1 creator_id=10001 · 2 map_id=701 · 3 exist=true · 12 area_id=701001}",
+   "hex": "08800210914e18bd0520914e28914e320d08914e10bd05180160c9e42a",
+   "len": 30
+  },
+  "11055_SceneModeChange": {
+   "fields": "1 mode=3（SCENE_MODE_HOME）",
+   "hex": "0803",
+   "len": 2
+  }
+ },
+ "not_done": [
+  "G0 GetTableOffset（低价值）",
+  "G1 全表枚举行 id（容器解析，todo #102）",
+  "G3 pointType 1/2",
+  "9105 / 9126 / 9147 体（字段未读）"
+ ]
+}
