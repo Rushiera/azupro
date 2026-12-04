@@ -18,6 +18,11 @@
 | `agent/check_export_sig.py`（跨目录） | 导出签名静态验证：PE 导出表 + capstone 反汇编，看某导出参数的写宽度（判 ABI 声明对不对） | `py check_export_sig.py <GameAssembly.dll> [导出名]`；判据 = 反汇编里 `mov qword ptr [rbx], rcx`（8 字节写）；已用于 `il2cpp_domain_get_assemblies`（`*mut u32` 应 `*mut usize`，todo #74） |
 | **`selftest_host.py`** | 离线口径自检：独立进程加载 agent dll 跑 `selftest`（不占 32001、不起游戏） | `--ver v10 [--wait 90]`；判据 = `GET /` 的 pid == 本进程 pid 且 `pass:true` |
 | `gate_server.py` | 正式闸：TCP 32001 + UDP KCP + 5001 解析 + 5014 应答 + GCM 加解密 + poke 热触发 | `--reply-token --gcm-echo --udp-login [--ab-data] --log run/gate_<tag>.jsonl`；`--ab-data` = 第 1 次 5001 发 `0A 02 1A 00`、第 2 次起发 `0A 00`（A/B 阳性对照，默认关） |
+| **`gate_k155.py`** | #103 对齐副本（不改 `gate_server.py`）：`5014 → 5011 → [5015 仅 reconnect, enter_type=3] → 5001`、seq/pushSeq 重建、删 5011 字段 7/8、5001 补 2/9/10/14、9103 后 11055（`run/scene_mode.txt` 热读） | `--reply-token --reply-enter-game --gcm-echo --worldmap --log run/gate_k155x.jsonl`；判据 = `tcp_ack_sent.sent` 逐帧 + `k155_frames_check.py` PASS |
+| **`k155_frames_check.py`** | 从 `tcp_ack_sent.hex` **独立走帧**（GCM 帧头 5..24 明文；5014 弱加密 deob）并按契约校验：顺序 / seq·push / 5015 体 `0803` / 5001 字段 2·9·10·14 | `k155_frames_check.py <gate.jsonl> [sinceHH:MM:SS] [--verbose]`；退出码 0 = 全 PASS |
+| **`k155_selftest.py`** | 离线自检：reconnect=false/true 两组帧 + 「错序必须被检出」负对照（不占端口、不起游戏） | `k155_selftest.py`；判据 = `ALL_PASS` |
+| **`k155_watch.py`** | 轮内盯盘：`REQ/ACK/WM/MODE/G9100` 五类事件逐条打印；见到 ACK+MODE 后等第二次 ACK（reconnect 观察） | `k155_watch.py <gate.jsonl> [超时=240] [sinceHH:MM:SS]` |
+| **`k155_online.py`** | 读 `AzurWorld.get_Instance → get_OnlineMode / get_IsMulitPlayerOnlineMode / get_CurWorldId`（invoke 按 method 名配对轮询） | `k155_online.py`；判据 = boxed `+0x10` = `1` / `false` / `700` |
 | `gate_crypto.py` | 握手与帧库：X25519 / HKDF / GateGcmCipher / 5001·5014 编解码 | `selftest_gate_e2e.py` 自测 6/6 |
 | `gate_server_x25519.json` | 服务端密钥对（**持久**：客户端重连不能换 pub） | 删掉 = 换钥，客户端会 `MatchesKey` 失败 |
 | `gate_material.json` | 最近一次派生出的 40 B material | 双向加解密对账 |

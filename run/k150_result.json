@@ -23,8 +23,8 @@
    },
    "Azur.Gameplay.Core.Table.TableMgr": {
     "fields": {
-     "m_TableCacheDict": "0x2d1d48b40",
-     "m_LangTableCacheDict": "0x2d1d48ae0",
+     "m_TableCacheDict": "0x2f0a68ba0",
+     "m_LangTableCacheDict": "0x2f0a68b40",
      "m_ForbidAutoGC": "false",
      "CACHE_EXIST_DURATION": "1200"
     },
@@ -32,62 +32,65 @@
    },
    "AzurEngine.Streaming.BRG.FillAll.BrgDataMgr": {
     "fields": {
-     "_instance": "0x13f9dba80",
-     "globalTsDisabledLevelNames": "0x1711bff910"
+     "_instance": "0x0",
+     "globalTsDisabledLevelNames": "0x0"
     },
     "ok": true
    }
   },
   "S2": {
    "GetWorldType(700)": {
-    "line": "OK method=get_service argc=0 ret_type=Azur.Gameplay.World.Service.SceneService ret=0x1711d1e0c0 exc=0x0 hdr=00000000000000008054d4111700000080accb1117000000",
-    "ret": "0x1711d1e0c0",
-    "value_at_0x10": 299127936
+    "line": "OK method=GetWorldType argc=1 ret_type=Azur.Gameplay.World.Proxy.EWorldType ret=0x2f69224e0 exc=0x0 hdr=00000000000000000300000000000000000000ea020000ec",
+    "ret": "0x2f69224e0",
+    "value_at_0x10": 3
    },
    "GameTable.GetData(HOME_ID)": {
-    "line": "OK method=GetWorldType argc=1 ret_type=Azur.Gameplay.World.Proxy.EWorldType ret=0x2f58094a0 exc=0x0 hdr=000000000000000003000000000000000000000000000000",
-    "ret": "0x2f58094a0",
-    "struct_rowOffset": 3,
-    "obj=boxed": "OK method=GetData argc=1 ret_type=Azur.Gameplay.Table.TDGame ret=0x2f5809480 exc=0x0 hdr=000000000000000000000000000000000000000000000000",
-    "obj=boxed_str": "",
+    "line": "OK method=GetData argc=1 ret_type=Azur.Gameplay.Table.TDGame ret=0x2f69224c0 exc=0x0 hdr=0000000000000000000000000000000004054b69626f040d",
+    "ret": "0x2f69224c0",
+    "struct_rowOffset": 0,
+    "obj=boxed": "OK method=get_value argc=0 ret_type=System.String ret=null exc=0x0 hdr=",
+    "obj=boxed+0x10": "OK method=get_value argc=0 ret_type=System.String ret=null exc=0x0 hdr=",
     "home_id_parsed": null
    },
    "Area.GetAllArea(700)": {
     "scene_id": 700,
-    "line": "OK method=get_value argc=0 ret_type=System.String ret=null exc=0x0 hdr=",
+    "line": "OK method=GetAllArea argc=1 ret_type=System.Collections.Generic.List<System.Int32> ret=null exc=0x0 hdr=",
     "list": null
    },
    "Area.GetCurSceneAreaListFirstId(700)": {
-    "scene_id": 700,
-    "line": "OK method=GetAllArea argc=1 ret_type=System.Collections.Generic.List<System.Int32> ret=null exc=0x0 hdr=",
-    "ret_int": null
+    "err": "unaligned peek 0x-1"
    },
    "Borthpos.GetAllIdsByMapId(700,1)": {
-    "line": "OK method=GetCurSceneAreaListFirstId argc=1 ret_type=System.Int32 ret=-1 exc=0x0 hdr=0000000000000000ffffffff000000000000000000000000",
-    "list": null
-   },
-   "Borthpos.GetAllIdsByMapId(700,2)": {
-    "line": "OK method=GetAllIdsByMapId argc=2 ret_type=System.Collections.Generic.List<System.Int32> ret=0x2f6ac5de0 exc=0x0 hdr=0000000000000000004aacf60200000001000000010",
+    "line": "OK method=GetAllIdsByMapId argc=2 ret_type=System.Collections.Generic.List<System.Int32> ret=0x2f4033b70 exc=0x0 hdr=0000000000000000c09131f40200000001000000010",
     "list": {
      "size": 1,
      "arr_len": 4,
      "values": [
-      70002
+      70001
+     ]
+    }
+   },
+   "Borthpos.GetAllIdsByMapId(700,2)": {
+    "line": "OK method=GetAllIdsByMapId argc=2 ret_type=System.Collections.Generic.List<System.Int32> ret=0x2f4033b70 exc=0x0 hdr=0000000000000000c09131f40200000001000000010",
+    "list": {
+     "size": 1,
+     "arr_len": 4,
+     "values": [
+      70001
      ]
     }
    },
    "GetTableOffset(scene_mode)": {
-    "line": "OK method=GetAllIdsByMapId argc=2 ret_type=System.Collections.Generic.List<System.Int32> ret=0x2f6ac5de0 exc=0x0 hdr=0000000000000000004aacf60200000001000000010",
-    "ret_int": -156481024
+    "err": "unaligned peek 0x5393275"
    },
    "GetTableOffset(world_city)": {
     "err": "unaligned peek 0x5393275"
    },
    "GetTableOffset(game)": {
-    "err": "[WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+    "err": "unaligned peek 0x18022102"
    },
    "GetTableOffset(sceneMode)": {
-    "err": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"
+    "err": "[WinError 10054] 远程主机强迫关闭了一个现有的连接。"
    },
    "GetTableOffset(SceneMode)": {
     "err": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>"

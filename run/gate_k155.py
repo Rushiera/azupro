@@ -534,7 +534,7 @@ def handle_tcp_data(conn, d, st):
              "reconnect": ent["reconnect"], "ntf_seq": ent["ntf_seq"],
              "crypto_version": ent["crypto_version"], "device_grade": ent["device_grade"],
              "seq": ent["seq"], "push_seq": ent["push_seq"], "error": ent["error"]})
-        ans = b"".join(parts)
+        ans = parts  # build_login_frames 已返回拼接好的 wire bytes（勿再 join）
         try:
             conn.sendall(ans)
             log({"ev": "tcp_ack_sent", "peer": peer, "msgId": 5014, "len": len(ans),

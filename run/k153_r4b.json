@@ -1,0 +1,85 @@
+{
+ "tag": "r4b",
+ "t0": "2026-12-04T23:55:18",
+ "steps": [
+  {
+   "t": 0.09,
+   "msg": "GetWorldType(700)",
+   "value": 3,
+   "line": "OK method=GetWorldType argc=1 ret_type=Azur.Gameplay.World.Proxy.EWorldType ret=0x2f3f42ec0 exc=0x0 hdr=00000000000000000300000000000000b0ec"
+  },
+  {
+   "t": 0.16,
+   "msg": "GetAllIdsByMapId(700,1)",
+   "ids": [
+    70001
+   ],
+   "ptr": "0x2f3f43330"
+  },
+  {
+   "t": 0.48,
+   "msg": "GetAllIdsByMapId(700,2)",
+   "ids": [
+    70002
+   ],
+   "ptr": "0x2f3f43210"
+  },
+  {
+   "t": 0.8,
+   "msg": "GetAllIdsByMapId(700,0)",
+   "ids": [
+    70002
+   ],
+   "ptr": "0x2f3f43210"
+  },
+  {
+   "t": 1.14,
+   "msg": "GetAllArea(700)",
+   "ret": "null"
+  }
+ ],
+ "world_type": {
+  "line": "OK method=GetWorldType argc=1 ret_type=Azur.Gameplay.World.Proxy.EWorldType ret=0x2f3f42ec0 exc=0x0 hdr=00000000000000000300000000000000b0ecae959c2fb922",
+  "ptr": "0x2f3f42ec0",
+  "value": 3
+ },
+ "borthpos": {
+  "1": {
+   "line": "OK method=GetAllIdsByMapId argc=2 ret_type=System.Collections.Generic.List<System.Int32> ret=0x2f3f43330 exc=0x0 hdr=000000000000000080bdc4f3020000000100000001000000",
+   "ptr": "0x2f3f43330",
+   "ids": [
+    70001
+   ],
+   "meta": {
+    "items": "0x2f3c4bd80",
+    "size": 1
+   }
+  },
+  "2": {
+   "line": "OK method=GetAllIdsByMapId argc=2 ret_type=System.Collections.Generic.List<System.Int32> ret=0x2f3f43210 exc=0x0 hdr=000000000000000040bdc4f3020000000100000001000000",
+   "ptr": "0x2f3f43210",
+   "ids": [
+    70002
+   ],
+   "meta": {
+    "items": "0x2f3c4bd40",
+    "size": 1
+   }
+  },
+  "0": {
+   "line": "OK method=GetAllIdsByMapId argc=2 ret_type=System.Collections.Generic.List<System.Int32> ret=0x2f3f43210 exc=0x0 hdr=000000000000000040bdc4f3020000000100000001000000",
+   "ptr": "0x2f3f43210",
+   "ids": [
+    70002
+   ],
+   "meta": {
+    "items": "0x2f3c4bd40",
+    "size": 1
+   }
+  }
+ },
+ "all_area": {
+  "line": "OK method=GetAllArea argc=1 ret_type=System.Collections.Generic.List<System.Int32> ret=null exc=0x0 hdr=",
+  "ret": "null"
+ }
+}

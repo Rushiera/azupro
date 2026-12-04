@@ -1,0 +1,195 @@
+{
+ "tag": "r4",
+ "t0": "2026-12-04T23:53:33",
+ "map": 700,
+ "steps": [
+  {
+   "t": 0.03,
+   "msg": "agent alive",
+   "root": "{\"ok\":true,\"pid\":12988,\"uptime_ms\":39562,\"module\":\"D:\\\\SteamLibrary\\\\Game\\\\YostarGames\\\\AZUPRO_JP\\\\dwmapi.dll\",\"game_assembly\":\"0x7ffe03bc0000\",\"unity_player\":\""
+  },
+  {
+   "t": 0.06,
+   "msg": "selftest IsNullOrEmpty('')",
+   "ret": "1"
+  },
+  {
+   "t": 0.06,
+   "msg": "methods",
+   "cls": "TDWorldCityTable",
+   "n": 862
+  },
+  {
+   "t": 0.06,
+   "msg": "methods",
+   "cls": "TDGameTable",
+   "n": 2421
+  },
+  {
+   "t": 0.06,
+   "msg": "methods",
+   "cls": "TDWorldAreaTable",
+   "n": 4026
+  },
+  {
+   "t": 0.09,
+   "msg": "methods",
+   "cls": "TDWorldBorthposTable",
+   "n": 1352
+  },
+  {
+   "t": 0.1,
+   "msg": "methods",
+   "cls": "TDSceneModeTable",
+   "n": 579
+  },
+  {
+   "t": 0.34,
+   "msg": "GetWorldType",
+   "map": 700,
+   "ret": "0x2f67af3c0"
+  },
+  {
+   "t": 0.55,
+   "msg": "game.HOME_ID",
+   "ret": null,
+   "value": null
+  },
+  {
+   "t": 0.77,
+   "msg": "GetAllArea",
+   "map": 700,
+   "ret": "null",
+   "areas": null
+  },
+  {
+   "t": 0.99,
+   "msg": "GetAllIdsByMapId",
+   "map": 700,
+   "pointType": 0,
+   "ret": "0x1710c8da80",
+   "ids": null
+  },
+  {
+   "t": 1.0,
+   "msg": "GetAllIdsByMapId",
+   "map": 700,
+   "pointType": 1,
+   "ret": "0x1710c8d9c0",
+   "ids": [
+    70001
+   ]
+  },
+  {
+   "t": 1.02,
+   "msg": "GetAllIdsByMapId",
+   "map": 700,
+   "pointType": 2,
+   "ret": "0x1710c8d9c0",
+   "ids": [
+    70001
+   ]
+  },
+  {
+   "t": 1.09,
+   "msg": "GetAllIdsByMapId",
+   "map": 700,
+   "pointType": 3,
+   "ret": "0x1710c8d930",
+   "ids": null
+  },
+  {
+   "t": 1.34,
+   "msg": "generic probe",
+   "cls": "TDSceneModeTable",
+   "method": "GetInstance",
+   "txt": "ERR method_not_found GetInstance argc=1"
+  },
+  {
+   "t": 1.36,
+   "msg": "generic probe",
+   "cls": "TDSceneModeTable",
+   "method": "GetData",
+   "txt": "ERR method_not_found GetData argc=1"
+  },
+  {
+   "t": 1.38,
+   "msg": "generic probe",
+   "cls": "TDWorldCityTable",
+   "method": "GetData",
+   "txt": "ERR method_not_found GetData argc=1"
+  }
+ ],
+ "games": {
+  "methods": {
+   "TDWorldCityTable": "{\"ok\": true, \"class\": \"TDWorldCityTable\", \"image\": \"Assembly-CSharp.dll\", \"ga\": \"0x7ffe03bc0000\", \"methods\": [{\"name\": \"GetWorldType\", \"ptr\": \"0x1581e26a0\", \"code\": \"0x7ffe07bb0a80\", \"rva\": \"0x3ff0a80\"}, {\"name\": \"ClearExtend\", \"ptr\": \"0x1581e2710\", \"code\": \"0x7ffe07bb05c0\", \"rva\": \"0x3ff05c0\"}, {\"name\": \"IsDisableTrace\", \"ptr\": \"0x1581e2780\", \"code\": \"0x7ffe07bb0b20\", \"rva\": \"0x3ff0b20\"}, {\"name\": \"get_tableName\", \"ptr\": \"0x1581e27f0\", \"code\": \"0x7ffe07bb0db0\", \"rva\": \"0x3ff0db0\"}, {\"name\": \"get_fingerprint\", \"ptr\": \"0x1581e2860\", \"code\": \"0x7ffe07bb0d50\", \"rva\": \"0x3ff0d50\"}, {\"name\": \"OnGenData\", \"ptr\": \"0x1581e28d0\", \"code\": \"0x7ffe07bb0bf0\", \"rva\": \"0x3ff0bf0\"}, {\"name\": \"GetFieldHeadIndex\", \"ptr\": \"0x1581e2940\", \"code\": \"0x7ffe07bb0610\", \"rva\": \"0x3ff0610\"}, {\"name\": \".ctor\", \"ptr\": \"0x1581e29b0\", \"code\": \"0x7ffe07bb0c70\", \"rva\": \"0x3ff0c70\"}]}",
+   "TDGameTable": "{\"ok\": true, \"class\": \"TDGameTable\", \"image\": \"Assembly-CSharp.dll\", \"ga\": \"0x7ffe03bc0000\", \"methods\": [{\"name\": \"ClearExtend\", \"ptr\": \"0x154081418\", \"code\": \"0x7ffe07ad1db0\", \"rva\": \"0x3f11db0\"}, {\"name\": \"QueryVector2\", \"ptr\": \"0x154081488\", \"code\": \"0x7ffe07ad3a10\", \"rva\": \"0x3f13a10\"}, {\"name\": \"QueryVector3\", \"ptr\": \"0x1540814f8\", \"code\": \"0x7ffe07ad3ba0\", \"rva\": \"0x3f13ba0\"}, {\"name\": \"QueryInt\", \"ptr\": \"0x154081568\", \"code\": \"0x7ffe07ad34a0\", \"rva\": \"0x3f134a0\"}, {\"name\": \"QueryBool\", \"ptr\": \"0x1540815d8\", \"code\": \"0x7ffe07ad31c0\", \"rva\": \"0x3f131c0\"}, {\"name\": \"QueryFloat\", \"ptr\": \"0x154081648\", \"code\": \"0x7ffe07ad3330\", \"rva\": \"0x3f13330\"}, {\"name\": \"QueryString\", \"ptr\": \"0x1540816b8\", \"code\": \"0x7ffe07ad38e0\", \"rva\": \"0x3f138e0\"}, {\"name\": \"QueryList\", \"ptr\": \"0x154081728\", \"code\": \"0x7ffe07ad3790\", \"rva\": \"0x3f13790\"}, {\"name\": \"QueryListString\", \"ptr\": \"0x154081798\", \"code\": \"0x7ffe07ad3610\", \"rva\": \"0x3f13610\"}, {\"name\": \"GetDataByDefaultInt\", \"ptr\": \"0x154081808\", \"code\": \"0x7ffe07ad1fe0\", \"rva\": \"0x3f11fe0\"}, {\"name\": \"GetDataByDefaultFloat\", \"ptr\": \"0x154081878\", \"code\": \"0x7ffe07ad1ea0\", \"rva\": \"0x3f11ea0\"}, {\"name\": \"GetStringByDefaultStr\", \"ptr\": \"0x1540818e8\", \"code\": \"0x7ffe07ad2490\", \"rva\": \"0x3f12490\"}, {\"name\": \"InitArrays\", \"ptr\": \"0x154081958\", \"code\": \"0x7ffe07ad25a0\", \"rva\": \"0x3f125a0\"}, {\"name\": \"InitExcludePlayableTypes\", \"ptr\": \"0x1540819c8\", \"code\": \"0x7ffe07ad2910\", \"rva\": \"0x3f12910\"}, {\"name\": \"IsExcludePlayableType\", \"ptr\": \"0x154081a38\",",
+   "TDWorldAreaTable": "{\"ok\": true, \"class\": \"TDWorldAreaTable\", \"image\": \"Assembly-CSharp.dll\", \"ga\": \"0x7ffe03bc0000\", \"methods\": [{\"name\": \"ClearExtend\", \"ptr\": \"0x157ee92f8\", \"code\": \"0x7ffe07b9eb10\", \"rva\": \"0x3fdeb10\"}, {\"name\": \"InintSceneDatas\", \"ptr\": \"0x157ee9368\", \"code\": \"0x7ffe07ba0e80\", \"rva\": \"0x3fe0e80\"}, {\"name\": \"GetAllArea\", \"ptr\": \"0x157ee93d8\", \"code\": \"0x7ffe07b9f0a0\", \"rva\": \"0x3fdf0a0\"}, {\"name\": \"GetAreaIdByWorldFilterMarkId\", \"ptr\": \"0x157ee9448\", \"code\": \"0x7ffe07b9f200\", \"rva\": \"0x3fdf200\"}, {\"name\": \"InintSceneDatasNoMainArea\", \"ptr\": \"0x157ee94b8\", \"code\": \"0x7ffe07ba0a00\", \"rva\": \"0x3fe0a00\"}, {\"name\": \"GetAllAreaNoMainArea\", \"ptr\": \"0x157ee9528\", \"code\": \"0x7ffe07b9ee80\", \"rva\": \"0x3fdee80\"}, {\"name\": \"GetMapOffset\", \"ptr\": \"0x157ee9598\", \"code\": \"0x7ffe07b9ff20\", \"rva\": \"0x3fdff20\"}, {\"name\": \"GetMapSizeV3\", \"ptr\": \"0x157ee9608\", \"code\": \"0x7ffe07b9ffd0\", \"rva\": \"0x3fdffd0\"}, {\"name\": \"GetMapSize\", \"ptr\": \"0x157ee9678\", \"code\": \"0x7ffe07ba0080\", \"rva\": \"0x3fe0080\"}, {\"name\": \"GetIsCut\", \"ptr\": \"0x157ee96e8\", \"code\": \"0x7ffe07b9fb30\", \"rva\": \"0x3fdfb30\"}, {\"name\": \"GetMiniMapResolution\", \"ptr\": \"0x157ee9758\", \"code\": \"0x7ffe07ba03d0\", \"rva\": \"0x3fe03d0\"}, {\"name\": \"GetSceneToMapScale\", \"ptr\": \"0x157ee97c8\", \"code\": \"0x7ffe07ba0750\", \"rva\": \"0x3fe0750\"}, {\"name\": \"GetSceneToMiniMapScale\", \"ptr\": \"0x157ee9838\", \"code\": \"0x7ffe07ba0840\", \"rva\": \"0x3fe0840\"}, {\"name\": \"GetMapMaxScale\", \"ptr\": \"0x157ee98a8\", \"code\": \"0x7ffe07b9fea0\", \"rva\": \"0x3fdfea0\"}, {\"name\": \"GetRowA",
+   "TDWorldBorthposTable": "{\"ok\": true, \"class\": \"TDWorldBorthposTable\", \"image\": \"Assembly-CSharp.dll\", \"ga\": \"0x7ffe03bc0000\", \"methods\": [{\"name\": \"QueryBorthPos\", \"ptr\": \"0x158c48450\", \"code\": \"0x7ffe07ba8dd0\", \"rva\": \"0x3fe8dd0\"}, {\"name\": \"QueryCityBirthPos\", \"ptr\": \"0x158c484c0\", \"code\": \"0x7ffe07ba8ec0\", \"rva\": \"0x3fe8ec0\"}, {\"name\": \"QueryAOIPos\", \"ptr\": \"0x158c48530\", \"code\": \"0x7ffe07ba8c10\", \"rva\": \"0x3fe8c10\"}, {\"name\": \"GetClosestPosition\", \"ptr\": \"0x158c485a0\", \"code\": \"0x7ffe07ba7cf0\", \"rva\": \"0x3fe7cf0\"}, {\"name\": \"GetAllIdsByMapId\", \"ptr\": \"0x158c48610\", \"code\": \"0x7ffe07ba7960\", \"rva\": \"0x3fe7960\"}, {\"name\": \"GetStarVeinsByMapId\", \"ptr\": \"0x158c48680\", \"code\": \"0x7ffe07ba82e0\", \"rva\": \"0x3fe82e0\"}, {\"name\": \"ClearExtend\", \"ptr\": \"0x158c486f0\", \"code\": \"0x7ffe07ba7870\", \"rva\": \"0x3fe7870\"}, {\"name\": \"InitData\", \"ptr\": \"0x158c48760\", \"code\": \"0x7ffe07ba83e0\", \"rva\": \"0x3fe83e0\"}, {\"name\": \"get_tableName\", \"ptr\": \"0x158c487d0\", \"code\": \"0x7ffe07ba91f0\", \"rva\": \"0x3fe91f0\"}, {\"name\": \"get_fingerprint\", \"ptr\": \"0x158c48840\", \"code\": \"0x7ffe07ba9190\", \"rva\": \"0x3fe9190\"}, {\"name\": \"OnGenData\", \"ptr\": \"0x158c488b0\", \"code\": \"0x7ffe07ba8b90\", \"rva\": \"0x3fe8b90\"}, {\"name\": \"GetFieldHeadIndex\", \"ptr\": \"0x158c48920\", \"code\": \"0x7ffe07ba8080\", \"rva\": \"0x3fe8080\"}, {\"name\": \".ctor\", \"ptr\": \"0x158c48990\", \"code\": \"0x7ffe07ba8fb0\", \"rva\": \"0x3fe8fb0\"}]}",
+   "TDSceneModeTable": "{\"ok\": true, \"class\": \"TDSceneModeTable\", \"image\": \"Assembly-CSharp.dll\", \"ga\": \"0x7ffe03bc0000\", \"methods\": [{\"name\": \"get_tableName\", \"ptr\": \"0x1585b3f70\", \"code\": \"0x7ffe07d996f0\", \"rva\": \"0x41d96f0\"}, {\"name\": \"get_fingerprint\", \"ptr\": \"0x1585b3fe0\", \"code\": \"0x7ffe07d99690\", \"rva\": \"0x41d9690\"}, {\"name\": \"OnGenData\", \"ptr\": \"0x1585b4050\", \"code\": \"0x7ffe07d99580\", \"rva\": \"0x41d9580\"}, {\"name\": \"GetFieldHeadIndex\", \"ptr\": \"0x1585b40c0\", \"code\": \"0x7ffe07d993f0\", \"rva\": \"0x41d93f0\"}, {\"name\": \".ctor\", \"ptr\": \"0x1585b4130\", \"code\": \"0x7ffe07d99600\", \"rva\": \"0x41d9600\"}]}"
+  }
+ },
+ "selftest_isnullorempty": {
+  "ret": "1",
+  "txt": "OK method=IsNullOrEmpty argc=1 ret_type=System.Boolean ret=1 exc=0x0 hdr=000000000000000001000000000000000000000000000000"
+ },
+ "world_type": {
+  "map": 700,
+  "ret": "0x2f67af3c0",
+  "txt": "OK method=GetWorldType argc=1 ret_type=Azur.Gameplay.World.Proxy.EWorldType ret=0x2f67af3c0 exc=0x0 hdr=0000000000000000030000000000000040b2eb1017000000"
+ },
+ "home_id": {
+  "ret": null,
+  "value": null,
+  "txt": "ERR method_not_found GetStringByDefaultStr argc=1"
+ },
+ "world_area": {
+  "ret": "null",
+  "areas": null,
+  "txt": "OK method=GetAllArea argc=1 ret_type=System.Collections.Generic.List<System.Int32> ret=null exc=0x0 hdr="
+ },
+ "borthpos": {
+  "0": {
+   "ret": "0x1710c8da80",
+   "ids": [],
+   "meta": {
+    "items": "0xef38ba0",
+    "size": 0
+   }
+  },
+  "1": {
+   "ret": "0x1710c8d9c0",
+   "ids": [
+    70001
+   ],
+   "meta": {
+    "items": "0x1710c8ee40",
+    "size": 1
+   }
+  },
+  "2": {
+   "ret": "0x1710c8d9c0",
+   "ids": [
+    70001
+   ],
+   "meta": {
+    "items": "0x1710c8ee40",
+    "size": 1
+   }
+  },
+  "3": {
+   "ret": "0x1710c8d930",
+   "ids": [],
+   "meta": {
+    "items": "0xef38ba0",
+    "size": 0
+   }
+  }
+ },
+ "generic_probe": {
+  "TDSceneModeTable.GetInstance": "ERR method_not_found GetInstance argc=1",
+  "TDSceneModeTable.GetData": "ERR method_not_found GetData argc=1",
+  "TDWorldCityTable.GetData": "ERR method_not_found GetData argc=1"
+ },
+ "verdict": "partial"
+}
