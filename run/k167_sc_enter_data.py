@@ -204,6 +204,11 @@ def main(argv):
             out = os.path.abspath(argv[i + 1])
         elif a == "--conf" and i + 1 < len(argv):
             conf_override = int(argv[i + 1])
+    if "--check" in argv and argv.index("--check") + 1 < len(argv):
+        chk = os.path.abspath(argv[argv.index("--check") + 1])
+        with open(chk, encoding="utf-8") as f:
+            verify(f.read().strip())
+        return 0
     conf, src = (conf_override, "cli") if conf_override else pick_hero()
     body = build(variant, conf)
     with open(out, "w", encoding="utf-8") as f:
