@@ -214,6 +214,25 @@ R_CDN = json.dumps(
 ).encode("utf-8")
 
 
+# /getaccount（todo #96 · 2026-12-04）：离线资源分类开关。
+# 形状两源：① `dump.cs` `GameLaunchResponse`(TypeDefIndex 44465) = { int code; string message;
+#   long timestamp; string extra; GameLaunchResponseData data }，其 data.isOld 是 bool(+0x80)；
+# ② LurukaPS `src/server.js:554`（`GetAccountV1`）回 `{…, isOld: true}`，源码注释：离线资源分类
+#   走 `ResCheckManager 0x61EA310` 的原生失败回落 = 「老账号资源」。
+# 本轮只动 isOld 一个变量（最小变量原则）；`pid` / `resHotUpdateVersion` 保持缺省。
+R_ACCOUNT = json.dumps(
+    {
+        "api": "GetAccountV1",
+        "code": 0,
+        "message": "OK",
+        "extra": "",
+        "timestamp": NOW,
+        "data": {"isOld": True},
+    },
+    ensure_ascii=False,
+).encode("utf-8")
+
+
 class H(BaseHTTPRequestHandler):
     # keep-alive：默认 HTTP/1.0 应答后关连接，客户端复用旧连接写失败（Request Failed: Unable to write data），
     # 表现为 patch 第三次请求偶发不来（#53 实验）。所有响应都带 Content-Length，可安全升 1.1。
@@ -263,6 +282,8 @@ class H(BaseHTTPRequestHandler):
             body = b"{}"
         elif "/version-a/version/client/v1_0/getcdn" in p:
             body = R_CDN
+        elif "/version-a/version/client/v1_0/getaccount" in p:
+            body = R_ACCOUNT
         else:
             body = mk()
         self.send_response(200)
