@@ -1081,6 +1081,93 @@ fn scanmem_json(klass_s: &str, limit: usize, maxmb: usize) -> String {
     )
 }
 
+/// 按字节串扫本进程内存（**含 MEM_IMAGE 映射段**，与 scanmem 只扫 MEM_PRIVATE 不同）。
+///
+/// 为什么需要：`AssetBundle.SetAssetBundleDecryptKey` 的 native 实现把 key 写进
+/// UnityPlayer 的 `.data`（MEM_IMAGE）；`scanmem` 扫不到映射段，peek 又只能逐地址读。
+/// 用它可以把「运行时才出现的 16 字节」在全进程里定位到具体地址。
+///
+/// 用法：`{"cmd":"scanbytes","hex":"41414242434344","limit":32,"maxmb":4096}`。
+/// 判据：命中地址回填 `peek` 能读出同一串；地址落在 image 段 = 全局变量，落在私有堆 = 托管对象。
+fn scanbytes_json(hex_s: &str, limit: usize, maxmb: usize) -> String {
+    let h = hex_s.trim_start_matches("0x");
+    if h.len() < 2 || h.len() % 2 != 0 {
+        return "{\"ok\":false,\"error\":\"bad_hex\"}".to_string();
+    }
+    let mut needle: Vec<u8> = Vec::new();
+    let mut i = 0;
+    while i + 2 <= h.len() {
+        match u8::from_str_radix(&h[i..i + 2], 16) {
+            Ok(v) => needle.push(v),
+            Err(_) => return "{\"ok\":false,\"error\":\"bad_hex\"}".to_string(),
+        }
+        i += 2;
+    }
+    if needle.is_empty() {
+        return "{\"ok\":false,\"error\":\"bad_hex\"}".to_string();
+    }
+    let cap = maxmb.saturating_mul(1024 * 1024);
+    let mut hits: Vec<String> = Vec::new();
+    let mut addr: usize = 0x1_0000;
+    let mut scanned: usize = 0;
+    let nlen = needle.len();
+    let first = needle[0];
+    unsafe {
+        while addr < 0x0000_7FFF_FFFF_FFFF && hits.len() < limit && scanned < cap {
+            let mut mbi: Mbi = std::mem::zeroed();
+            if VirtualQuery(addr as *const c_void, &mut mbi, std::mem::size_of::<Mbi>()) == 0 {
+                break;
+            }
+            let base = mbi.base;
+            let size = mbi.region_size;
+            if size == 0 {
+                break;
+            }
+            let prot = mbi.protect & 0xFF;
+            let readable = mbi.state == 0x1000
+                && (prot == 0x02
+                    || prot == 0x04
+                    || prot == 0x08
+                    || prot == 0x20
+                    || prot == 0x40
+                    || prot == 0x80);
+            if readable && size < (1usize << 31) {
+                let pb = base as *const u8;
+                let mut off = 0usize;
+                while off + nlen <= size && hits.len() < limit {
+                    if *pb.add(off) == first {
+                        let mut ok = true;
+                        let mut k = 1usize;
+                        while k < nlen {
+                            if *pb.add(off + k) != needle[k] {
+                                ok = false;
+                                break;
+                            }
+                            k += 1;
+                        }
+                        if ok {
+                            hits.push(format!("{:#x}", base + off));
+                        }
+                    }
+                    off += 1;
+                }
+                scanned += size;
+            }
+            addr = base + size;
+        }
+    }
+    format!(
+        "{{\"ok\":true,\"needle\":\"{}\",\"scanned_mb\":{},\"count\":{},\"hits\":[{}]}}",
+        h,
+        scanned / (1024 * 1024),
+        hits.len(),
+        hits.iter()
+            .map(|s| format!("\"{}\"", s))
+            .collect::<Vec<_>>()
+            .join(",")
+    )
+}
+
 /// 观测面汇总：一条命令回答「收到几个 UDP 包 / 其中 KCP 特征几条 / 来源是谁 / 读没读走」。
 /// 判据：`rxPkts > 0` = UDP socket 上确有 `ret > 0` 的读（包到且被读走）；
 ///       `rxEagain` 远大于 `rxPkts` = 轮询空转（真没包）；`tcpPkts > 0` = 钩子活着。
@@ -2346,6 +2433,17 @@ fn handle_request(method: &str, path: &str, body: &str) -> String {
                     .unwrap_or_else(|| "2048".to_string())
                     .parse()
                     .unwrap_or(2048),
+            ),
+            "scanbytes" => scanbytes_json(
+                &extract_str(body, "hex").unwrap_or_default(),
+                extract_str(body, "limit")
+                    .unwrap_or_else(|| "32".to_string())
+                    .parse()
+                    .unwrap_or(32),
+                extract_str(body, "maxmb")
+                    .unwrap_or_else(|| "4096".to_string())
+                    .parse()
+                    .unwrap_or(4096),
             ),
             "scan" => scan_classes_json(
                 &extract_str(body, "keyword").unwrap_or_default(),

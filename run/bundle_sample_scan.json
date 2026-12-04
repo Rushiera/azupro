@@ -1,0 +1,434 @@
+[
+ {
+  "file": "zs0uqycsrouqydsddh5w.r",
+  "size": 1238,
+  "types": {
+   "AssetBundle": 1,
+   "TextAsset": 1
+  },
+  "ab": "d_assets_resourcesassetshx"
+ },
+ {
+  "file": "yjqcwqjjhfedqbwghnjavw.r",
+  "size": 74130,
+  "types": {
+   "MonoScript": 1397,
+   "AssetBundle": 1
+  },
+  "ab": "MonoScripts_default_package"
+ },
+ {
+  "file": "xmc7vtkbyoaqwetixalgdq.r",
+  "size": 96409,
+  "types": {
+   "GameObject": 17,
+   "Transform": 17,
+   "MeshRenderer": 12,
+   "MeshFilter": 14,
+   "Mesh": 7,
+   "Material": 2,
+   "AssetBundle": 1,
+   "LODGroup": 1,
+   "MonoBehaviour": 2
+  },
+  "ab": "d_sh_assets_arts_fielditem_home_build_cookingpot_material_mat_home_build_cookingpot_s_dep_1727"
+ },
+ {
+  "file": "leozyvpcouomrl59vkqagg.r",
+  "size": 143605,
+  "types": {
+   "MeshFilter": 7,
+   "GameObject": 76,
+   "ParticleSystem": 35,
+   "ParticleSystemRenderer": 35,
+   "MeshRenderer": 5,
+   "Transform": 76,
+   "LODGroup": 2,
+   "MonoBehaviour": 17,
+   "Material": 1,
+   "PlayableDirector": 2,
+   "AssetBundle": 1,
+   "SphereCollider": 1
+  },
+  "ab": "d_assets_resourcesassets_fielditem_world_pre_dragonbornruin_organ_"
+ },
+ {
+  "file": "yl43ftmforrsizrlwh2weq.r",
+  "size": 290808,
+  "types": {
+   "Material": 1,
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_newstreaming_commonresource_material_7dee71915f83e0d4_mat_lihuazhou_bell_01_02"
+ },
+ {
+  "file": "vft2aicxj3kdjvjy0yaj2w.r",
+  "size": 479443,
+  "types": {
+   "Mesh": 1,
+   "AssetBundle": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_news_e94c4_fbx_neutralfield_building_mayor_01_01_lod1_a96ca589365168735e740439b2878db2"
+ },
+ {
+  "file": "g61q3nisx6iuecmmcydqea.r",
+  "size": 503562,
+  "types": {
+   "Material": 1,
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_newstreaming_commonresource_material_75d7ae7d1d14fd34_mat_f_plants_011_01"
+ },
+ {
+  "file": "j1vcajxkviubxv5ulsh1g.r",
+  "size": 549678,
+  "types": {
+   "Texture2D": 1,
+   "AssetBundle": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_streamingscene_unity_kibobattle_neutralfield_02_art_terrain_height_ast_0_1"
+ },
+ {
+  "file": "evoklk0kou4nixg9xtzrq.r",
+  "size": 561158,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_world_jinghuazhou_texture_tex_jinghuazhou_props_satinery_pavement_01_d"
+ },
+ {
+  "file": "mdfeurstmuuuyj7nlj3q.r",
+  "size": 567465,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_world_neutralfield_texture_tex_neutralfield_restaurant_ruanke_door_01_d"
+ },
+ {
+  "file": "nblpafzvyrkdnpugxg447a.r",
+  "size": 573796,
+  "types": {
+   "Texture2D": 2,
+   "Material": 1,
+   "AssetBundle": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_newstreaming_commonresource_material_8b0968e1d73ae524_mat_c_shurb_002_01"
+ },
+ {
+  "file": "oclncfu77yb450nns2mq.r",
+  "size": 582768,
+  "types": {
+   "Texture2D": 2,
+   "AssetBundle": 1
+  },
+  "ab": "d_sh_assets_arts_scene_world_neutralfield_texture_tex_neutralfield_pami_tent_01_02_d_s_dep_3410"
+ },
+ {
+  "file": "u4soqvgbitvnvivobuqikg.r",
+  "size": 589400,
+  "types": {
+   "Material": 1,
+   "AssetBundle": 1,
+   "Texture2D": 2
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_newstreaming_commonresource_material_0861faebf10d27f4_mat_n_tree_005_01_impostor"
+ },
+ {
+  "file": "kkfumk9lnvmc6l0q0zcxw.r",
+  "size": 601951,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_fielditem_home_build_elementstonefurnace_texture_tex_home_build_elementstonefurnace_d"
+ },
+ {
+  "file": "h64cetzemdrsnfpg1cyxsq.r",
+  "size": 605703,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_fielditem_ld_rock_texture_tex_world_collection010_1_d"
+ },
+ {
+  "file": "06b4lxnrlofznnalzhkmaa.r",
+  "size": 628800,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_world_jinghuazhou_texture_tex_jinghuazhou_building_wood_01_01_d"
+ },
+ {
+  "file": "vqqjdbqfaqoitavqsqqksw.r",
+  "size": 632711,
+  "types": {
+   "Texture2D": 1,
+   "AssetBundle": 1
+  },
+  "ab": "d_sh_assets_arts_scene_dungeon_dragonborndungeon_texture_tex_neutralfield_longrenhuan_01_04_d"
+ },
+ {
+  "file": "l2h4ifupzes32md1pvs8va.r",
+  "size": 639738,
+  "types": {
+   "Texture2D": 1,
+   "AssetBundle": 1,
+   "Material": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_newstreaming_commonresource_material_6684e6f3115f2904_mat_n_tree_trunk_022_01"
+ },
+ {
+  "file": "ae096m2zjnlqn7xqcxoog.r",
+  "size": 640673,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1,
+   "Material": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_news_900825e8ca44_mat_dormroom101010_build_01_wall_02_32505995a910072b561579e1d509be68"
+ },
+ {
+  "file": "69pmlaksttimzjysoxyzcg.r",
+  "size": 651867,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_world_jinghuazhou_texture_tex_jinghuazhou_building_2fang_stone_01_d"
+ },
+ {
+  "file": "qyg0avczuqnd3bvsxndrbw.r",
+  "size": 653070,
+  "types": {
+   "Texture2D": 1,
+   "AssetBundle": 1,
+   "Material": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_newstreaming_commonresource_material_ca185927d99af324_mat_lihuazhou_shop_tea_props_09"
+ },
+ {
+  "file": "uqgclvdjz4s0h0dfqhwcvg.r",
+  "size": 653898,
+  "types": {
+   "Texture2D": 3,
+   "AssetBundle": 1
+  },
+  "ab": "d_sh_assets_arts_scene_world_neutralfield_texture_tex_neutralcity_greatwall_02_01_01_permanent__tn_s_dep_4384"
+ },
+ {
+  "file": "lb9x4uwtvyaelbt1r0jnzw.r",
+  "size": 661871,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_city_loslancer_texture_tex_loslancer_props_basin_01_d"
+ },
+ {
+  "file": "6q5hbpod2jklodqey0kua.r",
+  "size": 668505,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_city_charluluvillage_texture_tex_orctribes_house_02_02_d"
+ },
+ {
+  "file": "ntd53ndbwvqqkaoluarueg.r",
+  "size": 680304,
+  "types": {
+   "MeshRenderer": 63,
+   "GameObject": 121,
+   "Transform": 121,
+   "MeshFilter": 77,
+   "MonoBehaviour": 30,
+   "LODGroup": 15,
+   "Mesh": 33,
+   "Shader": 2,
+   "AssetBundle": 1,
+   "Material": 5
+  },
+  "ab": "d_sh_assets_arts_fielditem_home_herofurniture_101010_props_material_mat_home_herofurniture_101010_mirror_01_s_dep_2082"
+ },
+ {
+  "file": "iumh90xkd3avhdepp3tia.r",
+  "size": 694901,
+  "types": {
+   "Material": 1,
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_news_7a4_mat_a_neutralfield_snowtree_trunk_big_001_02_fda70211fd1c3c9802f0e046572d05fa"
+ },
+ {
+  "file": "b8iaek3lcnuylfebnfl4vw.r",
+  "size": 715967,
+  "types": {
+   "Mesh": 1,
+   "AssetBundle": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_news_68bd192bb4_fbx_neutralfield_balloon_ride_01_lod2_4f7f4b978299b57ebaba4e2f4ed183f0"
+ },
+ {
+  "file": "rkhy7wzq4qzioqtbtnansa.r",
+  "size": 718996,
+  "types": {
+   "Mesh": 1,
+   "AssetBundle": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_news_7197ca4_fbx_neutralfield_ground_hospital_01_lod2_ecf62c3497e3fb3e43aab3c0fd07f65a"
+ },
+ {
+  "file": "vwyk7tqp8zd8jyhczk8w.r",
+  "size": 722264,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_dungeon_dragonborndungeon_texture_tex_dragonbornruin_wall_01_d__w0"
+ },
+ {
+  "file": "8z8bjfbqg5svh3v0oshdbg.r",
+  "size": 726389,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_world_neutralfield_texture_tex_neutralfield_stalls_jewelry_gem_01_d"
+ },
+ {
+  "file": "h91das4llng8kycewcnta.r",
+  "size": 736373,
+  "types": {
+   "Transform": 72,
+   "GameObject": 72,
+   "MonoBehaviour": 80,
+   "Animator": 8,
+   "ParticleSystemRenderer": 14,
+   "Mesh": 4,
+   "MeshRenderer": 8,
+   "BoxCollider": 10,
+   "ParticleSystem": 14,
+   "MeshFilter": 12,
+   "PlayableDirector": 9,
+   "SkinnedMeshRenderer": 3,
+   "AnimationClip": 6,
+   "AssetBundle": 1,
+   "SphereCollider": 1,
+   "Light": 1
+  },
+  "ab": "d_assets_resourcesassets_fielditem_world_pre_puzzle_dragonbornruin_puzzle_rotate_01"
+ },
+ {
+  "file": "vecn985dh8m1qpjhc0fa.r",
+  "size": 737253,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_world_forestfield_texture_tex_a_forestfield_grass_004_01_d__w0"
+ },
+ {
+  "file": "6wdj3egxfqf2r1d70oxmva.r",
+  "size": 763101,
+  "types": {
+   "Texture2D": 1,
+   "AssetBundle": 1,
+   "Material": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_newstreaming_commonresource_material_26533a446c5795c4_mat_e_plants_046_01"
+ },
+ {
+  "file": "gefdsq0gjsatysdeko7agw.r",
+  "size": 770960,
+  "types": {
+   "Transform": 39,
+   "MonoBehaviour": 39,
+   "GameObject": 39,
+   "MeshCollider": 2,
+   "Animator": 6,
+   "MeshRenderer": 11,
+   "ParticleSystemRenderer": 3,
+   "ParticleSystem": 3,
+   "MeshFilter": 11,
+   "Mesh": 1,
+   "AssetBundle": 1,
+   "SphereCollider": 1,
+   "PlayableDirector": 2,
+   "BoxCollider": 1
+  },
+  "ab": "d_assets_resourcesassets_fielditem_world_pre_guide_astraler699013_puzzle"
+ },
+ {
+  "file": "uye7fcbdbzmqpnnplwlgq.r",
+  "size": 774088,
+  "types": {
+   "AssetBundle": 1,
+   "Texture2D": 1
+  },
+  "ab": "d_sh_assets_arts_scene_world_neutralfield_texture_tex_neutralfield_mine_drawbridge_01_d__w0"
+ },
+ {
+  "file": "jnhuqh3y8pdinz2pnrqhma.r",
+  "size": 781670,
+  "types": {
+   "Transform": 77,
+   "LODGroup": 9,
+   "MeshFilter": 59,
+   "MeshRenderer": 50,
+   "GameObject": 77,
+   "MonoBehaviour": 29,
+   "Mesh": 6,
+   "AssetBundle": 1,
+   "MeshCollider": 2
+  },
+  "ab": "d_sh_assets_arts_scene_city_charluluvillage_prefab_props_pre_orctribes_store_props_06_s_dep_2311"
+ },
+ {
+  "file": "c2nmvpsvzrsmtvkkclqdq.r",
+  "size": 792281,
+  "types": {
+   "Mesh": 1,
+   "AssetBundle": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_news_c53368c4_fbx_dragonborn_zhiyanzhe_pillar_05_lod2_6f6e65df11f12c5fbb383cc2a097cbdc"
+ },
+ {
+  "file": "8ord7o7socplflyxy6dezg.r",
+  "size": 821271,
+  "types": {
+   "Texture2D": 2,
+   "Material": 1,
+   "AssetBundle": 1
+  },
+  "ab": "d_assets_resourcesassets_scene_standalone_newstreaming_commonresource_material_4a06027a05934a04_mat_home_101008_lantern_01_01"
+ },
+ {
+  "file": "lksj6mhmbkhhniupnrmisw.r",
+  "size": 824862,
+  "types": {
+   "AssetBundle": 1,
+   "AnimationClip": 1
+  },
+  "ab": "d_assets_arts_character_animation_cinematic_111001_base_anim_111001@chapter1_sc6538_1_shot07"
+ },
+ {
+  "file": "iyceirspseqcftb8ltw5g.r",
+  "size": 830042,
+  "types": {
+   "Transform": 145,
+   "GameObject": 145,
+   "Material": 2,
+   "SkinnedMeshRenderer": 2,
+   "AssetBundle": 1,
+   "Mesh": 2
+  },
+  "ab": "d_sh_assets_arts_character_avatar_1_mesh_cloth_01_017_material_mat_01_cloth_017_lod0_s_dep_0311"
+ }
+]

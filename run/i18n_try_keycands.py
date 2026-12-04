@@ -17,7 +17,7 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 KEY_SIG = b"q.M*Q6M+G#`}`^<4"
 DATA_SIG = bytes.fromhex("6aea96ac429d18518fb23d4ff7ac3e4f")
-TARGET = b"UnityFS"
+TARGET = b"#$unity3dchina!@"
 
 DATA = pathlib.Path(r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data")
 
