@@ -51,6 +51,13 @@ REPLY_ENTER_GAME = "--reply-enter-game" in sys.argv
 # 判据：B 出 NRE 而 A 不出 ⇒ handler 在跑 + A 的类型假设成立；两次都不出 ⇒ data 被整段跳过，tag=3 要重审。
 AB_DATA = "--ab-data" in sys.argv
 AB_N = [0]
+# --time-skew <秒>：SCEnterGame 字段 4 `time` 加偏移（默认 0，不改既有行为）。
+# 判据：偏移生效后客户端 `TimeUtility.get_NowServer()` 与本地差 ≈ 偏移值（证明 SyncServerTime 读的是我们下发的 time），
+# 偏移 0 时差 ≈ 0。只影响时间字段，不动其它字段。
+TIME_SKEW = 0
+for _i, _a in enumerate(sys.argv):
+    if _a == "--time-skew" and _i + 1 < len(sys.argv):
+        TIME_SKEW = int(sys.argv[_i + 1])
 GCM_ECHO = "--gcm-echo" in sys.argv
 # --udp-login：UDP 1001（CSProtoLogin）业务应答——回 SCLogin(1001) KCP PUSH（InitializeListener 实读 1001 监听）
 UDP_LOGIN = "--udp-login" in sys.argv
@@ -120,15 +127,6 @@ def pb_varint(v):
             return bytes(out)
 
 
-def sc_enter_game_body():
-    """SCEnterGame（5001 响应体）：字段 6 player_id + 7 server_token（pbmeta 实读 hit=14）。
-    为什么复用 5001：CSProtoIDType 是 CS+SC 统一枚举，SCEnterGame 无独立 ID → 请求/响应同 ID；
-    分发走「未命中监听器 → 按 msgId 匹配待响应缓存 → 调 EnterGameCallback」这条路径。"""
-    b = b"\x30" + pb_varint(10001)      # 6 player_id = 10001
-    b += b"\x3a\x0b" + b"local-token"   # 7 server_token = "local-token"
-    return b
-
-
 def enter_game_callback_body():
     """SCEnterGameCallbackStart(5011) 最小体：字段号按声明顺序推断（1..5）+ 两个未知字段占位。
     判据：客户端收到后不再 10 s 超时，或发出新包。字段号错则被当未知字段忽略（行为不变）。"""
@@ -150,12 +148,18 @@ def sc_enter_game_type_body():
 def sc_enter_game_body():
     """SCEnterGame（5001 的响应）：字段号 pbmeta 实读 1 data(PlayerData) / 2 reconnect / 3 time_zone /
     4 time / 5 time_msec / 6 player_id / 7 server_token / 8 rc4_key / 9 ntf_seq / 10 req_seq /
-    11 line_id / 12 server_id / 13 node_id / 14 global_zone_id。最小体给 1/6/7/11/12/13。
+    11 line_id / 12 server_id / 13 node_id / 14 global_zone_id。最小体给 1/3/4/5/6/7/11/12/13。
+    字段 3/4/5 = time_zone / time / time_msec（2026-12-04 补发；参照 LurukaPS `src/game.js::loginPackets`
+    的 `time_zone:8 / time:unix 秒 / time_msec:毫秒余数`）。它们是 `SCEnterGame.ShouldSerialize{TimeZone,Time,TimeMsec}`
+    的唯一置真来源：全 0/0/0 → `TimeUtils.ResetServerTimeForNewSession` + `SyncServerTime` 不执行（D §十六 结论 3/4）。
     字段 1 data = `0A 02 1A 00`（PlayerData{ heros_info(3): PlayerHerosInfo{} }）：
     SkillService.EnterGameHandler 三层解引用 data(+32) → herosInfo(+40) → battleInfos(+40)，
     data 为 null 才整段跳过；给出空 PlayerHerosInfo 后 battleInfos 已是空 List（new 后即就绪）
     → 0 次循环、不 NRE。依据 D §十 · F/2026-12-03_playerdata-structure/（tag=3 引历史 pbmeta，conditional）。"""
     b = b"\x0a\x02\x1a\x00"                        # 1 data(PlayerData) = { 3 heros_info: {} }
+    b += b"\x18\x08"                               # 3 time_zone = 8（东八区）
+    b += b"\x20" + pb_varint(int(time.time()) + TIME_SKEW)     # 4 time = unix 秒（+ --time-skew）
+    b += b"\x28" + pb_varint(int(time.time() * 1000) % 1000)  # 5 time_msec = 毫秒余数（0..999）
     b += b"\x30" + pb_varint(10001)                 # 6 player_id = 10001
     tok = b"local-token"
     b += b"\x3a" + bytes([len(tok)]) + tok         # 7 server_token

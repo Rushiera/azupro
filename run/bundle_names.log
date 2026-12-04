@@ -17,3 +17,37 @@ total=9263 done=60 todo=9203
  2600/ 9203  34.3s  75.7 pkg/s  eta 87s  err=0
  2800/ 9203  36.6s  76.4 pkg/s  eta 84s  err=0
  3000/ 9203  38.8s  77.4 pkg/s  eta 80s  err=0
+ 3200/ 9203  41.1s  77.9 pkg/s  eta 77s  err=0
+ 3400/ 9203  43.1s  78.9 pkg/s  eta 74s  err=0
+ 3600/ 9203  45.7s  78.8 pkg/s  eta 71s  err=0
+ 3800/ 9203  47.5s  80.0 pkg/s  eta 68s  err=0
+ 4000/ 9203  49.7s  80.4 pkg/s  eta 65s  err=0
+ 4200/ 9203  51.5s  81.5 pkg/s  eta 61s  err=0
+ 4400/ 9203  53.6s  82.2 pkg/s  eta 58s  err=0
+ 4600/ 9203  55.2s  83.4 pkg/s  eta 55s  err=0
+ 4800/ 9203  57.0s  84.2 pkg/s  eta 52s  err=0
+ 5000/ 9203  59.1s  84.7 pkg/s  eta 50s  err=0
+ 5200/ 9203  60.9s  85.4 pkg/s  eta 47s  err=0
+ 5400/ 9203  62.7s  86.1 pkg/s  eta 44s  err=0
+ 5600/ 9203  64.2s  87.3 pkg/s  eta 41s  err=0
+ 5800/ 9203  65.8s  88.2 pkg/s  eta 39s  err=0
+ 6000/ 9203  67.7s  88.7 pkg/s  eta 36s  err=0
+ 6200/ 9203  69.6s  89.1 pkg/s  eta 34s  err=0
+ 6400/ 9203  71.2s  89.9 pkg/s  eta 31s  err=0
+ 6600/ 9203  73.4s  89.9 pkg/s  eta 29s  err=0
+ 6800/ 9203  75.6s  90.0 pkg/s  eta 27s  err=0
+ 7000/ 9203  77.6s  90.2 pkg/s  eta 24s  err=0
+ 7200/ 9203  79.7s  90.4 pkg/s  eta 22s  err=0
+ 7400/ 9203  82.1s  90.2 pkg/s  eta 20s  err=0
+ 7600/ 9203  84.3s  90.1 pkg/s  eta 18s  err=0
+ 7800/ 9203  87.1s  89.5 pkg/s  eta 16s  err=0
+ 8000/ 9203  91.0s  87.9 pkg/s  eta 14s  err=0
+ 8200/ 9203  96.4s  85.1 pkg/s  eta 12s  err=0
+ 8400/ 9203  101.4s  82.8 pkg/s  eta 10s  err=0
+ 8600/ 9203  107.8s  79.7 pkg/s  eta 8s  err=0
+ 8800/ 9203  115.6s  76.1 pkg/s  eta 5s  err=0
+total=9263 done=8860 todo=403
+  200/  403  12.4s  16.1 pkg/s  eta 13s  err=0
+  400/  403  42.5s  9.4 pkg/s  eta 0s  err=0
+  403/  403  45.2s  8.9 pkg/s  eta 0s  err=0
+DONE errs=0 elapsed=45.2s

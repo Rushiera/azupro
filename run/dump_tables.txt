@@ -1,0 +1,625 @@
+// ==== TableBase @ line 446321 ====
+public class TableBase<T> // TypeDefIndex: 10590
+{
+	// Fields
+	protected Dictionary<int, T> m_dict; // 0x0
+	protected T[] m_array; // 0x0
+
+	// Properties
+	public T Item { get; }
+
+	// Methods
+
+	// RVA: -1 Offset: -1
+	public bool Init() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0xAC65BF0 Offset: 0xAC649F0 VA: 0x18AC65BF0
+	|-TableBase<object>.Init
+	*/
+
+	// RVA: -1 Offset: -1
+	public void UnInit() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x8FC34C0 Offset: 0x8FC22C0 VA: 0x188FC34C0
+	|-TableBase<object>.UnInit
+	*/
+
+	// RVA: -1 Offset: -1
+	public T get_Item(int index) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0xAC65DE0 Offset: 0xAC64BE0 VA: 0x18AC65DE0
+	|-TableBase<object>.get_Item
+	*/
+
+	// RVA: -1 Offset: -1
+	public T GetConfig(int index) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0xAC65970 Offset: 0xAC64770 VA: 0x18AC65970
+	|-TableBase<object>.GetConfig
+	*/
+
+	// RVA: -1 Offset: -1
+	public T GetId(int index, bool showError = True) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0xAC659A0 Offset: 0xAC647A0 VA: 0x18AC659A0
+	|-TableBase<object>.GetId
+	*/
+
+	// RVA: -1 Offset: -1
+	public Dictionary.KeyCollection<int, T> GetKeyList() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0xAC65BB0 Offset: 0xAC649B0 VA: 0x18AC65BB0
+	|-TableBase<object>.GetKeyList
+	*/
+
+	// RVA: -1 Offset: -1
+	public T[] All() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x7BEA1B0 Offset: 0x7BE8FB0 VA: 0x187BEA1B0
+	|-TableBase<object>.All
+	*/
+
+	// RVA: -1 Offset: -1
+	public void .ctor() { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x7BD1A20 Offset: 0x7BD0820 VA: 0x187BD1A20
+	|-TableBase<object>..ctor
+	*/
+}
+
+
+// ==== TDGameTable @ line 946668 ====
+public class TDGameTable : TDBaseTable<TDGameTable, TDGame, VString> // TypeDefIndex: 19208
+{
+	// Fields
+	private TDGame[] m_DataArray; // 0xA8
+	private bool m_DataInited; // 0xB0
+	private readonly HashSet<string> m_MediaPackEffectIgnoreCullingMediaPackNames; // 0xB8
+	private readonly HashSet<int> m_ExcludePlayableTypes; // 0xC0
+
+	// Properties
+	protected override string tableName { get; }
+	protected override string fingerprint { get; }
+
+	// Methods
+
+	// RVA: 0x3F11DB0 Offset: 0x3F10BB0 VA: 0x183F11DB0 Slot: 17
+	protected override void ClearExtend() { }
+
+	// RVA: 0x3F13A10 Offset: 0x3F12810 VA: 0x183F13A10
+	public static Vector2 QueryVector2(ConstType type, Vector2 defaultValue) { }
+
+	// RVA: 0x3F13BA0 Offset: 0x3F129A0 VA: 0x183F13BA0
+	public static Vector3 QueryVector3(ConstType type, Vector3 defaultValue) { }
+
+	// RVA: 0x3F134A0 Offset: 0x3F122A0 VA: 0x183F134A0
+	public static int QueryInt(ConstType type, int defaultValue = 0) { }
+
+	// RVA: 0x3F131C0 Offset: 0x3F11FC0 VA: 0x183F131C0
+	public static bool QueryBool(ConstType type, bool defaultValue = False) { }
+
+	// RVA: 0x3F13330 Offset: 0x3F12130 VA: 0x183F13330
+	public static float QueryFloat(ConstType type, float defaultValue = 0) { }
+
+	// RVA: 0x3F138E0 Offset: 0x3F126E0 VA: 0x183F138E0
+	public static string QueryString(ConstType type, string defaultValue = "") { }
+
+	// RVA: 0x3F13790 Offset: 0x3F12590 VA: 0x183F13790
+	public static IReadOnlyList<int> QueryList(ConstType type) { }
+
+	// RVA: 0x3F13610 Offset: 0x3F12410 VA: 0x183F13610
+	public static IReadOnlyList<string> QueryListString(ConstType type, IReadOnlyList<string> defaultStringList) { }
+
+	// RVA: 0x3F11FE0 Offset: 0x3F10DE0 VA: 0x183F11FE0
+	public static int GetDataByDefaultInt(string data, int defaultValue) { }
+
+	// RVA: 0x3F11EA0 Offset: 0x3F10CA0 VA: 0x183F11EA0
+	public static float GetDataByDefaultFloat(string data, float defaultValue) { }
+
+	// RVA: 0x3F12490 Offset: 0x3F11290 VA: 0x183F12490
+	public static string GetStringByDefaultStr(string key, string defaultValue) { }
+
+	// RVA: 0x3F125A0 Offset: 0x3F113A0 VA: 0x183F125A0
+	private void InitArrays() { }
+
+	// RVA: 0x3F12910 Offset: 0x3F11710 VA: 0x183F12910
+	private void InitExcludePlayableTypes() { }
+
+	// RVA: 0x3F12FB0 Offset: 0x3F11DB0 VA: 0x183F12FB0
+	public static bool IsExcludePlayableType(int playableType) { }
+
+	// RVA: 0x3F12120 Offset: 0x3F10F20 VA: 0x183F12120
+	private static TDGame GetData(ConstType type) { }
+
+	// RVA: 0x3F12250 Offset: 0x3F11050 VA: 0x183F12250
+	public static TDGame GetData(string key) { }
+
+	// RVA: 0x3F12C40 Offset: 0x3F11A40 VA: 0x183F12C40
+	public void InitMediaPackEffectIgnoreCulling() { }
+
+	// RVA: 0x3F13080 Offset: 0x3F11E80 VA: 0x183F13080
+	public static bool IsMediaPackEffectIgnoreCulling(string mediaPackName) { }
+
+	// RVA: 0x3F13F50 Offset: 0x3F12D50 VA: 0x183F13F50 Slot: 7
+	protected override string get_tableName() { }
+
+	// RVA: 0x3F13EF0 Offset: 0x3F12CF0 VA: 0x183F13EF0 Slot: 8
+	protected override string get_fingerprint() { }
+
+	// RVA: 0x3F13140 Offset: 0x3F11F40 VA: 0x183F13140 Slot: 15
+	protected override TDGame OnGenData(TDGame data, int rowOffset) { }
+
+	// RVA: 0x3F12370 Offset: 0x3F11170 VA: 0x183F12370 Slot: 9
+	protected override Dictionary<string, int> GetFieldHeadIndex() { }
+
+	// RVA: 0x3F13D80 Offset: 0x3F12B80 VA: 0x183F13D80
+	public void .ctor() { }
+}
+
+
+// ==== TDLangCommon @ line 951203 ====
+public struct TDLangCommon // TypeDefIndex: 19288
+{
+	// Fields
+	public int rowOffset; // 0x0
+
+	// Properties
+	public long id { get; }
+	public string value { get; }
+	public VString valueVStr { get; }
+
+	// Methods
+
+	// RVA: 0x3F56A50 Offset: 0x3F55850 VA: 0x183F56A50
+	public long get_id() { }
+
+	// RVA: 0x3F56BB0 Offset: 0x3F559B0 VA: 0x183F56BB0
+	public string get_value() { }
+
+	// RVA: 0x3F56B00 Offset: 0x3F55900 VA: 0x183F56B00
+	public VString get_valueVStr() { }
+
+	// RVA: 0x3F56D30 Offset: 0x3F55B30 VA: 0x183F56D30
+	public static bool op_Equality(TDLangCommon left, TDLangCommon right) { }
+
+	// RVA: 0x3F56D90 Offset: 0x3F55B90 VA: 0x183F56D90
+	public static bool op_Inequality(TDLangCommon left, TDLangCommon right) { }
+
+	// RVA: 0x3F56C80 Offset: 0x3F55A80 VA: 0x183F56C80
+	public static bool op_Equality(Nullable<TDLangCommon> left, Nullable<TDLangCommon> right) { }
+
+	// RVA: 0x3F56E40 Offset: 0x3F55C40 VA: 0x183F56E40
+	public static bool op_Inequality(Nullable<TDLangCommon> left, Nullable<TDLangCommon> right) { }
+}
+
+
+// ==== TDLangCommonTable @ line 951238 ====
+public class TDLangCommonTable : TDBaseTable<TDLangCommonTable, TDLangCommon, long> // TypeDefIndex: 19289
+{
+	// Fields
+	private bool m_IsLoaded; // 0xA8
+	public string customTableName; // 0xB0
+	public static Dictionary<string, string> ReplaceDict; // 0x0
+	private Dictionary<TDLangCommon, VString> m_ReplaceValues; // 0xB8
+
+	// Properties
+	protected override string tableName { get; }
+	protected override string fingerprint { get; }
+
+	// Methods
+
+	// RVA: 0x3F56A00 Offset: 0x3F55800 VA: 0x183F56A00 Slot: 7
+	protected override string get_tableName() { }
+
+	// RVA: 0x3F55F70 Offset: 0x3F54D70 VA: 0x183F55F70 Slot: 11
+	protected override void PrintErrorLog(ETableExceptionReason reason) { }
+
+	// RVA: 0x3F55D10 Offset: 0x3F54B10 VA: 0x183F55D10
+	public TDLangCommon GetLangData(long key) { }
+
+	// RVA: 0x3F564C0 Offset: 0x3F552C0 VA: 0x183F564C0
+	public bool TryGetId(long key, out int value) { }
+
+	// RVA: 0x3F56330 Offset: 0x3F55130 VA: 0x183F56330
+	public void ReplaceValue(TDLangCommon data, VString valueVStr) { }
+
+	// RVA: 0x3F56610 Offset: 0x3F55410 VA: 0x183F56610
+	public bool TryGetValue(long key, out string value) { }
+
+	// RVA: 0x3F55DC0 Offset: 0x3F54BC0 VA: 0x183F55DC0
+	public void Init() { }
+
+	// RVA: 0x3F56430 Offset: 0x3F55230 VA: 0x183F56430
+	public void StartRead(IDataStreamReader reader) { }
+
+	// RVA: 0x3F55F10 Offset: 0x3F54D10 VA: 0x183F55F10 Slot: 10
+	protected override void PreParse() { }
+
+	// RVA: 0x3F55E90 Offset: 0x3F54C90 VA: 0x183F55E90 Slot: 12
+	protected override void Parse(IDataStreamReader dataR) { }
+
+	// RVA: 0x3F560E0 Offset: 0x3F54EE0 VA: 0x183F560E0 Slot: 13
+	protected override IDataStreamReader RefreshDataR(bool forceRead = False) { }
+
+	// RVA: 0x3F569A0 Offset: 0x3F557A0 VA: 0x183F569A0 Slot: 8
+	protected override string get_fingerprint() { }
+
+	// RVA: 0x3F55E10 Offset: 0x3F54C10 VA: 0x183F55E10 Slot: 15
+	protected override TDLangCommon OnGenData(TDLangCommon data, int rowOffset) { }
+
+	// RVA: 0x3F55C20 Offset: 0x3F54A20 VA: 0x183F55C20 Slot: 9
+	protected override Dictionary<string, int> GetFieldHeadIndex() { }
+
+	// RVA: 0x3F56910 Offset: 0x3F55710 VA: 0x183F56910
+	public void .ctor() { }
+
+	// RVA: 0x3F567D0 Offset: 0x3F555D0 VA: 0x183F567D0
+	private static void .cctor() { }
+}
+
+
+// ==== TDOriginTextTable @ line 952573 ====
+public class TDOriginTextTable : TDBaseTable<TDOriginTextTable, TDOriginText, VString> // TypeDefIndex: 19319
+{
+	// Properties
+	protected override string tableName { get; }
+	protected override string fingerprint { get; }
+
+	// Methods
+
+	// RVA: 0x3F68B40 Offset: 0x3F67940 VA: 0x183F68B40
+	public static string GetValue(string key) { }
+
+	// RVA: 0x3F688B0 Offset: 0x3F676B0 VA: 0x183F688B0 Slot: 17
+	protected override void ClearExtend() { }
+
+	// RVA: 0x3F68900 Offset: 0x3F67700 VA: 0x183F68900
+	public static TDOriginText GetData(string key) { }
+
+	// RVA: 0x3F68E20 Offset: 0x3F67C20 VA: 0x183F68E20 Slot: 7
+	protected override string get_tableName() { }
+
+	// RVA: 0x3F68DC0 Offset: 0x3F67BC0 VA: 0x183F68DC0 Slot: 8
+	protected override string get_fingerprint() { }
+
+	// RVA: 0x3F68CB0 Offset: 0x3F67AB0 VA: 0x183F68CB0 Slot: 15
+	protected override TDOriginText OnGenData(TDOriginText data, int rowOffset) { }
+
+	// RVA: 0x3F68A20 Offset: 0x3F67820 VA: 0x183F68A20 Slot: 9
+	protected override Dictionary<string, int> GetFieldHeadIndex() { }
+
+	// RVA: 0x3F68D30 Offset: 0x3F67B30 VA: 0x183F68D30
+	public void .ctor() { }
+}
+
+
+// ==== TDStoryTextTable @ line 959016 ====
+public class TDStoryTextTable : TDBaseTable<TDStoryTextTable, TDStoryText, int> // TypeDefIndex: 19456
+{
+	// Fields
+	private Dictionary<VString, int> m_VoiceEventIdToIdDict; // 0xA8
+
+	// Properties
+	protected override string tableName { get; }
+	protected override string fingerprint { get; }
+
+	// Methods
+
+	// RVA: 0x3FBCA60 Offset: 0x3FBB860 VA: 0x183FBCA60 Slot: 17
+	protected override void ClearExtend() { }
+
+	// RVA: 0x3FBCDA0 Offset: 0x3FBBBA0 VA: 0x183FBCDA0
+	public static int GetIdByVoiceEventId(string voiceEvent) { }
+
+	// RVA: 0x3FBD4F0 Offset: 0x3FBC2F0 VA: 0x183FBD4F0 Slot: 7
+	protected override string get_tableName() { }
+
+	// RVA: 0x3FBD490 Offset: 0x3FBC290 VA: 0x183FBD490 Slot: 8
+	protected override string get_fingerprint() { }
+
+	// RVA: 0x3FBD380 Offset: 0x3FBC180 VA: 0x183FBD380 Slot: 15
+	protected override TDStoryText OnGenData(TDStoryText data, int rowOffset) { }
+
+	// RVA: 0x3FBCAF0 Offset: 0x3FBB8F0 VA: 0x183FBCAF0 Slot: 9
+	protected override Dictionary<string, int> GetFieldHeadIndex() { }
+
+	// RVA: 0x3FBD400 Offset: 0x3FBC200 VA: 0x183FBD400
+	public void .ctor() { }
+}
+
+
+// ==== TableMgr @ line 1238327 ====
+private sealed class TableMgr.<>c // TypeDefIndex: 26111
+{
+	// Fields
+	public static readonly TableMgr.<>c <>9; // 0x0
+	public static MatchEvaluator <>9__27_0; // 0x8
+	public static MatchEvaluator <>9__27_1; // 0x10
+
+	// Methods
+
+	// RVA: 0x50A5550 Offset: 0x50A4350 VA: 0x1850A5550
+	private static void .cctor() { }
+
+	// RVA: 0x50A5640 Offset: 0x50A4440 VA: 0x1850A5640
+	public void .ctor() { }
+
+	// RVA: 0x50A4BE0 Offset: 0x50A39E0 VA: 0x1850A4BE0
+	internal string <ProcessKoreanText>b__27_0(Match match) { }
+
+	// RVA: 0x50A4E50 Offset: 0x50A3C50 VA: 0x1850A4E50
+	internal string <ProcessKoreanText>b__27_1(Match match) { }
+}
+
+
+// ==== TableMgr @ line 1238350 ====
+public class TableMgr : Singleton<TableMgr> // TypeDefIndex: 26112
+{
+	// Fields
+	private IMMapViewStream m_MMaptream; // 0x10
+	private Dictionary<string, Dictionary<string, int>> m_MMapTablePos; // 0x18
+	private Dictionary<string, TDLangCommonTable> m_LangTables; // 0x20
+	private MultiTableData m_tableData; // 0x28
+	private bool m_tableLoadReady; // 0x30
+	private static Dictionary<string, IDataStreamReader> m_TableCacheDict; // 0x0
+	private static Dictionary<string, IDataStreamReader> m_LangTableCacheDict; // 0x8
+	private VStringModule m_VSModule; // 0x38
+	private const bool m_ForbidAutoGC = False;
+	private const int CACHE_EXIST_DURATION = 1200;
+	private CacheDictionary<VString, Dictionary<int, int>> m_IntIntDict; // 0x40
+	private Dictionary<VString, Dictionary<int, float>> m_IntFloatDict; // 0x48
+	private Dictionary<VString, Dictionary<float, int>> m_FloatIntDict; // 0x50
+	private Dictionary<VString, Dictionary<string, float>> m_StrFloatDict; // 0x58
+	private Dictionary<VString, Dictionary<string, string>> m_StrStrDict; // 0x60
+	private Dictionary<VString, Dictionary<string, int>> m_StrIntDict; // 0x68
+	private Dictionary<VString, Dictionary<string, bool>> m_StrBoolDict; // 0x70
+	private CacheDictionary<VString, string[]> m_StrArrayDict; // 0x78
+	private Dictionary<VString, List<List<int>>> m_ListListIntDict; // 0x80
+	private Dictionary<VString, List<List<float>>> m_ListListFloatDict; // 0x88
+	private CacheDictionary<VString, List<List<string>>> m_ListListStrDict; // 0x90
+	private CacheDictionary<VString, List<int>> m_ListIntDict; // 0x98
+	private CacheDictionary<VString, List<float>> m_ListFloatDict; // 0xA0
+	private Dictionary<VString, List<string>> m_ListStrDict; // 0xA8
+	private Dictionary<VString, Dictionary<int, List<AttScale>>> m_AttrScaleDict; // 0xB0
+	private Dictionary<ValueTuple<int, int>, int> m_DungeonGroupAndOrder2IdDict; // 0xB8
+	private Dictionary<VString, object> m_EnumDict; // 0xC0
+	private Dictionary<string, Dictionary<VString, LangString>> m_LangStrDict; // 0xC8
+	private Dictionary<string, Dictionary<VString, List<LangString>>> m_ListLangStrDict; // 0xD0
+	private Dictionary<VString, List<Vector3>> m_ListWorldPathNodeVector3Dict; // 0xD8
+	private Dictionary<int, Dictionary<int, List<AttScale>>> m_IntAttrScaleDict; // 0xE0
+	private Dictionary<VString, int> m_IntDict; // 0xE8
+	private Dictionary<VString, float> m_FloatDict; // 0xF0
+	private Dictionary<VString, bool> m_BoolDict; // 0xF8
+	private Dictionary<VString, Vector2> m_Vec2Dict; // 0x100
+	private Dictionary<VString, Vector3> m_Vec3Dict; // 0x108
+	private Dictionary<VString, List<KeyValuePair<string, KeyValuePair<string, int>>>> m_ListStrIntDict; // 0x110
+	private Dictionary<VString, object> m_ObjDict; // 0x118
+	private Dictionary<int, Dictionary<int, object>> m_RowOffsetObjDict; // 0x120
+
+	// Properties
+	public static bool MMapValid { get; }
+	public static IMMapViewStream mmapStream { get; }
+	[BlackList]
+	public static VStringModule vsModule { get; }
+
+	// Methods
+
+	// RVA: 0x50A3220 Offset: 0x50A2020 VA: 0x1850A3220
+	public static bool get_MMapValid() { }
+
+	// RVA: 0x50A32E0 Offset: 0x50A20E0 VA: 0x1850A32E0
+	public static IMMapViewStream get_mmapStream() { }
+
+	// RVA: 0x509F5B0 Offset: 0x509E3B0 VA: 0x18509F5B0
+	private IMMapViewStream GetMMapStream() { }
+
+	// RVA: 0x50A3350 Offset: 0x50A2150 VA: 0x1850A3350
+	public static VStringModule get_vsModule() { }
+
+	// RVA: 0x50A0610 Offset: 0x509F410 VA: 0x1850A0610
+	public static int GetTableOffset(string tableName, string lang = "") { }
+
+	// RVA: 0x50A0360 Offset: 0x509F160 VA: 0x1850A0360
+	public static void GetStreamReader(string tableName, string lang, out IDataStreamReader reader, out bool isLoad) { }
+
+	// RVA: 0x50A0410 Offset: 0x509F210 VA: 0x1850A0410
+	public static void GetStreamReader(TDTableMetaData metaData, string tableName, string lang, out IDataStreamReader reader, bool forceRead = False) { }
+
+	// RVA: 0x509D150 Offset: 0x509BF50 VA: 0x18509D150
+	public static void ClearAll() { }
+
+	// RVA: 0x509FB50 Offset: 0x509E950 VA: 0x18509FB50
+	private static void GetReader(string tableName, string lang, out IDataStreamReader reader, out bool isLoad) { }
+
+	// RVA: 0x50A1010 Offset: 0x509FE10 VA: 0x1850A1010 Slot: 19
+	public override void Initialize(Singleton.Options<TableMgr> options) { }
+
+	// RVA: 0x509D850 Offset: 0x509C650 VA: 0x18509D850
+	private void GetCacheDictParam(out int maxCount, out int unuseTime) { }
+
+	// RVA: 0x50A1090 Offset: 0x509FE90 VA: 0x1850A1090
+	private void InternalClearAll() { }
+
+	// RVA: 0x509D1E0 Offset: 0x509BFE0 VA: 0x18509D1E0 Slot: 30
+	public override void Dispose() { }
+
+	// RVA: 0x509D0E0 Offset: 0x509BEE0 VA: 0x18509D0E0
+	public void ClearAllLang() { }
+
+	// RVA: 0x50A2190 Offset: 0x50A0F90 VA: 0x1850A2190
+	public static bool TableLoadReady() { }
+
+	// RVA: 0x509E3B0 Offset: 0x509D1B0 VA: 0x18509E3B0
+	public static string GetLangValue(string group, long key) { }
+
+	// RVA: 0x50A18E0 Offset: 0x50A06E0 VA: 0x1850A18E0
+	public static string ProcessKoreanText(string input) { }
+
+	// RVA: 0x50A0EE0 Offset: 0x509FCE0 VA: 0x1850A0EE0
+	private static bool HasFinalConsonant(string word) { }
+
+	// RVA: 0x50A0F70 Offset: 0x509FD70 VA: 0x1850A0F70
+	private static bool HasSpecialFinalConsonant(string word) { }
+
+	// RVA: 0x50A1280 Offset: 0x50A0080 VA: 0x1850A1280
+	public string InternalGetLangValue(string group, long key) { }
+
+	// RVA: 0x50A1410 Offset: 0x50A0210 VA: 0x1850A1410
+	public void LoadPreloadTable() { }
+
+	// RVA: 0x50A1850 Offset: 0x50A0650 VA: 0x1850A1850
+	public void LoadTable() { }
+
+	// RVA: 0x50A1720 Offset: 0x50A0520 VA: 0x1850A1720
+	private void LoadTable(TDTableMetaData[] datas) { }
+
+	// RVA: 0x50A14C0 Offset: 0x50A02C0 VA: 0x1850A14C0
+	private void LoadTableToAsset(TDTableMetaData metaData) { }
+
+	// RVA: 0x50A2440 Offset: 0x50A1240 VA: 0x1850A2440
+	private void TryLoadLangTable(string tableName, bool parseTable = False) { }
+
+	// RVA: 0x50A1FB0 Offset: 0x50A0DB0 VA: 0x1850A1FB0
+	public void SyncReadEditor(TDTableMetaData metaData) { }
+
+	// RVA: 0x50A1B60 Offset: 0x50A0960 VA: 0x1850A1B60
+	public void ReloadLangTables() { }
+
+	// RVA: 0x509CBE0 Offset: 0x509B9E0 VA: 0x18509CBE0
+	public static bool CheckLangTableLoaded(string tableName, bool isLoad = False) { }
+
+	// RVA: 0x509E290 Offset: 0x509D090 VA: 0x18509E290
+	public TDLangCommon GetLangString(string group, string key) { }
+
+	// RVA: 0x50A2200 Offset: 0x50A1000 VA: 0x1850A2200
+	public static void TestReadEditor(TDTableMetaData metaData) { }
+
+	// RVA: 0x509CC40 Offset: 0x509BA40 VA: 0x18509CC40
+	private void ClearAllCacheDicts() { }
+
+	// RVA: 0x50A22B0 Offset: 0x50A10B0 VA: 0x1850A22B0
+	public bool TryGetObj(int rowOffset, int index, out object obj) { }
+
+	// RVA: 0x50A1E20 Offset: 0x50A0C20 VA: 0x1850A1E20
+	public void SetObj(int rowOffset, int index, object obj) { }
+
+	// RVA: 0x50A23A0 Offset: 0x50A11A0 VA: 0x1850A23A0
+	public bool TryGetObj(VString key, out object obj) { }
+
+	// RVA: 0x50A1D40 Offset: 0x50A0B40 VA: 0x1850A1D40
+	public void SetObj(VString key, object obj) { }
+
+	// RVA: 0x509F0B0 Offset: 0x509DEB0 VA: 0x18509F0B0
+	public List<KeyValuePair<string, KeyValuePair<string, int>>> GetListStrIntDict(VString vStr) { }
+
+	// RVA: 0x509DF00 Offset: 0x509CD00 VA: 0x18509DF00
+	public int GetInt(VString vStr) { }
+
+	// RVA: 0x509DB30 Offset: 0x509C930 VA: 0x18509DB30
+	public float GetFloat(VString vStr) { }
+
+	// RVA: 0x509D730 Offset: 0x509C530 VA: 0x18509D730
+	public bool GetBool(VString vStr) { }
+
+	// RVA: 0x50A0730 Offset: 0x509F530 VA: 0x1850A0730
+	public Vector2 GetVec2(VString vStr) { }
+
+	// RVA: 0x50A0860 Offset: 0x509F660 VA: 0x1850A0860
+	public Vector3 GetVec3(VString vStr) { }
+
+	// RVA: 0x509D680 Offset: 0x509C480 VA: 0x18509D680
+	public bool GetAttrScale(int id, out Dictionary<int, List<AttScale>> dict) { }
+
+	// RVA: 0x50A1BD0 Offset: 0x50A09D0 VA: 0x1850A1BD0
+	public void SetAttrScale(int id, Dictionary<int, List<AttScale>> dict) { }
+
+	// RVA: 0x509D900 Offset: 0x509C700 VA: 0x18509D900
+	public bool GetDungeonIdByGroupAndOrder(int groupId, int order, out int dungeonId) { }
+
+	// RVA: 0x50A1C70 Offset: 0x50A0A70 VA: 0x1850A1C70
+	public void SetDungeonIdByGroupAndOrder(int groupId, int order, int dungeonId) { }
+
+	// RVA: 0x509DDB0 Offset: 0x509CBB0 VA: 0x18509DDB0
+	public Dictionary<int, int> GetIntIntDict(VString vStr) { }
+
+	// RVA: 0x509DC60 Offset: 0x509CA60 VA: 0x18509DC60
+	public Dictionary<int, float> GetIntFloatDict(VString vStr) { }
+
+	// RVA: 0x509D9E0 Offset: 0x509C7E0 VA: 0x18509D9E0
+	public Dictionary<float, int> GetFloatIntDict(VString vStr) { }
+
+	// RVA: 0x509FF70 Offset: 0x509ED70 VA: 0x18509FF70
+	public Dictionary<string, float> GetStrFloatDict(VString vStr) { }
+
+	// RVA: 0x50A0210 Offset: 0x509F010 VA: 0x1850A0210
+	public Dictionary<string, string> GetStrStrDict(VString vStr) { }
+
+	// RVA: 0x50A00C0 Offset: 0x509EEC0 VA: 0x1850A00C0
+	public Dictionary<string, int> GetStrIntDict(VString vStr) { }
+
+	// RVA: 0x509FE20 Offset: 0x509EC20 VA: 0x18509FE20
+	public Dictionary<string, bool> GetStrBoolDict(VString vStr) { }
+
+	// RVA: 0x509FCF0 Offset: 0x509EAF0 VA: 0x18509FCF0
+	public string[] GetStrArray(VString vStr) { }
+
+	// RVA: 0x509E770 Offset: 0x509D570 VA: 0x18509E770
+	public List<int> GetListInt(VString vStr) { }
+
+	// RVA: 0x509E600 Offset: 0x509D400 VA: 0x18509E600
+	public List<float> GetListFloat(VString vStr) { }
+
+	// RVA: 0x509F440 Offset: 0x509E240 VA: 0x18509F440
+	public List<string> GetListStr(VString vStr) { }
+
+	// RVA: 0x50A0A00 Offset: 0x509F800 VA: 0x1850A0A00
+	public List<Vector3> GetWorldPathNodeListVector3(VString vStr) { }
+
+	// RVA: 0x509EDF0 Offset: 0x509DBF0 VA: 0x18509EDF0
+	public List<List<int>> GetListListInt(VString vStr) { }
+
+	// RVA: 0x509EC90 Offset: 0x509DA90 VA: 0x18509EC90
+	public List<List<float>> GetListListFloat(VString vStr) { }
+
+	// RVA: 0x509EF50 Offset: 0x509DD50 VA: 0x18509EF50
+	public List<List<string>> GetListListStr(VString vStr) { }
+
+	// RVA: 0x509E020 Offset: 0x509CE20 VA: 0x18509E020
+	public LangString GetLangStr(string group, VString vStr) { }
+
+	// RVA: 0x509E8E0 Offset: 0x509D6E0 VA: 0x18509E8E0
+	public List<LangString> GetListLangStr(string group, VString vStr) { }
+
+	// RVA: -1 Offset: -1
+	public TEnum GetEnum<TEnum>(VString vStr) { }
+	/* GenericInstMethod :
+	|
+	|-RVA: 0x79C8E30 Offset: 0x79C7C30 VA: 0x1879C8E30
+	|-TableMgr.GetEnum<Int32Enum>
+	|
+	|-RVA: 0x79C8B50 Offset: 0x79C7950 VA: 0x1879C8B50
+	|-TableMgr.GetEnum<__Il2CppFullySharedGenericStructType>
+	*/
+
+	// RVA: 0x509D250 Offset: 0x509C050 VA: 0x18509D250
+	public Dictionary<int, List<AttScale>> GetAttrScale(int id, VString vStr) { }
+
+	// RVA: 0x50A0DB0 Offset: 0x509FBB0 VA: 0x1850A0DB0
+	public static void GetXYZ(IReadOnlyList<float> list, out float x, out float y, out float z) { }
+
+	// RVA: 0x50A2820 Offset: 0x50A1620 VA: 0x1850A2820
+	public void .ctor() { }
+
+	// RVA: 0x50A2740 Offset: 0x50A1540 VA: 0x1850A2740
+	private static void .cctor() { }
+}
+
+
