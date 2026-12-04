@@ -33,7 +33,8 @@
 | **`newest_files.py`** | 列最近 N 分钟被改过的文件——判「另一会话是否还在干活」/ 找本轮产物 | `newest_files.py <dir> [分钟=5] [条数=40]` |
 | **`k77_s3_round.py`** | 候选版本真机 A/B 四判据（`rva` 可用 / 四帧 `frames=4` / settle 内 `ping` 全成功且进程活）：一个时间窗内出 `PASS/FAIL/BLOCK` | `k77_s3_round.py --gate-log <绝对路径> --settle 40 --wait-round 300`；输出 `k77_s3_round.jsonl`；⚠ 长跑（>120 s）→ 用 `proc-start` 起，别用 `py-run` |
 | **`k78_wait.py`** | 等 gate 日志出现 `tcp_ack_sent frames=4`（可指定 `since` 时刻，避免匹配旧轮） | `k78_wait.py <gate.jsonl> [超时=100] [sinceHH:MM:SS]`；判据 = 输出 `FRAMES4\|peer=…\|t=…` |
-| **`k78_click.py`** | 延迟后点击游戏客户区 (100,100) 并置前——**Unity 后台不推进登录链**，这是「到 `pagePlatformLogin` 后零 gate 连接」的处置 | `k78_click.py [延迟=25] [x=100] [y=100]`；判据 = `activate` 回 `foreground:true` |
+| **`k78_click.py`** | 延迟后点击游戏客户区 (100,100) 并置前——**Unity 后台不推进登录链**，这是「到 `pagePlatformLogin` 后零 gate 连接」的处置 | `k78_click.py [延迟=25] [x=100] [y=100]`；判据 = `activate` 回 `foreground:true`（⚠ 回 `false` 时点击会送给前台别的窗口，改 `bring_game.py`） |
+| **`bring_game.py`** | 前台锁绕行：`ShowWindow` → `SetWindowPos TOPMOST`（读回判据）→ 模拟 ALT 按下 → `AttachThreadInput` + `SetForegroundWindow`+`BringWindowToTop`+`SetFocus` → detach → ALT 抬起 → `ClientToScreen`+`mouse_event` 点击 → `hold` 后撤 TOPMOST | `bring_game.py [x=960] [y=540] [holdSec=3] [topmostOnly=0]`；判据 = 回执 `foreground=True` **且**客户端出现 `LButton:OnClick`（或 `hookstate.hits` 增量）→ `F-推理现场/2026-12-04_foreground-lock-and-bring-tool/` |
 | **`k78_dllstr.py`** | 按字节特征判别 agent 的 `pbmeta` 实现：`first_miss_at=` + ` tag=` + ` req=` = `pbmeta3_text`（indexer）；无 ` tag=` = `pbmeta_text`（GetFields） | `k78_dllstr.py <dll> [dll2 …]`；结论表 → `F-推理现场/2026-12-04_pbmeta3-unwarmed-crash/` |
 | **`k77_pbout.py`** | 轮询 `18781` 的 `pbout` 直到非 `running`（pbmeta 异步结果取回） | `k77_pbout.py [超时=60]`；判据 = `DONE\|polls=…` + 结果文本 |
 | `probe_server.py` | 本地探针（8443）：`resources.assets` 29 处 URL 指向它 | `probe_requests.jsonl` 记全部请求 |

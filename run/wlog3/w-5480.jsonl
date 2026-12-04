@@ -1,0 +1,22 @@
+{"phase": "start", "bundle": "qwcdateq4xhxs2ngukm1g.r"}
+{"phase": "done", "rec": {"bundle": "qwcdateq4xhxs2ngukm1g.r", "file": 1834377, "ab": "d_assets_arts_character_animation_story_500283_base_anim_500283@story_3c_worldpersonal01_start", "types": {"AnimationClip": 1, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "eukac29rx6wlbqi7ddl1dw.r"}
+{"phase": "done", "rec": {"bundle": "eukac29rx6wlbqi7ddl1dw.r", "file": 5216377, "ab": "d_assets_arts_character_animation_story_101008_cloth_01_cloth_006_anim_101008@01_cloth_006_story_fist_02_start", "types": {"AssetBundle": 1, "AnimationClip": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "3urrzttthc9brgudl5jxfw.r"}
+{"phase": "done", "rec": {"bundle": "3urrzttthc9brgudl5jxfw.r", "file": 4616780, "ab": "d_assets_arts_character_animation_story_500426_base_anim_500426@story_3c_hitl", "types": {"AssetBundle": 1, "AnimationClip": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "njhstkn2qsjt5f3biispw.r"}
+{"phase": "done", "rec": {"bundle": "njhstkn2qsjt5f3biispw.r", "file": 5124525, "ab": "d_assets_arts_character_animation_story_500365_base_anim_500365@story_3c_engager", "types": {"AnimationClip": 1, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "oe56tzxfbkbow7ifp0ow.r"}
+{"phase": "done", "rec": {"bundle": "oe56tzxfbkbow7ifp0ow.r", "file": 5199680, "ab": "d_assets_arts_character_animation_story_500149_base_anim_500149@story_3c_engagel", "types": {"AssetBundle": 1, "AnimationClip": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "b1iw720l3cdjocywkps3xg.r"}
+{"phase": "done", "rec": {"bundle": "b1iw720l3cdjocywkps3xg.r", "file": 5230018, "ab": "d_assets_resourcesassets_world_vatnpcmobile_1_05_700632_lod4_mesh_shadowproxy_700632_gpuskin", "types": {"AssetBundle": 1, "Mesh": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "zsszyfpgfch4r88bnf4rw.r"}
+{"phase": "done", "rec": {"bundle": "zsszyfpgfch4r88bnf4rw.r", "file": 3720482, "ab": "d_assets_arts_character_animation_3c_101029_cloth_07_cloth_018_anim_101029@07_cloth_018_evade_frontturnfastrun", "types": {"AnimationClip": 1, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "aqudbf0idkpztaioenpva.r"}
+{"phase": "done", "rec": {"bundle": "aqudbf0idkpztaioenpva.r", "file": 5151613, "ab": "d_assets_arts_character_animation_story_700004_base_anim_700004@story_shooting_loop", "types": {"AnimationClip": 1, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "rjn2wdry6usrmna8cqyazg.r"}
+{"phase": "done", "rec": {"bundle": "rjn2wdry6usrmna8cqyazg.r", "file": 5185562, "ab": "d_assets_resourcesassets_character_part_ast_2_81_shadowproxy_500045", "types": {"Material": 1, "Mesh": 1, "MonoBehaviour": 1, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": ["ast_2_81_shadowproxy_500045"], "flag": false}}
+{"phase": "start", "bundle": "pemg7dzr5sawhecs63qkqw.r"}
+{"phase": "done", "rec": {"bundle": "pemg7dzr5sawhecs63qkqw.r", "file": 5145860, "ab": "d_assets_arts_character_animation_3c_1150_base_anim_1150@break", "types": {"AssetBundle": 1, "AnimationClip": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "qcssrtt5nrbxityqh9jkyw.r"}
+{"phase": "done", "rec": {"bundle": "qcssrtt5nrbxityqh9jkyw.r", "file": 4918847, "ab": "d_assets_arts_character_animation_3c_112002_cloth_05_cloth_016_anim_1050@05_cloth_016_idle_down", "types": {"AnimationClip": 1, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}

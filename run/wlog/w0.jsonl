@@ -1,0 +1,17 @@
+{"phase": "start", "bundle": "oxv9d7qkojbfo6nrmyhgbw.r"}
+{"phase": "done", "rec": {"bundle": "oxv9d7qkojbfo6nrmyhgbw.r", "file": 5184900, "ab": "d_assets_resourcesassets_scene_standalone_news_2f4_mat_a_tree_neurtalfield_leaves_medium_002_02_2bbca220fdbda7b6a97820d68cfb3d40", "types": {"AssetBundle": 1, "Material": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "uk1mwqlgazaludmj8vgrwg.r"}
+{"phase": "done", "rec": {"bundle": "uk1mwqlgazaludmj8vgrwg.r", "file": 4109343, "ab": "d_assets_resourcesassets_character_part_ast_1_04_animear_004_lod5", "types": {"Material": 1, "Mesh": 1, "MonoBehaviour": 1, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": ["ast_1_04_animear_004_lod5"], "flag": false}}
+{"phase": "start", "bundle": "acwrusozuzsdum6f2hmgva.r"}
+{"phase": "done", "rec": {"bundle": "acwrusozuzsdum6f2hmgva.r", "file": 5242606, "ab": "d_assets_resourcesassets_config_world_graph_blueprint_ast_rogue_ai_shop_room", "types": {"AssetBundle": 1, "MonoBehaviour": 1}, "texts": [], "ntext": 0, "mb": ["ast_rogue_ai_shop_room"], "flag": true}}
+{"phase": "start", "bundle": "uxe6stttvgroilrdgm0cg.r"}
+{"phase": "done", "rec": {"bundle": "uxe6stttvgroilrdgm0cg.r", "file": 5227127, "ab": "d_assets_resourcesassets_timeline_ui_hero_199002_p1_timeline_uidetail_start", "types": {"MonoBehaviour": 13, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": ["ControlPlayableAsset", "Control Track (1)", "Control Track (2)", "timeline_UIDetail_Start", "Ak Timeline Event Track", "Control Track (3)", "Control Track", "ControlPlayableAsset", "AvatarAnimPlayable", "Track Group", "Control Track", "Animator_1", "AkTimelineEventPlayable"], "flag": false}}
+{"phase": "start", "bundle": "wznnbanuzq3fhyceozzlcq.r"}
+{"phase": "done", "rec": {"bundle": "wznnbanuzq3fhyceozzlcq.r", "file": 5240933, "ab": "d_assets_arts_character_animation_cinematic_108001_mouth_jp_anim_108001@ch01cs331_05", "types": {"AssetBundle": 1, "AnimationClip": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "qkbz5haqyvpeub3131df4w.r"}
+{"phase": "done", "rec": {"bundle": "qkbz5haqyvpeub3131df4w.r", "file": 5238471, "ab": "d_assets_arts_character_animation_cinematic_700000_mouth_chs_anim_700000@ch01cs219_13", "types": {"AssetBundle": 1, "AnimationClip": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "emyyavc3d1ejeqcrk8llmq.r"}
+{"phase": "done", "rec": {"bundle": "emyyavc3d1ejeqcrk8llmq.r", "file": 4761969, "ab": "d_assets_arts_ui_fx_maincity_mat", "types": {"Material": 4, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "h3x3ddlzah0fddwdacnloq.r"}
+{"phase": "done", "rec": {"bundle": "h3x3ddlzah0fddwdacnloq.r", "file": 4783412, "ab": "d_assets_arts_character_animation_cinematic_199004_mouth_chs_anim_199004@ch00cs20_06", "types": {"AnimationClip": 1, "AssetBundle": 1}, "texts": [], "ntext": 0, "mb": [], "flag": false}}
+{"phase": "start", "bundle": "c3sf0ggqmdirt3vzjapfa.r"}
