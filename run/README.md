@@ -31,6 +31,11 @@
 | `obf_key.hex` | 体混淆 127 B keystream | 反解 5001 用 |
 | `k65e_probe.py` | 最新探针（v7 口径：`rxPkts`/`rxBytes`/`rxFromNull` + 同轮 Kcp 双读） | 一轮一 jsonl；用 `round.py report` 收敛 |
 | **`pd_fields.py`** | 读 **nested 类型**的字段（name / offset）：`Type 对象 → RuntimeType.GetFields(52) → FieldInfo+24 = Il2CppField*`；`fields` 命令对 nested 一律 `class_not_found` | `pd_fields.py 0x<TypeObjPtr>`（类型对象先用 `Assembly.GetType("Protocal.Cs.PlayerData")` 取）；🔴 读 protobuf 模型别用 `MetaType.GetFields()`（一调即崩，见 `G-观测面.md` §三） |
+| **`mk_sc_enter_data_k161.py`** | 生成 `SCEnterGame` 的 `data`（PlayerData）体 → `sc_enter_data_k161.hex`；四变体 `v0`（空）/ `v1`（heros+group_mgrs）/ `v2`（+battle_infos）/ `v3`（+basic_info） | `--variant v2 --conf 101010 --gui 10001`；🔴 `conf_id` 必须是 `hero` 表内 id（否则编队仍空，`F/2026-12-05_formation-data/` §四） |
+| **`k161c_check_data.py`** | 上机前校验 data 体字段树（字段号 / 线型 / 子消息长度），防 len off-by-one 把编码错误当实验失败 | `k161c_check_data.py [hexfile]`；判据 = 打印出的字段树与预期类型逐层对齐（v2 = 106 B） |
+| **`k161_tables_probe.py`** | 离线读表：`hero` 表 id 列表 / 任意表前 N 行（MMap 解码后的 `content.bin` + `k158_index.json`） | `k161_tables_probe.py [表名] [行数]`；例 `hero 60` → 28 行真实 conf_id |
+| `k161b_hexdump.py` | `content.bin` 偏移 hexdump + 邻近 u32 + 字符串搜索（查表内字符串池格式用） | `k161b_hexdump.py <offset> <len> [--find <utf8>]` |
+| `gate_k161.py` | ⚠ **一次性副本**（2026-12-05 编队轮的 `gate_server.py` 快照，含 `--data-file`）：只作该轮复跑入口，实验轮一律用 `gate_server.py` | `--data-file sc_enter_data_k161.hex --wm-body-file worldmap_notify.k161.hex` 等 |
 | **`ab_judge.py`** | A/B 对照判据：gate `ab_data` 时刻 × 客户端日志分窗，统计 NRE / DealGameEnter / InitGame / roleUid | `ab_judge.py <gate.jsonl> <MJLog.log>`；栈帧行（无时间戳）归上一条带时间戳的行 |
 | **`wait_ab.py`** | 等 gate 日志出现 N 条 `ab_data` 或超时（起轮后阻塞等待用） | `wait_ab.py <gate.jsonl> [目标条数=4] [超时秒=110]` |
 | **`k70_pdc.py`** | **无触发**等四帧（不 invoke / 不点击）：等 agent → 等最新 MJLog `pagePlatformLogin` → `scan SCEnterGame` → 等 gate `tcp_ack_sent` → `scanmem` ×4 → 读 `+0x29/+0x2C/+0x34/+0x3C` | `k70_pdc.py --gate-log <绝对路径>`；输出 `k73_<HHMMSS>.jsonl`；现状：四帧必到、字段扫不到（`F-推理现场/2026-12-04_gate-fields-and-rva-lookup/`） |

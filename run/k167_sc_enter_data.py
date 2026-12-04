@@ -80,15 +80,17 @@ def pick_hero():
 
 
 def build(variant, conf_id):
-    # HeroItemInfo{1 guid, 2 hero_lv, 16 conf_id}
-    hero = f_varint(1, GUID) + f_varint(2, 1) + f_varint(16, conf_id)
+    # HeroItemInfo{1 guid · 2 hero_lv · 4 hero_rank · 7 hero_star · 16 conf_id · 19 type}
+    # 4/7/19 依据 k161 轮已 PASS 的体（F/2026-12-05…）：缺 19 type / 7 alive_state 的体仍报 Lua nil。
+    hero = (f_varint(1, GUID) + f_varint(2, 1) + f_varint(4, 1) + f_varint(7, 0)
+            + f_varint(16, conf_id) + f_varint(19, 1))
     heros = f_bytes(1, hero)                      # PlayerHerosInfo.heros[0]
 
     # 编队（主控实体的来源：Group.control + 首个 heros[0].hero_id）
     pos_main = f_varint(1, GUID)                  # GroupHeroPos{1 hero_id}
     pos_empty = b""                               # 空位（默认值省编码）
     group_heros = f_bytes(2, pos_main) + f_bytes(2, pos_empty) + f_bytes(2, pos_empty)
-    group1 = (f_varint(1, 1) + group_heros + f_bytes(3, "A".encode("utf-8"))
+    group1 = (f_varint(1, 1) + group_heros + f_bytes(3, "队伍1".encode("utf-8"))
               + f_varint(4, GUID))                # Group{1 id, 2 heros, 3 name, 4 control}
     gm_type1 = f_bytes(1, group1) + f_varint(3, 1) + f_varint(4, 1) + f_varint(5, 1)
     gm_type6 = f_varint(3, 1) + f_varint(4, 6) + f_varint(5, 1)   # 无 groups 的第二类管理器
@@ -97,18 +99,18 @@ def build(variant, conf_id):
     basic = (f_varint(1, PLAYER_ID) + f_varint(2, 1) + f_bytes(3, b"local")
              + f_varint(6, 1) + f_varint(31, 1) + f_varint(38, 701))
 
+    # GroupHero{1 hero_id · 2 hp · 3 sp · 7 alive_state}
+    battle = f_varint(1, GUID) + f_varint(2, 1000) + f_varint(3, 100) + f_varint(7, 1)
+
     if variant == "v0":
         data = b"\x1a\x00"
     elif variant == "v1":
         data = f_bytes(3, heros) + f_bytes(20, gm_type1) + f_bytes(20, gm_type6)
-    elif variant == "v2":  # + battle_infos（List<GroupHero>：1 hero_id / 2 hp / 3 sp）
-        battle = f_varint(1, GUID) + f_varint(2, 1000) + f_varint(3, 100)
-        heros_info = heros + f_bytes(2, battle)
-        data = f_bytes(3, heros_info) + f_bytes(20, gm_type1) + f_bytes(20, gm_type6)
+    elif variant == "v2":  # heros(完整 hero 项) + battle_infos + group_mgrs（= k161 PASS 同构）
+        data = (f_bytes(3, heros + f_bytes(2, battle))
+                + f_bytes(20, gm_type1) + f_bytes(20, gm_type6))
     else:  # v3（默认）= v2 + basic_info（is_created / map_id 等客户端可能读的面）
-        battle = f_varint(1, GUID) + f_varint(2, 1000) + f_varint(3, 100)
-        heros_info = heros + f_bytes(2, battle)
-        data = (f_bytes(1, basic) + f_bytes(3, heros_info)
+        data = (f_bytes(1, basic) + f_bytes(3, heros + f_bytes(2, battle))
                 + f_bytes(20, gm_type1) + f_bytes(20, gm_type6))
     return f_bytes(1, data)                       # gate 侧 data_head = 「字段 1 的完整编码」
 
@@ -145,7 +147,7 @@ def walk(buf, depth, ctx, out):
             if not (b & 0x80):
                 break
         f, wt = key >> 3, key & 7
-        nm = NAMES.get(ctx, {}).get(str(f), "?")
+        nm = NAMES.get(ctx, {}).get(str(f), "f%d?" % f)
         if wt == 0:
             v = 0
             shift = 0
