@@ -1,30 +1,35 @@
 # -*- coding: utf-8 -*-
-"""只读：在文件里搜子串（ASCII + UTF-16LE），输出偏移与上下文。
-用法：python find_bytes.py <file> <子串> [<子串> ...]
+"""在文件里找若干字节串，打印全部偏移（十六进制）。
+
+用法：py-run find_bytes.py <file> <needle1> [needle2 ...]
+needle 支持：纯文本，或 hex:xxyy 形态。
 """
 import sys
 
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
-def safe(b):
-    if isinstance(b, str):
-        return b.encode("ascii", "replace").decode("ascii")
-    return b.decode("latin-1", "replace").replace("\x00", ".").encode("ascii", "replace").decode("ascii")
+path = sys.argv[1]
+needles = []
+for a in sys.argv[2:]:
+    if a.startswith("hex:"):
+        needles.append((a, bytes.fromhex(a[4:])))
+    else:
+        needles.append((a, a.encode("utf-8")))
 
-
-def main():
-    path = sys.argv[1]
-    pats = sys.argv[2:]
-    data = open(path, "rb").read()
-    print("== %s (%d B)" % (path, len(data)))
-    for p in pats:
-        for label, enc in (("a", p.encode("utf-8")), ("w", p.encode("utf-16le"))):
-            cnt = data.count(enc)
-            if not cnt:
-                continue
-            i = data.find(enc)
-            ctx = safe(data[max(0, i - 64):i + 128])
-            print("[%s] %-24s x%-5d off=%#x  %s" % (label, safe(p), cnt, i, safe(data[max(0, i - 64):i + 128])[:160]))
-
-
-if __name__ == "__main__":
-    main()
+data = open(path, "rb").read()
+print("file=%s bytes=%d" % (path, len(data)))
+for label, nd in needles:
+    idxs = []
+    i = 0
+    while True:
+        j = data.find(nd, i)
+        if j < 0:
+            break
+        idxs.append(j)
+        i = j + 1
+        if len(idxs) >= 20:
+            break
+    print("  %-28s hits=%d %s" % (label, len(idxs), [hex(x) for x in idxs]))
