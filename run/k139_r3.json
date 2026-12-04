@@ -1,0 +1,101 @@
+{
+ "tag": "r3",
+ "t0": "2026-12-04T20:16:56",
+ "steps": [
+  {
+   "t": 0.03,
+   "msg": "agent alive",
+   "root": "{\"ok\":true,\"pid\":30856,\"uptime_ms\":64599,\"module\":\"D:\\\\SteamLibrary\\\\Game\\\\YostarGames\\\\AZUPRO_JP\\\\dwmapi.dll\",\"game_assembly\":\"0x7ffe05d20000\",\"unity_player\":\"0x7ffe1f380000\"}"
+  },
+  {
+   "t": 0.05,
+   "msg": "statics",
+   "m_Streams": "0x2c026e3c0",
+   "m_ReadFromMemory": "false"
+  },
+  {
+   "t": 0.07,
+   "msg": "List",
+   "items": "0x2c0202640",
+   "size": 4
+  },
+  {
+   "t": 0.11,
+   "msg": "stream",
+   "n": 0,
+   "obj": "0x2c0277410",
+   "klass": "0x40fe3450",
+   "path": null,
+   "via": null
+  },
+  {
+   "t": 0.19,
+   "msg": "stream",
+   "n": 1,
+   "obj": "0x2f2bc1c80",
+   "klass": "0x40fe3450",
+   "path": null,
+   "via": null
+  },
+  {
+   "t": 0.22,
+   "msg": "stream",
+   "n": 2,
+   "obj": "0x1707cb25f0",
+   "klass": "0x40fe3450",
+   "path": null,
+   "via": null
+  },
+  {
+   "t": 0.31,
+   "msg": "stream",
+   "n": 3,
+   "obj": "0x170f2dbe10",
+   "klass": "0x40fe3450",
+   "path": null,
+   "via": null
+  }
+ ],
+ "streams": [
+  {
+   "n": 0,
+   "obj": "0x2c0277410",
+   "klass": "0x40fe3450",
+   "impl": [],
+   "path": null,
+   "via": null
+  },
+  {
+   "n": 1,
+   "obj": "0x2f2bc1c80",
+   "klass": "0x40fe3450",
+   "impl": [],
+   "path": null,
+   "via": null
+  },
+  {
+   "n": 2,
+   "obj": "0x1707cb25f0",
+   "klass": "0x40fe3450",
+   "impl": [],
+   "path": null,
+   "via": null
+  },
+  {
+   "n": 3,
+   "obj": "0x170f2dbe10",
+   "klass": "0x40fe3450",
+   "impl": [],
+   "path": null,
+   "via": null
+  }
+ ],
+ "raw": {
+  "statics": {
+   "ok": false,
+   "raw": "{\"ok\":true,\"class\":\"MemoryMapHelper\",\"image\":\"AzurCore.dll\",\"statics\":{\"TempDirectory\":\"\"C:/Users/e-hen/AppData/LocalLow/YostarJP/AzurPromiliaJP\"\",\"m_ReadFromMemory\":\"false\",\"m_Streams\":\"0x2c026e3c0\"}}"
+  }
+ },
+ "matched": [],
+ "verdict": "blocked"
+}

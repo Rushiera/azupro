@@ -1,0 +1,50 @@
+{
+ "tag": "a",
+ "t0": "2026-12-04T20:11:11",
+ "steps": [
+  {
+   "t": 0.03,
+   "msg": "agent alive",
+   "root": "{\"ok\":true,\"pid\":28380,\"uptime_ms\":193882,\"module\":\"D:\\\\SteamLibrary\\\\Game\\\\YostarGames\\\\AZUPRO_JP\\\\dwmapi.dll\",\"game_assembly\":\"0x7ffe03bc0000\",\"unity_player\":\"0x7ffe167b0000\"}"
+  },
+  {
+   "t": 0.05,
+   "msg": "statics",
+   "got": [
+    "ok",
+    "raw"
+   ]
+  },
+  {
+   "t": 0.05,
+   "msg": "m_Streams 未取到指针",
+   "seg": "P\\\"\\\",\\\"m_ReadFromMemory\\\":\\\"true\\\",\\\"m_Streams\\\":\\\"0x2c0347060\\\"}}\"}"
+  },
+  {
+   "t": 6.05,
+   "msg": "statics",
+   "got": [
+    "ok",
+    "raw"
+   ]
+  },
+  {
+   "t": 6.05,
+   "msg": "m_Streams 未取到指针",
+   "seg": "P\\\"\\\",\\\"m_ReadFromMemory\\\":\\\"true\\\",\\\"m_Streams\\\":\\\"0x2c0347060\\\"}}\"}"
+  }
+ ],
+ "paths": [],
+ "raw": {
+  "statics_0": {
+   "ok": false,
+   "raw": "{\"ok\":true,\"class\":\"MemoryMapHelper\",\"image\":\"AzurCore.dll\",\"statics\":{\"TempDirectory\":\"\"C:/Users/e-hen/AppData/LocalLow/YostarJP/AzurPromiliaJP\"\",\"m_ReadFromMemory\":\"true\",\"m_Streams\":\"0x2c0347060\"}}"
+  },
+  "statics_1": {
+   "ok": false,
+   "raw": "{\"ok\":true,\"class\":\"MemoryMapHelper\",\"image\":\"AzurCore.dll\",\"statics\":{\"TempDirectory\":\"\"C:/Users/e-hen/AppData/LocalLow/YostarJP/AzurPromiliaJP\"\",\"m_ReadFromMemory\":\"true\",\"m_Streams\":\"0x2c0347060\"}}"
+  }
+ },
+ "matched": [],
+ "verdict": "empty"
+}

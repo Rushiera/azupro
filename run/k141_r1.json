@@ -1,0 +1,99 @@
+{
+ "tag": "r1",
+ "t0": "2026-12-04T20:19:20",
+ "steps": [
+  {
+   "t": 0.05,
+   "msg": "agent alive",
+   "root": "{\"ok\":true,\"pid\":30856,\"uptime_ms\":208526,\"module\":\"D:\\\\SteamLibrary\\\\Game\\\\YostarGames\\\\AZUPRO_JP\\\\dwmapi.dll\",\"game_assembly\":\"0x7ffe05d20000\",\"unity_player\":"
+  },
+  {
+   "t": 0.05,
+   "msg": "statics",
+   "m_Streams": "0x2c026e3c0",
+   "m_ReadFromMemory": "false"
+  },
+  {
+   "t": 0.06,
+   "msg": "List",
+   "items": "0x2c0202640",
+   "size": 4
+  },
+  {
+   "t": 0.06,
+   "msg": "stream",
+   "n": 0,
+   "obj": "0x2c0277410",
+   "path": null,
+   "content_start": "0",
+   "path_type": null,
+   "path_err": "{\"ok\":true,\"field\":\"<path>k__BackingField\",\"type\":\"System.String\",\"value\":\"\"Assets/ResourcesAssets/Config/VString/vstring.bytes\"\"}"
+  },
+  {
+   "t": 0.06,
+   "msg": "stream",
+   "n": 1,
+   "obj": "0x2f2bc1c80",
+   "path": null,
+   "content_start": "4120",
+   "path_type": null,
+   "path_err": "{\"ok\":true,\"field\":\"<path>k__BackingField\",\"type\":\"System.String\",\"value\":\"\"D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/AzurPromiliaJP_Data/StreamingAssets/.res/raw_base_package/sgxxa7se87k97fk2wumbma.r\"\"}"
+  },
+  {
+   "t": 0.08,
+   "msg": "stream",
+   "n": 2,
+   "obj": "0x1707cb25f0",
+   "path": null,
+   "content_start": "4120",
+   "path_type": null,
+   "path_err": "{\"ok\":true,\"field\":\"<path>k__BackingField\",\"type\":\"System.String\",\"value\":\"\"D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/AzurPromiliaJP_Data/StreamingAssets/.res/raw_base_package/sgxxa7se87k97fk2wumbma.r\"\"}"
+  },
+  {
+   "t": 0.09,
+   "msg": "stream",
+   "n": 3,
+   "obj": "0x170f2dbe10",
+   "path": null,
+   "content_start": "4120",
+   "path_type": null,
+   "path_err": "{\"ok\":true,\"field\":\"<path>k__BackingField\",\"type\":\"System.String\",\"value\":\"\"D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/AzurPromiliaJP_Data/.res/raw_streaming_package/BundleFiles/btcfsjbn698b2kvzuoww9w.r\"\"}"
+  }
+ ],
+ "streams": [
+  {
+   "n": 0,
+   "obj": "0x2c0277410",
+   "path": null,
+   "content_start": "0",
+   "path_type": null,
+   "path_err": "{\"ok\":true,\"field\":\"<path>k__BackingField\",\"type\":\"System.String\",\"value\":\"\"Assets/ResourcesAssets/Config/VString/vstring.bytes\"\"}"
+  },
+  {
+   "n": 1,
+   "obj": "0x2f2bc1c80",
+   "path": null,
+   "content_start": "4120",
+   "path_type": null,
+   "path_err": "{\"ok\":true,\"field\":\"<path>k__BackingField\",\"type\":\"System.String\",\"value\":\"\"D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/AzurPromiliaJP_Data/StreamingAssets/.res/raw_base_package/sgxxa7se87k97fk2wumbma.r\"\"}"
+  },
+  {
+   "n": 2,
+   "obj": "0x1707cb25f0",
+   "path": null,
+   "content_start": "4120",
+   "path_type": null,
+   "path_err": "{\"ok\":true,\"field\":\"<path>k__BackingField\",\"type\":\"System.String\",\"value\":\"\"D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/AzurPromiliaJP_Data/StreamingAssets/.res/raw_base_package/sgxxa7se87k97fk2wumbma.r\"\"}"
+  },
+  {
+   "n": 3,
+   "obj": "0x170f2dbe10",
+   "path": null,
+   "content_start": "4120",
+   "path_type": null,
+   "path_err": "{\"ok\":true,\"field\":\"<path>k__BackingField\",\"type\":\"System.String\",\"value\":\"\"D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/AzurPromiliaJP_Data/.res/raw_streaming_package/BundleFiles/btcfsjbn698b2kvzuoww9w.r\"\"}"
+  }
+ ],
+ "matched": [],
+ "verdict": "blocked"
+}

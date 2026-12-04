@@ -1,0 +1,1769 @@
+{
+ "tag": "a",
+ "klass": "0x40fe3450",
+ "obj": "0x2c0277410",
+ "steps": [
+  {
+   "t": 0.06,
+   "msg": "scan",
+   "frag": "Stream",
+   "total": 711,
+   "got": 80
+  },
+  {
+   "t": 0.09,
+   "msg": "scan",
+   "frag": "MMap",
+   "total": 323,
+   "got": 80
+  },
+  {
+   "t": 0.09,
+   "msg": "KLASS 命中",
+   "frag": "MMap",
+   "hit": [
+    {
+     "cls": "Azur.Core.MMap.LittleEndianStream",
+     "asm": "AzurCore.dll",
+     "ptr": "0x40fe3450"
+    }
+   ]
+  },
+  {
+   "t": 0.12,
+   "msg": "scan",
+   "frag": "Endian",
+   "total": 2,
+   "got": 2
+  },
+  {
+   "t": 0.12,
+   "msg": "KLASS 命中",
+   "frag": "Endian",
+   "hit": [
+    {
+     "cls": "Azur.Core.MMap.LittleEndianStream",
+     "asm": "AzurCore.dll",
+     "ptr": "0x40fe3450"
+    }
+   ]
+  },
+  {
+   "t": 0.16,
+   "msg": "scan",
+   "frag": "Azur",
+   "total": 9038,
+   "got": 80
+  },
+  {
+   "t": 0.16,
+   "msg": "probe",
+   "name": "invoke_getpath_LES",
+   "brief": {
+    "ok": false
+   }
+  },
+  {
+   "t": 0.16,
+   "msg": "probe",
+   "name": "invoke_getpath_NFS",
+   "brief": {
+    "ok": false
+   }
+  },
+  {
+   "t": 0.16,
+   "msg": "probe",
+   "name": "getfield_LES_path",
+   "brief": {
+    "ok": false,
+    "error": "field_not_found"
+   }
+  },
+  {
+   "t": 0.16,
+   "msg": "probe",
+   "name": "getfield_LES_bp",
+   "brief": {
+    "ok": false
+   }
+  },
+  {
+   "t": 0.16,
+   "msg": "probe",
+   "name": "invoke_getcontent_LES",
+   "brief": {
+    "ok": false
+   }
+  },
+  {
+   "t": 0.16,
+   "msg": "probe",
+   "name": "methods_LES",
+   "brief": {
+    "ok": true
+   }
+  },
+  {
+   "t": 0.16,
+   "msg": "invout",
+   "brief": {
+    "ok": false
+   }
+  }
+ ],
+ "classes": [
+  {
+   "frag": "Stream",
+   "total": 711,
+   "items": [
+    {
+     "cls": "StreamTokenReader",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b39830"
+    },
+    {
+     "cls": "System.Security.Util.TokenizerStream",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b39cd0"
+    },
+    {
+     "cls": "System.Security.Cryptography.CryptoStream",
+     "asm": "mscorlib.dll",
+     "ptr": "0x440c7b00"
+    },
+    {
+     "cls": "System.Security.Cryptography.CryptoStreamMode",
+     "asm": "mscorlib.dll",
+     "ptr": "0x440c7ef0"
+    },
+    {
+     "cls": "System.Security.Cryptography.TailStream",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b3e910"
+    },
+    {
+     "cls": "System.Runtime.Serialization.StreamingContext",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43ca2410"
+    },
+    {
+     "cls": "System.Runtime.Serialization.StreamingContextStates",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43ca2590"
+    },
+    {
+     "cls": "UnmanagedMemoryStreamForModule",
+     "asm": "mscorlib.dll",
+     "ptr": "0x436cc920"
+    },
+    {
+     "cls": "System.IO.EndOfStreamException",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43bc5f00"
+    },
+    {
+     "cls": "System.IO.MemoryStream",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43f3b720"
+    },
+    {
+     "cls": "System.IO.PinnedBufferMemoryStream",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b8f1c0"
+    },
+    {
+     "cls": "System.IO.StreamHelpers",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b8f860"
+    },
+    {
+     "cls": "NullStreamReader",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43f41540"
+    },
+    {
+     "cls": "System.IO.StreamReader",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43f40550"
+    },
+    {
+     "cls": "System.IO.StreamWriter",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43f5ab90"
+    },
+    {
+     "cls": "System.IO.UnmanagedMemoryStream",
+     "asm": "mscorlib.dll",
+     "ptr": "0x436ccd10"
+    },
+    {
+     "cls": "NullStream",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43995990"
+    },
+    {
+     "cls": "SyncStream",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43995f40"
+    },
+    {
+     "cls": "System.IO.Stream",
+     "asm": "mscorlib.dll",
+     "ptr": "0x41f3a040"
+    },
+    {
+     "cls": "System.IO.FileStream",
+     "asm": "mscorlib.dll",
+     "ptr": "0x43994fd0"
+    },
+    {
+     "cls": "System.IO.FileStreamAsyncResult",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b90840"
+    },
+    {
+     "cls": "System.IO.UnexceptionalStreamReader",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b910e0"
+    },
+    {
+     "cls": "System.IO.UnexceptionalStreamWriter",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b913d0"
+    },
+    {
+     "cls": "System.IO.CStreamReader",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b91920"
+    },
+    {
+     "cls": "System.IO.CStreamWriter",
+     "asm": "mscorlib.dll",
+     "ptr": "0xe1b91c10"
+    },
+    {
+     "cls": "Mono.Unity.UnityTlsStream",
+     "asm": "System.dll",
+     "ptr": "0xe1b9aab0"
+    },
+    {
+     "cls": "Mono.Net.Security.MobileAuthenticatedStream",
+     "asm": "System.dll",
+     "ptr": "0xe1b9b000"
+    },
+    {
+     "cls": "<CreateStream>d__18",
+     "asm": "System.dll",
+     "ptr": "0xe0a7dc80"
+    },
+    {
+     "cls": "Mono.Net.Security.MonoTlsStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a7d840"
+    },
+    {
+     "cls": "Mono.Btls.MonoBtlsStream",
+     "asm": "System.dll",
+     "ptr": "0xe1ba2fc0"
+    },
+    {
+     "cls": "System.Diagnostics.AsyncStreamReader",
+     "asm": "System.dll",
+     "ptr": "0xe1baf7b0"
+    },
+    {
+     "cls": "StreamReadMode",
+     "asm": "System.dll",
+     "ptr": "0xe1baf960"
+    },
+    {
+     "cls": "System.IO.ChunkedMemoryStream",
+     "asm": "System.dll",
+     "ptr": "0xe1bcfde0"
+    },
+    {
+     "cls": "System.IO.Compression.GZipStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a84c00"
+    },
+    {
+     "cls": "System.IO.Compression.DeflateStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a840e0"
+    },
+    {
+     "cls": "SafeDeflateStreamHandle",
+     "asm": "System.dll",
+     "ptr": "0xe1bd0a80"
+    },
+    {
+     "cls": "System.IO.Compression.DeflateStreamNative",
+     "asm": "System.dll",
+     "ptr": "0xe1bd0900"
+    },
+    {
+     "cls": "System.Net.TlsStream",
+     "asm": "System.dll",
+     "ptr": "0xe1bd18b0"
+    },
+    {
+     "cls": "System.Net.CommandStream",
+     "asm": "System.dll",
+     "ptr": "0xe1bd20e0"
+    },
+    {
+     "cls": "System.Net.FtpControlStream",
+     "asm": "System.dll",
+     "ptr": "0xe1bd35a0"
+    },
+    {
+     "cls": "System.Net.FtpDataStream",
+     "asm": "System.dll",
+     "ptr": "0xe1bd3b60"
+    },
+    {
+     "cls": "EmptyStream",
+     "asm": "System.dll",
+     "ptr": "0xe1bd5120"
+    },
+    {
+     "cls": "System.Net.NetworkStreamWrapper",
+     "asm": "System.dll",
+     "ptr": "0xe1bd2520"
+    },
+    {
+     "cls": "WebClientWriteStream",
+     "asm": "System.dll",
+     "ptr": "0xe1bd5940"
+    },
+    {
+     "cls": "System.Net.WriteStreamClosedEventHandler",
+     "asm": "System.dll",
+     "ptr": "0xe1bd91c0"
+    },
+    {
+     "cls": "System.Net.WriteStreamClosedEventArgs",
+     "asm": "System.dll",
+     "ptr": "0xe1bda2e0"
+    },
+    {
+     "cls": "System.Net.FileWebStream",
+     "asm": "System.dll",
+     "ptr": "0xe1bdfe20"
+    },
+    {
+     "cls": "System.Net.BufferedReadStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a81660"
+    },
+    {
+     "cls": "System.Net.ChunkedInputStream",
+     "asm": "System.dll",
+     "ptr": "0xe1be1740"
+    },
+    {
+     "cls": "System.Net.ContentDecodeStream",
+     "asm": "System.dll",
+     "ptr": "0xe1be21d0"
+    },
+    {
+     "cls": "System.Net.FixedSizeReadStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a82490"
+    },
+    {
+     "cls": "System.Net.HttpStreamAsyncResult",
+     "asm": "System.dll",
+     "ptr": "0xe1be4070"
+    },
+    {
+     "cls": "System.Net.MonoChunkStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a82a90"
+    },
+    {
+     "cls": "System.Net.RequestStream",
+     "asm": "System.dll",
+     "ptr": "0xe1be1b30"
+    },
+    {
+     "cls": "System.Net.ResponseStream",
+     "asm": "System.dll",
+     "ptr": "0xe1be4e10"
+    },
+    {
+     "cls": "<CreateStream>d__18",
+     "asm": "System.dll",
+     "ptr": "0xe0a74330"
+    },
+    {
+     "cls": "System.Net.WebConnectionStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a6d7d0"
+    },
+    {
+     "cls": "<GetRequestStream>d__50",
+     "asm": "System.dll",
+     "ptr": "0xe0a6cbf0"
+    },
+    {
+     "cls": "System.Net.WebReadStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a81a70"
+    },
+    {
+     "cls": "System.Net.WebRequestStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a6deb0"
+    },
+    {
+     "cls": "System.Net.WebResponseStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a6d3c0"
+    },
+    {
+     "cls": "System.Net.Sockets.NetworkStream",
+     "asm": "System.dll",
+     "ptr": "0xe0a7de20"
+    },
+    {
+     "cls": "System.Net.Mime.EncodedStreamFactory",
+     "asm": "System.dll",
+     "ptr": "0xe1bedf20"
+    },
+    {
+     "cls": "System.Net.Http.DelegatingStream",
+     "asm": "System.dll",
+     "ptr": "0xe1bd5d30"
+    },
+    {
+     "cls": "System.Net.Security.AuthenticatedStream",
+     "asm": "System.dll",
+     "ptr": "0x4409e070"
+    },
+    {
+     "cls": "System.Net.Security.SslStream",
+     "asm": "System.dll",
+     "ptr": "0x4409da40"
+    },
+    {
+     "cls": "<GetNonFileStreamAsync>d__5",
+     "asm": "System.Xml.dll",
+     "ptr": "0xe1c24b90"
+    },
+    {
+     "cls": "System.Xml.XmlRegisteredNonCachedStream",
+     "asm": "System.Xml.dll",
+     "ptr": "0xe1c24eb0"
+    },
+    {
+     "cls": "System.Xml.XmlCachedStream",
+     "asm": "System.Xml.dll",
+     "ptr": "0xe1c252a0"
+    },
+    {
+     "cls": "UnityEngine.ManagedStreamHelpers",
+     "asm": "UnityEngine.CoreModule.dll",
+     "ptr": "0x41f77110"
+    },
+    {
+     "cls": "UpdateStreamingManager",
+     "asm": "UnityEngine.CoreModule.dll",
+     "ptr": "0x41f78ad0"
+    },
+    {
+     "cls": "UpdateTextureStreamingManager",
+     "asm": "UnityEngine.CoreModule.dll",
+     "ptr": "0x41f796d0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.MipmapStreamingInfoValue",
+     "asm": "UnityEngine.CoreModule.dll",
+     "ptr": "0x43937d60"
+    },
+    {
+     "cls": "UnityEngine.Playables.DataStreamType",
+     "asm": "UnityEngine.CoreModule.dll",
+     "ptr": "0xe0ccd660"
+    },
+    {
+     "cls": "UnityEngine.InputSystem.LowLevel.InputEventStream",
+     "asm": "Unity.InputSystem.dll",
+     "ptr": "0x431d0a20"
+    },
+    {
+     "cls": "AstarPathfindingProject.MjPatch.StreamNavmeshUpdateSettings",
+     "asm": "AstarPathfindingProject.dll",
+     "ptr": "0x4329f1d0"
+    },
+    {
+     "cls": "System.Data.SqlTypes.SqlStreamChars",
+     "asm": "System.Data.dll",
+     "ptr": "0xe1c85000"
+    },
+    {
+     "cls": "System.Data.SqlTypes.SqlXmlStreamWrapper",
+     "asm": "System.Data.dll",
+     "ptr": "0xe1c85380"
+    },
+    {
+     "cls": "ComponentStream",
+     "asm": "Proxima.dll",
+     "ptr": "0x43d264e0"
+    },
+    {
+     "cls": "OpenStream",
+     "asm": "Proxima.dll",
+     "ptr": "0x43d27580"
+    }
+   ]
+  },
+  {
+   "frag": "MMap",
+   "total": 323,
+   "items": [
+    {
+     "cls": "EnumMapMember",
+     "asm": "System.Xml.dll",
+     "ptr": "0xe1c33d20"
+    },
+    {
+     "cls": "System.Xml.Serialization.EnumMap",
+     "asm": "System.Xml.dll",
+     "ptr": "0xe1c33ea0"
+    },
+    {
+     "cls": "Azur.Core.MMap.BytesBuffer",
+     "asm": "AzurCore.dll",
+     "ptr": "0x432324c0"
+    },
+    {
+     "cls": "Azur.Core.MMap.MMapBlockWR",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43182ca0"
+    },
+    {
+     "cls": "Azur.Core.MMap.MMapRawWR",
+     "asm": "AzurCore.dll",
+     "ptr": "0x431867e0"
+    },
+    {
+     "cls": "Azur.Core.MMap.MMapReadHelper",
+     "asm": "AzurCore.dll",
+     "ptr": "0x430fa320"
+    },
+    {
+     "cls": "Azur.Core.MMap.IMMapWR",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43106d00"
+    },
+    {
+     "cls": "Azur.Core.MMap.MMapXorWR",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43202790"
+    },
+    {
+     "cls": "Azur.Core.MMap.IMMapViewStream",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43169e90"
+    },
+    {
+     "cls": "Azur.Core.MMap.IMMapViewStreamExtensions",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43e7d940"
+    },
+    {
+     "cls": "Azur.Core.MMap.BytesContentWR",
+     "asm": "AzurCore.dll",
+     "ptr": "0x40fba3e0"
+    },
+    {
+     "cls": "Azur.Core.MMap.IContentWR",
+     "asm": "AzurCore.dll",
+     "ptr": "0x40fd5b30"
+    },
+    {
+     "cls": "Azur.Core.MMap.RawContentWR",
+     "asm": "AzurCore.dll",
+     "ptr": "0x41f332f0"
+    },
+    {
+     "cls": "Azur.Core.MMap.LittleEndianStream",
+     "asm": "AzurCore.dll",
+     "ptr": "0x40fe3450"
+    },
+    {
+     "cls": "Azur.Core.MMap.IMemoryStream",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43114360"
+    },
+    {
+     "cls": "Azur.Core.MMap.IMemoryIOCommon",
+     "asm": "AzurCore.dll",
+     "ptr": "0x431144a0"
+    },
+    {
+     "cls": "Azur.Core.MMap.IMemoryWriter",
+     "asm": "AzurCore.dll",
+     "ptr": "0x40fd6700"
+    },
+    {
+     "cls": "Azur.Core.MMap.IMemoryReader",
+     "asm": "AzurCore.dll",
+     "ptr": "0x40fd65c0"
+    },
+    {
+     "cls": "Azur.Core.MMap.MemoryExtensions",
+     "asm": "AzurCore.dll",
+     "ptr": "0x41f21a20"
+    },
+    {
+     "cls": "Azur.Core.MMap.SimpleMemoryStream",
+     "asm": "AzurCore.dll",
+     "ptr": "0x41f39a00"
+    },
+    {
+     "cls": "Azur.Core.MMap.SubMapStream",
+     "asm": "AzurCore.dll",
+     "ptr": "0x41f3f010"
+    },
+    {
+     "cls": "Azur.Core.MMap.MemoryMapHelper",
+     "asm": "AzurCore.dll",
+     "ptr": "0x431b34e0"
+    },
+    {
+     "cls": "Azur.Core.MMap.MMapBuffer",
+     "asm": "AzurCore.dll",
+     "ptr": "0x432a88a0"
+    },
+    {
+     "cls": "Azur.Core.MMap.MMapEncrypter",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43223070"
+    },
+    {
+     "cls": "Azur.Core.MMap.NormalFileStream",
+     "asm": "AzurCore.dll",
+     "ptr": "0x41f296b0"
+    },
+    {
+     "cls": "Azur.Core.MMap.VString",
+     "asm": "AzurCore.dll",
+     "ptr": "0x431121d0"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringExtensions",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43e7dac0"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringBuilder",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43265d30"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringCenter",
+     "asm": "AzurCore.dll",
+     "ptr": "0x430beb00"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringCenterMono",
+     "asm": "AzurCore.dll",
+     "ptr": "0x431c72d0"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringCollector",
+     "asm": "AzurCore.dll",
+     "ptr": "0x432044a0"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringDefine",
+     "asm": "AzurCore.dll",
+     "ptr": "0x431e13a0"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringHashWR",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43436d00"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringHelper",
+     "asm": "AzurCore.dll",
+     "ptr": "0x41f4a030"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringModule",
+     "asm": "AzurCore.dll",
+     "ptr": "0x4325fc00"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringPool",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43298380"
+    },
+    {
+     "cls": "Azur.Core.MMap.IVStringRecorder",
+     "asm": "AzurCore.dll",
+     "ptr": "0x4323ccf0"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringOperation",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43e7df40"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringRecordInfo",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43e7e0c0"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringOpTimer",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43e7e240"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringRecorder",
+     "asm": "AzurCore.dll",
+     "ptr": "0x4323cb20"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringWR",
+     "asm": "AzurCore.dll",
+     "ptr": "0x43269d00"
+    },
+    {
+     "cls": "Azur.Core.MMap.VStringManager",
+     "asm": "AzurPrecompile.dll",
+     "ptr": "0x4329ac10"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigConst",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1566b90"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigFingerPrintManager",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1566d10"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigGenericExtensions",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0x40fb3980"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigManager",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0x40fb3b00"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigManagerInRuntime",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0x40fb3c90"
+    },
+    {
+     "cls": "Azur.Core.MMap.DictionaryNeedRebuildInfo",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1566e90"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigReadHelper",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0x40fb3e20"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigExampleClass",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567010"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigExampleStruct",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567190"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigExampleClass2",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567310"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigExampleEnum",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567490"
+    },
+    {
+     "cls": "Azur.Core.MMap.ISOExampleA",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567740"
+    },
+    {
+     "cls": "Azur.Core.MMap.SOExampleA",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567880"
+    },
+    {
+     "cls": "Azur.Core.MMap.SOExampleB",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567a00"
+    },
+    {
+     "cls": "Azur.Core.MMap.IAzurConfig",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0x44c487b0"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigRootAttribute",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567b90"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigIgnoreAttribute",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567d80"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigFieldAttribute",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1567f70"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigInterfaceAttribute",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1072240"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigTargetTypeNameAttribute",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1065bb0"
+    },
+    {
+     "cls": "Azur.Core.MMap.AzurConfigTitleItem",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1568160"
+    },
+    {
+     "cls": "Azur.Core.MMap.IConfigSourceBeforeWrite",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe15682e0"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigAnimationCurve",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1568420"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigBindBoneInfo",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe15685e0"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigBuffElementEffect",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe15687a0"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigBulletConfig",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0x44c44a50"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigBulletLogicObject",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1568960"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigBulletActionObject",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1568b20"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigElementEffect",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0x44c2b870"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigMyCurve",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1568ce0"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigTDamageElementParams",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1568ea0"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigTDotDamageElementParams",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1569440"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigHeroReboundBehaviorData",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe15699e0"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigUObjectTable",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0x40fc0420"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigKeyframe",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1569c90"
+    },
+    {
+     "cls": "Azur.Core.MMap.VString4",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe1569e10"
+    },
+    {
+     "cls": "Azur.Core.MMap.ConfigConvertPool",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0x40fbfdb0"
+    }
+   ]
+  },
+  {
+   "frag": "Endian",
+   "total": 2,
+   "items": [
+    {
+     "cls": "Azur.Core.MMap.LittleEndianStream",
+     "asm": "AzurCore.dll",
+     "ptr": "0x40fe3450"
+    },
+    {
+     "cls": "Lens.Framework.Managers.EndianBitConverter",
+     "asm": "Assembly-CSharp.dll",
+     "ptr": "0xe0e9f8a0"
+    }
+   ]
+  },
+  {
+   "frag": "Azur",
+   "total": 9038,
+   "items": [
+    {
+     "cls": "AzurBakingBatch",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43235c00"
+    },
+    {
+     "cls": "AzurBakingCell",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x431497f0"
+    },
+    {
+     "cls": "AzurBrick",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x431fa1f0"
+    },
+    {
+     "cls": "AzurGIContributors",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x432385f0"
+    },
+    {
+     "cls": "AzurGPUProbeVolumeOBB",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x430e3260"
+    },
+    {
+     "cls": "AzurGPUSubdivisionContext",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4316c5d0"
+    },
+    {
+     "cls": "AzurProbeVolume",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4316e8a0"
+    },
+    {
+     "cls": "AzurProbeVolumeComponent",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x431f1b60"
+    },
+    {
+     "cls": "AzurProbeVolumeInfo",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x432a8f20"
+    },
+    {
+     "cls": "AzurProbeVolumeManager",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x430e07a0"
+    },
+    {
+     "cls": "AzurProbeVolumePositioning",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4321a100"
+    },
+    {
+     "cls": "AzurPlanarReflection",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x432aab90"
+    },
+    {
+     "cls": "AzurPlantDrawPass",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x431dda80"
+    },
+    {
+     "cls": "AzurPlantPreZPass",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x431ff3c0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.CinemachineUniversalPixelPerfect",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x431b4860"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.DoublePoint",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe197fc30"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.PolyTree",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe197fdb0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.PolyNode",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe197ff30"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.Int128",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19800b0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.IntPoint",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1980230"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.IntRect",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19803b0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.ClipType",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1980530"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.PolyType",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19807e0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.PolyFillType",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1980a90"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.JoinType",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1980ea0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.EndType",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1981150"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.EdgeSide",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1981400"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.Direction",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19816b0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.TEdge",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1981960"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.IntersectNode",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1981ae0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.MyIntersectNodeSort",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1981c60"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.LocalMinima",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1981df0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.Scanbeam",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1981f70"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.Maxima",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19820f0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.OutRec",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1982270"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.OutPt",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19823f0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.Join",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1982570"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.ClipperBase",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4322c250"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.Clipper",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4322c0b0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.ClipperOffset",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19829a0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.ClipperException",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1982b20"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.RecordScreenFeature",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x430fc220"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.IPixelPerfectCamera",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43431e30"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.PixelPerfectCameraInternal",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4328cfb0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.Renderer2D",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43116060"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.Renderer2DData",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4322d4f0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.RendererCache",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x430a8040"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurABCullingData",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4324eeb0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.EPackPlatform",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1982d80"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.CullingObj",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1983030"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.PackPlatformAttribute",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19831b0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.CullingHelperData",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19833a0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.PipelinePropertyIDs",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43fed990"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurShaderKeywords",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1983520"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurPassName",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe19836a0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurRendererRTIdentifiers",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43feaeb0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.SetupLightsRunner",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43fe7580"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurFrameData",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43fe3920"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurRenderer",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4321d800"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.PostProcessQuality",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1983820"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.RendererPipelineType",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1983ad0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.GIBakeTarget",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1983d80"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurRendererData",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43255fa0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurRTHandle",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x431e85a0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurRTHandleSystem",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x432a3e90"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.ComponentUtility",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x431847b0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.ConstantVariables",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43225cb0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.AzurCameraPersistentData",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43211520"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.PostProcessData",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43107340"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.RenderDataHub",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43432760"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.StencilStateData",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x432a6790"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.ShadowQuality",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43451800"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.SoftShadowQuality",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x434507e0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.ShadowResolution",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43450530"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.LightCookieResolution",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43450a90"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.LightCookieFormat",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x43450d40"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.HDRColorBufferPrecision",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4344f510"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.MsaaQuality",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4344f7c0"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.Downsampling",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0x4344f260"
+    },
+    {
+     "cls": "UnityEngine.Rendering.Azur.DefaultMaterialType",
+     "asm": "Unity.RenderPipelines.Azur.Runtime.dll",
+     "ptr": "0xe1984200"
+    }
+   ]
+  }
+ ],
+ "responses": {
+  "invoke_getpath_LES": {
+   "ok": false,
+   "raw": "started"
+  },
+  "invoke_getpath_NFS": {
+   "ok": false,
+   "raw": "started"
+  },
+  "getfield_LES_path": {
+   "ok": false,
+   "error": "field_not_found"
+  },
+  "getfield_LES_bp": {
+   "ok": false,
+   "raw": "{\"ok\":true,\"field\":\"<path>k__BackingField\",\"type\":\"System.String\",\"value\":\"\"Assets/ResourcesAssets/Config/VString/vstring.bytes\"\"}"
+  },
+  "invoke_getcontent_LES": {
+   "ok": false,
+   "raw": "started"
+  },
+  "methods_LES": {
+   "ok": true,
+   "class": "LittleEndianStream",
+   "image": "AzurCore.dll",
+   "ga": "0x7ffe05d20000",
+   "methods": [
+    {
+     "name": "get_path",
+     "ptr": "0x1504d78c8",
+     "code": "0x7ffe07322190",
+     "rva": "0x1602190"
+    },
+    {
+     "name": "set_path",
+     "ptr": "0x1504d7938",
+     "code": "0x7ffe0738d700",
+     "rva": "0x166d700"
+    },
+    {
+     "name": "get_contentStartPosition",
+     "ptr": "0x1504d79a8",
+     "code": "0x7ffe0c4a9410",
+     "rva": "0x6789410"
+    },
+    {
+     "name": "set_contentStartPosition",
+     "ptr": "0x1504d7a18",
+     "code": "0x7ffe0c4a9490",
+     "rva": "0x6789490"
+    },
+    {
+     "name": "get_Position",
+     "ptr": "0x1504d7a88",
+     "code": "0x7ffe0c4ffbc0",
+     "rva": "0x67dfbc0"
+    },
+    {
+     "name": "set_Position",
+     "ptr": "0x1504d7af8",
+     "code": "0x7ffe0c4ffc30",
+     "rva": "0x67dfc30"
+    },
+    {
+     "name": "get_Length",
+     "ptr": "0x1504d7b68",
+     "code": "0x7ffe0c4ffb90",
+     "rva": "0x67dfb90"
+    },
+    {
+     "name": "SetLength",
+     "ptr": "0x1504d7bd8",
+     "code": "0x7ffe07320410",
+     "rva": "0x1600410"
+    },
+    {
+     "name": "get_buffer",
+     "ptr": "0x1504d7c48",
+     "code": "0x7ffe072ef0f0",
+     "rva": "0x15cf0f0"
+    },
+    {
+     "name": "get_readFromMemory",
+     "ptr": "0x1504d7cb8",
+     "code": "0x7ffe0c4a9420",
+     "rva": "0x6789420"
+    },
+    {
+     "name": "set_readFromMemory",
+     "ptr": "0x1504d7d28",
+     "code": "0x7ffe0c4ffc60",
+     "rva": "0x67dfc60"
+    },
+    {
+     "name": "get_isWriting",
+     "ptr": "0x1504d7d98",
+     "code": "0x7ffe0c4ffb60",
+     "rva": "0x67dfb60"
+    },
+    {
+     "name": "get_isReading",
+     "ptr": "0x1504d7e08",
+     "code": "0x7ffe0c4ffbf0",
+     "rva": "0x67dfbf0"
+    },
+    {
+     "name": "get_CanWrite",
+     "ptr": "0x1504d7e78",
+     "code": "0x7ffe0c4ffb60",
+     "rva": "0x67dfb60"
+    },
+    {
+     "name": ".ctor",
+     "ptr": "0x1504d7ee8",
+     "code": "0x7ffe0c4ffa80",
+     "rva": "0x67dfa80"
+    },
+    {
+     "name": "Finalize",
+     "ptr": "0x1504d7f58",
+     "code": "0x7ffe0c4fe6c0",
+     "rva": "0x67de6c0"
+    },
+    {
+     "name": "Seek",
+     "ptr": "0x1504d7fc8",
+     "code": "0x7ffe0c4fef60",
+     "rva": "0x67def60"
+    },
+    {
+     "name": "BeginWrite",
+     "ptr": "0x1504d8038",
+     "code": "0x7ffe0c4fe260",
+     "rva": "0x67de260"
+    },
+    {
+     "name": "SetStream",
+     "ptr": "0x1504d80a8",
+     "code": "0x7ffe0c4fef90",
+     "rva": "0x67def90"
+    },
+    {
+     "name": "EndWrite",
+     "ptr": "0x1504d8118",
+     "code": "0x7ffe0c4fe510",
+     "rva": "0x67de510"
+    },
+    {
+     "name": "BeginRead",
+     "ptr": "0x1504d8188",
+     "code": "0x7ffe0c4fdc70",
+     "rva": "0x67ddc70"
+    },
+    {
+     "name": "EndRead",
+     "ptr": "0x1504d81f8",
+     "code": "0x7ffe0c4fe4b0",
+     "rva": "0x67de4b0"
+    },
+    {
+     "name": "Scan",
+     "ptr": "0x1504d8268",
+     "code": "0x7ffe0c4fed80",
+     "rva": "0x67ded80"
+    },
+    {
+     "name": "WriteRawByte",
+     "ptr": "0x1504d82d8",
+     "code": "0x7ffe0c4ff0a0",
+     "rva": "0x67df0a0"
+    },
+    {
+     "name": "WriteUnmanaged",
+     "ptr": "0x1504d8348",
+     "code": "0x7ffe06e3c1f0",
+     "rva": "0x111c1f0"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d83b8",
+     "code": "0x7ffe0c4ff790",
+     "rva": "0x67df790"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8428",
+     "code": "0x7ffe0c4ff320",
+     "rva": "0x67df320"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8498",
+     "code": "0x7ffe0c4ff8d0",
+     "rva": "0x67df8d0"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8508",
+     "code": "0x7ffe0c4ff2d0",
+     "rva": "0x67df2d0"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8578",
+     "code": "0x7ffe0c4ff830",
+     "rva": "0x67df830"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d85e8",
+     "code": "0x7ffe0c4ff880",
+     "rva": "0x67df880"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8658",
+     "code": "0x7ffe0c4ff230",
+     "rva": "0x67df230"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d86c8",
+     "code": "0x7ffe0c4ffa30",
+     "rva": "0x67dfa30"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8738",
+     "code": "0x7ffe0c4ff7e0",
+     "rva": "0x67df7e0"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d87a8",
+     "code": "0x7ffe0c4ff980",
+     "rva": "0x67df980"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8818",
+     "code": "0x7ffe0c4ff9d0",
+     "rva": "0x67df9d0"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8888",
+     "code": "0x7ffe0c4ff930",
+     "rva": "0x67df930"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d88f8",
+     "code": "0x7ffe0c4ff280",
+     "rva": "0x67df280"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8968",
+     "code": "0x7ffe0c4ff370",
+     "rva": "0x67df370"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d89d8",
+     "code": "0x7ffe0c4ff160",
+     "rva": "0x67df160"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8a48",
+     "code": "0x7ffe0c4ff5e0",
+     "rva": "0x67df5e0"
+    },
+    {
+     "name": "Write",
+     "ptr": "0x1504d8ab8",
+     "code": "0x7ffe0c4ff6c0",
+     "rva": "0x67df6c0"
+    },
+    {
+     "name": "WriteRawBytes",
+     "ptr": "0x1504d8b28",
+     "code": "0x7ffe0c4ff0d0",
+     "rva": "0x67df0d0"
+    },
+    {
+     "name": "Read",
+     "ptr": "0x1504d8b98",
+     "code": "0x7ffe06e3c1f0",
+     "rva": "0x111c1f0"
+    },
+    {
+     "name": "ReadByte",
+     "ptr": "0x1504d8c08",
+     "code": "0x7ffe0c4fe760",
+     "rva": "0x67de760"
+    },
+    {
+     "name": "ReadSByte",
+     "ptr": "0x1504d8c78",
+     "code": "0x7ffe0c4fea90",
+     "rva": "0x67dea90"
+    },
+    {
+     "name": "ReadBoolean",
+     "ptr": "0x1504d8ce8",
+     "code": "0x7ffe0c4fe720",
+     "rva": "0x67de720"
+    },
+    {
+     "name": "ReadInt16",
+     "ptr": "0x1504d8d58",
+     "code": "0x7ffe0c4fe990",
+     "rva": "0x67de990"
+    },
+    {
+     "name": "ReadUInt16",
+     "ptr": "0x1504d8dc8",
+     "code": "0x7ffe0c4feb60",
+     "rva": "0x67deb60"
+    },
+    {
+     "name": "ReadChar",
+     "ptr": "0x1504d8e38",
+     "code": "0x7ffe0c4fe870",
+     "rva": "0x67de870"
+    },
+    {
+     "name": "ReadInt32",
+     "ptr": "0x1504d8ea8",
+     "code": "0x7ffe0c4fe9d0",
+     "rva": "0x67de9d0"
+    },
+    {
+     "name": "ReadUInt32",
+     "ptr": "0x1504d8f18",
+     "code": "0x7ffe0c4feba0",
+     "rva": "0x67deba0"
+    },
+    {
+     "name": "ReadFloat",
+     "ptr": "0x1504d8f88",
+     "code": "0x7ffe0c4fe950",
+     "rva": "0x67de950"
+    },
+    {
+     "name": "ReadSingle",
+     "ptr": "0x1504d8ff8",
+     "code": "0x7ffe0c4fead0",
+     "rva": "0x67dead0"
+    },
+    {
+     "name": "ReadDouble",
+     "ptr": "0x1504d9068",
+     "code": "0x7ffe0c4fe910",
+     "rva": "0x67de910"
+    },
+    {
+     "name": "ReadDecimal",
+     "ptr": "0x1504d90d8",
+     "code": "0x7ffe0c4fe8b0",
+     "rva": "0x67de8b0"
+    },
+    {
+     "name": "ReadInt64",
+     "ptr": "0x1504d9148",
+     "code": "0x7ffe0c4fea10",
+     "rva": "0x67dea10"
+    },
+    {
+     "name": "ReadUInt64",
+     "ptr": "0x1504d91b8",
+     "code": "0x7ffe0c4febe0",
+     "rva": "0x67debe0"
+    },
+    {
+     "name": "ReadString",
+     "ptr": "0x1504d9228",
+     "code": "0x7ffe0c4feb10",
+     "rva": "0x67deb10"
+    },
+    {
+     "name": "ReadBytes",
+     "ptr": "0x1504d9298",
+     "code": "0x7ffe0c4fe7a0",
+     "rva": "0x67de7a0"
+    },
+    {
+     "name": "Read",
+     "ptr": "0x1504d9308",
+     "code": "0x7ffe0c4fec20",
+     "rva": "0x67dec20"
+    },
+    {
+     "name": "ReadRawBytes",
+     "ptr": "0x1504d9378",
+     "code": "0x7ffe0c4fea50",
+     "rva": "0x67dea50"
+    },
+    {
+     "name": "Dispose",
+     "ptr": "0x1504d93e8",
+     "code": "0x7ffe0c4fe4a0",
+     "rva": "0x67de4a0"
+    },
+    {
+     "name": "Reset",
+     "ptr": "0x1504d9458",
+     "code": "0x7ffe0c4fed00",
+     "rva": "0x67ded00"
+    }
+   ]
+  },
+  "invout": {
+   "ok": false,
+   "raw": "OK method=get_contentStartPosition argc=0 ret_type=System.Int32 ret=0 exc=0x0 hdr=00000000000000000000000000000000744765742f746578"
+  }
+ }
+}
