@@ -26,8 +26,5 @@ raw/external/global-metadata.decrypted.dat
 raw/external/*.log
 
 # Il2CppDumper 产物（输入 = GameAssembly.dll + raw/external/global-metadata.decrypted.dat，64.5 s 可重建；合计约 970 MB）
-raw/dump-il2cpp/dump.cs
-raw/dump-il2cpp/script.json
-raw/dump-il2cpp/il2cpp.h
-raw/dump-il2cpp/stringliteral.json
-raw/dump-il2cpp/DummyDll/
+raw/dump-il2cpp/
+raw/external/il2cppdumper/
