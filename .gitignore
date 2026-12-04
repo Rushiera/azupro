@@ -47,3 +47,6 @@ raw/external/nofog_jp_3219598/
 
 # 配置解码产物（.dec = 原件 + key 解码结果，可重建；142.64 MB）
 tables/Config/*.dec.bytes
+
+# 方法 RVA 表（17.15 MB；k189_rva_owner.py --build 5.3 s 可从 dump.cs 重建）
+raw/dump-index/method_rvas.json

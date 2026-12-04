@@ -1,19 +1,19 @@
 {
- "t": "2026-12-05 06:16:54",
+ "t": "2026-12-05 06:43:03",
  "title_query": "AzurPromiliaJP",
  "foreground": {
-  "hwnd": 5505712,
-  "text": "CatTemp - 文件资源管理器",
-  "pid": 39504,
-  "proc": "\"explorer.exe\",\"39504\",\"Console\",\"1\",\"388,192 K\""
+  "hwnd": 67378,
+  "text": "#人物卡（恋活）のイラスト・マンガ作品(投稿超过5万件） - pixiv - Google Chrome",
+  "pid": 21420,
+  "proc": "\"chrome.exe\",\"21420\",\"Console\",\"1\",\"6,306,728 K\""
  },
  "game": {
-  "hwnd": 16718954,
-  "text": "AzurPromiliaJP",
-  "pid": 37560
+  "hwnd": 0,
+  "text": null,
+  "pid": null
  },
  "is_game_foreground": false,
  "fg_visible": true,
- "game_visible": true,
- "game_minimized": false
+ "game_visible": null,
+ "game_minimized": null
 }

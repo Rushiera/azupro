@@ -1,0 +1,17 @@
+{
+ "tag": "064435",
+ "t0": "2026-12-05 06:44:35",
+ "inject": null,
+ "steps": [
+  {
+   "t": 2.09,
+   "msg": "agent probe",
+   "alive": false,
+   "info": "URLError(TimeoutError('timed out'))"
+  }
+ ],
+ "readings": {},
+ "verdict": {
+  "blocked": "agent 不在（游戏未起 / 未到注入阶段）"
+ }
+}
