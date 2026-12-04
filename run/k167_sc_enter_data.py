@@ -79,19 +79,20 @@ def pick_hero():
     return 101003, "fallback"
 
 
-def build(variant, conf_id):
+def build(variant, conf_id, guid=None):
+    g = GUID if guid is None else int(guid)
     # HeroItemInfo{1 guid · 2 hero_lv · 4 hero_rank · 7 hero_star · 16 conf_id · 19 type}
     # 4/7/19 依据 k161 轮已 PASS 的体（F/2026-12-05…）：缺 19 type / 7 alive_state 的体仍报 Lua nil。
-    hero = (f_varint(1, GUID) + f_varint(2, 1) + f_varint(4, 1) + f_varint(7, 0)
+    hero = (f_varint(1, g) + f_varint(2, 1) + f_varint(4, 1) + f_varint(7, 0)
             + f_varint(16, conf_id) + f_varint(19, 1))
     heros = f_bytes(1, hero)                      # PlayerHerosInfo.heros[0]
 
     # 编队（主控实体的来源：Group.control + 首个 heros[0].hero_id）
-    pos_main = f_varint(1, GUID)                  # GroupHeroPos{1 hero_id}
+    pos_main = f_varint(1, g)                     # GroupHeroPos{1 hero_id}
     pos_empty = b""                               # 空位（默认值省编码）
     group_heros = f_bytes(2, pos_main) + f_bytes(2, pos_empty) + f_bytes(2, pos_empty)
     group1 = (f_varint(1, 1) + group_heros + f_bytes(3, "队伍1".encode("utf-8"))
-              + f_varint(4, GUID))                # Group{1 id, 2 heros, 3 name, 4 control}
+              + f_varint(4, g))                   # Group{1 id, 2 heros, 3 name, 4 control}
     gm_type1 = f_bytes(1, group1) + f_varint(3, 1) + f_varint(4, 1) + f_varint(5, 1)
     gm_type6 = f_varint(3, 1) + f_varint(4, 6) + f_varint(5, 1)   # 无 groups 的第二类管理器
 
@@ -100,7 +101,7 @@ def build(variant, conf_id):
              + f_varint(6, 1) + f_varint(31, 1) + f_varint(38, 701))
 
     # GroupHero{1 hero_id · 2 hp · 3 sp · 7 alive_state}
-    battle = f_varint(1, GUID) + f_varint(2, 1000) + f_varint(3, 100) + f_varint(7, 1)
+    battle = f_varint(1, g) + f_varint(2, 1000) + f_varint(3, 100) + f_varint(7, 1)
 
     if variant == "v0":
         data = b"\x1a\x00"
@@ -199,6 +200,7 @@ def main(argv):
     out = OUT
     do_verify = "--verify" in argv
     conf_override = None
+    guid = None
     for i, a in enumerate(argv):
         if a == "--variant" and i + 1 < len(argv):
             variant = argv[i + 1]
@@ -206,16 +208,19 @@ def main(argv):
             out = os.path.abspath(argv[i + 1])
         elif a == "--conf" and i + 1 < len(argv):
             conf_override = int(argv[i + 1])
+        elif a == "--guid" and i + 1 < len(argv):
+            guid = int(argv[i + 1])
     if "--check" in argv and argv.index("--check") + 1 < len(argv):
         chk = os.path.abspath(argv[argv.index("--check") + 1])
         with open(chk, encoding="utf-8") as f:
             verify(f.read().strip())
         return 0
     conf, src = (conf_override, "cli") if conf_override else pick_hero()
-    body = build(variant, conf)
+    body = build(variant, conf, guid)
     with open(out, "w", encoding="utf-8") as f:
         f.write(body.hex() + "\n")
-    print("variant=%s conf_id=%d(%s) guid=%d player=%d" % (variant, conf, src, GUID, PLAYER_ID))
+    print("variant=%s conf_id=%d(%s) guid=%d player=%d"
+          % (variant, conf, src, GUID if guid is None else guid, PLAYER_ID))
     print("len=%d B  hex=%s" % (len(body), body.hex()))
     print("out=%s" % out)
     if do_verify:

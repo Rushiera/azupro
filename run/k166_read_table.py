@@ -65,6 +65,10 @@ def parse_strs(seg):
     return out
 
 
+COL_W = {"int": 4, "float": 4, "string": 4, "long": 8, "int64": 8,
+         "Vector2": 8, "vector2": 8, "Vector3": 12, "vector3": 12}
+
+
 class Table(object):
     def __init__(self, dec, off, name):
         self.dec = dec
@@ -89,14 +93,39 @@ class Table(object):
         self.row_base = ds + 8 + self.off_len
         self.ok = (self.tag == b"LRGB" and self.ver == b"1001")
 
+    def col_offsets(self):
+        """每列的字节偏移（按类型宽度累加）：int/float/string 4 B · long 8 B · Vector2 8 B · Vector3 12 B。
+        自检：offs[-1] + 末列宽 == rowWidth（不符时打印 WARN）。"""
+        offs = []
+        p = 0
+        for c in range(self.cols):
+            offs.append(p)
+            p += COL_W.get(self.types[c] if c < len(self.types) else "?", 4)
+        if p != self.row_width:
+            print("WARN|row_width_layout|%s cols=%d computed=%d actual=%d types=%s"
+                  % (self.name, self.cols, p, self.row_width, self.types))
+        return offs
+
     def keys(self):
+        """offTable = 列 0（键列）的取值表，宽度随键列类型：int 4 B / long 8 B（task_step 实测 1692×8=13536）。"""
+        w = COL_W.get(self.types[0] if self.types else "int", 4)
+        if w == 8:
+            return [struct.unpack_from("<Q", self.dec, self.off_table + 8 * i)[0] for i in range(self.rows)]
         return [le32(self.dec, self.off_table + 4 * i) for i in range(self.rows)]
 
     def raw_row(self, r):
         if r < 0 or r >= self.rows:
             raise IndexError("row %d out of 0..%d" % (r, self.rows - 1))
         base = self.row_base + r * self.row_width
-        return [le32(self.dec, base + 4 * c) for c in range(self.cols)]
+        offs = self.col_offsets()
+        out = []
+        for c in range(self.cols):
+            t = self.types[c] if c < len(self.types) else "?"
+            if COL_W.get(t, 4) == 8:
+                out.append(struct.unpack_from("<Q", self.dec, base + offs[c])[0])
+            else:
+                out.append(le32(self.dec, base + offs[c]))
+        return out
 
     def row(self, r):
         vals = self.raw_row(r)
