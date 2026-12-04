@@ -20,3 +20,7 @@ tools/CatTemp/
 
 # 调试符号（可由 rustc 重建）
 *.pdb
+
+# 外部件：metadata 派生物与运行日志（可由 apmd_full.py 重生成；游戏版本一变即失效）
+raw/external/global-metadata.decrypted.dat
+raw/external/*.log
