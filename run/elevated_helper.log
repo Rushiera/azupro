@@ -237,3 +237,10 @@ REQ {'cmd': 'kill', 'pid': 31652} -> {'ok': True, 'pid': 31652}
 REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
 REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 399590, 'foreground': True}
 REQ {'cmd': 'kill', 'pid': 30856} -> {'ok': False, 'pid': 30856, 'error': 'OpenProcess 0'}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 21109800, 'foreground': True}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 1382648, 'foreground': False}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 14096008, 'foreground': False}
+REQ {'cmd': 'kill', 'pid': 2856} -> {'ok': True, 'pid': 2856}

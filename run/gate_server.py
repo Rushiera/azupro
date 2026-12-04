@@ -65,10 +65,18 @@ GCM_ECHO = "--gcm-echo" in sys.argv
 # 体从 run/worldmap_notify.hex 热读（改文件即换体，不必重启 gate——换 gate 体等于踢客户端，见判例）。
 WORLDMAP = "--worldmap" in sys.argv
 WORLDMAP_FILE = os.path.join(RUN_DIR, "worldmap_notify.hex")
-# --wm-nobattle：只推 9103，不推战斗同步（默认推）。用途 = 一轮里出事时二分「是 9103 还是 10006/10009」。
-# 依据：LurukaPS `src/handlers/world.js:385` EnterWorldMap → worldSync(推 9103) + syncBattle → return {}；
-# syncBattle（`src/battle.js:277`）推 CSProtoHeroAttrInfoSync(10006) + CSProtoObjBattleInfoSync(10009)。
+# --wm-nobattle：只推 9103，不推战斗同步（默认推 10006）。
+# --wm-objbattle：额外推 10009 SCObjBattleInfoSync。默认**不推**——理由（本轮实测）：
+#   客户端 10009 的消费方是 Lua（`ui/auxiliary/serverListener.socket_10009` →
+#   `battleStore.rsp_syncObjBattleInfo`），它要求 `infos` 非 nil；空体解出的 `infos` 为 nil
+#   → `battleAction.lua:137: bad iteration (table expected, got nil)`。要发就得带真 infos
+#   （= PlayerData.heros_info.battle_infos 非空），当前 data 为空 → 发不了。
+# --wm-every：每个连接都推 9103（默认只推一次/进程）。默认单次的依据：进场景只需一次；
+#   每周期（60 s）重推会二次 CutWorld（本轮实测每周期都重跑 EnterSceneInternal）。
 WM_BATTLE = "--wm-nobattle" not in sys.argv
+WM_OBJBATTLE = "--wm-objbattle" in sys.argv
+WM_EVERY = "--wm-every" in sys.argv
+WM_SENT = [0]
 # --udp-login：UDP 1001（CSProtoLogin）业务应答——回 SCLogin(1001) KCP PUSH（InitializeListener 实读 1001 监听）
 UDP_LOGIN = "--udp-login" in sys.argv
 TOKEN_FILE = os.path.join(RUN_DIR, "token_body.hex")  # --token-file 时热读（兼容旧实验）
@@ -326,25 +334,34 @@ def handle_tcp_data(conn, d, st):
             except OSError as e:
                 log({"ev": "gcm_send_fail", "peer": peer, "err": str(e)})
         # --worldmap：9100 CSEnterWorldMap → 推 9103 CSProtoWorldMapSync（WorldMapNotify，体热读）
-        # + 战斗同步（10006 SCHeroAttrInfoSync / 10009 SCObjBattleInfoSync；体空 = 列表空，合法 protobuf）
+        # + 战斗同步：默认只发 10006（C# `BattleParser.OnSocket_10006`，空体安全）；
+        #   10009 需 `--wm-objbattle`（消费方在 Lua，空体必报 battleAction.lua:137，见上方 flag 注释）
         # 依据（三段，均实读）：① `SceneService.Create` 里 `Register(9103, OnSyncWorldMapData)`
         #   与 `Register(9104, …)`（reports/wm3/pseudo/SceneService__Create.c，同 MethodInfo 槽 qword_19106AB88）
         # ② `OnSyncWorldMapData` 只在 `cmd == 49 || cmd == 256` 进 EnterSceneInternal，末句置 inScene=true
         # ③ LurukaPS `src/handlers/world.js:385` EnterWorldMap → worldSync(推 9103) + syncBattle → return {}
         if WORLDMAP and mid == 9100 and st["tx"] is not None:
             wb = load_worldmap_body()
+            if WM_SENT[0] and not WM_EVERY:
+                log({"ev": "worldmap_skip", "peer": peer, "n_sent": WM_SENT[0],
+                     "why": "只推一次/进程（--wm-every 可每连接重推）"})
+                return
             if wb:
                 try:
                     fr = st["tx"].seal(build_plain_frame(9103, wb, plain[7:25]))
                     conn.sendall(fr)
+                    WM_SENT[0] += 1
                     log({"ev": "worldmap_sent", "peer": peer, "msgId": 9103, "len": len(fr),
-                         "body_len": len(wb), "body": wb.hex()[:600]})
+                         "body_len": len(wb), "body": wb.hex()[:600], "n_sent": WM_SENT[0]})
                 except OSError as e:
                     log({"ev": "worldmap_fail", "peer": peer, "err": str(e)})
             else:
                 log({"ev": "worldmap_empty", "peer": peer})
             if WM_BATTLE:
-                for _mid, _proto in ((10006, "SCHeroAttrInfoSync"), (10009, "SCObjBattleInfoSync")):
+                _frames = [(10006, "SCHeroAttrInfoSync")]
+                if WM_OBJBATTLE:
+                    _frames.append((10009, "SCObjBattleInfoSync"))
+                for _mid, _proto in _frames:
                     try:
                         fr = st["tx"].seal(build_plain_frame(_mid, b"", plain[7:25]))
                         conn.sendall(fr)
