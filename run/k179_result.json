@@ -1,0 +1,136 @@
+{
+ "steps": {
+  "S1": {
+   "get_Invalid": "ERR_TIMEOUT"
+  },
+  "S2": {
+   "ToExistedVString": "ERR_TIMEOUT"
+  },
+  "S4": {
+   "klass": "0x43298380"
+  }
+ },
+ "scan_vstring": {
+  "ok": true,
+  "keyword": "VString",
+  "total": 20,
+  "items": [
+   {
+    "cls": "Azur.Core.MMap.VString",
+    "asm": "AzurCore.dll",
+    "ptr": "0x431121d0"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringExtensions",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43e7dac0"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringBuilder",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43265d30"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringCenter",
+    "asm": "AzurCore.dll",
+    "ptr": "0x430beb00"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringCenterMono",
+    "asm": "AzurCore.dll",
+    "ptr": "0x431c72d0"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringCollector",
+    "asm": "AzurCore.dll",
+    "ptr": "0x432044a0"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringDefine",
+    "asm": "AzurCore.dll",
+    "ptr": "0x431e13a0"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringHashWR",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43436d00"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringHelper",
+    "asm": "AzurCore.dll",
+    "ptr": "0x41f4a030"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringModule",
+    "asm": "AzurCore.dll",
+    "ptr": "0x4325fc00"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringPool",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43298380"
+   },
+   {
+    "cls": "Azur.Core.MMap.IVStringRecorder",
+    "asm": "AzurCore.dll",
+    "ptr": "0x4323ccf0"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringOperation",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43e7df40"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringRecordInfo",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43e7e0c0"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringOpTimer",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43e7e240"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringRecorder",
+    "asm": "AzurCore.dll",
+    "ptr": "0x4323cb20"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringWR",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43269d00"
+   },
+   {
+    "cls": "Azur.Core.MMap.VStringManager",
+    "asm": "AzurPrecompile.dll",
+    "ptr": "0x4329ac10"
+   },
+   {
+    "cls": "Azur.Core.MMap.VString4",
+    "asm": "Assembly-CSharp.dll",
+    "ptr": "0xe1549c50"
+   },
+   {
+    "cls": "XLua.CSObjectWrap.AzurCoreMMapVStringWrap",
+    "asm": "Assembly-CSharp.dll",
+    "ptr": "0x44f46660"
+   }
+  ]
+ },
+ "scan_pool": {
+  "ok": true,
+  "keyword": "VStringPool",
+  "total": 1,
+  "items": [
+   {
+    "cls": "Azur.Core.MMap.VStringPool",
+    "asm": "AzurCore.dll",
+    "ptr": "0x43298380"
+   }
+  ]
+ },
+ "scanmem_pool": {
+  "ok": false,
+  "error": "bad_klass"
+ }
+}

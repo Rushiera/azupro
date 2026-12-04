@@ -6,9 +6,9 @@
   "label": "default",
   "kind": "player",
   "stage": "home",
-  "revision": 1,
+  "revision": 3,
   "created": "2026-12-05 01:35:00",
-  "updated": "2026-12-05 01:35:00",
+  "updated": "2026-12-05 03:10:23",
   "player": {
     "guid": 72491428684506897,
     "conf_id": 101010,
@@ -23,12 +23,25 @@
   "scenario": {
     "map_id": 701,
     "area_id": 701001,
-    "scene_mode": 3
+    "scene_mode": 3,
+    "spawn": [
+      34,
+      9961,
+      8003
+    ]
   },
   "events": [
     {
       "t": "2026-12-05 01:35:00",
       "ev": "created kind=player stage=home"
+    },
+    {
+      "t": "2026-12-05 02:55:58",
+      "ev": "set spawn=18760,0,18960"
+    },
+    {
+      "t": "2026-12-05 03:10:23",
+      "ev": "set spawn=34,9961,8003"
     }
   ]
 }

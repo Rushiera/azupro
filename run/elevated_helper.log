@@ -278,3 +278,6 @@ REQ {'cmd': 'kill', 'pid': 33480} -> {'ok': True, 'pid': 33480}
 REQ {'cmd': 'kill', 'pid': 38396} -> {'ok': True, 'pid': 38396}
 REQ {'cmd': 'kill', 'pid': 4616} -> {'ok': True, 'pid': 4616}
 REQ {'cmd': 'close', 'pid': 37916} -> {'ok': True, 'pid': 37916, 'windows': 5, 'posted': [True, True, True, True, True]}
+REQ {'cmd': 'kill', 'pid': 9564} -> {'ok': True, 'pid': 9564}
+REQ {'cmd': 'kill', 'pid': 22928} -> {'ok': True, 'pid': 22928}
+REQ {'cmd': 'kill', 'pid': 32580} -> {'ok': True, 'pid': 32580}
