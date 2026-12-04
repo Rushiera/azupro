@@ -446,6 +446,20 @@ def cmd_preflight(purpose, candidate=None):
     print("[PASS] 5 日志基线 = %s（ctime %s）——探针只认创建时刻晚于此的 MJLog"
           % (base[2], time.strftime("%H:%M:%S", time.localtime(base[1])) if base[1] else "?"))
 
+    # 6 共享可变输入指纹（不 BLOCK）——2026-12-05 两次轮次被污染的共同根因：
+    # 另会话在跑同一实验时改了 run/worldmap_notify.hex，起 gate 的一方读到的不是自己以为的体。
+    # 判据不是「别改」，而是「这一轮用的到底是哪一份」：把 hash/mtime 打在 preflight 上，
+    # 再与 gate 日志 worldmap_sent.body 的 sha256 对一眼，就能确认没串。
+    for _f in ("worldmap_notify.hex", "token_body.hex", "obf_key.hex"):
+        _p = os.path.join(RUN, _f)
+        if os.path.exists(_p):
+            _h, _sz = sha256(_p)
+            print("[INFO] 6 共享输入 %s = %d B · %s · mtime %s（gate 日志记的 body 应与之一致）"
+                  % (_f, _sz or 0, (_h or "")[:16],
+                     time.strftime("%H:%M:%S", time.localtime(os.path.getmtime(_p)))))
+        else:
+            print("[INFO] 6 共享输入 %s = 缺失（gate 将不发对应帧）" % _f)
+
     if fails:
         print("结论 : BLOCK → " + " / ".join(fails) + "（未占轮，现场未改）")
         return 1

@@ -88,6 +88,25 @@ SCENE_MODE = None
 for _i, _a in enumerate(sys.argv):
     if _a == "--scene-mode" and _i + 1 < len(sys.argv):
         SCENE_MODE = int(sys.argv[_i + 1])
+# --wm-mode-file：从 run/scene_mode.txt 热读 mode（每连接读一次）——一轮里换 mode 不必重启 gate。
+# #118 收敛：这是 k155 副本（gate_k155.py::load_scene_mode）的做法，并入主文件；只在显式给旗标时启用，
+# 不改既有默认行为（不给旗标时仍只有 --wm-mode-seq / --scene-mode 会发 11055）。
+WM_MODE_FILE = "--wm-mode-file" in sys.argv
+SCENE_MODE_FILE = os.path.join(RUN_DIR, "scene_mode.txt")
+
+
+def load_scene_mode():
+    """返回本轮要下发的 scene_mode 行 id；None = 不发 11055。"""
+    if not WM_MODE_FILE:
+        return None
+    try:
+        with open(SCENE_MODE_FILE, encoding="utf-8") as f:
+            s = f.read().strip()
+        if s:
+            return int(s)
+    except Exception:
+        return None
+    return None
 # --wm-five：9103 之前补 9105 CSProtoWorldMapPointSync / 9126 CSProtoWorldMapMarkListSync，之后补
 # 9147 CSProtoWorldCheckpointSync —— 即参考实现 worldSync 的全序（9105 → 9126 → 9103 → 11055 → 9147）。
 # 体：9105 `u32s`、9126 mark 列表、9147 checkpoint 均留空（当前无世界状态可填）。
@@ -181,46 +200,136 @@ def pb_varint(v):
             return bytes(out)
 
 
-def enter_game_callback_body():
-    """SCEnterGameCallbackStart(5011) 最小体：字段号按声明顺序推断（1..5）+ 两个未知字段占位。
-    判据：客户端收到后不再 10 s 超时，或发出新包。字段号错则被当未知字段忽略（行为不变）。"""
+def enter_game_callback_body(reconnect=False):
+    """SCEnterGameCallbackStart(5011)：字段 1..5（tag 实读，D §11.2）。
+    #103 起删掉旧的 7/8 占位（那两字节不是合法字段，靠「被当未知字段忽略」也不算对形状）；
+    字段 1 回显请求的 reconnect（参考实现 `reconnect: !!r.reconnect`）。
+    判据：客户端 `sceneMode` 前的 EnterGameCallback 照常执行（真机 2026-12-04 k155b 轮）。"""
     now = int(time.time() * 1000)
-    b = b"\x08\x00"                    # 1 reconnect = false
+    b = b"\x08" + bytes([1 if reconnect else 0])  # 1 reconnect（回显）
     b += b"\x10" + pb_varint(10001)    # 2 playerId
     b += b"\x18\x00"                   # 3 crcRandIndex = 0
     b += b"\x20" + pb_varint(now)      # 4 serverTime = now(ms)
     b += b"\x28\x00"                   # 5 timeOffset = 0
-    b += b"\x38\x00\x40\x00"           # 7/8 未知字段占位（拉长到 ≥18B）
     return b
 
 
-def sc_enter_game_type_body():
-    """5015 SCEnterGameType：字段 1 enter_type（pbmeta 实读，仅此 1 个字段）。"""
-    return b"\x08\x01"
+def sc_enter_game_type_body(enter_type=1):
+    """5015 SCEnterGameType：字段 1 enter_type（pbmeta 实读，仅此 1 个字段）。
+    #103：只在 reconnect 时发，且 enter_type=3 —— 参考实现 game.js:2692-2694（type2 会让客户端丢弃 9853）。"""
+    return b"\x08" + pb_varint(enter_type)
 
 
-def sc_enter_game_body():
+def sc_enter_game_body(reconnect=False, ntf_seq=0, req_seq=0, global_zone_id=908,
+                       data_head=None):
     """SCEnterGame（5001 的响应）：字段号 pbmeta 实读 1 data(PlayerData) / 2 reconnect / 3 time_zone /
     4 time / 5 time_msec / 6 player_id / 7 server_token / 8 rc4_key / 9 ntf_seq / 10 req_seq /
-    11 line_id / 12 server_id / 13 node_id / 14 global_zone_id。最小体给 1/3/4/5/6/7/11/12/13。
-    字段 3/4/5 = time_zone / time / time_msec（2026-12-04 补发；参照 LurukaPS `src/game.js::loginPackets`
+    11 line_id / 12 server_id / 13 node_id / 14 global_zone_id。
+    #103（2026-12-04 真机）补齐 2 reconnect / 9 ntf_seq / 10 req_seq / 14 global_zone_id：
+      2 回显请求字段 6；9 = 请求字段 23；10 = 请求帧 seq；14 = 908（参考实现同值）。
+    字段 3/4/5 = time_zone / time / time_msec（参照 LurukaPS `src/game.js::loginPackets`
     的 `time_zone:8 / time:unix 秒 / time_msec:毫秒余数`）。它们是 `SCEnterGame.ShouldSerialize{TimeZone,Time,TimeMsec}`
     的唯一置真来源：全 0/0/0 → `TimeUtils.ResetServerTimeForNewSession` + `SyncServerTime` 不执行（D §十六 结论 3/4）。
     字段 1 data = `0A 02 1A 00`（PlayerData{ heros_info(3): PlayerHerosInfo{} }）：
     SkillService.EnterGameHandler 三层解引用 data(+32) → herosInfo(+40) → battleInfos(+40)，
     data 为 null 才整段跳过；给出空 PlayerHerosInfo 后 battleInfos 已是空 List（new 后即就绪）
-    → 0 次循环、不 NRE。依据 D §十 · F/2026-12-03_playerdata-structure/（tag=3 引历史 pbmeta，conditional）。"""
-    b = b"\x0a\x02\x1a\x00"                        # 1 data(PlayerData) = { 3 heros_info: {} }
+    → 0 次循环、不 NRE。依据 D §十 · F/2026-12-03_playerdata-structure/（tag=3 引历史 pbmeta，conditional）。
+    data_head 仅供 `--ab-data` 阳性对照改 data 前缀（B 组 `0a 00` = 空 PlayerData，已知必 NRE）。"""
+    if data_head is None:
+        data_head = b"\x0a\x02\x1a\x00"
+    b = data_head                                   # 1 data(PlayerData) = { 3 heros_info: {} }
+    b += b"\x10" + bytes([1 if reconnect else 0])   # 2 reconnect（回显请求字段 6；#103）
     b += b"\x18\x08"                               # 3 time_zone = 8（东八区）
     b += b"\x20" + pb_varint(int(time.time()) + TIME_SKEW)     # 4 time = unix 秒（+ --time-skew）
     b += b"\x28" + pb_varint(int(time.time() * 1000) % 1000)  # 5 time_msec = 毫秒余数（0..999）
     b += b"\x30" + pb_varint(10001)                 # 6 player_id = 10001
     tok = b"local-token"
     b += b"\x3a" + bytes([len(tok)]) + tok         # 7 server_token
-    b += b"\x58\x01"                               # 11 line_id = 1
+    b += b"\x48" + pb_varint(ntf_seq)              # 9 ntf_seq（回显请求字段 23；#103）
+    b += b"\x50" + pb_varint(req_seq)              # 10 req_seq = 请求帧 seq（#103）
+    b += b"\x58\x00"                               # 11 line_id = 0（参考实现同值）
     b += b"\x62\x02" + b"jp"                       # 12 server_id = "jp"
     b += b"\x6a\x02" + b"n1"                       # 13 node_id = "n1"
+    b += b"\x70" + pb_varint(global_zone_id)       # 14 global_zone_id（#103）
     return b
+
+
+def parse_tail(tail18):
+    """请求/响应帧的 18 B 头尾（plain[7:25]）：error(2) + seq(4) + pushSeq(4) + signature(8)。
+    布局出处：LurukaPS `src/wire.js` L44–47（writeUInt16BE(error,7) / seq@9 / pushSeq@13 / sig@17）。"""
+    t = bytes(tail18)[:18]
+    if len(t) < 18:
+        t = t + b"\x00" * (18 - len(t))
+    return {"error": int.from_bytes(t[0:2], "big"), "seq": int.from_bytes(t[2:6], "big"),
+            "push_seq": int.from_bytes(t[6:10], "big"), "signature": t[10:18].hex()}
+
+
+def make_tail(t, seq=0, push_seq=0):
+    """按 wire.js 布局造 18 B 头尾（error 沿用请求）。"""
+    return (struct.pack(">H", t.get("error", 0)) + struct.pack(">I", seq)
+            + struct.pack(">I", push_seq) + bytes.fromhex(t.get("signature") or "00" * 8))
+
+
+def parse_enter_game_fields(body):
+    """CSEnterGame 请求字段（dump.cs 2221508）：6 reconnect / 23 ntf_seq / 27 device_grade /
+    41 crypto_version / 43 client_public_key。
+    🔴 旧 `gc.parse_enter_game` 取 27 当 crypto_version 是误读（27=device_grade，本机恰为 3；
+    判例 `…_csenter-game-field27-device-grade_判例.md`）。41 才是 crypto_version。两个都读并各自落日志。"""
+    out = {"reconnect": False, "ntf_seq": 0, "crypto_version": None, "device_grade": None,
+           "client_public_key": None}
+    try:
+        for fn, wt, v in gc.pb_walk(bytes(body)):
+            if fn == 6 and wt == 0:
+                out["reconnect"] = bool(v)
+            elif fn == 23 and wt == 0:
+                out["ntf_seq"] = v
+            elif fn == 27 and wt == 0:
+                out["device_grade"] = v
+            elif fn == 41 and wt == 0:
+                out["crypto_version"] = v
+            elif fn == 43 and wt == 2 and len(v) == 32:
+                out["client_public_key"] = v
+    except Exception:
+        pass
+    return out
+
+
+def build_login_frames(req_body, tail18, token_body, tx, data_head=None):
+    """5001 应答的帧序列（#103，契约 = LurukaPS `game.js::loginPackets` L2684–2716）：
+        5014(握手,未加密) → 5011 → [5015 仅 reconnect, enter_type=3] → 5001(响应,末位)
+    seq/pushSeq（wire.js 编码循环 server.js L359–376）：
+        token seq=0 push=req.push+1；5011 push=+2；5015 push=+3；
+        5001 是响应 → seq=req.seq、pushSeq=当前 ntfSeq（不再自增）。
+    返回 (wire_bytes, meta)；meta.sent 给逐帧明文头（供 k155_frames_check 自解校验）。
+    🔴 返回值已是拼接好的 bytes——调用点禁止再 `b"".join(...)`（判例 bytes-join-bytes-selftest-gap）。"""
+    t = parse_tail(tail18)
+    req = parse_enter_game_fields(req_body)
+    req.update({"seq": t["seq"], "push_seq": t["push_seq"], "error": t["error"]})
+    reconnect = bool(req["reconnect"])
+    ntf = t["push_seq"]
+    frames = []
+    ntf += 1
+    frames.append((0x1396, token_body, 0, ntf, False))
+    ntf += 1
+    frames.append((5011, enter_game_callback_body(reconnect), 0, ntf, True))
+    if reconnect:
+        ntf += 1
+        frames.append((5015, sc_enter_game_type_body(3), 0, ntf, True))
+    frames.append((5001,
+                   sc_enter_game_body(reconnect=reconnect, ntf_seq=req["ntf_seq"],
+                                      req_seq=t["seq"], global_zone_id=908, data_head=data_head),
+                   t["seq"], ntf, True))
+    parts, sent = [], []
+    for mid, body, seq, push, gcm in frames:
+        hdr_tail = make_tail(t, seq, push)
+        if gcm and tx is not None:
+            fr = tx.seal(build_plain_frame(mid, body, hdr_tail))
+        else:
+            fr = build_tcp_frame(mid, body, hdr_tail)
+        parts.append(fr)
+        sent.append({"msgId": mid, "seq": seq, "pushSeq": push, "len": len(fr),
+                     "body_len": len(body), "body": body.hex()[:400]})
+    return b"".join(parts), {"req": req, "order": [x[0] for x in frames], "sent": sent}
 
 
 def sc_login_body():
@@ -473,8 +582,10 @@ def handle_tcp_data(conn, d, st):
                 except OSError as e:
                     log({"ev": "worldmap_fail", "peer": peer, "err": str(e)})
                 # 11055 SceneModeChange{mode}：紧跟 9103（参考实现 worldSync：9103 → 11055）
-                # mode 选取：--wm-mode-seq 优先（首值，后续由 wm_live_loop 轮换探针），否则 --scene-mode。
+                # mode 选取序：--wm-mode-seq 首值（后续由 wm_live_loop 轮换探针）→ --scene-mode → --wm-mode-file 热读。
                 _mode = WM_MODE_SEQ[0] if WM_MODE_SEQ else SCENE_MODE
+                if _mode is None:
+                    _mode = load_scene_mode()
                 if _mode is not None:
                     send_scene_mode(conn, st["tx"], plain[7:25], _mode)
                 if WM_FIVE:

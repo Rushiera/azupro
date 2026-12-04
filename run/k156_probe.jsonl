@@ -1,0 +1,10 @@
+{"ev": "start", "t": 0.002, "wall": "00:05:09", "tag": "k156", "actions": "wait_agent:90", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k156_model2.jsonl", "gate_off": 531}
+{"ev": "act", "t": 0.002, "wall": "00:05:09", "name": "wait_agent", "arg": "90"}
+{"ev": "agent_up", "t": 7.084, "wall": "00:05:16", "pid": 40796, "ga": "0x7ffe03bc0000"}
+{"ev": "act_done", "t": 7.084, "wall": "00:05:16", "name": "wait_agent", "ms": 7082}
+{"ev": "done", "t": 7.084, "wall": "00:05:16", "aborted": false}
+{"ev": "start", "t": 0.002, "wall": "00:05:24", "tag": "k156", "actions": "wait_engine:100", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k156_model2.jsonl", "gate_off": 531}
+{"ev": "act", "t": 0.002, "wall": "00:05:24", "name": "wait_engine", "arg": "100"}
+{"ev": "fail", "t": 100.075, "wall": "00:07:04", "why": "platform_login_timeout"}
+{"ev": "act_done", "t": 100.075, "wall": "00:07:04", "name": "wait_engine", "ms": 100072}
+{"ev": "done", "t": 100.075, "wall": "00:07:04", "aborted": true}

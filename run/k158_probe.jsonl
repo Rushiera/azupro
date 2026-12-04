@@ -1,0 +1,10 @@
+{"ev": "start", "t": 0.002, "wall": "00:22:47", "tag": "k158", "actions": "wait_agent:90", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k158_mode2fix.jsonl", "gate_off": 531}
+{"ev": "act", "t": 0.002, "wall": "00:22:47", "name": "wait_agent", "arg": "90"}
+{"ev": "agent_up", "t": 6.063, "wall": "00:22:53", "pid": 39276, "ga": "0x7ffe03bc0000"}
+{"ev": "act_done", "t": 6.063, "wall": "00:22:53", "name": "wait_agent", "ms": 6059}
+{"ev": "done", "t": 6.063, "wall": "00:22:53", "aborted": false}
+{"ev": "start", "t": 0.002, "wall": "00:23:36", "tag": "k158", "actions": "wait_engine:100", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k158_mode2fix.jsonl", "gate_off": 11515}
+{"ev": "act", "t": 0.002, "wall": "00:23:36", "name": "wait_engine", "arg": "100"}
+{"ev": "fail", "t": 100.09, "wall": "00:25:16", "why": "platform_login_timeout"}
+{"ev": "act_done", "t": 100.09, "wall": "00:25:16", "name": "wait_engine", "ms": 100080}
+{"ev": "done", "t": 100.09, "wall": "00:25:16", "aborted": true}

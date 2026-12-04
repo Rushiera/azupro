@@ -1,0 +1,5 @@
+{"ev": "start", "t": 0.001, "wall": "00:31:23", "tag": "k159", "actions": "wait_agent:90", "gate_log": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_k159_nomode.jsonl", "gate_off": 531}
+{"ev": "act", "t": 0.001, "wall": "00:31:23", "name": "wait_agent", "arg": "90"}
+{"ev": "agent_up", "t": 6.059, "wall": "00:31:30", "pid": 36848, "ga": "0x7ffe01610000"}
+{"ev": "act_done", "t": 6.06, "wall": "00:31:30", "name": "wait_agent", "ms": 6058}
+{"ev": "done", "t": 6.06, "wall": "00:31:30", "aborted": false}
