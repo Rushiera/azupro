@@ -18,7 +18,7 @@ try:
 except Exception:
     pass
 
-DUMP = r"D:\Mau\WorkSpace\azupro\raw\dump-il2cpp\dump.cs"
+DUMP = r"D:\Mau\WorkSpace\azupro\raw\external\il2cppdumper\dump.cs"
 OUT = r"D:\Mau\WorkSpace\azupro\run\dump_tables2.txt"
 KWS = sys.argv[1:] or [
     "class TableMgr",

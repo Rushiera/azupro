@@ -29,8 +29,7 @@ tools/CatTemp/
 raw/external/global-metadata.decrypted.dat
 raw/external/*.log
 
-# Il2CppDumper 产物（输入 = GameAssembly.dll + raw/external/global-metadata.decrypted.dat，64.5 s 可重建；合计约 970 MB）
-raw/dump-il2cpp/
+# Il2CppDumper 产物（输入 = GameAssembly.dll + raw/external/global-metadata.decrypted.dat，64.5 s 可重建；合计约 950 MB；#98b 起唯一路径）
 raw/external/il2cppdumper/
 
 # MMap 整卷解码产物（28.8 MB；k157_mmap_index.py 可从 .r 原件 + key 重建）
