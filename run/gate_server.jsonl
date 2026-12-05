@@ -1619,3 +1619,5 @@
 {"ev": "tcp_closed", "peer": "127.0.0.1:58474", "t": "2026-12-05T06:49:26.422"}
 {"ev": "account_used", "id": "10001", "player_id": 10001, "stage": "home", "len": 106, "sha256": "ab2da3cb643b7539", "t": "2026-12-05T08:47:07.770"}
 {"ev": "account_used", "id": "10001", "player_id": 10001, "stage": "home", "len": 106, "sha256": "ab2da3cb643b7539", "t": "2026-12-05T08:47:07.774"}
+{"ev": "account_used", "id": "10001", "player_id": 10001, "stage": "home", "len": 106, "sha256": "ab2da3cb643b7539", "t": "2026-12-05T12:21:01.787"}
+{"ev": "account_used", "id": "10001", "player_id": 10001, "stage": "home", "len": 106, "sha256": "ab2da3cb643b7539", "t": "2026-12-05T12:21:01.789"}

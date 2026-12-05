@@ -131,6 +131,14 @@ WM_MODE_FILE = "--wm-mode-file" in sys.argv
 TASK_SYNC = "--task-sync" in sys.argv
 TASK_SYNC_TASK = 106002
 TASK_SYNC_NODE = 63
+# 🔴 9853 是**服务端主动下发**（2026-12-05 静态取证）：`CSProtoTaskSync` 在 dump 全库只出现在枚举
+#   定义 1 处、无任何引用；gate 历史日志 0 条 9853 上行 ⇒ 客户端从不请求，「收到才回」是死分支。
+#   推送时机 = 9100（CSEnterWorldMap）：此时 TaskManager/TaskStore 已创建，且客户端 recovery 正等这份
+#   数据（`TaskRecoveryHandler`：StartFullReconnect → ForbidInput(true, reason=0x1b=27 TaskRecovery)；
+#   `OnTaskSyncApplied` 才把 m_fullReconnectState 1→2 收尾 → EndRecoveryInput → ForbidInput(false)）。
+#   哨兵：每进程推一次（与 WM_SENT 同款）；`--task-sync-every` 可每连接重推。
+TASK_SYNC_SENT = [0]
+TASK_SYNC_EVERY = "--task-sync-every" in sys.argv
 for _i, _a in enumerate(sys.argv):
     if _a == "--task-sync" and _i + 1 < len(sys.argv) and sys.argv[_i + 1].isdigit():
         TASK_SYNC_TASK = int(sys.argv[_i + 1])
@@ -709,6 +717,21 @@ def handle_tcp_data(conn, d, st):
         #   与 `Register(9104, …)`（reports/wm3/pseudo/SceneService__Create.c，同 MethodInfo 槽 qword_19106AB88）
         # ② `OnSyncWorldMapData` 只在 `cmd == 49 || cmd == 256` 进 EnterSceneInternal，末句置 inScene=true
         # ③ LurukaPS `src/handlers/world.js:385` EnterWorldMap → worldSync(推 9103) + syncBattle → return {}
+        # --task-sync：9853 SCTaskSync **主动推**（客户端从不发 CSProtoTaskSync ⇒「收到才回」是死分支）。
+        # 时机 = 9100（CSEnterWorldMap）处理前先推：TaskStore 已就绪即可消费；与 worldmap 的
+        # 「一次/进程」skip 逻辑解耦（worldmap_skip 会 return，若把推送放在其后会被跳过）。
+        if TASK_SYNC and mid == 9100 and st["tx"] is not None and (TASK_SYNC_EVERY or not TASK_SYNC_SENT[0]):
+            TASK_SYNC_SENT[0] += 1
+            tb = build_task_sync_body(TASK_SYNC_TASK, TASK_SYNC_NODE)
+            try:
+                fr = st["tx"].seal(build_plain_frame(9853, tb, plain[7:25]))
+                conn.sendall(fr)
+                log({"ev": "task_sync_sent", "peer": peer, "msgId": 9853, "why": "push@9100",
+                     "n_sent": TASK_SYNC_SENT[0], "len": len(fr), "body_len": len(tb),
+                     "body_sha256": hashlib.sha256(tb).hexdigest(),
+                     "task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE})
+            except OSError as e:
+                log({"ev": "task_sync_fail", "peer": peer, "err": str(e), "why": "push@9100"})
         if WORLDMAP and mid == 9100 and st["tx"] is not None:
             wb, wb_src = load_worldmap_body()
             # 场景内保活 / mode 探针都绑「最近一次有效连接」：60 s 重连后旧连接已关，
@@ -779,8 +802,9 @@ def handle_tcp_data(conn, d, st):
                              "proto": _proto, "len": len(fr)})
                     except OSError as e:
                         log({"ev": "wm_battle_fail", "peer": peer, "msgId": _mid, "err": str(e)})
-        # --task-sync：9853 CSProtoTaskSync → 应答 SCTaskSync 最小体（任务面唯一入口；D/14 §三十七§四十三）
-        # 应答帧走 st["tx"].seal（与 9103 同路）；体 = build_task_sync_body（与 k198 同构编码）。
+        # --task-sync 兜底分支：若客户端某天主动发 9853（当前证据：从不发），仍回一份同体。
+        # 主路径是上面的「9100 时主动推」；两条路径共用 build_task_sync_body（与 k198 同构编码）。
+        # 应答帧走 st["tx"].seal（与 9103 同路）。
         if TASK_SYNC and mid == 9853 and st["tx"] is not None:
             tb = build_task_sync_body(TASK_SYNC_TASK, TASK_SYNC_NODE)
             try:
