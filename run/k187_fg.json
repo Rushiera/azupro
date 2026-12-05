@@ -1,11 +1,11 @@
 {
- "t": "2026-12-05 12:21:02",
+ "t": "2026-12-05 12:38:51",
  "title_query": "AzurPromiliaJP",
  "foreground": {
   "hwnd": 7209234,
   "text": "DawnOfWar4",
   "pid": 25596,
-  "proc": "\"DawnOfWar4.exe\",\"25596\",\"Console\",\"1\",\"8,323,836 K\""
+  "proc": "\"DawnOfWar4.exe\",\"25596\",\"Console\",\"1\",\"9,738,284 K\""
  },
  "game": {
   "hwnd": 0,
