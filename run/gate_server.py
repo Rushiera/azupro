@@ -139,6 +139,16 @@ TASK_SYNC_NODE = 63
 #   哨兵：每进程推一次（与 WM_SENT 同款）；`--task-sync-every` 可每连接重推。
 TASK_SYNC_SENT = [0]
 TASK_SYNC_EVERY = "--task-sync-every" in sys.argv
+# 触发点（2026-12-05 加）：9100（默认，向后兼容）/ 5001 / both。
+# 依据：全量重连每 ~10 s 一次，每次 `TaskRecoveryHandler.BeginFullReconnect` 都会
+#   `TaskStore.ClearForFullReconnect()`（E8 调用点 0x4D03006）清空任务表 + ForbidInput(true, 27)；
+#   而客户端只在**约一半**连接上重发 9100（`k203_gate_timeline.py` 的 seq9100），
+#   5001 则在**每条连接**上都有 ⇒ 要让「每个恢复周期都拿到 sync」，触发点应为 5001。
+# 每条连接至多推一次（`st["task_sync_done"]`）：`both` = 5001 优先、9100 兜底。
+TASK_SYNC_ON = "9100"
+for _i, _a in enumerate(sys.argv):
+    if _a == "--task-sync-on" and _i + 1 < len(sys.argv) and sys.argv[_i + 1] in ("9100", "5001", "both"):
+        TASK_SYNC_ON = sys.argv[_i + 1]
 for _i, _a in enumerate(sys.argv):
     if _a == "--task-sync" and _i + 1 < len(sys.argv) and sys.argv[_i + 1].isdigit():
         TASK_SYNC_TASK = int(sys.argv[_i + 1])
@@ -646,6 +656,33 @@ def build_task_sync_body(task_id, node_id):
     return _pb_bytes(1, task) + _pb_u32(8, task_id) + _pb_u32(10, task_id)
 
 
+def push_task_sync(conn, tx, tail, why, peer=None, st=None):
+    """推一条 9853 `SCTaskSync`（最小体）。返回 True 表示已发出。
+
+    去重/计时交给调用点：`TASK_SYNC_EVERY`（每连接重推）+ `TASK_SYNC_SENT`（每进程一次哨兵）
+    + `st["task_sync_done"]`（每条连接至多一次，`--task-sync-on both` 用）。
+    记账字段固定：`why`（push@5001 / push@9100）· `n_sent` · `len` · `body_len` · `body_sha256`；
+    失败出声 `task_sync_fail`（不静默吞）。
+    """
+    if tx is None:
+        return False
+    TASK_SYNC_SENT[0] += 1
+    tb = build_task_sync_body(TASK_SYNC_TASK, TASK_SYNC_NODE)
+    try:
+        fr = tx.seal(build_plain_frame(9853, tb, tail))
+        conn.sendall(fr)
+        log({"ev": "task_sync_sent", "peer": peer, "msgId": 9853, "why": why,
+             "n_sent": TASK_SYNC_SENT[0], "len": len(fr), "body_len": len(tb),
+             "body_sha256": hashlib.sha256(tb).hexdigest(),
+             "task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE})
+        if st is not None:
+            st["task_sync_done"] = True
+        return True
+    except OSError as e:
+        log({"ev": "task_sync_fail", "peer": peer, "err": str(e), "why": why})
+        return False
+
+
 def persist_material(client_pub, material, crypto_version):
     """material 落盘（本地离线服自造会话密钥，仅取证用；报告只写位置与指纹）。"""
     import hashlib
@@ -720,18 +757,10 @@ def handle_tcp_data(conn, d, st):
         # --task-sync：9853 SCTaskSync **主动推**（客户端从不发 CSProtoTaskSync ⇒「收到才回」是死分支）。
         # 时机 = 9100（CSEnterWorldMap）处理前先推：TaskStore 已就绪即可消费；与 worldmap 的
         # 「一次/进程」skip 逻辑解耦（worldmap_skip 会 return，若把推送放在其后会被跳过）。
-        if TASK_SYNC and mid == 9100 and st["tx"] is not None and (TASK_SYNC_EVERY or not TASK_SYNC_SENT[0]):
-            TASK_SYNC_SENT[0] += 1
-            tb = build_task_sync_body(TASK_SYNC_TASK, TASK_SYNC_NODE)
-            try:
-                fr = st["tx"].seal(build_plain_frame(9853, tb, plain[7:25]))
-                conn.sendall(fr)
-                log({"ev": "task_sync_sent", "peer": peer, "msgId": 9853, "why": "push@9100",
-                     "n_sent": TASK_SYNC_SENT[0], "len": len(fr), "body_len": len(tb),
-                     "body_sha256": hashlib.sha256(tb).hexdigest(),
-                     "task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE})
-            except OSError as e:
-                log({"ev": "task_sync_fail", "peer": peer, "err": str(e), "why": "push@9100"})
+        if (TASK_SYNC and mid == 9100 and st["tx"] is not None
+                and not st.get("task_sync_done") and TASK_SYNC_ON in ("9100", "both")
+                and (TASK_SYNC_EVERY or not TASK_SYNC_SENT[0])):
+            push_task_sync(conn, st["tx"], plain[7:25], "push@9100", peer, st)
         if WORLDMAP and mid == 9100 and st["tx"] is not None:
             wb, wb_src = load_worldmap_body()
             # 场景内保活 / mode 探针都绑「最近一次有效连接」：60 s 重连后旧连接已关，
@@ -902,6 +931,13 @@ def handle_tcp_data(conn, d, st):
                  "server_pub": SERVER_HS.pub.hex(), "body_len": len(body), "hex": ans.hex()})
         except OSError as e:
             log({"ev": "tcp_ack_fail", "peer": peer, "err": str(e)})
+        # --task-sync-on 5001/both：登录应答（含 5001 末位帧）发出后立刻推 9853。
+        # 依据：`BeginFullReconnect` 每轮都清空 TaskStore（`ClearForFullReconnect`，E8 点 0x4D03006），
+        #   而 9100 只在约一半连接出现 ⇒ 用 5001 让每个恢复周期都拿到 sync；每连接至多一次。
+        if (TASK_SYNC and TASK_SYNC_ON in ("5001", "both") and st["tx"] is not None
+                and not st.get("task_sync_done")
+                and (TASK_SYNC_EVERY or not TASK_SYNC_SENT[0])):
+            push_task_sync(conn, st["tx"], tail, "push@5001", peer, st)
     elif REPLY and not st["answered"]:
         # 旧 --reply 行为：回 5011 SCEnterGameCallbackStart（非握手实验，保留兼容）
         st["answered"] = True
@@ -1146,7 +1182,7 @@ def main():
          "account_player_id": (ACCOUNT or {}).get("player_id"),
          "account_scenario": (ACCOUNT or {}).get("scenario"),
          # 9853 任务面：起闸即回显「这轮开没开任务同步、发的是哪个任务」（默认关；D/14 §四十三）
-         "task_sync": ({"task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE} if TASK_SYNC else False)})
+         "task_sync": ({"task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE, "on": TASK_SYNC_ON, "every": TASK_SYNC_EVERY} if TASK_SYNC else False)})
     threading.Thread(target=tcp_loop, args=(t,), daemon=True).start()
     threading.Thread(target=poke_watch, args=(u,), daemon=True).start()
     udp_loop(u, ack_only)
