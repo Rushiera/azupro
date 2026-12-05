@@ -1,0 +1,25 @@
+{
+ "tag": "selftest4",
+ "t0": "2026-12-05 08:42:41",
+ "clean": [],
+ "names": [
+  "Move",
+  "PlayerMove",
+  "MoveAction",
+  "PlayerMoveAction",
+  "MoveInput",
+  "PlayerMoveInput"
+ ],
+ "steps": [
+  {
+   "t": 2.1,
+   "msg": "agent probe",
+   "alive": false,
+   "info": "URLError(TimeoutError('timed out'))"
+  }
+ ],
+ "readings": {},
+ "verdict": {
+  "blocked": "agent 不在（游戏未起 / 未到注入阶段）"
+ }
+}

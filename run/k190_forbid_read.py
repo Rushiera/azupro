@@ -50,6 +50,12 @@ AGENT_ROOT = "http://127.0.0.1:18781/"
 RUN = os.path.dirname(os.path.abspath(__file__))
 NS_IM = "Lens.Framework.Managers"
 CLS_IM = "InputManager"
+NS_TASK = "Azur.Gameplay.Task"
+CLS_TASK = "TaskManager"
+NS_AZW = "Lens.Gameplay.Modules.Azur"
+CLS_AZW = "AzurWorld"
+NS_TS = "Lens.Gameplay.UI"
+CLS_TS = "TaskStore"
 
 REASONS = [
     "Common", "QQSpeedGameStart", "ReviveHeros", "PetCatch", "PlayStory", "PlayNoUIStory",
@@ -413,6 +419,44 @@ def read_reason_pass(settle=1.0):
     return out
 
 
+def read_task_face():
+    """任务面（D-静态反编译面/14 §四十，纯只读）：AzurWorld.<TaskMgr> → TaskManager → TaskStore。
+
+    判据：m_executeTaskList len == 0 且 m_nowPlayId == 0 ⇒ 任务面空（gate 无 9853，
+    D/14 §三十七）；若 len > 0 则任务真在跑，`contentType=16600`（任务 106002）会创建
+    `TaskEntityPackageDownloadComplete`（D/14 §三十九）。
+    """
+    out = {}
+    r = read_static_field(NS_AZW, CLS_AZW, "<TaskMgr>k__BackingField")
+    out["azurworld_taskmgr"] = r
+    tm = as_ptr(r.get("value"))
+    out["taskmgr_ptr"] = hex(tm) if tm else None
+    if not tm:
+        log("task face", note="AzurWorld.<TaskMgr> 空（未初始化 / 未进游戏）", raw=r.get("value"))
+        return out
+    for f in ("m_nowPlayId", "m_hasPlayTask", "m_isInitialTaskExecution",
+              "m_hasInitialTaskLoadCompleted", "<m_taskStore>k__BackingField"):
+        d = gf(NS_TASK, CLS_TASK, f, obj=tm)
+        out[f] = {"value": d.get("value"), "type": d.get("type"), "error": d.get("error")}
+    ts = as_ptr((out.get("<m_taskStore>k__BackingField") or {}).get("value"))
+    out["taskstore_ptr"] = hex(ts) if ts else None
+    if ts:
+        for f in ("m_executeTaskList", "m_overTask", "m_finishTask", "m_taskItemList"):
+            d = gf(NS_TS, CLS_TS, f, obj=ts)
+            rec = {"value": d.get("value"), "type": d.get("type"), "error": d.get("error")}
+            p = as_ptr(d.get("value"))
+            if p:
+                h = peek_all(p, 0x20)
+                if len(h) >= 0x1C:
+                    rec["len_at_0x18"] = struct.unpack("<i", h[0x18:0x1C])[0]
+            out[f] = rec
+    log("task face", tm=out["taskmgr_ptr"], nowPlay=out.get("m_nowPlayId"),
+        hasPlay=out.get("m_hasPlayTask"), ts=out["taskstore_ptr"],
+        execLen=(out.get("m_executeTaskList") or {}).get("len_at_0x18"),
+        finLen=(out.get("m_finishTask") or {}).get("len_at_0x18"))
+    return out
+
+
 def read_all(tag_prefix):
     """读一组（map 三口径 + 总闸 + 诊断串 + means）。"""
     bucket = {"tag": tag_prefix}
@@ -531,6 +575,9 @@ def main():
     REC["readings"]["before"] = base
     is_forbid = base["IsForbid"]["value"]
 
+    # 2.5 任务面（D/14 §四十；纯只读）——判「任务面是否空」（gate 无 9853 ⇒ execLen=0）
+    REC["readings"]["task_face"] = read_task_face()
+
     # 3 31 reason 两轮（正序 + 逆序）
     rec = {"pass1": None, "pass2": None, "active": [], "unstable": []}
     if is_forbid is False:
@@ -604,6 +651,10 @@ def main():
     v["setInputLocks_count_before"] = REC["readings"]["before"].get("setInputLocks_count_at_0x20")
     v["active_reasons"] = [x["name"] for x in rec.get("active") or []]
     v["unstable_reasons"] = rec.get("unstable") or []
+    tf = REC["readings"].get("task_face") or {}
+    v["task_face_exec_len"] = (tf.get("m_executeTaskList") or {}).get("len_at_0x18")
+    v["task_face_now_play_id"] = (tf.get("m_nowPlayId") or {}).get("value")
+    v["task_face_empty"] = (v["task_face_exec_len"] == 0)
     if "after" in REC["readings"]:
         af = REC["readings"]["after"]
         v["is_forbid_after"] = af["IsForbid"]["value"]
