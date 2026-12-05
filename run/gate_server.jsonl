@@ -1617,3 +1617,5 @@
 {"ev": "key_derived", "peer": "127.0.0.1:58474", "crypto_version": 3, "device_grade": 3, "client_pub": "2e3c1290ce2ac9fec29ac57d71e80e9755472e336d52af244dd06be1e89a9b7e", "server_pub": "e247af381668fb55e205b20cb672ff1eba9012a616a22a57ee8bc3fce8e78a1e", "material_sha256": "1f614957047656316a3bef4a356e53ce5ce3cda57c995df2afd476a20678917f", "file": "D:\\Mau\\WorkSpace\\azupro\\run\\gate_material.json", "t": "2026-12-05T06:49:16.870"}
 {"ev": "tcp_eof", "peer": "127.0.0.1:58474", "t": "2026-12-05T06:49:26.421"}
 {"ev": "tcp_closed", "peer": "127.0.0.1:58474", "t": "2026-12-05T06:49:26.422"}
+{"ev": "account_used", "id": "10001", "player_id": 10001, "stage": "home", "len": 106, "sha256": "ab2da3cb643b7539", "t": "2026-12-05T08:47:07.770"}
+{"ev": "account_used", "id": "10001", "player_id": 10001, "stage": "home", "len": 106, "sha256": "ab2da3cb643b7539", "t": "2026-12-05T08:47:07.774"}

@@ -120,6 +120,22 @@ for _i, _a in enumerate(sys.argv):
 # #118 收敛：这是 k155 副本（gate_k155.py::load_scene_mode）的做法，并入主文件；只在显式给旗标时启用，
 # 不改既有默认行为（不给旗标时仍只有 --wm-mode-seq / --scene-mode 会发 11055）。
 WM_MODE_FILE = "--wm-mode-file" in sys.argv
+# --task-sync [taskId]：收到客户端 9853 CSProtoTaskSync 后，应答 SCTaskSync 最小体（默认关）。
+# 依据：任务数据唯一来源 = 9853（`TaskStore.SetSyncData(SCTaskSync)` 的 E8 唯一调用点 =
+#   `TaskManager.OnSocket_9853`，0x4D2654B → 0x4D26430）；体形状全字段见
+#   `ccbp:L3/azupro/D-静态反编译面/14-任务系统与TaskEntity工厂.md` §四十三；
+#   生成器/校验器 `run/k198_task_sync.py`（同构编码 + 自解码自检 PASS）。
+# 最小体 = SCTaskSync{ tasks=[Task{task_id, nodes=[TaskNode{node_id}]}], trace_list=[task_id], next_main_id=task_id }
+# 默认 task=106002（序章「星轨起始之迹」，全库唯一用到 contentType 16600 的任务）。
+# 判据：gate `task_sync_sent` + 客户端 `k190` 的 `task_face_exec_len > 0`；空体/缺 tasks 也合法 ⇒ 必须看计数。
+TASK_SYNC = "--task-sync" in sys.argv
+TASK_SYNC_TASK = 106002
+TASK_SYNC_NODE = 63
+for _i, _a in enumerate(sys.argv):
+    if _a == "--task-sync" and _i + 1 < len(sys.argv) and sys.argv[_i + 1].isdigit():
+        TASK_SYNC_TASK = int(sys.argv[_i + 1])
+    if _a == "--task-sync-node" and _i + 1 < len(sys.argv):
+        TASK_SYNC_NODE = int(sys.argv[_i + 1])
 SCENE_MODE_FILE = os.path.join(RUN_DIR, "scene_mode.txt")
 # ---- 账号层（2026-12-05 Rushiera 拍板：多账号 + 手动切换 + 测试号）----
 # 默认读 run/accounts/index.json 的 active 账号；`--no-account` 强制回到内建默认（A/B 对照用）。
@@ -591,6 +607,37 @@ def build_plain_frame(msg_id, body=b"", tail=None):
     return bytes(struct.pack(">I", 4 + len(inner)) + inner)
 
 
+# ---- 9853 SCTaskSync 体（纯 stdlib protobuf wire；与 run/k198_task_sync.py 同构）----
+def _pb_varint(n):
+    n = int(n)
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        out.append(b | 0x80 if n else b)
+        if not n:
+            return bytes(out)
+
+
+def _pb_u32(field, value):
+    return _pb_varint((field << 3) | 0) + _pb_varint(int(value) & 0xFFFFFFFF)
+
+
+def _pb_bytes(field, payload):
+    return _pb_varint((field << 3) | 2) + _pb_varint(len(payload)) + payload
+
+
+def build_task_sync_body(task_id, node_id):
+    """SCTaskSync{ tasks=[Task{task_id, nodes=[TaskNode{node_id}]}], trace_list=[id], next_main_id=id }。
+
+    字段号依据 Protocal.Cs（dump）：SCTaskSync 1 tasks / 8 trace_list / 10 next_main_id；
+    Task 1 task_id / 2 nodes；TaskNode 2 node_id。
+    """
+    node = _pb_u32(2, node_id)
+    task = _pb_u32(1, task_id) + _pb_bytes(2, node)
+    return _pb_bytes(1, task) + _pb_u32(8, task_id) + _pb_u32(10, task_id)
+
+
 def persist_material(client_pub, material, crypto_version):
     """material 落盘（本地离线服自造会话密钥，仅取证用；报告只写位置与指纹）。"""
     import hashlib
@@ -640,7 +687,7 @@ def handle_tcp_data(conn, d, st):
         # 🔴 9100 例外：9100 的应答是 ProtoNullRsp（空体），进场景靠服务端主动推 9103
         # （SceneService.Create 注册 9103 → OnSyncWorldMapData；见 reports/wm3）。开 --worldmap 时
         # 不再对 9100 做同 ID echo——回 echo 是错形状，客户端白等 60 s 回登录页。
-        echo_ok = GCM_ECHO_ALL or (GCM_ECHO and (mid in ECHO_CORE or mc.is_null_rsp(mid)))
+        echo_ok = (GCM_ECHO_ALL or (GCM_ECHO and (mid in ECHO_CORE or mc.is_null_rsp(mid)))) and not (TASK_SYNC and mid == 9853)
         if echo_ok and st["tx"] is not None and not (WORLDMAP and mid == 9100):
             if mid == 0x1396:
                 ans_body = load_token_body()
@@ -732,6 +779,18 @@ def handle_tcp_data(conn, d, st):
                              "proto": _proto, "len": len(fr)})
                     except OSError as e:
                         log({"ev": "wm_battle_fail", "peer": peer, "msgId": _mid, "err": str(e)})
+        # --task-sync：9853 CSProtoTaskSync → 应答 SCTaskSync 最小体（任务面唯一入口；D/14 §三十七§四十三）
+        # 应答帧走 st["tx"].seal（与 9103 同路）；体 = build_task_sync_body（与 k198 同构编码）。
+        if TASK_SYNC and mid == 9853 and st["tx"] is not None:
+            tb = build_task_sync_body(TASK_SYNC_TASK, TASK_SYNC_NODE)
+            try:
+                fr = st["tx"].seal(build_plain_frame(9853, tb, plain[7:25]))
+                conn.sendall(fr)
+                log({"ev": "task_sync_sent", "peer": peer, "msgId": 9853, "len": len(fr),
+                     "body_len": len(tb), "body_sha256": hashlib.sha256(tb).hexdigest(),
+                     "task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE})
+            except OSError as e:
+                log({"ev": "task_sync_fail", "peer": peer, "err": str(e)})
         return
     # ---- 明文帧：先反解 Translator XOR 再解析 ----
     plain = deobfuscate(d)
@@ -1061,7 +1120,9 @@ def main():
          "account": (ACCOUNT or {}).get("id"),
          "account_stage": (ACCOUNT or {}).get("stage"),
          "account_player_id": (ACCOUNT or {}).get("player_id"),
-         "account_scenario": (ACCOUNT or {}).get("scenario")})
+         "account_scenario": (ACCOUNT or {}).get("scenario"),
+         # 9853 任务面：起闸即回显「这轮开没开任务同步、发的是哪个任务」（默认关；D/14 §四十三）
+         "task_sync": ({"task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE} if TASK_SYNC else False)})
     threading.Thread(target=tcp_loop, args=(t,), daemon=True).start()
     threading.Thread(target=poke_watch, args=(u,), daemon=True).start()
     udp_loop(u, ack_only)
