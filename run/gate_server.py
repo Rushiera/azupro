@@ -146,6 +146,12 @@ TASK_SYNC_EVERY = "--task-sync-every" in sys.argv
 #   5001 则在**每条连接**上都有 ⇒ 要让「每个恢复周期都拿到 sync」，触发点应为 5001。
 # 每条连接至多推一次（`st["task_sync_done"]`）：`both` = 5001 优先、9100 兜底。
 TASK_SYNC_ON = "9100"
+# `--task-sync-values 0[,1,…]`：TaskNode.node_values（字段 1，repeated uint，非 packed）。
+# 依据（2026-12-06 03:49 客户端 MJLog）：只发 `node_id` 时客户端报
+#   `[TaskExec][Sync] …任务节点内没有任何进度相关的数据… 任务Id:106002,节点Id63,第0个`
+#   → `[TaskRecovery] 9853 apply failed`（`SetSyncData` 内 HUD 刷新抛 NRE）⇒ 节点必须带进度值。
+# 留空 = 保持旧体（`k199` 与 `k198` 的逐字节对拍仍 PASS）。
+TASK_SYNC_VALUES = []
 for _i, _a in enumerate(sys.argv):
     if _a == "--task-sync-on" and _i + 1 < len(sys.argv) and sys.argv[_i + 1] in ("9100", "5001", "both"):
         TASK_SYNC_ON = sys.argv[_i + 1]
@@ -154,6 +160,8 @@ for _i, _a in enumerate(sys.argv):
         TASK_SYNC_TASK = int(sys.argv[_i + 1])
     if _a == "--task-sync-node" and _i + 1 < len(sys.argv):
         TASK_SYNC_NODE = int(sys.argv[_i + 1])
+    if _a == "--task-sync-values" and _i + 1 < len(sys.argv):
+        TASK_SYNC_VALUES = [int(_x) for _x in sys.argv[_i + 1].split(",") if _x.strip().isdigit()]
 SCENE_MODE_FILE = os.path.join(RUN_DIR, "scene_mode.txt")
 # ---- 账号层（2026-12-05 Rushiera 拍板：多账号 + 手动切换 + 测试号）----
 # 默认读 run/accounts/index.json 的 active 账号；`--no-account` 强制回到内建默认（A/B 对照用）。
@@ -645,13 +653,17 @@ def _pb_bytes(field, payload):
     return _pb_varint((field << 3) | 2) + _pb_varint(len(payload)) + payload
 
 
-def build_task_sync_body(task_id, node_id):
-    """SCTaskSync{ tasks=[Task{task_id, nodes=[TaskNode{node_id}]}], trace_list=[id], next_main_id=id }。
+def build_task_sync_body(task_id, node_id, values=None):
+    """SCTaskSync{ tasks=[Task{task_id, nodes=[TaskNode{node_values, node_id}]}], trace_list=[id], next_main_id=id }。
 
     字段号依据 Protocal.Cs（dump）：SCTaskSync 1 tasks / 8 trace_list / 10 next_main_id；
-    Task 1 task_id / 2 nodes；TaskNode 2 node_id。
+    Task 1 task_id / 2 nodes；TaskNode **1 node_values**（repeated uint，非 packed）/ 2 node_id。
+    `values` 为空 ⇒ 只发 node_id（旧体，`k199` 对拍基准）；非空 ⇒ 每个值一条字段 1 varint。
     """
-    node = _pb_u32(2, node_id)
+    node = b""
+    for v in (values or []):
+        node += _pb_u32(1, v)
+    node += _pb_u32(2, node_id)
     task = _pb_u32(1, task_id) + _pb_bytes(2, node)
     return _pb_bytes(1, task) + _pb_u32(8, task_id) + _pb_u32(10, task_id)
 
@@ -667,14 +679,14 @@ def push_task_sync(conn, tx, tail, why, peer=None, st=None):
     if tx is None:
         return False
     TASK_SYNC_SENT[0] += 1
-    tb = build_task_sync_body(TASK_SYNC_TASK, TASK_SYNC_NODE)
+    tb = build_task_sync_body(TASK_SYNC_TASK, TASK_SYNC_NODE, TASK_SYNC_VALUES)
     try:
         fr = tx.seal(build_plain_frame(9853, tb, tail))
         conn.sendall(fr)
         log({"ev": "task_sync_sent", "peer": peer, "msgId": 9853, "why": why,
              "n_sent": TASK_SYNC_SENT[0], "len": len(fr), "body_len": len(tb),
              "body_sha256": hashlib.sha256(tb).hexdigest(),
-             "task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE})
+             "task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE, "values": TASK_SYNC_VALUES})
         if st is not None:
             st["task_sync_done"] = True
         return True
@@ -835,13 +847,13 @@ def handle_tcp_data(conn, d, st):
         # 主路径是上面的「9100 时主动推」；两条路径共用 build_task_sync_body（与 k198 同构编码）。
         # 应答帧走 st["tx"].seal（与 9103 同路）。
         if TASK_SYNC and mid == 9853 and st["tx"] is not None:
-            tb = build_task_sync_body(TASK_SYNC_TASK, TASK_SYNC_NODE)
+            tb = build_task_sync_body(TASK_SYNC_TASK, TASK_SYNC_NODE, TASK_SYNC_VALUES)
             try:
                 fr = st["tx"].seal(build_plain_frame(9853, tb, plain[7:25]))
                 conn.sendall(fr)
                 log({"ev": "task_sync_sent", "peer": peer, "msgId": 9853, "len": len(fr),
                      "body_len": len(tb), "body_sha256": hashlib.sha256(tb).hexdigest(),
-                     "task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE})
+                     "task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE, "values": TASK_SYNC_VALUES})
             except OSError as e:
                 log({"ev": "task_sync_fail", "peer": peer, "err": str(e)})
         return
@@ -1182,7 +1194,7 @@ def main():
          "account_player_id": (ACCOUNT or {}).get("player_id"),
          "account_scenario": (ACCOUNT or {}).get("scenario"),
          # 9853 任务面：起闸即回显「这轮开没开任务同步、发的是哪个任务」（默认关；D/14 §四十三）
-         "task_sync": ({"task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE, "on": TASK_SYNC_ON, "every": TASK_SYNC_EVERY} if TASK_SYNC else False)})
+         "task_sync": ({"task": TASK_SYNC_TASK, "node": TASK_SYNC_NODE, "on": TASK_SYNC_ON, "every": TASK_SYNC_EVERY, "values": TASK_SYNC_VALUES} if TASK_SYNC else False)})
     threading.Thread(target=tcp_loop, args=(t,), daemon=True).start()
     threading.Thread(target=poke_watch, args=(u,), daemon=True).start()
     udp_loop(u, ack_only)

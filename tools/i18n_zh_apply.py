@@ -177,6 +177,7 @@ def main():
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--restore', action='store_true')
+    ap.add_argument('--text-only', action='store_true', help='只换两个 TextAsset，不动 6 字体 + static 包')
     a = ap.parse_args()
     if not (a.dry or a.apply or a.restore):
         print('需要 --dry / --apply / --restore')
@@ -203,7 +204,7 @@ def main():
     tal[st] = tal.get(st, 0) + 1
     print('  %-14s resources.assets  %s' % (st, extra))
 
-    for pkg, name in BUNDLES:
+    for pkg, name in ([] if a.text_only else BUNDLES):
         st, extra = bundle_state(pkg, name, a.apply)
         tal[st] = tal.get(st, 0) + 1
         print('  %-14s %s' % (st, name))

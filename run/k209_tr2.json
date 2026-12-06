@@ -1,0 +1,258 @@
+{
+ "tag": "tr2",
+ "t0": "2026-12-06 04:01:47",
+ "steps": [
+  {
+   "t": 1796500907.91,
+   "msg": "taskmgr",
+   "ptr": "0x1712688000"
+  },
+  {
+   "t": 1796500907.91,
+   "msg": "taskcore",
+   "ptr": "0x1711f93a50"
+  },
+  {
+   "t": 1796500907.91,
+   "msg": "handle_list",
+   "ptr": "0x1711f93a20",
+   "items": "0x1712693630",
+   "size": 16
+  },
+  {
+   "t": 1796500907.96,
+   "msg": "scan_handler",
+   "klass": "0xe17ee860",
+   "names": 0
+  },
+  {
+   "t": 1796500907.98,
+   "msg": "handles",
+   "n": 14,
+   "is_handler": [
+    "0x17129575b0"
+   ]
+  },
+  {
+   "t": 1796500908.18,
+   "msg": "prop",
+   "method": "get_IsReconnectTypePending",
+   "value": null
+  },
+  {
+   "t": 1796500908.4,
+   "msg": "prop",
+   "method": "get_IsFullReconnectPending",
+   "value": null
+  },
+  {
+   "t": 1796500908.61,
+   "msg": "prop",
+   "method": "get_HasFullReconnectFailed",
+   "value": null
+  },
+  {
+   "t": 1796500908.81,
+   "msg": "prop",
+   "method": "get_IsTaskRecoveryReady",
+   "value": null
+  },
+  {
+   "t": 1796500909.03,
+   "msg": "prop",
+   "method": "get_CanResumeFullReconnect",
+   "value": null
+  },
+  {
+   "t": 1796500909.04,
+   "msg": "verdict",
+   "handler": "0x17129575b0",
+   "state_0x54": 0,
+   "isRestoringTaskExecution": false,
+   "props": {
+    "get_IsReconnectTypePending": null,
+    "get_IsFullReconnectPending": null,
+    "get_HasFullReconnectFailed": null,
+    "get_IsTaskRecoveryReady": null,
+    "get_CanResumeFullReconnect": null
+   }
+  }
+ ],
+ "readings": {
+  "handle_list": {
+   "ptr": "0x1711f93a20",
+   "size": 16
+  },
+  "scan_raw": "{'ok': True, 'keyword': 'TaskRecoveryHandler', 'total': 1, 'items': [{'cls': 'Azur.Gameplay.Task.TaskRecoveryHandler', 'asm': 'Assembly-CSharp.dll', 'ptr': '0xe17ee860'}]}",
+  "handles": [
+   {
+    "ptr": "0x15703e7c0",
+    "klass": "0x41f5d3f0",
+    "state_0x54": 0,
+    "isRestoring_0x58": true,
+    "isCreated_0x44": false,
+    "handled_0x45": false,
+    "pending_0x50": false,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x10",
+    "skipped": "implausible_ptr"
+   },
+   {
+    "ptr": "0x17129575b0",
+    "klass": "0xe17ee860",
+    "state_0x54": 0,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": true,
+    "handled_0x45": false,
+    "pending_0x50": false,
+    "is_handler": true
+   },
+   {
+    "ptr": "0x1712632480",
+    "klass": "0xe17e51f0",
+    "state_0x54": 0,
+    "isRestoring_0x58": true,
+    "isCreated_0x44": true,
+    "handled_0x45": false,
+    "pending_0x50": false,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x170d18ef00",
+    "klass": "0xe17eebc0",
+    "state_0x54": 0,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": true,
+    "handled_0x45": false,
+    "pending_0x50": false,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x17126f02d0",
+    "klass": "0xe17e56c0",
+    "state_0x54": 1,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": true,
+    "handled_0x45": false,
+    "pending_0x50": true,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x1712712180",
+    "klass": "0xe17edd90",
+    "state_0x54": 23,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": false,
+    "handled_0x45": false,
+    "pending_0x50": true,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x17126f0280",
+    "klass": "0xe17ee0d0",
+    "state_0x54": 0,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": false,
+    "handled_0x45": false,
+    "pending_0x50": true,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x17126f01e0",
+    "klass": "0x41f42c30",
+    "state_0x54": 1,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": true,
+    "handled_0x45": false,
+    "pending_0x50": true,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x170d191f60",
+    "klass": "0xe17e4bc0",
+    "state_0x54": 0,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": true,
+    "handled_0x45": false,
+    "pending_0x50": false,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x1712957540",
+    "klass": "0xe17eea10",
+    "state_0x54": 23,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": true,
+    "handled_0x45": false,
+    "pending_0x50": true,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x17126f00f0",
+    "klass": "0xe17e5870",
+    "state_0x54": 1,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": true,
+    "handled_0x45": false,
+    "pending_0x50": true,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x170d18e630",
+    "klass": "0xe17ef020",
+    "state_0x54": 0,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": false,
+    "handled_0x45": false,
+    "pending_0x50": false,
+    "is_handler": false
+   },
+   {
+    "ptr": "0x1711f923c0",
+    "klass": "0xe17ef350",
+    "state_0x54": 0,
+    "isRestoring_0x58": false,
+    "isCreated_0x44": false,
+    "handled_0x45": false,
+    "pending_0x50": true,
+    "is_handler": false
+   }
+  ],
+  "props": {
+   "get_IsReconnectTypePending": {
+    "raw": "OK method=get_IsReconnectTypePending argc=0 ret_type=System.Boolean ret=0 exc=0x0 hdr=000000000000000000000000000000004200000000000000",
+    "value": null
+   },
+   "get_IsFullReconnectPending": {
+    "raw": "OK method=get_IsFullReconnectPending argc=0 ret_type=System.Boolean ret=0 exc=0x0 hdr=000000000000000000000000000000000000000000000000",
+    "value": null
+   },
+   "get_HasFullReconnectFailed": {
+    "raw": "OK method=get_HasFullReconnectFailed argc=0 ret_type=System.Boolean ret=0 exc=0x0 hdr=000000000000000000000000000000008946fcfe41d09422",
+    "value": null
+   },
+   "get_IsTaskRecoveryReady": {
+    "raw": "OK method=get_IsTaskRecoveryReady argc=0 ret_type=System.Boolean ret=0 exc=0x0 hdr=0000000000000000000000000000000027ed27c1d89783a0",
+    "value": null
+   },
+   "get_CanResumeFullReconnect": {
+    "raw": "OK method=get_CanResumeFullReconnect argc=0 ret_type=System.Boolean ret=0 exc=0x0 hdr=0000000000000000000000000000000029339a3429aa5ee1",
+    "value": null
+   }
+  }
+ },
+ "verdict": {
+  "handler": "0x17129575b0",
+  "state_0x54": 0,
+  "isRestoringTaskExecution": false,
+  "props": {
+   "get_IsReconnectTypePending": null,
+   "get_IsFullReconnectPending": null,
+   "get_HasFullReconnectFailed": null,
+   "get_IsTaskRecoveryReady": null,
+   "get_CanResumeFullReconnect": null
+  }
+ }
+}

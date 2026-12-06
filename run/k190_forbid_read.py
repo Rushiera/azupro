@@ -435,25 +435,31 @@ def read_task_face():
         log("task face", note="AzurWorld.<TaskMgr> 空（未初始化 / 未进游戏）", raw=r.get("value"))
         return out
     for f in ("m_nowPlayId", "m_hasPlayTask", "m_isInitialTaskExecution",
-              "m_hasInitialTaskLoadCompleted", "<m_taskStore>k__BackingField"):
+              "m_hasInitialTaskLoadCompleted", "m_taskCore"):
         d = gf(NS_TASK, CLS_TASK, f, obj=tm)
         out[f] = {"value": d.get("value"), "type": d.get("type"), "error": d.get("error")}
-    ts = as_ptr((out.get("<m_taskStore>k__BackingField") or {}).get("value"))
-    out["taskstore_ptr"] = hex(ts) if ts else None
-    if ts:
-        for f in ("m_executeTaskList", "m_overTask", "m_finishTask", "m_taskItemList"):
-            d = gf(NS_TS, CLS_TS, f, obj=ts)
-            rec = {"value": d.get("value"), "type": d.get("type"), "error": d.get("error")}
-            p = as_ptr(d.get("value"))
-            if p:
-                h = peek_all(p, 0x20)
-                if len(h) >= 0x1C:
-                    rec["len_at_0x18"] = struct.unpack("<i", h[0x18:0x1C])[0]
-            out[f] = rec
+    # 🔴 2026-12-06 更正：`<m_taskStore>k__BackingField` 不在 TaskManager 上（dump.cs L1183037 = TaskBaseHandle 的字段），
+    # 上机两轮均回 field_not_found ⇒ 旧读法结构性不可能有值。判「任务面空不空」改用 TaskManager 自己的容器：
+    # m_executeIdList(0x68) / m_refreshIdList(0x70) / m_exeTaskQueue(0x88)（dump.cs L1183441-1183445）。
+    for f in ("m_executeIdList", "m_refreshIdList"):
+        d = gf(NS_TASK, CLS_TASK, f, obj=tm)
+        rec = {"value": d.get("value"), "type": d.get("type"), "error": d.get("error")}
+        p = as_ptr(d.get("value"))
+        if p:
+            h = peek_all(p, 0x20)
+            if len(h) >= 0x1C:
+                rec["len_at_0x18"] = struct.unpack("<i", h[0x18:0x1C])[0]
+        out[f] = rec
+    # `m_exeTaskQueue` 是 `TaskQueue`（类，非 List）——只留指针，不读 +0x18 长度
+    # （2026-12-06 ts3 实测：读 +0x18 得 308024960 垃圾值 ⇒ 该口径不可用，不进判据）
+    d = gf(NS_TASK, CLS_TASK, "m_exeTaskQueue", obj=tm)
+    out["m_exeTaskQueue"] = {"value": d.get("value"), "type": d.get("type"), "error": d.get("error")}
+    core = as_ptr((out.get("m_taskCore") or {}).get("value"))
+    out["taskcore_ptr"] = hex(core) if core else None
     log("task face", tm=out["taskmgr_ptr"], nowPlay=out.get("m_nowPlayId"),
-        hasPlay=out.get("m_hasPlayTask"), ts=out["taskstore_ptr"],
-        execLen=(out.get("m_executeTaskList") or {}).get("len_at_0x18"),
-        finLen=(out.get("m_finishTask") or {}).get("len_at_0x18"))
+        hasPlay=out.get("m_hasPlayTask"), core=out["taskcore_ptr"],
+        execLen=(out.get("m_executeIdList") or {}).get("len_at_0x18"),
+        queueLen=(out.get("m_exeTaskQueue") or {}).get("len_at_0x18"))
     return out
 
 
@@ -652,7 +658,7 @@ def main():
     v["active_reasons"] = [x["name"] for x in rec.get("active") or []]
     v["unstable_reasons"] = rec.get("unstable") or []
     tf = REC["readings"].get("task_face") or {}
-    v["task_face_exec_len"] = (tf.get("m_executeTaskList") or {}).get("len_at_0x18")
+    v["task_face_exec_len"] = (tf.get("m_executeIdList") or {}).get("len_at_0x18")
     v["task_face_now_play_id"] = (tf.get("m_nowPlayId") or {}).get("value")
     v["task_face_empty"] = (v["task_face_exec_len"] == 0)
     if "after" in REC["readings"]:

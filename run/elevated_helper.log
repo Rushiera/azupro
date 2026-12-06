@@ -352,3 +352,12 @@ REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], '
 REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 16718954, 'foreground': False}
 REQ {'cmd': 'close', 'pid': 37560} -> {'ok': True, 'pid': 37560, 'windows': 5, 'posted': [True, True, True, True, True]}
 REQ {'cmd': 'kill', 'pid': 37560} -> {'ok': True, 'pid': 37560}
+REQ {'cmd': 'kill', 'pid': 47556} -> {'ok': True, 'pid': 47556}
+REQ {'cmd': 'kill', 'pid': 40152} -> {'ok': True, 'pid': 40152}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 52106106, 'foreground': True}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 24315254, 'foreground': True}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 30935768, 'foreground': True}
+REQ {'cmd': 'kill', 'pid': 48464} -> {'ok': True, 'pid': 48464}
