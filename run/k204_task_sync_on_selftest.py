@@ -80,7 +80,7 @@ def tail_for(seq):
     return struct.pack(">H", 0) + struct.pack(">I", seq) + struct.pack(">I", 2) + b"\x11" * 8
 
 
-def setup(on, every, log_name):
+def setup(on, every, log_name, worldmap=False, wm_sent=0, wm_every=False):
     g.TASK_SYNC = True
     g.TASK_SYNC_ON = on
     g.TASK_SYNC_EVERY = every
@@ -89,7 +89,9 @@ def setup(on, every, log_name):
     g.REPLY_ENTER_GAME = True
     g.REPLY_CHAIN = False
     g.AB_DATA = False
-    g.WORLDMAP = False
+    g.WORLDMAP = worldmap
+    g.WM_EVERY = wm_every
+    g.WM_SENT[0] = wm_sent
     g.LOG = os.path.join(RUN_DIR, log_name)
     open(g.LOG, "w", encoding="utf-8").close()
 
@@ -117,9 +119,9 @@ def sent(log_path):
     return [r for r in rows if r.get("ev") == "task_sync_sent"], rows
 
 
-def case(name, on, every, steps):
+def case(name, on, every, steps, worldmap=False, wm_sent=0):
     log = "k204_%s.jsonl" % name
-    setup(on, every, log)
+    setup(on, every, log, worldmap=worldmap, wm_sent=wm_sent)
     conns = []
     for step in steps:
         conn = _FakeConn()
@@ -136,9 +138,9 @@ def case(name, on, every, steps):
     return evs, rows
 
 
-def check(name, on, every, steps, want):
+def check(name, on, every, steps, want, worldmap=False, wm_sent=0):
     """want = [(why, n_expected), ...] 的有序列表；按出现顺序比对。"""
-    evs, rows = case(name, on, every, steps)
+    evs, rows = case(name, on, every, steps, worldmap=worldmap, wm_sent=wm_sent)
     got = [(e.get("why"), e.get("n_sent")) for e in evs]
     got_whys = [w for w, _ in got]
     ok = got_whys == [w for w, _ in want]
@@ -167,6 +169,10 @@ def main():
     # F：every=True（跨连接重推）→ 两条连接各一次
     ok &= check("F", "5001", True, [[("5001",)], [("5001",)]],
                 [("push@5001", 1), ("push@5001", 2)])
+    # G：worldmap skip 的 return 不得吞掉场景 9853（2026-12-10 缺陷回归）——
+    #    第二条连接 WM_SENT 已置 1 ⇒ 走 skip 分支，仍须 push@scene-skip 一次
+    ok &= check("G", "scene", True, [[("5001",), ("9100",)]], [("push@scene-skip", 1)],
+                worldmap=True, wm_sent=1)
     print("== %s" % ("ALL_PASS" if ok else "HAS_FAIL"))
     return 0 if ok else 1
 

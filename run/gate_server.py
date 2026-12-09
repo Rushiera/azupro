@@ -923,6 +923,15 @@ def handle_tcp_data(conn, d, st):
             if WM_SENT[0] and not WM_EVERY:
                 log({"ev": "worldmap_skip", "peer": peer, "n_sent": WM_SENT[0],
                      "why": "只推一次/进程（--wm-every 可每连接重推）", "src": wb_src})
+                # 修（2026-12-10 实测）：worldmap skip 的 return 曾把「场景 9853 推送」一并吞掉——
+                # 重连后 TaskStore.ClearForFullReconnect 已清空任务表，conn2/conn3 因此一次 9853 都没收到
+                # （证据：gate_s2 两处 worldmap_skip = conn2/conn3，task_sync_sent 仅 conn1 一条）。
+                # 判据：skip 连接也必须出现 task_sync_sent（why=push@scene-skip）。
+                if (TASK_SYNC and TASK_SYNC_ON in ("scene", "both") and st["tx"] is not None
+                        and not st.get("task_sync_scene_done")
+                        and (TASK_SYNC_EVERY or not TASK_SYNC_SENT[0])):
+                    if push_task_sync(conn, st["tx"], plain[7:25], "push@scene-skip", peer, st):
+                        st["task_sync_scene_done"] = True
                 return
             if wb:
                 # 五帧全序（参考实现 worldSync publish()）：9105 → 9126 → 9103 → 11055 → 9147。

@@ -23,6 +23,7 @@
 | **`k155_selftest.py`** | 离线自检（不占端口、不起游戏）：reconnect=false/true 两组帧 + 「错序必须被检出」负对照 + 11055 体 + **`handler-send`（fake conn 直驱 `handle_tcp_data`，覆盖拼接/sendall/日志/checker，判例 `bytes-join-bytes-selftest-gap` 的离线复现面）** | `k155_selftest.py [gate_server\|gate_k155]`（默认主文件）；判据 = `ALL_PASS`（5 项） |
 | **`k155_watch.py`** | 轮内盯盘：`REQ/ACK/WM/MODE/G9100` 五类事件逐条打印；见到 ACK+MODE 后等第二次 ACK（reconnect 观察） | `k155_watch.py <gate.jsonl> [超时=240] [sinceHH:MM:SS]` |
 | **`k155_online.py`** | 读 `AzurWorld.get_Instance → get_OnlineMode / get_IsMulitPlayerOnlineMode / get_CurWorldId`（invoke 按 method 名配对轮询） | `k155_online.py`；判据 = boxed `+0x10` = `1` / `false` / `700` |
+| **`k221_ping_read.py`** | 读客户端 `MainHeartPingCache`（`Azur.Gameplay.Core.Net`）：`GetLastPing` / `GetAveragePing` / `GetMinPing` / `GetMaxPing` / `get_Count`——判 UI「999 ms」是否已修 | `k221_ping_read.py [--tag X]` → `run/k221_<tag>.json`；判据 = 1–5 ms。⚠ 已知：本机两次 `invoke` 只回 `state=running`（15–20 s 未 settle），**未取得数值**（`F/2026-12-10_launch-clean-and-gate-fixes/` §一-9） |
 | `gate_crypto.py` | 握手与帧库：X25519 / HKDF / GateGcmCipher / 5001·5014 编解码 | `selftest_gate_e2e.py` 自测 6/6 |
 | `gate_server_x25519.json` | 服务端密钥对（**持久**：客户端重连不能换 pub） | 删掉 = 换钥，客户端会 `MatchesKey` 失败 |
 | `gate_material.json` | 最近一次派生出的 40 B material | 双向加解密对账 |
