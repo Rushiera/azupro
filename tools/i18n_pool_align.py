@@ -1052,6 +1052,226 @@ def cmd_segstat(args):
     return 0
 
 
+def cmd_verifysig(args):
+    path = args[0]
+    o = {'limit': 20, 'out': ''}
+    rest = args[1:]
+    i = 0
+    while i < len(rest):
+        x = rest[i]
+        if x.startswith('--'):
+            k = x[2:]
+            if '=' in k:
+                k, _, v = k.partition('=')
+            elif i + 1 < len(rest):
+                i += 1
+                v = rest[i]
+            else:
+                v = ''
+            if k in o:
+                o[k] = int(v) if k == 'limit' else v
+        i += 1
+    same = []
+    diff = []
+    nosig = 0
+    n = 0
+    for line in open(path, encoding='utf-8'):
+        p = line.rstrip('\n').split('\t')
+        if len(p) < 5:
+            continue
+        n += 1
+        astr, bstr = p[0], p[1]
+        sa_, sb_ = sig_of(astr), sig_of(bstr)
+        if not sa_ and not sb_:
+            nosig += 1
+            continue
+        if sa_ == sb_:
+            same.append(line.rstrip('\n'))
+        else:
+            diff.append(line.rstrip('\n'))
+    print('rows=%d no_sig=%d sig_same=%d sig_diff=%d' % (n, nosig, len(same), len(diff)))
+    print('\n-- same --')
+    for x in same[:o['limit']]:
+        p = x.split('\t')
+        print('  %-36s | %-36s' % (p[0][:34], p[1][:34]))
+    print('\n-- diff --')
+    for x in diff[:10]:
+        p = x.split('\t')
+        print('  %-36s | %-36s' % (p[0][:34], p[1][:34]))
+    if o['out']:
+        open(o['out'], 'w', encoding='utf-8').write('\n'.join(same))
+        print('out|%s|%d' % (o['out'], len(same)))
+    return 0
+
+
+def cmd_hanfilter(args):
+    path = args[0]
+    o = {'limit': 30, 'out': '', 'minover': 1, 'minsig': 1}
+    rest = args[1:]
+    i = 0
+    while i < len(rest):
+        x = rest[i]
+        if x.startswith('--'):
+            k = x[2:]
+            if '=' in k:
+                k, _, v = k.partition('=')
+            elif i + 1 < len(rest):
+                i += 1
+                v = rest[i]
+            else:
+                v = ''
+            if k in o:
+                o[k] = v if k == 'out' else int(v)
+        i += 1
+    keep = []
+    rej = {'sig_diff': 0, 'no_sig': 0, 'no_han_overlap': 0}
+    n = 0
+    for line in open(path, encoding='utf-8'):
+        p = line.rstrip('\n').split('\t')
+        if len(p) < 5:
+            continue
+        n += 1
+        astr, bstr = p[0], p[1]
+        sa_, sb_ = sig_of(astr), sig_of(bstr)
+        if not sa_ and not sb_:
+            rej['no_sig'] += 1
+            continue
+        if sa_ != sb_ or len(sa_) < o['minsig']:
+            rej['sig_diff'] += 1
+            continue
+        ov = len(han_set(astr) & han_set(bstr))
+        if ov < o['minover']:
+            rej['no_han_overlap'] += 1
+            continue
+        keep.append((line.rstrip('\n'), ov))
+    print('rows=%d keep=%d rej=%s' % (n, len(keep), rej))
+    for x, ov in keep[:o['limit']]:
+        p = x.split('\t')
+        print('  ov=%-2d %-34s | %-34s' % (ov, p[0][:32], p[1][:32]))
+    if o['out']:
+        open(o['out'], 'w', encoding='utf-8').write('\n'.join(x for x, ov in keep))
+        print('out|%s|%d' % (o['out'], len(keep)))
+    return 0
+
+
+def cmd_psample(args):
+    path = args[0]
+    o = {'n': 20}
+    rest = args[1:]
+    i = 0
+    while i < len(rest):
+        x = rest[i]
+        if x.startswith('--'):
+            k = x[2:]
+            if '=' in k:
+                k, _, v = k.partition('=')
+            elif i + 1 < len(rest):
+                i += 1
+                v = rest[i]
+            else:
+                v = ''
+            if k in o:
+                o[k] = int(v)
+        i += 1
+    lines = [l.rstrip('\n') for l in open(path, encoding='utf-8') if l.strip()]
+    n = len(lines)
+    step = max(1, n // o['n'])
+    print('lines=%d step=%d' % (n, step))
+    k = 0
+    shown = 0
+    while k < n and shown < o['n']:
+        p = lines[k].split('\t')
+        print('#%-3d %-42s | %-42s r=%s' % (k, p[0][:40].replace('\n', ' '), p[1][:40].replace('\n', ' '), p[4] if len(p) > 4 else '-'))
+        shown += 1
+        k += step
+    return 0
+
+
+def cmd_mkpairs(args):
+    src, out = args[0], args[1]
+    seen = set()
+    lines = []
+    skip = {'dup': 0, 'has_kakko': 0, 'bad': 0}
+    for line in open(src, encoding='utf-8'):
+        p = line.rstrip('\n').split('\t')
+        if len(p) < 2:
+            skip['bad'] += 1
+            continue
+        a, b = p[0], p[1]
+        if not a or not b:
+            skip['bad'] += 1
+            continue
+        if '\t' in a or '\t' in b or '\n' in b:
+            skip['bad'] += 1
+            continue
+        if '（' in a or '（' in b:
+            skip['has_kakko'] += 1
+            continue
+        if a in seen:
+            skip['dup'] += 1
+            continue
+        seen.add(a)
+        lines.append('%s\t%s' % (a, b))
+    open(out, 'w', encoding='utf-8').write('\n'.join(lines))
+    print('pairs=%d skip=%s out=%s' % (len(lines), skip, out))
+    return 0
+
+
+ELEM_JP = {'火': '火', '水': '水', '木': '木', '雷': '雷', '地': '地', '風': '风', '光': '光', '闇': '暗', '無': '无'}
+ELEM_CN = set('火水木雷地风光暗无')
+
+
+def elems_jp(s):
+    return set(ELEM_JP[c] for c in s if c in ELEM_JP)
+
+
+def elems_cn(s):
+    return set(c for c in s if c in ELEM_CN)
+
+
+def cmd_elemfilter(args):
+    path = args[0]
+    o = {'limit': 30, 'out': ''}
+    rest = args[1:]
+    i = 0
+    while i < len(rest):
+        x = rest[i]
+        if x.startswith('--'):
+            k = x[2:]
+            if '=' in k:
+                k, _, v = k.partition('=')
+            elif i + 1 < len(rest):
+                i += 1
+                v = rest[i]
+            else:
+                v = ''
+            if k in o:
+                o[k] = v if k == 'out' else int(v)
+        i += 1
+    keep = []
+    rej = {'elem_mismatch': 0}
+    n = 0
+    for line in open(path, encoding='utf-8'):
+        p = line.rstrip('\n').split('\t')
+        if len(p) < 2:
+            continue
+        n += 1
+        astr, bstr = p[0], p[1]
+        ea, eb = elems_jp(astr), elems_cn(bstr)
+        if ea and ea != eb:
+            rej['elem_mismatch'] += 1
+            continue
+        keep.append(line.rstrip('\n'))
+    print('rows=%d keep=%d rej=%s' % (n, len(keep), rej))
+    for x in keep[:o['limit']]:
+        p = x.split('\t')
+        print('  %-40s | %-40s' % (p[0][:38].replace('\n', ' '), p[1][:38].replace('\n', ' ')))
+    if o['out']:
+        open(o['out'], 'w', encoding='utf-8').write('\n'.join(keep))
+        print('out|%s|%d' % (o['out'], len(keep)))
+    return 0
+
+
 def main():
     a = sys.argv[1:]
     if not a:
@@ -1061,6 +1281,16 @@ def main():
         for p in a[1:]:
             probe(p)
         return 0
+    if a[0] == 'elemfilter':
+        return cmd_elemfilter(a[1:])
+    if a[0] == 'mkpairs':
+        return cmd_mkpairs(a[1:])
+    if a[0] == 'psample':
+        return cmd_psample(a[1:])
+    if a[0] == 'hanfilter':
+        return cmd_hanfilter(a[1:])
+    if a[0] == 'verifysig':
+        return cmd_verifysig(a[1:])
     if a[0] == 'segstat':
         return cmd_segstat(a[1:])
     if a[0] == 'interp':

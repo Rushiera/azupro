@@ -88,6 +88,7 @@ def keys_for(pool, off):
 def main():
     args = sys.argv[1:]
     pool = Pool()
+    quiet = '--quiet' in args
     if '--header' in args:
         find_magic(pool)
         print('content_len=%d file_len=%d' % (len(pool.plain), os.path.getsize(LOCAL)))
@@ -123,19 +124,22 @@ def main():
     for old, new in pairs:
         offs = hits[old]
         disp = old + '（' + new + '）'
-        print('\n-- %r -> %r  exact_hits=%d  new_bytes=%d'
-              % (old, disp, len(offs), len(disp.encode('utf-8'))))
-        for off in offs[:4]:
-            print('   file=%d' % off)
+        if not quiet:
+            print('\n-- %r -> %r  exact_hits=%d  new_bytes=%d'
+                  % (old, disp, len(offs), len(disp.encode('utf-8'))))
+            for off in offs[:4]:
+                print('   file=%d' % off)
         if not offs:
             continue
         ks = []
         for o in offs:
             ks.extend(keys_for(pool, o))
         ks = sorted(set(ks))
-        print('   keys=%d' % len(ks))
+        if not quiet:
+            print('   keys=%d' % len(ks))
         if not ks:
-            print('   SKIP|no_key')
+            if not quiet:
+                print('   SKIP|no_key')
             continue
         plan.append((olds if False else offs[0], old, new, ks))
     print('\nplan=%d' % len(plan))
@@ -157,7 +161,8 @@ def main():
         tbl = OFF_TABLE_FILE - BASE
         for k in ks:
             struct.pack_into('<I', pool.plain, tbl + k * 4, new_off)
-        print('appended file=%d len=%d keys=%d -> %d' % (new_off, len(s), len(ks), off))
+        if not quiet:
+            print('appended file=%d len=%d keys=%d -> %d' % (new_off, len(s), len(ks), off))
     if '--grow-header' in args:
         for name in ('vstringwr_totalBytes',):
             pat = struct.pack('<I', MAGIC[name])
@@ -179,7 +184,8 @@ def main():
         got = fresh.plain[rel + 4:rel + 4 + ln].decode('utf-8', 'replace')
         good = got == want
         ok += 1 if good else 0
-        print('verify key=%d -> %r %s' % (k, got, 'OK' if good else 'MISMATCH'))
+        if not quiet:
+            print('verify key=%d -> %r %s' % (k, got, 'OK' if good else 'MISMATCH'))
     print('DONE|%d/%d added=%d file_len=%d'
           % (ok, len(plan), added, os.path.getsize(LOCAL)))
     return 0 if ok == len(plan) else 1
