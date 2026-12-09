@@ -1,0 +1,44 @@
+{
+ "tag": "ms3",
+ "t0": "2026-12-09T21:52:20.393",
+ "agent": "{\"ok\":true,\"pid\":21176,\"uptime_ms\":110057,\"module\":\"D:\\\\SteamLibrary\\\\Game\\\\YostarGames\\\\AZUPRO_JP\\\\dwmapi.dll\",\"game_assembly\":\"0x7ffdcd150000\",\"unity_player\":",
+ "channel": "0x1716949bd0",
+ "plugin": "0x17169dc930",
+ "resolve": [
+  {
+   "step": "NetManager.GetChannel",
+   "ret": "0x1716949bd0",
+   "ptr": "0x1716949bd0",
+   "argc": "1",
+   "exc": "0x0"
+  },
+  {
+   "step": "NetManager.GetPlugin(0,5)",
+   "ret": "0x17169dc930",
+   "ptr": "0x17169dc930",
+   "argc": "2",
+   "exc": "0x0"
+  },
+  {
+   "step": "resolved",
+   "how": "static"
+  }
+ ],
+ "statics": {
+  "raw": "{\"ok\":true,\"class\":\"NetManager\",\"image\":\"Assembly-CSharp.dll\",\"statics\":{\"s_GenericListeners\":\"0x2fa745420\",\"s_isOpenLog\":\"false\",\"s_defaultNetLogBlackList\":\"null\",\"s_netLogBlackList\":\"null\",\"s_netLogWhiteList\":\"null\",\"<TcpSocketTimeout>k__BackingField\":\"10\",\"<EnableKcp>k__BackingField\":\"true\",\"s_ConfiguredEnableKcp\":\"true\",\"s_KcpSocketOptionsForNewConnection\":\"0x13f939ab0\",\"<EnableSsl>k__BackingField\":\"false\",\"<SkipSslCertificateValidation>k__BackingField\":\"false\",\"KEY_NetLogOpen_ENABLE\":\"\"KEY_NetLogOpen_ENABLE\"\",\"EnableHeartReconnect\":\"false\",\"s_MaskTime\":\"10\"}}"
+ },
+ "t1": "2026-12-09T21:53:30.174",
+ "samples": 137,
+ "selfcheck_bad": 0,
+ "cache_max": 0,
+ "cache_nonzero_samples": 0,
+ "timer_min_positive": null,
+ "timer_resets": 0,
+ "status_hist": {
+  "Disconnected": 137
+ },
+ "keys_seen": [],
+ "key_events": [],
+ "agent_gaps": [],
+ "verdict": "CACHE_EMPTY"
+}

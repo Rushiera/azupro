@@ -1,0 +1,99 @@
+{
+ "tag": "ms2",
+ "t0": "2026-12-09T21:48:14.162",
+ "agent": "{\"ok\":true,\"pid\":32076,\"uptime_ms\":158873,\"module\":\"D:\\\\SteamLibrary\\\\Game\\\\YostarGames\\\\AZUPRO_JP\\\\dwmapi.dll\",\"game_assembly\":\"0x7ffdcaba0000\",\"unity_player\":",
+ "channel": "0x171dbaacf0",
+ "plugin": "0x171dbacc00",
+ "resolve": [
+  {
+   "step": "NetManager.GetChannel",
+   "ret": "0x171dbaacf0",
+   "ptr": "0x171dbaacf0",
+   "argc": "1",
+   "exc": "0x0"
+  },
+  {
+   "step": "NetManager.GetPlugin(0,5)",
+   "ret": "0x171dbacc00",
+   "ptr": "0x171dbacc00",
+   "argc": "2",
+   "exc": "0x0"
+  },
+  {
+   "step": "resolved",
+   "how": "static"
+  }
+ ],
+ "statics": {
+  "raw": "{\"ok\":true,\"class\":\"NetManager\",\"image\":\"Assembly-CSharp.dll\",\"statics\":{\"s_GenericListeners\":\"0x2fac77780\",\"s_isOpenLog\":\"false\",\"s_defaultNetLogBlackList\":\"null\",\"s_netLogBlackList\":\"null\",\"s_netLogWhiteList\":\"null\",\"<TcpSocketTimeout>k__BackingField\":\"10\",\"<EnableKcp>k__BackingField\":\"false\",\"s_ConfiguredEnableKcp\":\"true\",\"s_KcpSocketOptionsForNewConnection\":\"0x17185dcf60\",\"<EnableSsl>k__BackingField\":\"false\",\"<SkipSslCertificateValidation>k__BackingField\":\"false\",\"KEY_NetLogOpen_ENABLE\":\"\"KEY_NetLogOpen_ENABLE\"\",\"EnableHeartReconnect\":\"false\",\"s_MaskTime\":\"10\"}}"
+ },
+ "t1": "2026-12-09T21:49:44.249",
+ "samples": 176,
+ "selfcheck_bad": 0,
+ "cache_max": 1,
+ "cache_nonzero_samples": 174,
+ "timer_min_positive": 0.059,
+ "timer_resets": 9,
+ "status_hist": {
+  "InGame": 174,
+  "?": 2
+ },
+ "keys_seen": [
+  {
+   "msgId": 5900,
+   "seq": 2,
+   "samples": 154
+  },
+  {
+   "msgId": 5900,
+   "seq": 3,
+   "samples": 20
+  }
+ ],
+ "key_events": [
+  {
+   "t": "2026-12-09T21:48:45.951",
+   "el": 32.18,
+   "from": 1,
+   "to": 0,
+   "timer": 0.0,
+   "keys": null
+  },
+  {
+   "t": "2026-12-09T21:48:46.456",
+   "el": 32.68,
+   "from": 0,
+   "to": 1,
+   "timer": 9.615406036376953,
+   "keys": [
+    {
+     "msgId": 5900,
+     "seq": 2
+    }
+   ]
+  },
+  {
+   "t": "2026-12-09T21:48:56.142",
+   "el": 42.37,
+   "from": 1,
+   "to": 0,
+   "timer": 0.0,
+   "keys": null
+  },
+  {
+   "t": "2026-12-09T21:48:56.649",
+   "el": 42.87,
+   "from": 0,
+   "to": 1,
+   "timer": 9.581104278564453,
+   "keys": [
+    {
+     "msgId": 5900,
+     "seq": 2
+    }
+   ]
+  }
+ ],
+ "agent_gaps": [],
+ "verdict": "CACHE_SEEN"
+}

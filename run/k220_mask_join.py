@@ -38,6 +38,8 @@ SENT_EV = ("tcp_ack_sent", "gcm_sent", "worldmap_sent", "wm_battle_sent", "wm_ke
            "mask_reply_sent")
 RX_EV = ("tcp_data", "gcm_open_ok")
 DEFAULT_CAND = [9100, 10784, 10807, 11073, 5900, 9596]
+# 本闸按设计不回同 msgId 的候选（开 `--worldmap` 时由 9103 WorldMapSync 替代）——不计入「漏答」
+EXPECTED_NO_SAME_ID = {9100}
 
 
 def abs_ms(t):
@@ -217,6 +219,11 @@ def main():
                             if (p["msgId"], p["seq"]) not in tx_pairs
                             and any(t["msgId"] == p["msgId"] for t in c["tx"])]
         unreplied = [p for p in needed if (p["msgId"], p["seq"]) not in tx_pairs]
+        # 「本闸按设计不回」的候选：9100 在 `--worldmap` 下由 9103 推送替代（B-接入面 §19.8），
+        # 它落在 unreplied 里是**预期**，不能当漏答计数（否则判决永远出 RING_PERSISTS）。
+        expected = [p for p in unreplied
+                    if p["msgId"] in EXPECTED_NO_SAME_ID and flags.get("worldmap")]
+        unreplied = [p for p in unreplied if not any(p is q for q in expected)]
 
         # 客户端采样（落在该连接窗口内）
         win = [s for s in samples
@@ -236,6 +243,7 @@ def main():
         rows.append({
             "conn": c["conn"], "peer": c["peer"],
             "accept": time.strftime("%H:%M:%S", time.localtime(acc / 1000.0)) if acc else None,
+            "accept_ms": acc,
             "dur_s": round(dur / 1000.0, 2) if dur is not None else None,
             "open": is_open,
             "reason": c["reason"],
@@ -244,6 +252,7 @@ def main():
             "cand_replied": [{"msgId": p["msgId"], "seq": p["seq"]} for p in replied],
             "cand_seq_mismatch": [{"msgId": p["msgId"], "seq": p["seq"]} for p in replied_mid_only],
             "cand_unreplied": [{"msgId": p["msgId"], "seq": p["seq"]} for p in unreplied],
+            "cand_expected": [{"msgId": p["msgId"], "seq": p["seq"]} for p in expected],
             "client_samples": len(win),
             "client_bad": len(bad),
             "cache_max": max(ns) if ns else None,
@@ -254,8 +263,22 @@ def main():
             "status_hist": collections.Counter(s.get("status_name") for s in win if s.get("status_name")),
         })
 
+    # 「孤立起点」= 与上一条连接相隔 ≥30 s 的 accept（典型形态：每次启动后的首连 ≈23 s）。
+    # 它们把 p50 拉低，使 RING_GONE 的 p50>60 阈值结构性不可达 ⇒ 单列，不算进稳态 p50。
+    prev_acc = None
+    for r in sorted(rows, key=lambda x: x.get("accept_ms") or 0):
+        a = r.get("accept_ms")
+        r["isolated_start"] = bool(a and (prev_acc is None or a - prev_acc >= 30000))
+        if a:
+            prev_acc = a
+
     durs = [r["dur_s"] for r in rows if r["dur_s"] is not None]
+    steady_durs = [r["dur_s"] for r in rows if r["dur_s"] is not None and not r.get("isolated_start")]
     p50 = pct(durs, .5)
+    p50_steady = pct(steady_durs, .5)
+    near10 = (sum(1 for d in durs if abs(d - 10.0) <= 1.0) / len(durs)) if durs else None
+    max_dur = max(durs) if durs else None
+    n_isolated = sum(1 for r in rows if r.get("isolated_start"))
     n_cand_rows = [r for r in rows if r["cand_rx"]]
     fully_replied = [r for r in n_cand_rows if r["cand_rx"] and not r["cand_unreplied"]]
     not_replied = [r for r in n_cand_rows if r["cand_unreplied"]]
@@ -265,14 +288,17 @@ def main():
 
     if not durs:
         verdict = "NO_CONNECTION"
-    elif p50 is not None and p50 > 60.0 and (not n_cand_rows or not not_replied):
+    elif near10 is not None and near10 >= 0.8:
+        # 环还在：按「补答有没有」分成两种病因
+        if not n_cand_rows:
+            verdict = "NO_CANDIDATE_OBSERVED"
+        elif len(not_replied) * 2 > len(n_cand_rows):
+            verdict = "RING_PERSISTS_UNREPLIED"
+        else:
+            verdict = "REPLY_INEFFECTIVE"
+    elif near10 is not None and near10 <= 0.2 and max_dur and max_dur >= 60.0:
+        # 环消失：判据用「≈10 s 占比」+「至少一条活过 60 s」，不用 p50（含首连时结构性不可达）
         verdict = "RING_GONE"
-    elif not n_cand_rows:
-        verdict = "NO_CANDIDATE_OBSERVED"
-    elif len(not_replied) * 2 > len(n_cand_rows):
-        verdict = "RING_PERSISTS_UNREPLIED"
-    elif len(fully_replied) * 2 > len(n_cand_rows):
-        verdict = "REPLY_INEFFECTIVE"
     elif all_samples == 0 and len(rows) > 0:
         verdict = "CLIENT_UNRESOLVED"
     else:
@@ -283,7 +309,10 @@ def main():
         "window_s": round((span[1] - span[0]) / 1000.0, 1) if (span[0] and span[1]) else None,
         "connections": len(rows),
         "dur_s": {"p50": p50, "min": min(durs) if durs else None, "max": max(durs) if durs else None},
-        "near10_ratio": round(sum(1 for d in durs if abs(d - 10.0) <= 1.0) / len(durs), 3) if durs else None,
+        "near10_ratio": round(near10, 3) if near10 is not None else None,
+        "dur_s_steady": {"p50": p50_steady, "n": len(steady_durs)},
+        "conns_isolated_start": n_isolated,
+        "conns_expected_unreplied": len([r for r in rows if r.get("cand_expected")]),
         "reasons": dict(collections.Counter(r["reason"] for r in rows)),
         "conns_with_cand": len(n_cand_rows),
         "conns_fully_replied": len(fully_replied),
@@ -300,21 +329,25 @@ def main():
 
     print("=== k220 遮罩联合判据 ===")
     print("gate 开关 = %s" % json.dumps(flags, ensure_ascii=False))
-    print("窗口 %.1fs · 连接 %d · dur p50=%s max=%s · near10=%s"
-          % (res["window_s"] or 0, len(rows), p50, res["dur_s"]["max"], res["near10_ratio"]))
+    print("窗口 %.1fs · 连接 %d · dur p50=%s（稳态 %s / n=%d）max=%s"
+          % (res["window_s"] or 0, len(rows), p50, p50_steady, len(steady_durs), res["dur_s"]["max"]))
+    print("near10=%s（判决用）· 孤立起点 %d 条（＝启动首连，单列）"
+          % (res["near10_ratio"], n_isolated))
     print("reasons=%s" % json.dumps(res["reasons"], ensure_ascii=False))
-    print("候选 msgId 出现 %d 连接 · 全回 %d · 有未回 %d · 客户端无读数 %d"
-          % (len(n_cand_rows), len(fully_replied), len(not_replied), len(unresolved)))
+    print("候选 msgId 出现 %d 连接 · 全回 %d · 有未回 %d · 按设计不回 %d · 客户端无读数 %d"
+          % (len(n_cand_rows), len(fully_replied), len(not_replied),
+             res["conns_expected_unreplied"], len(unresolved)))
     print("客户端采样 %d 条 · cache_max=%s" % (all_samples, res["cache_max_overall"]))
-    print("---")
-    print("--- (* = 连接仍活，dur 为下界)")
+    print("--- (* = 连接仍活 dur 为下界 · ~ = 孤立起点/启动首连)")
     for r in rows:
-        print("%s dur=%-6s %-10s rx=%-3d tx=%-3d cand=%s replied=%s miss=%s | samp=%-3d bad=%-2d cache_max=%s nz=%-3d zero_at=%s last=%s timer=%s"
+        print("%s dur=%-6s%s %-10s rx=%-3d tx=%-3d cand=%s replied=%s miss=%s exp=%s | samp=%-3d bad=%-2d cache_max=%s nz=%-3d zero_at=%s last=%s timer=%s"
               % (r["accept"], ("%s%s" % (r["dur_s"], "*" if r.get("open") else "")),
+                 "~" if r.get("isolated_start") else " ",
                  r["reason"], r["rx_n"], r["tx_n"],
                  [(p["msgId"], p["seq"]) for p in r["cand_rx"]][:6],
                  [(p["msgId"], p["seq"]) for p in r["cand_replied"]][:6],
                  [(p["msgId"], p["seq"]) for p in r["cand_unreplied"]][:6],
+                 [(p["msgId"], p["seq"]) for p in r["cand_expected"]][:2],
                  r["client_samples"], r["client_bad"], r["cache_max"], r["cache_nonzero"],
                  r["cache_zero_after_nz_s"], r["cache_last"], r["timer_last"]))
     print("VERDICT=%s" % verdict)
