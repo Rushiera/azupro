@@ -182,7 +182,7 @@ TASK_SYNC_ON = "9100"
 # 留空 = 保持旧体（`k199` 与 `k198` 的逐字节对拍仍 PASS）。
 TASK_SYNC_VALUES = []
 for _i, _a in enumerate(sys.argv):
-    if _a == "--task-sync-on" and _i + 1 < len(sys.argv) and sys.argv[_i + 1] in ("9100", "5001", "both"):
+    if _a == "--task-sync-on" and _i + 1 < len(sys.argv) and sys.argv[_i + 1] in ("9100", "5001", "both", "scene"):
         TASK_SYNC_ON = sys.argv[_i + 1]
 for _i, _a in enumerate(sys.argv):
     if _a == "--task-sync" and _i + 1 < len(sys.argv) and sys.argv[_i + 1].isdigit():
@@ -750,6 +750,91 @@ def persist_material(client_pub, material, crypto_version):
     return rec["material_sha256"]
 
 
+def _pb_varint_out(n):
+    """protobuf varint 编码（无符号）。"""
+    out = bytearray()
+    while True:
+        b = n & 0x7F
+        n >>= 7
+        if n:
+            out.append(b | 0x80)
+        else:
+            out.append(b)
+            return bytes(out)
+
+
+def _pb_scan(buf):
+    """极简 protobuf 扫描 → [(field, wire, value)]。不认识的 wire 直接停（不猜）。"""
+    i, out = 0, []
+    while i < len(buf):
+        key = 0
+        shift = 0
+        while i < len(buf):
+            b = buf[i]
+            i += 1
+            key |= (b & 0x7F) << shift
+            if not (b & 0x80):
+                break
+            shift += 7
+        f, w = key >> 3, key & 7
+        if w == 0:
+            v, shift = 0, 0
+            while i < len(buf):
+                b = buf[i]
+                i += 1
+                v |= (b & 0x7F) << shift
+                if not (b & 0x80):
+                    break
+                shift += 7
+        elif w == 1:
+            v = int.from_bytes(buf[i:i + 8], "little"); i += 8
+        elif w == 2:
+            ln = 0
+            shift = 0
+            while i < len(buf):
+                b = buf[i]
+                i += 1
+                ln |= (b & 0x7F) << shift
+                if not (b & 0x80):
+                    break
+                shift += 7
+            v = buf[i:i + ln]; i += ln
+        elif w == 5:
+            v = int.from_bytes(buf[i:i + 4], "little"); i += 4
+        else:
+            break
+        out.append((f, w, v))
+    return out
+
+
+def ping_body(req_body):
+    """SCPing（503 应答）：time_zone · time(定长32) · time_msec(定长32) · **client_ts 回显**。
+
+    为什么必须回 client_ts（反推依据，静态已定）：
+      `MainHeartPlugin.CalPing`（reports/pingobs2）算的是
+      `DateTimeOffset.Now.ToUnixTimeMilliseconds() - SCPing.get_clientTs()`
+      —— `sub_18BE7D270` = `DateTimeOffset.ToUnixTimeMilliseconds`、`sub_186E17440` = `SCPing.get_clientTs`；
+      `RefreshHeartStream` 同式再算一次。结果 >0 才进 `MainHeartPingCache.Add`。
+      ⇒ 回空体时 clientTs=0 ⇒ ping 恒 ≈ 1.78e12 → UI 顶到 **999 ms**（本轮实测症状）。
+      协议形状：`proto/lua/proto/CSCore.proto` 的 CSPing{ping=4, client_ts=7} / SCPing{time_zone=1, time(定长32)=2, time_msec(定长32)=3, client_ts=4}。
+      `time_msec` 惯例（社区实现 LurukaPS `game.js:1040`）= 毫秒秒内余数，不是 epoch 毫秒。
+    """
+    client_ts = 0
+    for f, _w, v in _pb_scan(req_body):
+        if f == 7 and isinstance(v, int):
+            client_ts = v
+    now = time.time()
+    sec = int(now) & 0xFFFFFFFF
+    msec = int(round((now - int(now)) * 1000)) & 0xFFFFFFFF
+    body = bytearray()
+    body += b"\x08" + _pb_varint_out(9)          # time_zone = 9（JST）
+    body += b"\x15" + sec.to_bytes(4, "little")   # time = unix 秒（fixed32）
+    body += b"\x1d" + msec.to_bytes(4, "little")  # time_msec = 秒内毫秒（fixed32）
+    if client_ts:
+        body += b"\x20" + _pb_varint_out(client_ts)  # client_ts 原文回显（uint64）
+    return bytes(body)
+
+
 def handle_tcp_data(conn, d, st):
     """单个 TCP 连接的数据处理：GCM 帧解密 / 明文帧解析 + 5014 应答。"""
     peer = st["peer"]
@@ -786,6 +871,9 @@ def handle_tcp_data(conn, d, st):
                 ans_body = load_token_body()
             elif mid == 0x1393:
                 ans_body = enter_game_callback_body()
+            elif mid == 503:
+                # SCPing：必须回 client_ts，否则客户端 ping 恒为天文数字（UI 999 ms）
+                ans_body = ping_body(plain[25:])
             else:
                 ans_body = b""
             ans = st["tx"].seal(build_plain_frame(mid, ans_body, plain[7:25]))
@@ -876,6 +964,15 @@ def handle_tcp_data(conn, d, st):
                              "proto": "CSProtoWorldCheckpointSync", "len": len(fr), "body_len": 0})
                     except OSError as e:
                         log({"ev": "wm_checkpoint_fail", "peer": peer, "err": str(e)})
+                # --task-sync-on scene：场景帧全序（9105/9126/9103/11055/9147）发完后再推 9853。
+                # 依据（2026-12-09 实测）：5001 时点 = 登录应答同一毫秒，TaskStore 尚未就绪
+                #   ⇒ 客户端 `m_nowPlayId` 仍 -1、任务面空，`TaskRecovery(27)` 不解除、输入被禁。
+                # 独立哨兵 `task_sync_scene_done`：允许与 5001 触发点各推一次（差分体合并不删）。
+                if (TASK_SYNC and TASK_SYNC_ON in ("scene", "both") and st["tx"] is not None
+                        and not st.get("task_sync_scene_done")
+                        and (TASK_SYNC_EVERY or not TASK_SYNC_SENT[0])):
+                    if push_task_sync(conn, st["tx"], plain[7:25], "push@scene", peer, st):
+                        st["task_sync_scene_done"] = True
             else:
                 log({"ev": "worldmap_empty", "peer": peer, "src": wb_src})
             if WM_BATTLE:
