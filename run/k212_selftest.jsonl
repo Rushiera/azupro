@@ -1,0 +1,20 @@
+{"ev": "tcp_accept", "peer": "127.0.0.1:59903", "conn": 2, "t": "2026-12-09T08:18:05.072"}
+{"ev": "tcp_data", "peer": "127.0.0.1:59903", "len": 25, "flag": 0, "msgId": 503, "body_len": 0, "body": "", "conn": 2, "el_ms": 17, "name": "CSProtoPing", "t": "2026-12-09T08:18:05.093"}
+{"ev": "tcp_data", "peer": "127.0.0.1:59903", "len": 25, "flag": 0, "msgId": 504, "body_len": 0, "body": "", "conn": 2, "el_ms": 168, "name": "CSProtoRecycle", "t": "2026-12-09T08:18:05.241"}
+{"ev": "tcp_data", "peer": "127.0.0.1:59903", "len": 25, "flag": 0, "msgId": 503, "body_len": 0, "body": "", "conn": 2, "el_ms": 318, "name": "CSProtoPing", "t": "2026-12-09T08:18:05.391"}
+{"ev": "tcp_eof", "peer": "127.0.0.1:59903", "dur_ms": 718, "rx_frames": 3, "last_rx": {"el_ms": 318, "len": 25}, "conn": 2, "el_ms": 718, "t": "2026-12-09T08:18:05.791"}
+{"ev": "tcp_accept", "peer": "127.0.0.1:59918", "conn": 3, "t": "2026-12-09T08:18:05.792"}
+{"ev": "tcp_closed", "peer": "127.0.0.1:59903", "reason": "eof", "errno": null, "dur_ms": 727, "rx_frames": 3, "last_rx": {"el_ms": 318, "len": 25}, "conn": 2, "el_ms": 727, "t": "2026-12-09T08:18:05.800"}
+{"ev": "tcp_data", "peer": "127.0.0.1:59918", "len": 25, "flag": 0, "msgId": 503, "body_len": 0, "body": "", "conn": 3, "el_ms": 0, "name": "CSProtoPing", "t": "2026-12-09T08:18:05.800"}
+{"ev": "tcp_recv_err", "peer": "127.0.0.1:59918", "errno": 10054, "err": "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。", "conn": 3, "el_ms": 393, "t": "2026-12-09T08:18:06.193"}
+{"ev": "tcp_closed", "peer": "127.0.0.1:59918", "reason": "recv_err", "errno": 10054, "dur_ms": 393, "rx_frames": 1, "last_rx": {"el_ms": 0, "len": 25}, "conn": 3, "el_ms": 393, "t": "2026-12-09T08:18:06.193"}
+{"ev": "tcp_accept", "peer": "127.0.0.1:57705", "conn": 4, "t": "2026-12-09T08:18:42.755"}
+{"ev": "tcp_data", "peer": "127.0.0.1:57705", "len": 25, "flag": 0, "msgId": 503, "body_len": 0, "body": "", "conn": 4, "el_ms": 0, "name": "CSProtoPing", "t": "2026-12-09T08:18:42.756"}
+{"ev": "tcp_data", "peer": "127.0.0.1:57705", "len": 25, "flag": 0, "msgId": 504, "body_len": 0, "body": "", "conn": 4, "el_ms": 150, "name": "CSProtoRecycle", "t": "2026-12-09T08:18:42.906"}
+{"ev": "tcp_data", "peer": "127.0.0.1:57705", "len": 25, "flag": 0, "msgId": 503, "body_len": 0, "body": "", "conn": 4, "el_ms": 300, "name": "CSProtoPing", "t": "2026-12-09T08:18:43.056"}
+{"ev": "tcp_eof", "peer": "127.0.0.1:57705", "dur_ms": 701, "rx_frames": 3, "last_rx": {"el_ms": 300, "len": 25}, "conn": 4, "el_ms": 701, "t": "2026-12-09T08:18:43.457"}
+{"ev": "tcp_accept", "peer": "127.0.0.1:49186", "conn": 5, "t": "2026-12-09T08:18:43.457"}
+{"ev": "tcp_closed", "peer": "127.0.0.1:57705", "reason": "eof", "errno": null, "dur_ms": 701, "rx_frames": 3, "last_rx": {"el_ms": 300, "len": 25}, "conn": 4, "el_ms": 701, "t": "2026-12-09T08:18:43.457"}
+{"ev": "tcp_data", "peer": "127.0.0.1:49186", "len": 25, "flag": 0, "msgId": 503, "body_len": 0, "body": "", "conn": 5, "el_ms": 1, "name": "CSProtoPing", "t": "2026-12-09T08:18:43.458"}
+{"ev": "tcp_recv_err", "peer": "127.0.0.1:49186", "errno": 10054, "err": "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。", "conn": 5, "el_ms": 401, "t": "2026-12-09T08:18:43.858"}
+{"ev": "tcp_closed", "peer": "127.0.0.1:49186", "reason": "recv_err", "errno": 10054, "dur_ms": 401, "rx_frames": 1, "last_rx": {"el_ms": 0, "len": 25}, "conn": 5, "el_ms": 401, "t": "2026-12-09T08:18:43.858"}

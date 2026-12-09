@@ -32,6 +32,11 @@ for _i, _a in enumerate(sys.argv):
         LOG = os.path.abspath(sys.argv[_i + 1])
 os.makedirs(os.path.dirname(LOG), exist_ok=True)
 LOCK = threading.Lock()
+# 连接台账（2026-12-09）：每条 TCP 连接一个自增 conn id；log() 从线程局部变量
+# 自动给该连接的所有事件打 conn + el_ms（相对 accept 的毫秒），
+# 让「10 s 断开」这类周期判据从日志一次读全，不必再靠猜。
+_TLS = threading.local()
+CONN_SEQ = [0]
 
 CMD_PUSH = 81
 CMD_ACK = 82
@@ -272,6 +277,13 @@ def log(rec):
     注入规则：rec 自己的 msgId + rec.sent[] 里每一项的 msgId；查不到名字就留 None，
     由 `msgcat.py --stat` 的「未命名 id」显式暴露（不猜、不静默）。
     """
+    # 连接台账：该连接的所有事件自动带 conn + el_ms，判据（10 s 周期）从日志一次读全
+    _cid = getattr(_TLS, "conn", None)
+    if _cid is not None:
+        rec.setdefault("conn", _cid)
+        _a = getattr(_TLS, "accept_ms", None)
+        if _a:
+            rec.setdefault("el_ms", int(time.time() * 1000) - _a)
     mid = rec.get("msgId")
     if isinstance(mid, int):
         rec.setdefault("name", mc.name(mid))
@@ -1112,11 +1124,17 @@ def tcp_loop(sock):
             c, addr = sock.accept()
         except OSError:
             return
-        log({"ev": "tcp_accept", "peer": "%s:%d" % addr})
+        CONN_SEQ[0] += 1
+        cid = CONN_SEQ[0]
+        log({"ev": "tcp_accept", "peer": "%s:%d" % addr, "conn": cid})
 
-        def serve(conn=c, peer=addr):
-            st = {"peer": "%s:%d" % peer, "answered": False, "material": None,
-                  "rx": None, "tx": None, "client_pub": None}
+        def serve(conn=c, peer=addr, cid=cid):
+            _TLS.conn = cid
+            _TLS.accept_ms = int(time.time() * 1000)
+            st = {"peer": "%s:%d" % peer, "conn": cid, "answered": False, "material": None,
+                  "rx": None, "tx": None, "client_pub": None,
+                  "accept_ms": _TLS.accept_ms, "rx_frames": 0, "last_rx": None,
+                  "close_reason": None, "close_errno": None}
             try:
                 conn.settimeout(1.0)
                 t0 = time.time()
@@ -1125,22 +1143,38 @@ def tcp_loop(sock):
                         d = conn.recv(65535)
                     except socket.timeout:
                         continue
-                    except OSError:
+                    except OSError as e:
+                        # 🔴 旧版这里静默 break：RST / 本地中止与「60 s 超时」在日志上不可区分。
+                        st["close_reason"] = "recv_err"
+                        st["close_errno"] = getattr(e, "errno", None) or getattr(e, "winerror", None)
+                        log({"ev": "tcp_recv_err", "peer": st["peer"],
+                             "errno": st["close_errno"], "err": "%s: %s" % (type(e).__name__, e)})
                         break
                     if not d:
-                        log({"ev": "tcp_eof", "peer": st["peer"]})
+                        st["close_reason"] = "eof"
+                        log({"ev": "tcp_eof", "peer": st["peer"],
+                             "dur_ms": int(time.time() * 1000) - st["accept_ms"],
+                             "rx_frames": st["rx_frames"], "last_rx": st["last_rx"]})
                         break
+                    st["rx_frames"] += 1
+                    st["last_rx"] = {"el_ms": int(time.time() * 1000) - st["accept_ms"], "len": len(d)}
                     try:
                         handle_tcp_data(conn, d, st)
                     except Exception as e:
                         log({"ev": "tcp_handler_err", "peer": st["peer"],
                              "err": "%s: %s" % (type(e).__name__, e)})
+                if st["close_reason"] is None:
+                    st["close_reason"] = "gate_timeout60"
             finally:
                 try:
                     conn.close()
                 except Exception:
                     pass
-                log({"ev": "tcp_closed", "peer": st["peer"]})
+                log({"ev": "tcp_closed", "peer": st["peer"],
+                     "reason": st["close_reason"] or "unknown",
+                     "errno": st["close_errno"],
+                     "dur_ms": int(time.time() * 1000) - st["accept_ms"],
+                     "rx_frames": st["rx_frames"], "last_rx": st["last_rx"]})
 
         threading.Thread(target=serve, daemon=True).start()
 
