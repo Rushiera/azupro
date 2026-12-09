@@ -142,7 +142,7 @@ def main():
     if not (a.dry or a.apply or a.restore):
         print('需要 --dry / --apply / --restore')
         return 2
-    if game_running():
+    if game_running() and (a.apply or a.restore):
         print('REFUSE|GAME_RUNNING —— 游戏在跑，先完全退出')
         return 3
 

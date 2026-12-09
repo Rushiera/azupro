@@ -150,6 +150,9 @@ def main():
         print('需要 --dry / --apply / --restore')
         return 2
     if a.restore:
+        if game_running():
+            print('REFUSE|GAME_RUNNING —— 游戏在跑，先完全退出')
+            return 3
         bak = os.path.join(BACKUP, os.path.basename(BUNDLE))
         if not os.path.isfile(bak):
             print('ERR|NO_BACKUP|%s' % bak)
@@ -158,7 +161,7 @@ def main():
         ok = sha(open(BUNDLE, 'rb').read()) == sha(open(bak, 'rb').read())
         print('RESTORED|%s|sha=%s' % (BUNDLE, sha(open(BUNDLE, 'rb').read())[:16]))
         return 0 if ok else 1
-    if game_running():
+    if game_running() and a.apply:
         print('REFUSE|GAME_RUNNING —— 游戏在跑，先完全退出')
         return 3
 
@@ -188,7 +191,10 @@ def main():
     d = obj.read()
     d.m_Script = new_body
     d.save()
-    blob = env.file.save()
+    blob = env.file.save(packer='original')
+    del env, obj
+    import gc
+    gc.collect()
     # 重开校验
     env2 = UnityPy.load(io.BytesIO(blob))
     got = None

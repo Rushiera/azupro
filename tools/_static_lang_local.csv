@@ -1,0 +1,117 @@
+﻿key,chs,cht,en,jp,kr
+alert_title,提醒,提醒,Alert,警告,경고
+confirm,确定,確定,Confirm,確定,확인
+cancel,取消,取消,Cancel,キャンセル,취소
+retry,重试,重試,Retry,再試行,"다시 시도"
+quit,退出,退出,Quit,終了,종료
+initializing,正在初始化…,正在初始化…,Initializing…,初期化中……,"초기화 중…"
+requesting_info,正在获取版本信息...,正在獲取版本信息...,"Requesting info…",バージョン情報を取得中……,"정보를 가져오는 중..."
+checking_update,正在检查更新…,正在檢查更新…,"Checking update…",更新を確認中……,"업데이트 확인 중…"
+download_info,需要更新{0}的游戏资源,需要更新{0}的遊戲資源,"{0} of game resources need to be downloaded",{0}のゲームリソースを更新する必要があります。,"{0}의 게임 리소스를 다운로드해야 합니다"
+download_info_detail,{0}基础资源+{1}额外资源,{0}基礎資源+{1}額外資源,"{0} of Basic + {1} of Additional",{0}の基礎リソース+{1}の追加リソース,"{0} 기초  + {1} 추가"
+downloading,更新中,更新中,Downloading,更新中,"다운로드 중"
+download_speed_slow,下载过慢，请检查网络,下載過慢，請檢查網絡,"Download too slow, please check the network",ダウンロードに時間がかかっています。ネットワーク接続を確認してください。,"다운로드가 너무 느립니다, 네트워크를 확인해주세요"
+entering_game,更新完毕，即将进入游戏！,更新完畢，即將進入遊戲！,"Update complete. Entering!",更新が完了しました。ゲームを開始します。,"업데이트 완료, 진입합니다!"
+connect_failed,网络连接失败,網絡連接失敗,"Network connection failed",ネットワーク接続に失敗しました。,"네트워크 연결에 실패했습니다"
+error_-1,网络连接异常，请尝试连接网络，并重启游戏！,網絡連接异常，請嘗試連接網絡，並重啓遊戲！,"Network connection error, please try to connect to the network and restart the game!",ネットワーク接続にエラーが発生しました。ネットワークに接続して、ゲームを再起動してください。,"네트워크 연결 오류, 네트워크에 연결하고 게임을 다시 시작하십시오!"
+error_1000,成功,成功,Success,成功,성공
+error_1001,系统错误,系統錯誤,"System error",システムエラー,"시스템 오류"
+error_1002,IP被禁止,IP被禁止,"IP is banned",IPアドレスがブロックされています。,"IP가 금지되었습니다"
+error_1003,服务器维护中,私服器維護中,"Server is under maintenance",サーバーはメンテナンス中です。,"서버가 유지 관리 중입니다"
+error_1004,签名错误,簽名錯誤,"Signature error",署名エラー,"서명 오류"
+error_1005,参数错误,參數錯誤,"Parameter error",パラメーターエラー,"매개 변수 오류"
+update_alert_message,需要下载资源后才可以进入,需要下載資源后才可以進入,"You need to download the resource before you can access it",アクセスする前にリソースをダウンロードする必要があります。,"리소스에 액세스하려면 먼저 리소스를 다운로드해야 합니다"
+update_alert_toggle_full_title,"完整资源 ({0})","完整資源 ({0})","Full Resources ({0})","完全なリソース ({0})","전체 리소스 ({0})"
+update_alert_toggle_full_subtitle,包含游戏的全部资源,包含遊戲的全部資源,"Includes all the assets of the game",すべてのゲームリソースが含まれています。,"게임의 모든 자산을 포함합니다."
+update_alert_toggle_basic_title,"基础资源 ({0})","基礎資源 ({0})","Basic Resources ({0})","ベースリソース ({0})","재단 자료 ({0})"
+update_alert_toggle_basic_subtitle,仅包含游戏运行的基础资源，其它资源可在游戏设置中下载,僅包含遊戲運行的基礎資源，其它資源可在遊戲設定中下載,"Only basic resources for game are included. Other resources can be downloaded in game settings.",ゲーム実行のための基本リソースのみが含まれ、その他のリソースはゲーム設定からダウンロードできます。,"게임 실행을 위한 기본 리소스만 포함, 기타 리소스는 게임 설정에서 다운로드 가능"
+network_alert_tips,"当前为非WIFI环境，是否使用流量下载? ",目前為非WIFI環境，是否使用流量下載?,"This is a non-WIFI environment. Do you want to use traffic to download?",Wi-Fiに接続されていません。モバイルデータ通信を使用してダウンロードしますか？,"WIFI가 아닌 환경에서 다운로드를 위해 트래픽을 사용하시겠습니까?"
+resource_verifying_tips," 正在校验资源...",正在校驗資源...,"Verifying resources...",リソースを確認しています……,"리소스 확인 중..."
+resource_loading_tips,正在加载中...,正在加載中...,Loading...,読み込み中……,"로드 중..."
+tip_title,提示,,,ヒント,
+only_launcher,请使用启动器启动游戏,,,ゲームの起動にはランチャーをご利用ください。,
+out_of_disk_spac,当前剩余磁盘大小不足,,,ディスクの空き容量不足,
+out_of_disk_spac_size,设备内存不足，需要{0}空间才可继续下载。,,,端末の空き容量が不足しています。ダウンロードを続けるには{0}の空き容量が必要です。,
+download_fail,检测到存在下载失败的文件,,,一部ファイルのダウンロードに失敗しました。,
+init_fail,初始化失败,,,初期化に失敗しました。,
+get_local_list_fail,获取本地资源清单失败,,,ローカルのリソース一覧を取得できませんでした。,
+get_local_version_fail,获取本地版本号失败,,,ローカルのバージョン情報を取得できませんでした。,
+open_start_view_fail,启动界面打开失败,,,起動画面の読み込みに失敗しました。,
+open_hotupdate_view_fail,热更界面打开失败,,,アップデート画面の読み込みに失敗しました。,
+get_server_list_fail,获取最新资源清单失败,,,最新のリソース一覧を取得できませんでした。,
+get_server_version_fail,获取最新版本失败,,,最新のバージョン情報を取得できませんでした。,
+load_loader_dll_fail,加载代码失败,,,コードの読み込みに失敗しました。,
+sdk_init_fail,SDK初始化失败，是否重新初始化,,,SDKの初期化に失敗しました。再初期化しますか？,
+performance_check_fail,提示：检测到当前设备低于最低配置要求，游戏过程中可能会出现卡顿、闪退等情况,,,注意：現在のデバイスが最低動作環境を満たしていないため、ゲーム中に動作が重くなったり、クラッシュしたりする可能性があります。,
+error_server_1,执行错误,,,実行エラーが発生しました。,
+error_server_10000,服务器繁忙,,,サーバーが混雑しています。,
+error_server_10001,"版本信息不存在 ",,,バージョン情報が存在しません。,
+error_server_10002,没有找到渠道信息,,,チャネル情報が見つかりません。,
+error_server_10003,没有找到游戏ID,,,ゲームIDが見つかりません。,
+error_server_10004,服务器错误,,,サーバーエラーが発生しました。,
+error_server_10005,IP被封禁,,,IPアドレスがブロックされています。,
+error_server_10006,账号被封禁,,,アカウントが停止されました。,
+error_server_10007,服务器不可用,,,サーバーが使用できません。,
+error_server_10008,您需要更新您的客户端版本(渠道版本不匹配),,,クライアントのバージョンを更新する必要があります（チャネルバージョンが一致しません）。,
+error_server_10009,时间戳校验出错,,,タイムスタンプの検証にエラーが発生しました。,
+error_server_10010,Cdn请求参数错误,,,CDNのリクエストパラメータに誤りがあります。,
+error_server_150001,"Invalid SessionID",,,"Invalid SessionID",
+error_server_150002,签名错误,,,署名エラー,
+error_server_150003,请求数据异常（数据错误，请求数据格式错误）,,,リクエストデータにエラーがあります（データまたはリクエスト形式が不正です）。,
+error_server_150004,请求数据异常（执行异常，例如时间戳不对）,,,リクエストデータの処理中にエラーが発生しました（タイムスタンプの不一致など）。,
+error_server_default,服务器状态繁忙,,,サーバーが混雑しています。,
+package_need_update,"需要更新, 请下载最新版本的安装包进入游戏",,,更新が必要です。最新版のインストールパッケージをダウンロードして、ゲームを開始してください。,
+shader_loading,,,," ",
+shader_waiting_defult_tips,正在编译着色器（编译着色器耗时较长，请星临者耐心等待）,,,シェーダーのコンパイルには時間がかかります。しばらくお待ちください。,
+shader_waiting_ios_tips,"编译着色器耗时较长,为提升效率，动画暂停播放，请星临者耐心等待",,,シェーダーのコンパイルには時間がかかります。処理効率を上げるため、アニメーションの再生を一時停止しています。しばらくお待ちください。,
+package_need_update_inner,"内网存在新的安装包, 可选择下载最新安装包, 点击确定可直接进入游戏",,,内部ネットワークに新しいインストールパッケージがあります。必要に応じて最新版をダウンロードできます。「確定」を押すとゲームを開始します。,
+quit_game_title,退出游戏,,,ゲーム終了,
+quit_game_content,是否确认要退出游戏？,,,ゲームを終了しますか？,
+quit_game_version_not_match,"游戏当前版本处于维护中, 稍后重试.",,,現在メンテナンス中です。しばらくしてからお試しください。,
+error_server_10012,客户端请求参数不匹配,,,クライアントのリクエストパラメータが一致しません。,
+error_server_10013,未找到请求Cdn信息,,,リクエストされたCDN情報が見つかりませんでした。,
+error_server_10014,未找到请求通服大区信息,,,リクエストされたサービスエリアの情報が見つかりませんでした。,
+error_server_10015,未找到请求构建Job版本信息,,,リクエストされたビルドジョブのバージョン情報が見つかりませんでした。,
+error_server_10016,未找到请求安装包版本信息,,,インストールパッケージのバージョン情報が見つかりませんでした。,
+error_server_10017,未找到请求热更版本信息,,,リクエストされたホットフィックスバージョン情報が見つかりませんでした。,
+package_need_update_pc,客户端版本需更新，请前往启动器完成更新,,,クライアントのバージョンアップデートが必要です。ランチャーでアップデートを完了してください。,
+package_not_upload,客户端更新暂未发布，请星临者耐心等待,,,クライアントアップデートはまだリリースされていません。今しばらくお待ちください。,
+package_client_not_latest,检测到游戏更新，需要重启游戏完成更新,,,アップデートが見つかりました。アップデートを完了するにはゲームを再起動する必要があります。,
+login_failed,登录失败,,,ログインに失敗しました。,
+re_login,重新登录,,,再度ログインしてください。,
+logout_fail,登出失败,,,ログアウトに失敗しました。,
+return_login,游戏维护中，回到登录界面,,,現在メンテナンス中です。ログイン画面に戻ります。,
+game_name,蓝色星原：旅谣,,,アズールプロミリア,
+background_downloading,下载中...,,,ダウンロード中……,
+background_download_failed,下载失败，请重新尝试,,,ダウンロードに失敗しました。再試行してください。,
+background_download_success,下载完成,,,ダウンロード完了,
+clear_unused_assets,正在清理资源,,,リソースをクリーンアップ中,
+merging_assets,资源合并中,,,リソースを統合中,
+assets_merging_failed,资源合并失败,,,"リソースの統合に失敗しました。
+",
+subpackage_dl_ui_1001,抢先,,,QUICK,
+subpackage_dl_ui_1002,完整,,,FULL,
+subpackage_dl_ui_1003,仅下载序章资源（{0}），可更早体验游戏,,,"序章のリソース（{0}）のみをダウンロードすると、いち早くゲームを体験できます。
+",
+subpackage_dl_ui_1004,下载完整资源（{0}），可顺畅体验完整游戏内容,,,すべてのリソース（{0}）をダウンロードすると、コンテンツを快適にプレイできます。,
+subpackage_dl_ui_1005,序章体验完毕后仍需下载完整资源,,,序章終了後、残りのリソースをダウンロードする必要があります。,
+subpackage_dl_ui_1006,下载,,,ダウンロード,
+subpackage_dl_ui_1007,亲爱的星临者，您已完成序章体验，下载剩余完整资源后可体验后续内容,,,序章が終了しました。残りのリソースをダウンロードすると、続きをプレイできます。,
+subpackage_dl_ui_1008,下载剩余完整资源（{0}）,,,残りのリソースをダウンロード（{0}）,
+subpackage_dl_ui_1009,序章资源已下载，可立即体验游戏序章内容,,,序章のリソースをダウンロードしました。序章をプレイできるようになりました。,
+subpackage_dl_ui_1010,抢先体验,,,先行体験,
+subpackage_dl_ui_1011,下载后可直接进行完整游戏,,,ダウンロード完了後、すぐにゲームをプレイできます。,
+update_complete_restart,当前存在未下载的更新内容，游戏即将重启,,,更新データがあります。まもなくゲームを再起動します。,
+update_complete_restart_other,当前存在未下载的更新内容，请重启游戏,,,更新データがあります。ゲームを再起動してください。,
+importing_assets,资源导入中,,,リソースをインポート中,
+assets_importing_failed,资源导入失败,,,"リソースのインポートに失敗しました。
+",
+download_ui_1001,支持后台下载,,,バックグラウンドダウンロードに対応,
+compare_assets,本地资源比对中,,,ローカルリソースを比較中,
+preload_notice,需要下载{0}的游戏资源，预下载期间无法进行游戏,,,{0}のゲームリソースのダウンロードが必要です。事前ダウンロード中はゲームをプレイできません。,
+preload_finish,预下载已完成,,,事前ダウンロードが完了しました。,
+local_assets_checking,资源检查中,,,リソース検証中,
+preload_calculating,(资源计算中),,,（リソース計算中）,
+subpackage_calculating,计算中...,,,計算中……,
+start_tip,开始旅程,,,旅を始める,
+compiling_tip,编译中,,,コンパイル中,
