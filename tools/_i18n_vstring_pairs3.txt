@@ -1,0 +1,27 @@
+農園本部	农园本部
+星臨者の農園	星临者的农园
+高いところの宝箱を開ける	打开高处的宝箱
+はじまりの星の軌跡	初始之星的轨迹
+農園を出る <actionkey>MainInput/MainOpenHome</actionkey>	离开农园 <actionkey>MainInput/MainOpenHome</actionkey>
+エモート <actionkey>MainInput/MainSocialRoulette</actionkey>	表情 <actionkey>MainInput/MainSocialRoulette</actionkey>
+マップ<actionkey>MainInput/MainOpenMap</actionkey>	地图<actionkey>MainInput/MainOpenMap</actionkey>
+ショップ	商店
+編成	编队
+マップ	地图
+図鑑	图鉴
+クイックバッグ	快捷背包
+編成確認	编队确认
+フレンド削除	删除好友
+フレンド追加	添加好友
+フレンド情報	好友信息
+フレンド招待	好友邀请
+冒険マップ	冒险地图
+レーダーマップ	雷达地图
+マップを開く	打开地图
+読物図鑑	读物图鉴
+キャラクター図鑑	角色图鉴
+マウント図鑑	坐骑图鉴
+ミニマップの回転	小地图旋转
+キボ図鑑リスト	奇波图鉴列表
+メールを読み込み中です。	邮件加载中。
+メールが見つかりません。	找不到邮件。
