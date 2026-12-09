@@ -1,0 +1,126 @@
+{
+ "log": "D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/PersistentDataPath/Log/MJLog_2026_1210_0308_31.log",
+ "level": "Error",
+ "total": 12,
+ "groups": [
+  {
+   "count": 4,
+   "first": 3412,
+   "last": 5085,
+   "t_first": "03:10:46.166",
+   "t_last": "03:11:17.083",
+   "module": "UIMgr",
+   "exception": "System.Collections.Generic.KeyNotFoundException",
+   "msg": "System.Collections.Generic.KeyNotFoundException: The given key '201' was not present in the dictionary.",
+   "frames": [
+    "System.Collections.Generic.Dictionary`2[TKey,TValue].get_Item",
+    "Lens.Gameplay.UI.PageHomeCenter.RefreshRanchDropReward",
+    "Lens.Gameplay.UI.PageHomeCenter.RefreshUI",
+    "Lens.Gameplay.UI.PageHomeCenter.OnShow",
+    "Azur.Gameplay.UI.UISystemExtension.SystemBev",
+    "Azur.Gameplay.UI.UIEntityRegistry.RunBevSystem",
+    "Azur.Gameplay.UI.UIManager.TriggerBehaviour",
+    "Azur.Gameplay.UI.ScriptablePageMode.WaitTransitionOpen",
+    "Cysharp.Threading.Tasks.UniTaskCompletionSourceCore`1[TResult].TrySetResult",
+    "Azur.Gameplay.UI.ScriptablePageMode.WaitPlayOpenTransition"
+   ]
+  },
+  {
+   "count": 1,
+   "first": 1361,
+   "last": 1361,
+   "t_first": "03:08:42.771",
+   "t_last": "03:08:42.771",
+   "module": "None",
+   "exception": "-",
+   "msg": "cursor bundle not found: D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/AzurPromiliaJP_Data/.res\\raw_base_package\\BundleFiles\\er7xoolkavfru9mijeg.r",
+   "frames": []
+  },
+  {
+   "count": 1,
+   "first": 2084,
+   "last": 2084,
+   "t_first": "03:09:02.871",
+   "t_last": "03:09:02.871",
+   "module": "-",
+   "exception": "-",
+   "msg": "{\"tid\":1,\"div\":\"RequestEventHelper\",\"msg\":\"HandleRequestStateChange Finished\",\"ex\": [{\"msg\": \"Object reference not set to an instance of an object.\", \"stack\": \"  at Lens.Gameplay.Managers.CDNStrategy.TencentStrategy._OnRequestTmpTokenFromServerSuccess (System.String rsp, System.Action callBack, System.Action failed) [0x00000] in <00000000000000000000000000000000>:0 \\r\\n  at Lens.Gameplay.Managers.",
+   "frames": []
+  },
+  {
+   "count": 1,
+   "first": 2398,
+   "last": 2398,
+   "t_first": "03:10:04.007",
+   "t_last": "03:10:04.007",
+   "module": "Login",
+   "exception": "-",
+   "msg": "[KCP] login line timeout. attempt=1/1, timeout=5s, lineAddr=127.0.0.1, linePort=32001, socketLocal=127.0.0.1:49782, socketRemote=127.0.0.1:32001, conv=1",
+   "frames": []
+  },
+  {
+   "count": 1,
+   "first": 2646,
+   "last": 2646,
+   "t_first": "03:10:04.613",
+   "t_last": "03:10:04.613",
+   "module": "None",
+   "exception": "System.ArgumentOutOfRangeException",
+   "msg": "RedDot batch aborted: System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.",
+   "frames": [
+    "System.Collections.Generic.List`1[T].get_Item",
+    "Azur.Gameplay.PlayerModule.AccessoryManager.CheckAccessorySlotReddot",
+    "Lens.Gameplay.Modules.Azur.RedDotManager.RefreshPendingNodesOpted",
+    "Azur.Gameplay.Core.Play.BasePlay.Update",
+    "Azur.Gameplay.Core.Play.AzurPlay.Update",
+    "Lens.Gameplay.Modules.Azur.AzurWorld.OnUpdate",
+    "Azur.Gameplay.Core.LogicUpdateCtrl.RunSingleLogicFrameNoRepeat",
+    "Azur.Gameplay.Core.LogicUpdateCtrl.Update"
+   ]
+  },
+  {
+   "count": 1,
+   "first": 2913,
+   "last": 2913,
+   "t_first": "03:10:22.429",
+   "t_last": "03:10:22.429",
+   "module": "None",
+   "exception": "-",
+   "msg": "TDOriginTextTable is exist repeat chinese = キャラクター（角色）",
+   "frames": []
+  },
+  {
+   "count": 1,
+   "first": 3074,
+   "last": 3074,
+   "t_first": "03:10:29.794",
+   "t_last": "03:10:29.794",
+   "module": "任务",
+   "exception": "-",
+   "msg": "[TaskRecovery] FullReconnected rejected state:WaitingForData",
+   "frames": []
+  },
+  {
+   "count": 1,
+   "first": 5640,
+   "last": 5640,
+   "t_first": "03:11:29.029",
+   "t_last": "03:11:29.029",
+   "module": "配置",
+   "exception": "-",
+   "msg": "GetLangStr::vStr.value is null",
+   "frames": []
+  },
+  {
+   "count": 1,
+   "first": 5684,
+   "last": 5684,
+   "t_first": "03:11:29.054",
+   "t_last": "03:11:29.054",
+   "module": "Shop",
+   "exception": "-",
+   "msg": "未能成功获取月卡(purchase id = 5001)的SDKProductInfo",
+   "frames": []
+  }
+ ]
+}
