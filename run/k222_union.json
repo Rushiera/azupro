@@ -1,0 +1,242 @@
+[
+ {
+  "rx": 3133,
+  "msgId": 503,
+  "name": "CSProtoPing",
+  "state": "FULL",
+  "full": 220,
+  "empty": 2913,
+  "max_body": 19,
+  "conns": 102
+ },
+ {
+  "rx": 3031,
+  "msgId": 504,
+  "name": "CSProtoRecycle",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 3031,
+  "max_body": 0,
+  "conns": 98
+ },
+ {
+  "rx": 1074,
+  "msgId": 10784,
+  "name": "CSProtoDayWeatherSync",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 520,
+  "max_body": 0,
+  "conns": 102
+ },
+ {
+  "rx": 179,
+  "msgId": 5001,
+  "name": "CSProtoEnterGame",
+  "state": "FULL",
+  "full": 179,
+  "empty": 0,
+  "max_body": 152,
+  "conns": 102
+ },
+ {
+  "rx": 176,
+  "msgId": 10807,
+  "name": "CSProtoHatredResetSync",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 9,
+  "max_body": 0,
+  "conns": 101
+ },
+ {
+  "rx": 169,
+  "msgId": 11073,
+  "name": "CSProtoStateUpdate",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 57,
+  "max_body": 0,
+  "conns": 98
+ },
+ {
+  "rx": 122,
+  "msgId": 9100,
+  "name": "CSProtoEnterWorldMap",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 84
+ },
+ {
+  "rx": 121,
+  "msgId": 5900,
+  "name": "CSProtoGetMailboxSummary",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 8,
+  "max_body": 0,
+  "conns": 84
+ },
+ {
+  "rx": 86,
+  "msgId": 9861,
+  "name": "CSProtoTaskClientBefore",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 86,
+  "max_body": 0,
+  "conns": 79
+ },
+ {
+  "rx": 85,
+  "msgId": 9596,
+  "name": "CSProtoMultiCampaignPlayerLoaded",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 7,
+  "max_body": 0,
+  "conns": 79
+ },
+ {
+  "rx": 51,
+  "msgId": 10785,
+  "name": "CSProtoWorldTimeSync",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 51,
+  "max_body": 0,
+  "conns": 20
+ },
+ {
+  "rx": 18,
+  "msgId": 10786,
+  "name": "CSProtoGamePause",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 1
+ },
+ {
+  "rx": 8,
+  "msgId": 18046,
+  "name": "CSProtoMallReddotSet",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 8,
+  "max_body": 0,
+  "conns": 5
+ },
+ {
+  "rx": 7,
+  "msgId": 9151,
+  "name": "CSProtoMapLoadFinish",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 5
+ },
+ {
+  "rx": 7,
+  "msgId": 9953,
+  "name": "CSProtoChatGetIsolateList",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 5
+ },
+ {
+  "rx": 7,
+  "msgId": 11904,
+  "name": "CSProtoRequestHeroElement",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 5
+ },
+ {
+  "rx": 7,
+  "msgId": 18030,
+  "name": "CSProtoPlayerMallGetDiamondGoodsList",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 5
+ },
+ {
+  "rx": 7,
+  "msgId": 18048,
+  "name": "CSProtoGetRechargePopupData",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 5
+ },
+ {
+  "rx": 6,
+  "msgId": 6073,
+  "name": "CSProtoListShopArrayItems",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 4
+ },
+ {
+  "rx": 5,
+  "msgId": 18032,
+  "name": "CSProtoPlayerMallGetPayGoodsList",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 5
+ },
+ {
+  "rx": 4,
+  "msgId": 9132,
+  "name": "CSProtoWorldPoint",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 4,
+  "max_body": 0,
+  "conns": 1
+ },
+ {
+  "rx": 2,
+  "msgId": 5004,
+  "name": "CSProtoOffline",
+  "state": "NONE",
+  "full": 0,
+  "empty": 0,
+  "max_body": 0,
+  "conns": 2
+ },
+ {
+  "rx": 2,
+  "msgId": 9135,
+  "name": "CSProtoWorldQuitHome",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 2,
+  "max_body": 0,
+  "conns": 1
+ },
+ {
+  "rx": 1,
+  "msgId": 9904,
+  "name": "CSProtoClientBehaviourRecord",
+  "state": "EMPTY",
+  "full": 0,
+  "empty": 1,
+  "max_body": 0,
+  "conns": 1
+ }
+]

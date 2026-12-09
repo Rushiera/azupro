@@ -24,6 +24,7 @@ import time
 import gate_crypto as gc
 import accounts as acct
 import msgcat as mc
+import replies as rp
 
 LOG = r"D:\Mau\WorkSpace\azupro\run\gate_server.jsonl"
 RUN_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -98,6 +99,15 @@ for _i, _a in enumerate(sys.argv):
             MASK_REPLY = set(MASK_REPLY_ALL)
         else:
             MASK_REPLY = {int(x) for x in _v.split(",") if x.strip()}
+# --contract-reply / --no-contract-reply（2026-12-10）：按 proto 契约回「合法应答」——
+#   判据来源 = msgcat（LurukaPS coverage 的 rsp 字段）+ replies.py（真体按 proto 字段号构造）：
+#     · rsp == ProtoNullRsp            → 同 msgId 空体（这就是契约，不是偷懒）
+#     · REAL 表里的 id（9105/10784/5900/6073/18030/18032/18048/9953/9134/9133/9137/10786/10807）
+#                                      → 构造好的真体
+#     · 台账未登记 rsp 的 id            → 空体（客户端按 isMask 发出，要清遮罩）
+#   开它时 `--mask-reply` 的补发分支让位（同一件事，不重复发两帧）。
+#   依据：`k222` 全量对照（一次场景会话 22 个 msgId，只有 2 个拿到语义应答）。
+CONTRACT_REPLY = "--no-contract-reply" not in sys.argv
 # --worldmap：收到客户端 9100 CSEnterWorldMap 后，推 9103 CSProtoWorldMapSync（体=WorldMapNotify）。
 # 依据：coverage.json 9100 rsp=ProtoNullRsp（空体，现有 echo 已合法）；真正进场景靠服务端主动推 9103
 # （LurukaPS `src/handlers/world.js:385` on('EnterWorldMap') → worldSync → push CSProtoWorldMapSync + return {}）。
@@ -585,6 +595,60 @@ def send_scene_mode(conn, tx, tail, mode):
         return False
 
 
+def do_transport(conn, st, plain, peer):
+    """9132 CSWorldMapPointTransport{point_id} → 真传送：改账号 spawn 后重推 9103 + 11055 + 9105。
+
+    为什么必须做：`coverage` 里 9132 的 rsp 只是 ProtoNullRsp（=「收到」），**位置由服务端决定**；
+    只回空体 = 客户端以为传送成功但人在原地（她现场反馈的「点不动 / 地方进不去」之一）。
+    坐标来源 = `tables/Tables/world_borthpos.json` 的 `borthPoint`（cm），与 9100 出生点同口径。
+    判据：日志 `transport_applied{point_id,map_id,spawn}` + `worldmap_sent{why:transport}` 的
+    `body_sha256`（= 用新 spawn 重建的那份体）。
+    """
+    pid = rp.first_field(plain[25:], 1)
+    if not pid:
+        log({"ev": "transport_skip", "peer": peer, "why": "no point_id"})
+        return False
+    pos, city = rp.point_pos(pid)
+    if not pos:
+        log({"ev": "transport_unknown_point", "peer": peer, "point_id": pid,
+             "why": "world_borthpos 无该 id / borthPoint 不可解析"})
+        return False
+    if ACCOUNT is None:
+        log({"ev": "transport_skip", "peer": peer, "point_id": pid, "why": "no account"})
+        return False
+    sc = ACCOUNT.setdefault("scenario", {})
+    prev = sc.get("spawn")
+    sc["spawn"] = pos
+    if city:
+        sc["map_id"] = int(city)
+    log({"ev": "transport_applied", "peer": peer, "point_id": pid, "map_id": sc.get("map_id"),
+         "area_id": sc.get("area_id"), "spawn": pos, "prev_spawn": prev})
+    wb, src = load_worldmap_body()
+    if not wb:
+        log({"ev": "transport_wm_empty", "peer": peer, "src": src})
+        return True
+    try:
+        fr = st["tx"].seal(build_plain_frame(9103, wb, plain[7:25]))
+        conn.sendall(fr)
+        log({"ev": "worldmap_sent", "peer": peer, "msgId": 9103, "len": len(fr), "why": "transport",
+             "point_id": pid, "body_sha256": hashlib.sha256(wb).hexdigest(), "src": src})
+    except OSError as e:
+        log({"ev": "worldmap_fail", "peer": peer, "err": str(e), "why": "transport"})
+        return True
+    mode = acct.scene_mode(ACCOUNT) if ACCOUNT is not None else None
+    if mode is not None:
+        send_scene_mode(conn, st["tx"], plain[7:25], mode)
+    pts_body, _k = rp.b_9105(b"")
+    try:
+        fr = st["tx"].seal(build_plain_frame(9105, pts_body, plain[7:25]))
+        conn.sendall(fr)
+        log({"ev": "wm_pre_sent", "peer": peer, "msgId": 9105, "len": len(fr),
+             "body_len": len(pts_body), "why": "transport"})
+    except OSError as e:
+        log({"ev": "wm_pre_fail", "peer": peer, "msgId": 9105, "err": str(e)})
+    return True
+
+
 def wm_live_loop():
     """进入场景后的保活 + mode 探针（daemon）。
 
@@ -885,7 +949,8 @@ def handle_tcp_data(conn, d, st):
                 log({"ev": "gcm_send_fail", "peer": peer, "err": str(e)})
         # --mask-reply：独立补发「同 msgId 空体应答」，不受 --gcm-echo / --worldmap 的 9100 排除约束。
         # 判据：起闸日志回显 mask_reply 集合；日志出现 mask_reply_sent；下一轮 k211 的 dur 应从 10 s 变长。
-        if mid in MASK_REPLY and not echo_ok and st["tx"] is not None and not (TASK_SYNC and mid == 9853):
+        if (not CONTRACT_REPLY and mid in MASK_REPLY and not echo_ok and st["tx"] is not None
+                and not (TASK_SYNC and mid == 9853)):
             ans = st["tx"].seal(build_plain_frame(mid, b"", plain[7:25]))
             try:
                 conn.sendall(ans)
@@ -894,6 +959,23 @@ def handle_tcp_data(conn, d, st):
                      "body_len": 0, "len": len(ans), "counter": int.from_bytes(ans[25:33], "big")})
             except OSError as e:
                 log({"ev": "mask_reply_fail", "peer": peer, "msgId": mid, "err": str(e)})
+        # ---- 契约应答层（--contract-reply 默认开，2026-12-10）----
+        # 判据来源：msgcat（coverage rsp 字段）+ replies.py（真体按 proto 字段号）。见文件头。
+        if (CONTRACT_REPLY and st["tx"] is not None and not echo_ok
+                and not (TASK_SYNC and mid == 9853)):
+            _handled, _cbody, _ckind = rp.build(mid, plain[25:])
+            if _handled:
+                ans = st["tx"].seal(build_plain_frame(mid, _cbody, plain[7:25]))
+                try:
+                    conn.sendall(ans)
+                    log({"ev": "contract_reply_sent", "peer": peer, "msgId": mid, "kind": _ckind,
+                         "body_len": len(_cbody), "seq": int.from_bytes(plain[9:13], "big"),
+                         "len": len(ans), "counter": int.from_bytes(ans[25:33], "big")})
+                except OSError as e:
+                    log({"ev": "contract_reply_fail", "peer": peer, "msgId": mid,
+                         "err": str(e), "kind": _ckind})
+            if mid == 9132 and WORLDMAP:
+                do_transport(conn, st, plain, peer)
         # --worldmap：9100 CSEnterWorldMap → 推 9103 CSProtoWorldMapSync（WorldMapNotify，体热读）
         # + 战斗同步：默认只发 10006（C# `BattleParser.OnSocket_10006`，空体安全）；
         #   10009 需 `--wm-objbattle`（消费方在 Lua，空体必报 battleAction.lua:137，见上方 flag 注释）
@@ -937,13 +1019,17 @@ def handle_tcp_data(conn, d, st):
                 # 五帧全序（参考实现 worldSync publish()）：9105 → 9126 → 9103 → 11055 → 9147。
                 # 9105/9126 体留空（当前无世界状态）；若客户端对空体报 Lua nil，按 10009 的方式记判例再降级。
                 if WM_FIVE:
+                    # 9105 体 = 真实「已解锁世界点」列表（replies.b_9105）；9126（地图标记）暂无数据，空体。
+                    # 依据：proto CSRepeatedUint32{u32s}；社区种子 `state.world.points = world_borthpos.ids`。
                     for _mid, _proto in ((9105, "CSProtoWorldMapPointSync"),
                                          (9126, "CSProtoWorldMapMarkListSync")):
                         try:
-                            fr = st["tx"].seal(build_plain_frame(_mid, b"", plain[7:25]))
+                            _b = rp.b_9105(b"")[0] if _mid == 9105 else b""
+                            fr = st["tx"].seal(build_plain_frame(_mid, _b, plain[7:25]))
                             conn.sendall(fr)
                             log({"ev": "wm_pre_sent", "peer": peer, "msgId": _mid,
-                                 "proto": _proto, "len": len(fr), "body_len": 0})
+                                 "proto": _proto, "len": len(fr), "body_len": len(_b),
+                                 "why": "wm_five"})
                         except OSError as e:
                             log({"ev": "wm_pre_fail", "peer": peer, "msgId": _mid, "err": str(e)})
                 try:

@@ -24,6 +24,12 @@
 | **`k155_watch.py`** | 轮内盯盘：`REQ/ACK/WM/MODE/G9100` 五类事件逐条打印；见到 ACK+MODE 后等第二次 ACK（reconnect 观察） | `k155_watch.py <gate.jsonl> [超时=240] [sinceHH:MM:SS]` |
 | **`k155_online.py`** | 读 `AzurWorld.get_Instance → get_OnlineMode / get_IsMulitPlayerOnlineMode / get_CurWorldId`（invoke 按 method 名配对轮询） | `k155_online.py`；判据 = boxed `+0x10` = `1` / `false` / `700` |
 | **`k221_ping_read.py`** | 读客户端 `MainHeartPingCache`（`Azur.Gameplay.Core.Net`）：`GetLastPing` / `GetAveragePing` / `GetMinPing` / `GetMaxPing` / `get_Count`——判 UI「999 ms」是否已修 | `k221_ping_read.py [--tag X]` → `run/k221_<tag>.json`；判据 = 1–5 ms。⚠ 已知：本机两次 `invoke` 只回 `state=running`（15–20 s 未 settle），**未取得数值**（`F/2026-12-10_launch-clean-and-gate-fixes/` §一-9） |
+| **`replies.py`** | **契约应答层**：按台账 `rsp` + proto 字段号给每个请求合法应答（真体 13 条 / null-rsp 空体 / 未登记 rsp 空体）；9105 世界点、9132 传送真体在此 | gate 内 `import replies as rp` → `rp.build(mid, req)`；写侧开关 `gate_server --contract-reply`（默认开）/ `--no-contract-reply`；自检 `k226_contract_reply_selftest.py` |
+| **`k222_unwired_inventory.py`** | 「客户端发了什么 / 我们回了什么」三态对照（FULL / EMPTY / NONE），未接线清单来源 | `k222_unwired_inventory.py <gate_*.jsonl> [--json out]`；判据 = NONE/EMPTY 逐条可追到 id+name |
+| **`k223_coverage_join.py`** | 未接线 id × 台账 × proto 字段 join（拼体前的依据） | `k223_coverage_join.py [--inv k222_union.json]` → `run/k223_plan.json` |
+| **`k224_cov_search.py`** | 按关键词检索 1021 条协议台账（找某一动作面有哪些 msgId） | `k224_cov_search.py world unit npc --status registered-local` |
+| **`k225_proto_peek.py`** | 按名字导出 proto message 定义（拼体前取字段号，不猜） | `k225_proto_peek.py SCDayWeatherSync WorldObj …` |
+| **`k226_contract_reply_selftest.py`** | 契约层离线自检 14 例（9105 点数 / 10784 / 5900 / 18030 / 9134 / null 组 / 9132 传送 / skip 组） | `k226_contract_reply_selftest.py`；判据 = `ALL_PASS` |
 | `gate_crypto.py` | 握手与帧库：X25519 / HKDF / GateGcmCipher / 5001·5014 编解码 | `selftest_gate_e2e.py` 自测 6/6 |
 | `gate_server_x25519.json` | 服务端密钥对（**持久**：客户端重连不能换 pub） | 删掉 = 换钥，客户端会 `MatchesKey` 失败 |
 | `gate_material.json` | 最近一次派生出的 40 B material | 双向加解密对账 |

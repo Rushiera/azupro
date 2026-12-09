@@ -1,0 +1,395 @@
+[
+ {
+  "msgId": 504,
+  "state": "EMPTY",
+  "rx": 3031,
+  "conns": 98,
+  "name": "CSProtoRecycle",
+  "status": "transport-core-declared",
+  "req": "",
+  "rsp": "cs.ProtoNullRsp",
+  "proto": "CSCore.proto",
+  "rsp_fields": []
+ },
+ {
+  "msgId": 10784,
+  "state": "EMPTY",
+  "rx": 1074,
+  "conns": 102,
+  "name": "CSProtoDayWeatherSync",
+  "status": "registered-local",
+  "req": "cs.CSDayWeatherSync",
+  "rsp": "cs.SCDayWeatherSync",
+  "proto": "WorldMap.proto",
+  "rsp_fields": [
+   [
+    1,
+    "uint32",
+    "weather"
+   ]
+  ]
+ },
+ {
+  "msgId": 10807,
+  "state": "EMPTY",
+  "rx": 176,
+  "conns": 101,
+  "name": "CSProtoHatredResetSync",
+  "status": "registered-local",
+  "req": "cs.CSHatredReset",
+  "rsp": "cs.SCHatredReset",
+  "proto": "Battle.proto",
+  "rsp_fields": [
+   [
+    1,
+    "bool",
+    "is_player"
+   ],
+   [
+    2,
+    "uint64",
+    "obj_id"
+   ],
+   [
+    3,
+    "int32",
+    "reason"
+   ]
+  ]
+ },
+ {
+  "msgId": 11073,
+  "state": "EMPTY",
+  "rx": 169,
+  "conns": 98,
+  "name": "CSProtoStateUpdate",
+  "status": "registered-local",
+  "req": "cs.StateUpdate",
+  "rsp": "",
+  "proto": null,
+  "rsp_fields": []
+ },
+ {
+  "msgId": 9100,
+  "state": "NONE",
+  "rx": 122,
+  "conns": 84,
+  "name": "CSProtoEnterWorldMap",
+  "status": "registered-local",
+  "req": "cs.CSEnterWorldMap",
+  "rsp": "cs.ProtoNullRsp",
+  "proto": "CSCore.proto",
+  "rsp_fields": []
+ },
+ {
+  "msgId": 5900,
+  "state": "EMPTY",
+  "rx": 121,
+  "conns": 84,
+  "name": "CSProtoGetMailboxSummary",
+  "status": "registered-local",
+  "req": "cs.CSGetMailboxSummary",
+  "rsp": "cs.SCGetMailboxSummary",
+  "proto": "Mail.proto",
+  "rsp_fields": [
+   [
+    1,
+    ".cs.MailboxSummary",
+    "summary"
+   ],
+   [
+    2,
+    ".cs.MailOperationCode",
+    "code"
+   ]
+  ]
+ },
+ {
+  "msgId": 9861,
+  "state": "EMPTY",
+  "rx": 86,
+  "conns": 79,
+  "name": "CSProtoTaskClientBefore",
+  "status": "registered-local",
+  "req": "cs.CSTaskClientBefore",
+  "rsp": "cs.ProtoNullRsp",
+  "proto": "CSCore.proto",
+  "rsp_fields": []
+ },
+ {
+  "msgId": 9596,
+  "state": "EMPTY",
+  "rx": 85,
+  "conns": 79,
+  "name": "CSProtoMultiCampaignPlayerLoaded",
+  "status": "registered-local",
+  "req": "",
+  "rsp": "",
+  "proto": null,
+  "rsp_fields": []
+ },
+ {
+  "msgId": 10785,
+  "state": "EMPTY",
+  "rx": 51,
+  "conns": 20,
+  "name": "CSProtoWorldTimeSync",
+  "status": "registered-local",
+  "req": "cs.CSWorldTimeSync",
+  "rsp": "cs.ProtoNullRsp",
+  "proto": "CSCore.proto",
+  "rsp_fields": []
+ },
+ {
+  "msgId": 10786,
+  "state": "NONE",
+  "rx": 18,
+  "conns": 1,
+  "name": "CSProtoGamePause",
+  "status": "registered-local",
+  "req": "cs.CSGamePauseReq",
+  "rsp": "cs.CSGamePauseRsp",
+  "proto": "WorldMap.proto",
+  "rsp_fields": [
+   [
+    1,
+    "uint64",
+    "game_time"
+   ],
+   [
+    2,
+    "bool",
+    "operate"
+   ]
+  ]
+ },
+ {
+  "msgId": 18046,
+  "state": "EMPTY",
+  "rx": 8,
+  "conns": 5,
+  "name": "CSProtoMallReddotSet",
+  "status": "registered-local",
+  "req": "cs.MallReddotInfo",
+  "rsp": "cs.ProtoNullRsp",
+  "proto": "CSCore.proto",
+  "rsp_fields": []
+ },
+ {
+  "msgId": 9151,
+  "state": "NONE",
+  "rx": 7,
+  "conns": 5,
+  "name": "CSProtoMapLoadFinish",
+  "status": "registered-local",
+  "req": "",
+  "rsp": "",
+  "proto": null,
+  "rsp_fields": []
+ },
+ {
+  "msgId": 9953,
+  "state": "NONE",
+  "rx": 7,
+  "conns": 5,
+  "name": "CSProtoChatGetIsolateList",
+  "status": "registered-local",
+  "req": "cs.CSChatGetIsolateList",
+  "rsp": "cs.SCChatGetIsolateList",
+  "proto": "CSCore.proto",
+  "rsp_fields": [
+   [
+    1,
+    "uint32",
+    "isolates"
+   ],
+   [
+    2,
+    ".cs.ChatIsolateItem",
+    "lists"
+   ]
+  ]
+ },
+ {
+  "msgId": 11904,
+  "state": "NONE",
+  "rx": 7,
+  "conns": 5,
+  "name": "CSProtoRequestHeroElement",
+  "status": "registered-local",
+  "req": "cs.CSRepeatedUint64",
+  "rsp": "",
+  "proto": null,
+  "rsp_fields": []
+ },
+ {
+  "msgId": 18030,
+  "state": "NONE",
+  "rx": 7,
+  "conns": 5,
+  "name": "CSProtoPlayerMallGetDiamondGoodsList",
+  "status": "registered-local",
+  "req": "cs.CSPlayerMallGetDiamondGoodsList",
+  "rsp": "cs.SCPlayerMallGetDiamondGoodsList",
+  "proto": "Mall.proto",
+  "rsp_fields": [
+   [
+    1,
+    "uint32",
+    "diamond_shop_id"
+   ],
+   [
+    2,
+    ".cs.PlayerMallGoods",
+    "diamond_goods_list"
+   ]
+  ]
+ },
+ {
+  "msgId": 18048,
+  "state": "NONE",
+  "rx": 7,
+  "conns": 5,
+  "name": "CSProtoGetRechargePopupData",
+  "status": "registered-local",
+  "req": "",
+  "rsp": "cs.RechargePopupData",
+  "proto": "Mall.proto",
+  "rsp_fields": [
+   [
+    1,
+    "uint32",
+    "popup_id"
+   ],
+   [
+    2,
+    ".cs.SCPlayerMallPaySuccessNtf",
+    "mall_data"
+   ],
+   [
+    3,
+    ".cs.SCPlayerNoMallPaySuccessNtf",
+    "non_mall_data"
+   ],
+   [
+    4,
+    ".cs.SCBattlePassPayRewards",
+    "battlepass_data"
+   ],
+   [
+    5,
+    ".cs.SCPlayerMallGetRechargeDiamond",
+    "recharge_diamond"
+   ],
+   [
+    6,
+    ".cs.SCPlayerMonthlyCardSuccessNtf",
+    "monthly_card_data"
+   ],
+   [
+    7,
+    "uint32",
+    "pay_source"
+   ],
+   [
+    8,
+    "uint32",
+    "purchase_sdk_id"
+   ]
+  ]
+ },
+ {
+  "msgId": 6073,
+  "state": "NONE",
+  "rx": 6,
+  "conns": 4,
+  "name": "CSProtoListShopArrayItems",
+  "status": "registered-local",
+  "req": "cs.CSListShopItemsArray",
+  "rsp": "cs.SCListShopItemsArray",
+  "proto": "Shop.proto",
+  "rsp_fields": [
+   [
+    1,
+    ".cs.ShopInfo",
+    "infos"
+   ]
+  ]
+ },
+ {
+  "msgId": 18032,
+  "state": "NONE",
+  "rx": 5,
+  "conns": 5,
+  "name": "CSProtoPlayerMallGetPayGoodsList",
+  "status": "registered-local",
+  "req": "cs.CSPlayerMallGetPayGoodsList",
+  "rsp": "cs.SCPlayerMallGetPayGoodsList",
+  "proto": "Mall.proto",
+  "rsp_fields": [
+   [
+    1,
+    "uint32",
+    "pay_shop_id"
+   ],
+   [
+    2,
+    "uint32",
+    "pay_goods_id"
+   ],
+   [
+    3,
+    ".cs.PlayerMallGoods",
+    "pay_goods_list"
+   ]
+  ]
+ },
+ {
+  "msgId": 9132,
+  "state": "EMPTY",
+  "rx": 4,
+  "conns": 1,
+  "name": "CSProtoWorldPoint",
+  "status": "registered-local",
+  "req": "cs.CSWorldMapPointTransport",
+  "rsp": "cs.ProtoNullRsp",
+  "proto": "CSCore.proto",
+  "rsp_fields": []
+ },
+ {
+  "msgId": 5004,
+  "state": "NONE",
+  "rx": 2,
+  "conns": 2,
+  "name": "CSProtoOffline",
+  "status": "transport-core-declared",
+  "req": "",
+  "rsp": "",
+  "proto": null,
+  "rsp_fields": []
+ },
+ {
+  "msgId": 9135,
+  "state": "EMPTY",
+  "rx": 2,
+  "conns": 1,
+  "name": "CSProtoWorldQuitHome",
+  "status": "registered-local",
+  "req": "",
+  "rsp": "cs.ProtoNullRsp",
+  "proto": "CSCore.proto",
+  "rsp_fields": []
+ },
+ {
+  "msgId": 9904,
+  "state": "EMPTY",
+  "rx": 1,
+  "conns": 1,
+  "name": "CSProtoClientBehaviourRecord",
+  "status": "registered-local",
+  "req": "cs.CSClientBehaviourRecord",
+  "rsp": "cs.ProtoNullRsp",
+  "proto": "CSCore.proto",
+  "rsp_fields": []
+ }
+]
