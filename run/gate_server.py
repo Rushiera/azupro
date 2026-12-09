@@ -59,6 +59,14 @@ REPLY_ENTER_GAME = "--reply-enter-game" in sys.argv
 # 判据：B 出 NRE 而 A 不出 ⇒ handler 在跑 + A 的类型假设成立；两次都不出 ⇒ data 被整段跳过，tag=3 要重审。
 AB_DATA = "--ab-data" in sys.argv
 AB_N = [0]
+# --conn-ttl <秒>：单条 TCP 连接的服务端寿命上限（默认 60；<=0 = 不限，靠客户端自己关）。
+# 为什么要有：2026-12-09 定位 10 s 环为客户端遮罩超时后，验证判据是「dur > 60 s」——
+#   gate 自己的 60 s 上限会先踢掉长连接，把「客户端是否会长连」误判成「还是不行」。
+# 历史遗留：`close_reason` 仍写 "gate_timeout60"（k211 的 reason 枚举按该串），真实 TTL 见 `tcp_closed.ttl`。
+CONN_TTL = 60
+for _i, _a in enumerate(sys.argv):
+    if _a == "--conn-ttl" and _i + 1 < len(sys.argv):
+        CONN_TTL = int(sys.argv[_i + 1])
 # --time-skew <秒>：SCEnterGame 字段 4 `time` 加偏移（默认 0，不改既有行为）。
 # 判据：偏移生效后客户端 `TimeUtility.get_NowServer()` 与本地差 ≈ 偏移值（证明 SyncServerTime 读的是我们下发的 time），
 # 偏移 0 时差 ≈ 0。只影响时间字段，不动其它字段。
@@ -1164,7 +1172,7 @@ def tcp_loop(sock):
             try:
                 conn.settimeout(1.0)
                 t0 = time.time()
-                while time.time() - t0 < 60:
+                while CONN_TTL <= 0 or time.time() - t0 < CONN_TTL:
                     try:
                         d = conn.recv(65535)
                     except socket.timeout:
@@ -1200,7 +1208,8 @@ def tcp_loop(sock):
                      "reason": st["close_reason"] or "unknown",
                      "errno": st["close_errno"],
                      "dur_ms": int(time.time() * 1000) - st["accept_ms"],
-                     "rx_frames": st["rx_frames"], "last_rx": st["last_rx"]})
+                     "rx_frames": st["rx_frames"], "last_rx": st["last_rx"],
+                     "ttl": CONN_TTL})
 
         threading.Thread(target=serve, daemon=True).start()
 
@@ -1243,7 +1252,7 @@ def main():
          "server_pub": SERVER_HS.pub.hex(), "key_file": SRV_KEY_FILE,
          # todo #114：启动即回显「这一进程读的是哪一份体」——并行会话覆盖共享名时可一眼看出。
          "worldmap": WORLDMAP,
-          "mask_reply": sorted(MASK_REPLY),
+          "mask_reply": sorted(MASK_REPLY), "conn_ttl": CONN_TTL,
          # 回显必须反映**真实来源**：文件 > 账号 scenario > 共享死名（否则日志会把账号轮说成文件轮）
          "wm_body_file": (WM_BODY_FILE or
                           ("<account:%s>" % (ACCOUNT or {}).get("id") if ACCOUNT else WORLDMAP_FILE)),

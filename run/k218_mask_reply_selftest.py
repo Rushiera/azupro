@@ -40,6 +40,9 @@ check("default-off", gs.MASK_REPLY == set(), "MASK_REPLY=%s" % sorted(gs.MASK_RE
 want = {9100, 10784, 10807, 11073, 5900, 9596}
 check("all-list", set(gs.MASK_REPLY_ALL) == want, "MASK_REPLY_ALL=%s" % sorted(gs.MASK_REPLY_ALL))
 
+# 2b) 服务端连接 TTL 默认 60（验证 dur>60 s 时必须显式放宽，否则 gate 自己先踢）
+check("conn-ttl-default", gs.CONN_TTL == 60, "CONN_TTL=%s" % gs.CONN_TTL)
+
 # 3) 帧形状（用 9100 做样本）
 tail = bytes(range(18))
 mid = 9100
