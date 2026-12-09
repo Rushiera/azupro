@@ -2492,6 +2492,18 @@ fn handle_request(method: &str, path: &str, body: &str) -> String {
                 &extract_str(body, "ns").unwrap_or_else(|| "UnityEngine.UI".to_string()),
                 &extract_str(body, "name").unwrap_or_else(|| "InputField".to_string()),
             ),
+            "mainhook" => mainhook_json(
+                &extract_str(body, "ns").unwrap_or_default(),
+                &extract_str(body, "name").unwrap_or_default(),
+                &extract_str(body, "method").unwrap_or_default(),
+            ),
+            "mainstate" => mainstate_json(),
+            "mainoff" => {
+                MAIN_ON.store(0, Ordering::Relaxed);
+                "{\"ok\":true,\"on\":0,\"hooked\":".to_string()
+                    + if MAIN_HOOK_ORIG.load(Ordering::Relaxed) != 0 { "1" } else { "0" }
+                    + "}"
+            }
             // 进场景三闸（todo #75）：DealGameEnter 入口快照 + QueryBool(102) 强制真
             "hookcb" => hookcb_json(),
             "hookstate" => hookstate_json(),
@@ -3059,11 +3071,110 @@ fn invoke_slot() -> &'static std::sync::Mutex<String> {
     INVOKE_SLOT.get_or_init(|| std::sync::Mutex::new(String::from("idle")))
 }
 
-fn invoke_async(ns: String, name: String, method: String, args: String, obj: String) {
-    std::thread::spawn(move || {
-        {
-            *invoke_slot().lock().unwrap() = String::from("running");
+// ===== 主线程执行队列（2026-12-10 追加）=====
+// 为什么：`invoke` 原路径是 `std::thread::spawn` —— Unity API（`FindObjectsOfType` / `text=` / Lua）
+// 在非主线程调用会崩。实测：`a[i].text=中文` 之后 agent 18781 直接 reset、游戏进程重建。
+// 做法：`mainhook` 在**主线程**的某个方法上装 inline hook，hook 里先转发原函数再消费队列；
+// 队列元素就是一次 invoke 的五个字段，消费时走同一套 `invoke_text`，结果仍写 `invout` 槽。
+// 这条改完，**Lua / set_text 这类写操作才安全**，也才能做到「改翻译不重启」。
+static MAIN_Q: OnceLock<std::sync::Mutex<Vec<(String, String, String, String, String)>>> = OnceLock::new();
+static MAIN_ON: AtomicUsize = AtomicUsize::new(0);
+static MAIN_HOOK_ORIG: AtomicUsize = AtomicUsize::new(0);
+static MAIN_HOOK_TARGET: AtomicUsize = AtomicUsize::new(0);
+static MAIN_HITS: AtomicUsize = AtomicUsize::new(0);
+static MAIN_DONE: AtomicUsize = AtomicUsize::new(0);
+
+fn main_q() -> &'static std::sync::Mutex<Vec<(String, String, String, String, String)>> {
+    MAIN_Q.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+
+/// 主线程 hook：先转发原方法（保证不改行为），再从队列里取最多 4 个 invoke 执行。
+extern "C" fn hook_main_tick(this: usize) {
+    MAIN_HITS.fetch_add(1, Ordering::Relaxed);
+    let orig = MAIN_HOOK_ORIG.load(Ordering::Relaxed);
+    if orig != 0 {
+        let f: extern "C" fn(usize) = unsafe { std::mem::transmute(orig) };
+        f(this);
+    }
+    for _ in 0..4 {
+        let job = match main_q().try_lock() {
+            Ok(mut v) => {
+                if v.is_empty() {
+                    None
+                } else {
+                    Some(v.remove(0))
+                }
+            }
+            Err(_) => None,
+        };
+        match job {
+            Some((ns, name, method, args, obj)) => {
+                let out = invoke_text(&ns, &name, &method, &args, &obj);
+                if let Ok(mut s) = invoke_slot().try_lock() {
+                    *s = out;
+                }
+                MAIN_DONE.fetch_add(1, Ordering::Relaxed);
+            }
+            None => break,
         }
+    }
+}
+
+/// `{"cmd":"mainhook","ns":..,"name":..,"method":..}` —— 装主线程消费 hook（幂等）并打开主线程模式。
+fn mainhook_json(ns: &str, name: &str, method: &str) -> String {
+    let (code, mi, image) = method_code(ns, name, method);
+    if code == 0 {
+        return format!(
+            "{{\"ok\":false,\"error\":\"method_not_found\",\"image\":\"{}\"}}",
+            json_escape(&image)
+        );
+    }
+    if MAIN_HOOK_ORIG.load(Ordering::Relaxed) == 0 {
+        let tr = inline_hook(code, hook_main_tick as *const () as usize, 15);
+        log_line(&format!(
+            "INLINE hook main {}::{} @{:#x} tramp={:#x}",
+            name, method, code, tr
+        ));
+        if tr == 0 {
+            return "{\"ok\":false,\"error\":\"inline_hook_failed\"}".to_string();
+        }
+        MAIN_HOOK_TARGET.store(code, Ordering::Relaxed);
+        MAIN_HOOK_ORIG.store(tr, Ordering::Relaxed);
+    }
+    MAIN_ON.store(1, Ordering::Relaxed);
+    format!(
+        "{{\"ok\":true,\"hooked\":true,\"on\":1,\"image\":\"{}\",\"code\":\"{:#x}\",\"methodinfo\":\"{:#x}\"}}",
+        json_escape(&image),
+        code,
+        mi
+    )
+}
+
+/// `{"cmd":"mainstate"}` —— 主线程队列/hook 状态（hits 不涨 = 这个点不是每帧被调）。
+fn mainstate_json() -> String {
+    let q = main_q().try_lock().map(|v| v.len()).unwrap_or(usize::MAX);
+    format!(
+        "{{\"ok\":true,\"on\":{},\"hooked\":{},\"target\":\"{:#x}\",\"tramp\":\"{:#x}\",\"hits\":{},\"done\":{},\"queued\":{}}}",
+        MAIN_ON.load(Ordering::Relaxed),
+        (MAIN_HOOK_ORIG.load(Ordering::Relaxed) != 0) as u8,
+        MAIN_HOOK_TARGET.load(Ordering::Relaxed),
+        MAIN_HOOK_ORIG.load(Ordering::Relaxed),
+        MAIN_HITS.load(Ordering::Relaxed),
+        MAIN_DONE.load(Ordering::Relaxed),
+        q
+    )
+}
+
+fn invoke_async(ns: String, name: String, method: String, args: String, obj: String) {
+    *invoke_slot().lock().unwrap() = String::from("running");
+    // 主线程模式：入队，由 `hook_main_tick` 在主线程消费（Unity API 安全）
+    if MAIN_ON.load(Ordering::Relaxed) == 1 {
+        if let Ok(mut v) = main_q().try_lock() {
+            v.push((ns, name, method, args, obj));
+            return;
+        }
+    }
+    std::thread::spawn(move || {
         if let Some(i) = il2() {
             if i.thread_attach != 0 {
                 unsafe {

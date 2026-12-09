@@ -408,3 +408,21 @@ REQ {'cmd': 'activate'} -> {'ok': False, 'error': 'game window not found'}
 REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
 REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 5385280, 'foreground': True}
 REQ {'cmd': 'kill', 'pid': 31284} -> {'ok': True, 'pid': 31284}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 4270894, 'foreground': True}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 12852124, 'foreground': True}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 12852124, 'foreground': True}
+REQ {'cmd': 'kill', 'pid': 15708} -> {'ok': True, 'pid': 15708}
+REQ {'cmd': 'kill', 'pid': 45620} -> {'ok': True, 'pid': 45620}
+REQ {'cmd': 'kill', 'pid': 28088} -> {'ok': True, 'pid': 28088}
+REQ {'cmd': 'kill', 'pid': 44804} -> {'ok': True, 'pid': 44804}
+REQ {'cmd': 'kill', 'pid': 16844} -> {'ok': True, 'pid': 16844}
+REQ {'cmd': 'kill', 'pid': 47736} -> {'ok': True, 'pid': 47736}
+REQ {'cmd': 'kill', 'pid': 35928} -> {'ok': True, 'pid': 35928}
+REQ {'cmd': 'kill', 'pid': 44744} -> {'ok': True, 'pid': 44744}
+REQ {'cmd': 'kill', 'pid': 17984} -> {'ok': True, 'pid': 17984}
+REQ {'cmd': 'kill', 'pid': 32368} -> {'ok': True, 'pid': 32368}
+REQ {'cmd': 'kill', 'pid': 10612} -> {'ok': True, 'pid': 10612}
+REQ {'cmd': 'start', 'path': 'D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJP.exe', 'args': ['-start=azurpromilia_launcher']} -> {'ok': False, 'error': "unknown cmd: 'start'"}

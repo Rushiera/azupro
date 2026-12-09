@@ -49,3 +49,12 @@ tables/Config/*.dec.bytes
 
 # 方法 RVA 表（17.15 MB；k189_rva_owner.py --build 5.3 s 可从 dump.cs 重建）
 raw/dump-index/method_rvas.json
+
+# vstring 池整卷快照（每份 123 MB，2026-12-10 QualityCheck 视 706 MB 为阻断；可从原文备份 + append/flip 脚本重建）
+vendor-backup/vstring_pool/
+
+# resources.assets 回滚快照（46 MB/份；回滚源在 vendor-backup/i18n_append）
+vendor-backup/i18n_flip/
+
+# dump.cs 类型索引（52,860 类型；k182_dump_index.py --build 4 s 可重建）
+raw/dump-index/types.json
