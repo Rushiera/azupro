@@ -30,6 +30,8 @@
 | **`k224_cov_search.py`** | 按关键词检索 1021 条协议台账（找某一动作面有哪些 msgId） | `k224_cov_search.py world unit npc --status registered-local` |
 | **`k225_proto_peek.py`** | 按名字导出 proto message 定义（拼体前取字段号，不猜） | `k225_proto_peek.py SCDayWeatherSync WorldObj …` |
 | **`k226_contract_reply_selftest.py`** | 契约层离线自检 14 例（9105 点数 / 10784 / 5900 / 18030 / 9134 / null 组 / 9132 传送 / skip 组） | `k226_contract_reply_selftest.py`；判据 = `ALL_PASS` |
+| **`k227_worldobj_static.py`** | 世界物件放置面静态统计（`worldmap_<city>` 的 appearCond / interactOptions / spawner 分布 + 与 `world_spawner` 关联） | `k227_worldobj_static.py [cityId …]`（默认 701 700）；判据 = 条件行数 / spawner 分布可复跑 |
+| **`k228_e8_callers.py`** | IDB 坏时的「谁调用某方法」：扫 `.text` 的 E8/E9 rel32 + `script.json` 方法表映射名字 | `k228_e8_callers.py <GameAssembly.dll> <target_rva_hex>`；判据 = `raw_hits` + 调用者列表（Lua / 指针调用扫不到，见 `F/2026-12-10_worldobj-static-original-data/`） |
 | `gate_crypto.py` | 握手与帧库：X25519 / HKDF / GateGcmCipher / 5001·5014 编解码 | `selftest_gate_e2e.py` 自测 6/6 |
 | `gate_server_x25519.json` | 服务端密钥对（**持久**：客户端重连不能换 pub） | 删掉 = 换钥，客户端会 `MatchesKey` 失败 |
 | `gate_material.json` | 最近一次派生出的 40 B material | 双向加解密对账 |
