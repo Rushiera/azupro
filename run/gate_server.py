@@ -74,6 +74,22 @@ GCM_ECHO = "--gcm-echo" in sys.argv
 # 需要旧的全量 echo 时显式写 `--gcm-echo-all`（实验用，日志会标 echo=all）。
 GCM_ECHO_ALL = "--gcm-echo-all" in sys.argv
 ECHO_CORE = {503, 504}
+# --mask-reply <ids|all>：对指定 msgId 回**同 msgId 空体应答**（seq/头尾沿用请求的 plain[7:25]）。
+# 依据（2026-12-09 静态全链 · F-推理现场/2026-12-09_netmanager-conn-constants/ §十）：
+#   NetManager.SendMessage(..., isMask=true) 是默认 → NetMsgMaskPlugin.ShowNetMask_msg 把 (msgId,seq)
+#   记入 m_MsgMaskCache 并把 m_MaskTimer 重置为 MaskTimeLimit(ctor 默认 10 s)；每帧递减到 0 →
+#   ClearMsgMaskCache() + IChannel.Disconnect(isBreak=true) ⇒ 客户端发 FIN 重连（= 观测到的 10 s 环）。
+#   k217_mask_candidates.py 统计出的 NO_REPLY 集合 = 客户端发来但我们从未回 ⇒ 遮罩永不清。
+# all = 9100,10784,10807,11073,5900,9596（2026-12-09 gate_c9a+c9b 实测清单）。
+MASK_REPLY_ALL = (9100, 10784, 10807, 11073, 5900, 9596)
+MASK_REPLY = set()
+for _i, _a in enumerate(sys.argv):
+    if _a == "--mask-reply" and _i + 1 < len(sys.argv):
+        _v = sys.argv[_i + 1]
+        if _v == "all":
+            MASK_REPLY = set(MASK_REPLY_ALL)
+        else:
+            MASK_REPLY = {int(x) for x in _v.split(",") if x.strip()}
 # --worldmap：收到客户端 9100 CSEnterWorldMap 后，推 9103 CSProtoWorldMapSync（体=WorldMapNotify）。
 # 依据：coverage.json 9100 rsp=ProtoNullRsp（空体，现有 echo 已合法）；真正进场景靠服务端主动推 9103
 # （LurukaPS `src/handlers/world.js:385` on('EnterWorldMap') → worldSync → push CSProtoWorldMapSync + return {}）。
@@ -771,6 +787,16 @@ def handle_tcp_data(conn, d, st):
                      "counter": int.from_bytes(ans[25:33], "big")})
             except OSError as e:
                 log({"ev": "gcm_send_fail", "peer": peer, "err": str(e)})
+        # --mask-reply：独立补发「同 msgId 空体应答」，不受 --gcm-echo / --worldmap 的 9100 排除约束。
+        # 判据：起闸日志回显 mask_reply 集合；日志出现 mask_reply_sent；下一轮 k211 的 dur 应从 10 s 变长。
+        if mid in MASK_REPLY and not echo_ok and st["tx"] is not None and not (TASK_SYNC and mid == 9853):
+            ans = st["tx"].seal(build_plain_frame(mid, b"", plain[7:25]))
+            try:
+                conn.sendall(ans)
+                log({"ev": "mask_reply_sent", "peer": peer, "msgId": mid,
+                     "body_len": 0, "len": len(ans), "counter": int.from_bytes(ans[25:33], "big")})
+            except OSError as e:
+                log({"ev": "mask_reply_fail", "peer": peer, "msgId": mid, "err": str(e)})
         # --worldmap：9100 CSEnterWorldMap → 推 9103 CSProtoWorldMapSync（WorldMapNotify，体热读）
         # + 战斗同步：默认只发 10006（C# `BattleParser.OnSocket_10006`，空体安全）；
         #   10009 需 `--wm-objbattle`（消费方在 Lua，空体必报 battleAction.lua:137，见上方 flag 注释）
@@ -1217,6 +1243,7 @@ def main():
          "server_pub": SERVER_HS.pub.hex(), "key_file": SRV_KEY_FILE,
          # todo #114：启动即回显「这一进程读的是哪一份体」——并行会话覆盖共享名时可一眼看出。
          "worldmap": WORLDMAP,
+          "mask_reply": sorted(MASK_REPLY),
          # 回显必须反映**真实来源**：文件 > 账号 scenario > 共享死名（否则日志会把账号轮说成文件轮）
          "wm_body_file": (WM_BODY_FILE or
                           ("<account:%s>" % (ACCOUNT or {}).get("id") if ACCOUNT else WORLDMAP_FILE)),
