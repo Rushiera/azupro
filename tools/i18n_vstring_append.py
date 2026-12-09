@@ -66,19 +66,23 @@ def find_magic(pool):
         print('%-24s %-12d file=%s' % (name, val, [BASE + p for p in pos]))
 
 
+_IDX = None
+
+
 def keys_for(pool, off):
-    base = OFF_TABLE_FILE - BASE
-    out = []
-    n = len(pool.plain)
-    k = 0
-    while base + (k + 1) * 4 <= n:
-        v = struct.unpack_from('<I', pool.plain, base + k * 4)[0]
-        if v == off:
-            out.append(k)
-        k += 1
-        if k > 1700000:
-            break
-    return out
+    """off -> 引用它的 key 列表（首次调用建全表索引，之后 O(1)）。"""
+    global _IDX
+    if _IDX is None:
+        _IDX = {}
+        base = OFF_TABLE_FILE - BASE
+        n = len(pool.plain)
+        k = 0
+        while base + (k + 1) * 4 <= n and k <= 1700000:
+            v = struct.unpack_from('<I', pool.plain, base + k * 4)[0]
+            if v:
+                _IDX.setdefault(v, []).append(k)
+            k += 1
+    return _IDX.get(off, [])
 
 
 def main():
@@ -123,9 +127,12 @@ def main():
               % (old, disp, len(offs), len(disp.encode('utf-8'))))
         for off in offs[:4]:
             print('   file=%d' % off)
-        if len(offs) != 1:
+        if not offs:
             continue
-        ks = keys_for(pool, offs[0])
+        ks = []
+        for o in offs:
+            ks.extend(keys_for(pool, o))
+        ks = sorted(set(ks))
         print('   keys=%d' % len(ks))
         if not ks:
             print('   SKIP|no_key')
