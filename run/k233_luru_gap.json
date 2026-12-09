@@ -1,0 +1,2548 @@
+{
+ "source": {
+  "luru": "D:\\Mau\\WorkSpace\\azupro\\raw\\external\\LurukaPS-src\\LurukaPS-main",
+  "gate_dir": "D:\\Mau\\WorkSpace\\azupro\\run",
+  "gate_files": 86,
+  "gate_events": 118453
+ },
+ "protocol_rows": 1021,
+ "status_rows": 1021,
+ "registered_local": 460,
+ "seen_distinct": 37,
+ "seen_impl": [
+  {
+   "id": 5900,
+   "count": 327,
+   "name": "CSProtoGetMailboxSummary",
+   "req": "cs.CSGetMailboxSummary",
+   "rsp": "cs.SCGetMailboxSummary",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 6073,
+   "count": 24,
+   "name": "CSProtoListShopArrayItems",
+   "req": "cs.CSListShopItemsArray",
+   "rsp": "cs.SCListShopItemsArray",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 9100,
+   "count": 471,
+   "name": "CSProtoEnterWorldMap",
+   "req": "cs.CSEnterWorldMap",
+   "rsp": "cs.ProtoNullRsp",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 9132,
+   "count": 44360,
+   "name": "CSProtoWorldPoint",
+   "req": "cs.CSWorldMapPointTransport",
+   "rsp": "cs.ProtoNullRsp",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 9135,
+   "count": 6,
+   "name": "CSProtoWorldQuitHome",
+   "req": "",
+   "rsp": "cs.ProtoNullRsp",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 9151,
+   "count": 28,
+   "name": "CSProtoMapLoadFinish",
+   "req": "",
+   "rsp": "",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 9596,
+   "count": 153,
+   "name": "CSProtoMultiCampaignPlayerLoaded",
+   "req": "",
+   "rsp": "",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 9861,
+   "count": 194,
+   "name": "CSProtoTaskClientBefore",
+   "req": "cs.CSTaskClientBefore",
+   "rsp": "cs.ProtoNullRsp",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 9904,
+   "count": 4,
+   "name": "CSProtoClientBehaviourRecord",
+   "req": "cs.CSClientBehaviourRecord",
+   "rsp": "cs.ProtoNullRsp",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 9953,
+   "count": 42,
+   "name": "CSProtoChatGetIsolateList",
+   "req": "cs.CSChatGetIsolateList",
+   "rsp": "cs.SCChatGetIsolateList",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 10784,
+   "count": 5588,
+   "name": "CSProtoDayWeatherSync",
+   "req": "cs.CSDayWeatherSync",
+   "rsp": "cs.SCDayWeatherSync",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 10785,
+   "count": 332,
+   "name": "CSProtoWorldTimeSync",
+   "req": "cs.CSWorldTimeSync",
+   "rsp": "cs.ProtoNullRsp",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 10786,
+   "count": 111,
+   "name": "CSProtoGamePause",
+   "req": "cs.CSGamePauseReq",
+   "rsp": "cs.CSGamePauseRsp",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 10807,
+   "count": 576,
+   "name": "CSProtoHatredResetSync",
+   "req": "cs.CSHatredReset",
+   "rsp": "cs.SCHatredReset",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 11073,
+   "count": 520,
+   "name": "CSProtoStateUpdate",
+   "req": "cs.StateUpdate",
+   "rsp": "",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 11904,
+   "count": 28,
+   "name": "CSProtoRequestHeroElement",
+   "req": "cs.CSRepeatedUint64",
+   "rsp": "",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 18030,
+   "count": 28,
+   "name": "CSProtoPlayerMallGetDiamondGoodsList",
+   "req": "cs.CSPlayerMallGetDiamondGoodsList",
+   "rsp": "cs.SCPlayerMallGetDiamondGoodsList",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 18032,
+   "count": 32,
+   "name": "CSProtoPlayerMallGetPayGoodsList",
+   "req": "cs.CSPlayerMallGetPayGoodsList",
+   "rsp": "cs.SCPlayerMallGetPayGoodsList",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 18037,
+   "count": 2,
+   "name": "CSProtoNonMallCreatePayOrder",
+   "req": "cs.CSNonMallCreatePayOrder",
+   "rsp": "cs.ProtoNullRsp",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 18046,
+   "count": 52,
+   "name": "CSProtoMallReddotSet",
+   "req": "cs.MallReddotInfo",
+   "rsp": "cs.ProtoNullRsp",
+   "status": "registered-local",
+   "in_protocol": true
+  },
+  {
+   "id": 18048,
+   "count": 28,
+   "name": "CSProtoGetRechargePopupData",
+   "req": "",
+   "rsp": "cs.RechargePopupData",
+   "status": "registered-local",
+   "in_protocol": true
+  }
+ ],
+ "seen_noimpl": [
+  {
+   "id": 503,
+   "count": 30930,
+   "name": "CSProtoPing",
+   "req": "cs.CSPing",
+   "rsp": "cs.SCPing",
+   "status": "transport-core-declared",
+   "in_protocol": true
+  },
+  {
+   "id": 504,
+   "count": 24403,
+   "name": "CSProtoRecycle",
+   "req": "",
+   "rsp": "cs.ProtoNullRsp",
+   "status": "transport-core-declared",
+   "in_protocol": true
+  },
+  {
+   "id": 1001,
+   "count": 269,
+   "name": "CSProtoLogin",
+   "req": "cs.CSLogin",
+   "rsp": "cs.SCLogin",
+   "status": "transport-core-declared",
+   "in_protocol": true
+  },
+  {
+   "id": 5001,
+   "count": 1215,
+   "name": "CSProtoEnterGame",
+   "req": "cs.CSEnterGame",
+   "rsp": "cs.SCEnterGame",
+   "status": "transport-core-declared",
+   "in_protocol": true
+  },
+  {
+   "id": 5004,
+   "count": 28,
+   "name": "CSProtoOffline",
+   "req": "",
+   "rsp": "",
+   "status": "transport-core-declared",
+   "in_protocol": true
+  },
+  {
+   "id": 5011,
+   "count": 510,
+   "name": "CSProtoEnterGameCallbackStart",
+   "req": "",
+   "rsp": "cs.SCEnterGameCallbackStart",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 5014,
+   "count": 1184,
+   "name": "CSProtoEnterGameToken",
+   "req": "",
+   "rsp": "cs.SCEnterGameToken",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 5015,
+   "count": 476,
+   "name": "CSProtoEnterGameType",
+   "req": "",
+   "rsp": "cs.SCEnterGameType",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 9103,
+   "count": 163,
+   "name": "CSProtoWorldMapSync",
+   "req": "",
+   "rsp": "cs.WorldMapNotify",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 9105,
+   "count": 146,
+   "name": "CSProtoWorldMapPointSync",
+   "req": "",
+   "rsp": "cs.CSRepeatedUint32",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 9126,
+   "count": 146,
+   "name": "CSProtoWorldMapMarkListSync",
+   "req": "",
+   "rsp": "cs.CSWorldMapMark",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 9147,
+   "count": 146,
+   "name": "CSProtoWorldCheckpointSync",
+   "req": "",
+   "rsp": "cs.SCWorldCheckpointSync",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 9853,
+   "count": 248,
+   "name": "CSProtoTaskSync",
+   "req": "",
+   "rsp": "cs.SCTaskSync",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 10006,
+   "count": 174,
+   "name": "CSProtoHeroAttrInfoSync",
+   "req": "",
+   "rsp": "cs.SCHeroAttrInfoSync",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 10009,
+   "count": 2,
+   "name": "CSProtoObjBattleInfoSync",
+   "req": "",
+   "rsp": "cs.SCObjBattleInfoSync",
+   "status": "no-request-schema",
+   "in_protocol": true
+  },
+  {
+   "id": 11055,
+   "count": 161,
+   "name": "CSProtoSceneModeChange",
+   "req": "",
+   "rsp": "cs.SceneModeChange",
+   "status": "no-request-schema",
+   "in_protocol": true
+  }
+ ],
+ "seen_unknown": [],
+ "impl_not_seen_count": 439,
+ "impl_not_seen": [
+  {
+   "id": 5006,
+   "name": "CSProtoSkipGuide",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 5010,
+   "name": "CSProtoPlayerCustomData",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 5023,
+   "name": "CSProtoPlayerClothesInfoChange",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 5100,
+   "name": "CSProtoPlayerInfo",
+   "rsp": "cs.PlayerBasicInfos"
+  },
+  {
+   "id": 5901,
+   "name": "CSProtoListMails",
+   "rsp": "cs.SCListMails"
+  },
+  {
+   "id": 5902,
+   "name": "CSProtoSyncMailbox",
+   "rsp": "cs.SCSyncMailbox"
+  },
+  {
+   "id": 5903,
+   "name": "CSProtoMailRead",
+   "rsp": "cs.SCMailRead"
+  },
+  {
+   "id": 5904,
+   "name": "CSProtoMailFavorite",
+   "rsp": "cs.SCMailFavorite"
+  },
+  {
+   "id": 5905,
+   "name": "CSProtoMailDelete",
+   "rsp": "cs.SCMailDelete"
+  },
+  {
+   "id": 5906,
+   "name": "CSProtoMailClaim",
+   "rsp": "cs.SCMailClaim"
+  },
+  {
+   "id": 5908,
+   "name": "CSProtoStartMailClaimAll",
+   "rsp": "cs.SCStartMailClaimAll"
+  },
+  {
+   "id": 5981,
+   "name": "CSProtoQuickChangeGroupInfo",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 5982,
+   "name": "CSProtoSwitchWorldGroup",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 5983,
+   "name": "CSProtoSwitchWorldGroupControl",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 5984,
+   "name": "CSProtoChangeGroupName",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 5987,
+   "name": "CSProtoTrialGroupChange",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 5989,
+   "name": "CSProtoGetTrialGroup",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6001,
+   "name": "CSProtoLvUpHero",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6007,
+   "name": "CSProtoLvUpSkill",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6011,
+   "name": "CSProtoWearPet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6012,
+   "name": "CSProtoGotFavorReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6013,
+   "name": "CSProtoCharDataUpdateHero",
+   "rsp": "cs.SCCharDataRsp"
+  },
+  {
+   "id": 6014,
+   "name": "CSProtoCharDataGetAll",
+   "rsp": "cs.SCCharDataAll"
+  },
+  {
+   "id": 6016,
+   "name": "CSProtoHeroRuneEquip",
+   "rsp": "cs.SCHeroRuneAttrChange"
+  },
+  {
+   "id": 6017,
+   "name": "CSProtoHeroRuneLevelUp",
+   "rsp": "cs.SCHeroRuneAttrChange"
+  },
+  {
+   "id": 6018,
+   "name": "CSProtoComposeRune",
+   "rsp": "cs.SCComposeRuneRsp"
+  },
+  {
+   "id": 6019,
+   "name": "CSProtoHeroRankReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6020,
+   "name": "CSProtoMoveOrnament",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6021,
+   "name": "CSProtoUpgradeOrnament",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6022,
+   "name": "CSProtoSetLockOrnament",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6027,
+   "name": "CSProtoRemoveOrnament",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6028,
+   "name": "CSProtoQuickWear",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6030,
+   "name": "CSProtoUseItem",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6032,
+   "name": "CSProtoExchangeItem",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6034,
+   "name": "CSProtoOrnamentGradeUp",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6035,
+   "name": "CSProtoOrnamentInherit",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6038,
+   "name": "CSProtoBatchUseItem",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6046,
+   "name": "CSProtoMoveSoulEssence",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6047,
+   "name": "CSProtoComposeSoulEssence",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6048,
+   "name": "CSProtoSetLockSoulEssence",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6050,
+   "name": "CSProtoRisingStarSoulEssence",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6051,
+   "name": "CSProtoDecomposeSoulEssence",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6055,
+   "name": "CSProtoGradeUpHero",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6060,
+   "name": "CSProtoSetStoryId",
+   "rsp": "cs.CSUint32"
+  },
+  {
+   "id": 6070,
+   "name": "CSProtoShopInfoReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6071,
+   "name": "CSProtoShopBuyItems",
+   "rsp": "cs.SCShopBuyItems"
+  },
+  {
+   "id": 6074,
+   "name": "CSProtoShopGoodsTipReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6078,
+   "name": "CSProtoHomeFieldOptionSet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6079,
+   "name": "CSProtoFieldReplant",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6080,
+   "name": "CSProtoHomeTreeUpgrade",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6081,
+   "name": "CSProtoSetHomeSetting",
+   "rsp": ""
+  },
+  {
+   "id": 6101,
+   "name": "CSProtoEnterHome",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6105,
+   "name": "CSProtoBuildLocate",
+   "rsp": "cs.WorldMapHomeBuild"
+  },
+  {
+   "id": 6106,
+   "name": "CSProtoBuildUnlocate",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6110,
+   "name": "CSProtoProductStart",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6111,
+   "name": "CSProtoProductFinish",
+   "rsp": "cs.SCProductFinish"
+  },
+  {
+   "id": 6112,
+   "name": "CSProtoProductCancel",
+   "rsp": "cs.SCProductFinish"
+  },
+  {
+   "id": 6113,
+   "name": "CSProtoFieldOpen",
+   "rsp": "cs.WorldMapHomeBuild"
+  },
+  {
+   "id": 6114,
+   "name": "CSProtoFieldClose",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6115,
+   "name": "CSProtoFieldPlant",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6116,
+   "name": "CSProtoFieldWater",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6117,
+   "name": "CSProtoFieldHarvest",
+   "rsp": "cs.CSHomeHarvestResult"
+  },
+  {
+   "id": 6118,
+   "name": "CSProtoFieldUnplant",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6119,
+   "name": "CSProtoFieldHarvestList",
+   "rsp": "cs.CSHomeHarvestResultList"
+  },
+  {
+   "id": 6131,
+   "name": "CSProtoExchangeGiftCode",
+   "rsp": ""
+  },
+  {
+   "id": 6133,
+   "name": "CSProtoQuickOperateSeedStore",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6135,
+   "name": "CSProtoChangeName",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6136,
+   "name": "CSProtoChangeSign",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6137,
+   "name": "CSProtoChangeShowHero",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6138,
+   "name": "CSProtoChangeShowPet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6140,
+   "name": "CSProtoChangeBirthday",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6141,
+   "name": "CSProtoChangeStandPlates",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6142,
+   "name": "CSProtoSetStandPlatesRole",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6143,
+   "name": "CSProtoChangeSceneShowcase",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6144,
+   "name": "CSProtoChangeShowcaseType",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6145,
+   "name": "CSProtoChangeShowcaseId",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6146,
+   "name": "CSProtoSetNewerFlag",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6154,
+   "name": "CSProtoOperateSeedStorehouse",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6155,
+   "name": "CSProtoExchangeSeedLoc",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6156,
+   "name": "CSProtoChoseAutoWorkPet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6157,
+   "name": "CSProtoGetAutoWorkCropReward",
+   "rsp": "cs.SCGetAutoWorkCropReward"
+  },
+  {
+   "id": 6158,
+   "name": "CSProtoSetHomeName",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6160,
+   "name": "CSProtoRanchPlayerGetReward",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6161,
+   "name": "CSProtoRanchPetAutoGetReward",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6162,
+   "name": "CSProtoRanchSetPetOption",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6163,
+   "name": "CSProtoRanchGetStoreReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6170,
+   "name": "CSProtoWaterFinish",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6185,
+   "name": "CSProtoAddHomeMaterialWishList",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6186,
+   "name": "CSProtoDelHomeMaterialWishList",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6187,
+   "name": "CSProtoTraceHomeMaterialWishList",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6188,
+   "name": "CSProtoUnTraceHomeMaterialWishList",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6195,
+   "name": "CSProtoHomeBuildTotemUpgrade",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6198,
+   "name": "CSProtoHomePetShowSet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6201,
+   "name": "CSProtoCSCancelAllObj",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6203,
+   "name": "CSProtoHomeShortcutChange",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6204,
+   "name": "CSProtoHomeTechnologyTypeInfo",
+   "rsp": "cs.SCTechnologyTypeInfo"
+  },
+  {
+   "id": 6206,
+   "name": "CSProtoHomeTechnologyLevelUp",
+   "rsp": "cs.SCTechnologyLevelUp"
+  },
+  {
+   "id": 6207,
+   "name": "CSProtoHomeTechnologyFirstOpen",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6209,
+   "name": "CSProtoChangeHeroBackGround",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6210,
+   "name": "CSProtoHomeDormCheckIn",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6211,
+   "name": "CSProtoHomeDormChangeName",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6212,
+   "name": "CSProtoHomeDormEnter",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6213,
+   "name": "CSProtoHomeDormQuit",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6216,
+   "name": "CSProtoHomeHeroStoryReward",
+   "rsp": "cs.SCHomeHeroStoryReward"
+  },
+  {
+   "id": 6220,
+   "name": "CSProtoCSHistoryReport",
+   "rsp": "cs.SCHistoryReport"
+  },
+  {
+   "id": 6222,
+   "name": "CSProtoCSAddExchangeObj",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6223,
+   "name": "CSProtoCSCancelExangeObj",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6224,
+   "name": "CSProtoCSSettleImmediately",
+   "rsp": "cs.SCSettleImmediatelyAward"
+  },
+  {
+   "id": 6225,
+   "name": "CSProtoCSExchangeOrderBoard",
+   "rsp": "cs.SCExchangeOrderBoard"
+  },
+  {
+   "id": 6226,
+   "name": "CSProtoCSRefrshOneOrder",
+   "rsp": "cs.SCExchangeOrderBoard"
+  },
+  {
+   "id": 6227,
+   "name": "CSProtoCSFinishOrder",
+   "rsp": "cs.SCExchangeOrderBoard"
+  },
+  {
+   "id": 6231,
+   "name": "CSProtoOpFriend",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6232,
+   "name": "CSProtoChangeFriendRemark",
+   "rsp": "cs.CSChangeFriendRemarkRsp"
+  },
+  {
+   "id": 6234,
+   "name": "CSProtoReportOnPlayer",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6235,
+   "name": "CSProtoFriendRecommend",
+   "rsp": "cs.PlayerBasicInfos"
+  },
+  {
+   "id": 6506,
+   "name": "CSProtoHatchPetEgg",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6509,
+   "name": "CSProtoLvUpPet",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6510,
+   "name": "CSProtoRankUpPet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6511,
+   "name": "CSProtoPetChangeName",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6512,
+   "name": "CSProtoDelPet",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6513,
+   "name": "CSProtoDelEgg",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6521,
+   "name": "CSProtoPetLock",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6523,
+   "name": "CSProtoUseGeneFruitReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6526,
+   "name": "CSProtoCollectBuildCreate",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6529,
+   "name": "CSProtoCollectGetReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6532,
+   "name": "CSProtoPetStationed",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6533,
+   "name": "CSProtoLvUpComprehension",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6534,
+   "name": "CSProtoPetCaress",
+   "rsp": "cs.SCPetFavorAddInfo"
+  },
+  {
+   "id": 6536,
+   "name": "CSProtoPetBoxLock",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6540,
+   "name": "CSProtoAddPetFood",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6541,
+   "name": "CSProtoSetPetBoxInfo",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6542,
+   "name": "CSProtoOrderPetBoxInfo",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6543,
+   "name": "CSProtoExchangePetBoxId",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6546,
+   "name": "CSProtoPetBoxRename",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6548,
+   "name": "CSProtoWearPetSkin",
+   "rsp": "cs.SCPetWearPetSkinRsp"
+  },
+  {
+   "id": 6552,
+   "name": "CSProtoPetStationInHomeHub",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6553,
+   "name": "CSProtoChangeHomeHubPos",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6554,
+   "name": "CSProtoGetAllBuildReward",
+   "rsp": "cs.SCGetAllBuildRewardReq"
+  },
+  {
+   "id": 6555,
+   "name": "CSProtoPetCaressCount",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6560,
+   "name": "CSProtoPetSetRoulettePos",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6561,
+   "name": "CSProtoPetRemoveRoulettePos",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6562,
+   "name": "CSProtoOperateSnackBag",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6564,
+   "name": "CSProtoSetRouletteItem",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6566,
+   "name": "CSProtoSetSnackBagNum",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6569,
+   "name": "CSProtoShortcutKeySet",
+   "rsp": ""
+  },
+  {
+   "id": 6574,
+   "name": "CSProtoSetEggCatchCard",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6576,
+   "name": "CSProtoSetDefaultCatchCard",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6581,
+   "name": "CSProtoUpdateEmoticonsWheel",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6582,
+   "name": "CSProtoSelectEmoticons",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6590,
+   "name": "CSProtoSetVehicleRoulettePos",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6591,
+   "name": "CSProtoRemoveVehicleRoulettePos",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6600,
+   "name": "CSProtoGetActiveReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 6603,
+   "name": "CSProtoSetLanguage",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 6610,
+   "name": "CSProtoSendHeroGift",
+   "rsp": "cs.SCSendHeroGift"
+  },
+  {
+   "id": 6701,
+   "name": "CSProtoGuideUpdate",
+   "rsp": "cs.SCGuideUpdate"
+  },
+  {
+   "id": 6702,
+   "name": "CSProtoGetActiveValueReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9102,
+   "name": "CSProtoWorldMapActiveBehavior",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9108,
+   "name": "CSProtoWorldMapReturnLast",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9116,
+   "name": "CSProtoWorldMapPlayerMountStatus",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9117,
+   "name": "CSProtoWorldMapPlayerStatus",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9118,
+   "name": "CSProtoWorldMapPlayerRevive",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9119,
+   "name": "CSProtoWorldMapExtraStatus",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9120,
+   "name": "CSProtoWorldMapPlayerPlayerAction",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9122,
+   "name": "CSProtoWorldBossChestGetReq",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9124,
+   "name": "CSProtoWorldMapExploreReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9127,
+   "name": "CSProtoWorldMapMarkAdd",
+   "rsp": "cs.MapMarkInfo"
+  },
+  {
+   "id": 9128,
+   "name": "CSProtoWorldMapMarkDel",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9129,
+   "name": "CSProtoWorldMapTracePointSet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9130,
+   "name": "CSProtoWorldMapMarkUpdate",
+   "rsp": "cs.WorldMapMarkUpdate"
+  },
+  {
+   "id": 9133,
+   "name": "CSProtoWorldObjInteract",
+   "rsp": "cs.SCWorldMapObjInteract"
+  },
+  {
+   "id": 9134,
+   "name": "CSProtoWorldCheckpointOpen",
+   "rsp": "cs.CSRepeatedUint32"
+  },
+  {
+   "id": 9136,
+   "name": "CSProtoWorldObjEnemyInfo",
+   "rsp": "cs.SCWorldObjEnemyInfo"
+  },
+  {
+   "id": 9137,
+   "name": "CSProtoWorldObjDiscovery",
+   "rsp": "cs.CSRepeatedUint32"
+  },
+  {
+   "id": 9138,
+   "name": "CSProtoWorldMapTakeElevator",
+   "rsp": "cs.SCWorldMapTakeElevator"
+  },
+  {
+   "id": 9139,
+   "name": "CSProtoWorldCommonRepair",
+   "rsp": "cs.SCWorldMapCommonRepair"
+  },
+  {
+   "id": 9141,
+   "name": "CSWorldObjAIHeroInfo",
+   "rsp": "cs.SCWorldObjAIHeroInfoRsp"
+  },
+  {
+   "id": 9143,
+   "name": "CSProtoGetMaxArealine",
+   "rsp": ""
+  },
+  {
+   "id": 9145,
+   "name": "CSProtoWorldCheckpointClose",
+   "rsp": "cs.CSRepeatedUint32"
+  },
+  {
+   "id": 9149,
+   "name": "CSProtoOculusSubmit",
+   "rsp": "cs.SCOculusSubmitRsp"
+  },
+  {
+   "id": 9150,
+   "name": "CSProtoWorldPointAck",
+   "rsp": ""
+  },
+  {
+   "id": 9170,
+   "name": "CSProtoClientQueryObjInfo",
+   "rsp": "cs.SCClientQueryObjInfo"
+  },
+  {
+   "id": 9191,
+   "name": "CSProtoWorldEcologyStep",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9192,
+   "name": "CSProtoWorldEcologyGetReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9193,
+   "name": "CSProtoWorldEcologyReset",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9199,
+   "name": "SCProtoDynamicObjInfosReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9403,
+   "name": "CSProtoPlayableStart",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9404,
+   "name": "CSProtoPlayableFinish",
+   "rsp": "cs.SCPlayableFinish"
+  },
+  {
+   "id": 9405,
+   "name": "CSProtoPlayableCancel",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9406,
+   "name": "CSProtoPlayableStep",
+   "rsp": "cs.SCPlayableStep"
+  },
+  {
+   "id": 9407,
+   "name": "CSProtoPlayableUploadSaveData",
+   "rsp": "cs.SCPlayableUploadSaveDataRsp"
+  },
+  {
+   "id": 9408,
+   "name": "CSProtoPlayableGetSaveData",
+   "rsp": "cs.SCPlayableGetSaveDataRsp"
+  },
+  {
+   "id": 9409,
+   "name": "CSProtoPlayableScoreReward",
+   "rsp": "cs.SCPlayableScoreRewardRsp"
+  },
+  {
+   "id": 9410,
+   "name": "CSProtoPlayableResetPosition",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9500,
+   "name": "CSProtoCampaignCreate",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9501,
+   "name": "CSProtoCampaignRestart",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9503,
+   "name": "CSProtoCampaignQuit",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9506,
+   "name": "CSProtoEnterDungeonScene",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9507,
+   "name": "CSProtoEndDungeonScene",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9508,
+   "name": "CSProtoReEnterEntrust",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9509,
+   "name": "CSProtoStartDungeonClientOk",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9510,
+   "name": "CSProtoMultiCampaignCreate",
+   "rsp": ""
+  },
+  {
+   "id": 9511,
+   "name": "CSProtoMultiCampaignQuit",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9514,
+   "name": "CSProtoEnterEntrust",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9515,
+   "name": "CSProtoEntrustStarReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9522,
+   "name": "CSProtoCreateMatchTeam",
+   "rsp": ""
+  },
+  {
+   "id": 9523,
+   "name": "CSProtoLeaveMatchTeam",
+   "rsp": ""
+  },
+  {
+   "id": 9525,
+   "name": "CSProtoInviteJoin",
+   "rsp": ""
+  },
+  {
+   "id": 9527,
+   "name": "CSProtoReplyInviteJoin",
+   "rsp": ""
+  },
+  {
+   "id": 9536,
+   "name": "CSProtoChangeDungeon",
+   "rsp": ""
+  },
+  {
+   "id": 9547,
+   "name": "CSProtoReplyChangeDungeon",
+   "rsp": ""
+  },
+  {
+   "id": 9569,
+   "name": "CSProtoMultiCampaignSetTeamOptionReq",
+   "rsp": ""
+  },
+  {
+   "id": 9601,
+   "name": "CSProtoRedPointSet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9602,
+   "name": "CSProtoMultiCampaignPlayerLoadFinish",
+   "rsp": ""
+  },
+  {
+   "id": 9604,
+   "name": "CSProtoMultiCampaignPlayerLoadingPageComplete",
+   "rsp": ""
+  },
+  {
+   "id": 9610,
+   "name": "CSProtoEnterCultTrial",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9611,
+   "name": "CSProtoReEnterCultTrial",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9612,
+   "name": "CSProtoSelectCultTrial",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9613,
+   "name": "CSProtoSweepCultTrial",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9615,
+   "name": "CSProtoArchiveGrowupData",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9617,
+   "name": "CSProtoCultTrialSwitchStep",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9700,
+   "name": "CSProtoGachaData",
+   "rsp": "cs.SCGetGachaInfo"
+  },
+  {
+   "id": 9701,
+   "name": "CSProtoGachaDraw",
+   "rsp": "cs.SCDoGachaRsp"
+  },
+  {
+   "id": 9702,
+   "name": "CSProtoGachaStep",
+   "rsp": "cs.SCGachaRewardRsp"
+  },
+  {
+   "id": 9703,
+   "name": "CSProtoGachaUp",
+   "rsp": "cs.SCGachaRewardRsp"
+  },
+  {
+   "id": 9704,
+   "name": "CSProtoGachaGetNewPlayerHero",
+   "rsp": "cs.SCGachaRewardRsp"
+  },
+  {
+   "id": 9705,
+   "name": "CSProtoGachaHistory",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9707,
+   "name": "CSProtoGachaAimTarget",
+   "rsp": "cs.SCGachaAimTargetRsp"
+  },
+  {
+   "id": 9805,
+   "name": "CSProtoPinchFaceDataUp",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9807,
+   "name": "CSProtoDeletePhotoGraphTemplet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9808,
+   "name": "CSProtoChangePhotoGraphTempletInfo",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9809,
+   "name": "CSProtoChangePhotoGraphTempletName",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9811,
+   "name": "CSProtoQuitPhotoGraphScene",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9812,
+   "name": "CSProtoGeneralDirtyCheck",
+   "rsp": "cs.GeneralDirtyCheckInfo"
+  },
+  {
+   "id": 9814,
+   "name": "CSProtoPresetWardrobeReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9816,
+   "name": "CSProtoPresetClothesInfoReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9850,
+   "name": "CSProtoTaskAccept",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9852,
+   "name": "CSProtoTaskFinish",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9854,
+   "name": "CSProtoTaskSubmitItem",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9857,
+   "name": "CSProtoTaskClientTrace",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9858,
+   "name": "CSProtoTaskSubmitItemType",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9859,
+   "name": "CSProtoTaskSubmitItemChoose",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9862,
+   "name": "CSProtoTaskClientAfter",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9863,
+   "name": "CSProtoTaskClientCondAfter",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9864,
+   "name": "CSProtoTaskRandomArea",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9869,
+   "name": "CSProtoJourneyTaskFinish",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9881,
+   "name": "CSProtoMultiTaskClientBefore",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9882,
+   "name": "CSProtoMultiTaskClientAfter",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9883,
+   "name": "CSProtoMultiTaskClientCondAfter",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9884,
+   "name": "CSProtoTaskNodeTargetWayPointId",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9902,
+   "name": "CSProtoAchievementReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9905,
+   "name": "CSProtoGetAchievementPointReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9933,
+   "name": "CSProtoAddChat",
+   "rsp": "cs.SCAddChatRsp"
+  },
+  {
+   "id": 9934,
+   "name": "CSProtoDelFriendChat",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9935,
+   "name": "CSProtoReadFriendChat",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9941,
+   "name": "CSProtoCollectChatEmojiChange",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9943,
+   "name": "CSProtoChatSyncNew",
+   "rsp": "cs.SCChatSyncNew"
+  },
+  {
+   "id": 9945,
+   "name": "CSProtoChatRoomNum",
+   "rsp": "cs.SCChatRoomNum"
+  },
+  {
+   "id": 9946,
+   "name": "CSProtoChatWorldJoin",
+   "rsp": "cs.SCChatWroldJoin"
+  },
+  {
+   "id": 9947,
+   "name": "CSProtoChatShieldOp",
+   "rsp": "cs.SCChatShieldOp"
+  },
+  {
+   "id": 9948,
+   "name": "CSProtoChatGetShieldList",
+   "rsp": "cs.SCChatGetShieldList"
+  },
+  {
+   "id": 9950,
+   "name": "CSProtoChatBubbleChangeReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9952,
+   "name": "CSProtoChatBackgroundChangeReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9960,
+   "name": "CSProtoBuyStamina",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9962,
+   "name": "CSProtoStaminaSync",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9971,
+   "name": "CSProtoPamiMailRead",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9972,
+   "name": "CSProtoPamiMailChoose",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9973,
+   "name": "CSProtoPamiMailReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 9974,
+   "name": "CSProtoStaminaBoxGet",
+   "rsp": "cs.SCStaminaReward"
+  },
+  {
+   "id": 9976,
+   "name": "CSProtoAnnivClientReport",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 9979,
+   "name": "CSProtoStaminaBoxGiveUp",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10201,
+   "name": "CSProtoCookRequest",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10202,
+   "name": "CSProtoProductOrnamentStart",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10205,
+   "name": "CSProtoSmeltOrnament",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10300,
+   "name": "CSProtoTitleGetList",
+   "rsp": "cs.TitleList"
+  },
+  {
+   "id": 10301,
+   "name": "CSProtoTitleChange",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10403,
+   "name": "CSProtoActivityDailySign",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10405,
+   "name": "CSProtoActivityReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10406,
+   "name": "CSProtoActivitySubmitItem",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10407,
+   "name": "CSProtoStartKiboTour",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10408,
+   "name": "CSProtoKiboTourReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10409,
+   "name": "CSProtoKiboTourCancel",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10410,
+   "name": "CSProtoActivityGrowUpStartSelectReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10411,
+   "name": "CSProtoActivityGrowUpEventSelectReq",
+   "rsp": "cs.SCActivityGrowUpEventSelectRsp"
+  },
+  {
+   "id": 10412,
+   "name": "CSProtoActivityGrowUpRestReq",
+   "rsp": "cs.CSActivityGrowUpRestRsp"
+  },
+  {
+   "id": 10413,
+   "name": "CSProtoActivityGrowUpTrainReq",
+   "rsp": "cs.SCActivityGrowUpTrainRsp"
+  },
+  {
+   "id": 10414,
+   "name": "CSProtoActivityGrowUpResetReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10419,
+   "name": "CSProtoActivityGrowUpRestInteractSubmitReq",
+   "rsp": "cs.CSActivityGrowUpRestRsp"
+  },
+  {
+   "id": 10420,
+   "name": "CSProtoActivityGrowUpExcultivationReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10427,
+   "name": "CSProtoActivityGrowUpEventFinishReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10428,
+   "name": "CSProtoActivityVersionSign",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10430,
+   "name": "CSProtoActivityFollowReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10431,
+   "name": "CSProtoActivityConditionOpen",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10433,
+   "name": "CSProtoActivityGrowUpEventInfoReq",
+   "rsp": "cs.SCActivityGrowUpEventInfoRsp"
+  },
+  {
+   "id": 10437,
+   "name": "CSProtoActivityGrowUpEnterReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10441,
+   "name": "CSProtoShareFirstReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10502,
+   "name": "CSProtoRepeatEventEnterLevelReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10503,
+   "name": "CSProtoRepeatEventReEnterLevelReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10507,
+   "name": "CSProtoRepeatEventGetTaskReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10705,
+   "name": "CSProtoBattleInfoReduce",
+   "rsp": ""
+  },
+  {
+   "id": 10714,
+   "name": "CSProtoCatchPet",
+   "rsp": "cs.SCCatchPet"
+  },
+  {
+   "id": 10716,
+   "name": "CSProtoWorldEventStep",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10717,
+   "name": "CSProtoWorldEventTrigger",
+   "rsp": "cs.SCWorldEventInfo"
+  },
+  {
+   "id": 10721,
+   "name": "CSProtoReviveHero",
+   "rsp": ""
+  },
+  {
+   "id": 10726,
+   "name": "CSProtoFightBreak",
+   "rsp": ""
+  },
+  {
+   "id": 10731,
+   "name": "CSProtoShieldInfo",
+   "rsp": ""
+  },
+  {
+   "id": 10737,
+   "name": "CSProtoMonsterSceneChange",
+   "rsp": ""
+  },
+  {
+   "id": 10738,
+   "name": "CSProtoRescueObj",
+   "rsp": ""
+  },
+  {
+   "id": 10751,
+   "name": "CSProtoKiboDuelGetGroup",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10752,
+   "name": "CSProtoKiboDuelGetAreaReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10753,
+   "name": "CSProtoKiboDuelBTTreeRunning",
+   "rsp": ""
+  },
+  {
+   "id": 10754,
+   "name": "CSProtoShieldInfoDel",
+   "rsp": ""
+  },
+  {
+   "id": 10770,
+   "name": "CSProtoGetQuestionLink",
+   "rsp": "cs.CSGetQuestionLink"
+  },
+  {
+   "id": 10771,
+   "name": "CSProtoGetNDayReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 10791,
+   "name": "CSProtoTransformStart",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10792,
+   "name": "CSProtoTransformEnd",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10798,
+   "name": "CSProtoBattleAutoFightSync",
+   "rsp": ""
+  },
+  {
+   "id": 10799,
+   "name": "CSProtoStoryKill",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10804,
+   "name": "CSProtoLiZiStoryRecored",
+   "rsp": "cs.SCLiZiStoryRecored"
+  },
+  {
+   "id": 10805,
+   "name": "CSProtoObjHatredIncSync",
+   "rsp": "cs.SCObjHatredChange"
+  },
+  {
+   "id": 10806,
+   "name": "CSProtoPlayerHatredIncSync",
+   "rsp": "cs.SCObjHatredChange"
+  },
+  {
+   "id": 10809,
+   "name": "CSProtoHatredResetToHomeSync",
+   "rsp": "cs.SCHatredResetToHome"
+  },
+  {
+   "id": 10850,
+   "name": "CSProtoWorldVotingStartReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 10872,
+   "name": "CSProtoControlMapAI",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11002,
+   "name": "CSProtoTeachStart",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11010,
+   "name": "CSProtoSimpleProductStart",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11011,
+   "name": "CSProtoSimpleProductCancel",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11021,
+   "name": "CSProtoPetHandbookRewardGet",
+   "rsp": "cs.SCPetHandbookRewardRsp"
+  },
+  {
+   "id": 11027,
+   "name": "CSProtoReadHandbookRead",
+   "rsp": "cs.ReadHandbookId"
+  },
+  {
+   "id": 11030,
+   "name": "CSProtoGetCatchPetInfo",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11032,
+   "name": "CSProtoPetGetCharKibo",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 11058,
+   "name": "CSProtoWorldObjCommonValueListSync",
+   "rsp": ""
+  },
+  {
+   "id": 11059,
+   "name": "CSProtoSwitchGroupControlEnd",
+   "rsp": ""
+  },
+  {
+   "id": 11061,
+   "name": "CSProtoSwitchPetAction",
+   "rsp": ""
+  },
+  {
+   "id": 11075,
+   "name": "CSProtoFindUnCompletedWorldObj",
+   "rsp": "cs.SCFindUnCompletedWorldObj"
+  },
+  {
+   "id": 11077,
+   "name": "CSProtoWorldObjSearch",
+   "rsp": "cs.SCWorldObjSearchRsp"
+  },
+  {
+   "id": 11100,
+   "name": "CSProtoSkillStart",
+   "rsp": ""
+  },
+  {
+   "id": 11102,
+   "name": "CSProtoSkillStop",
+   "rsp": ""
+  },
+  {
+   "id": 11104,
+   "name": "CSProtoCreateSummon",
+   "rsp": ""
+  },
+  {
+   "id": 11106,
+   "name": "CSProtoRemoveSummon",
+   "rsp": ""
+  },
+  {
+   "id": 11108,
+   "name": "CSProtoCreateBullet",
+   "rsp": ""
+  },
+  {
+   "id": 11110,
+   "name": "CSProtoBulletActionChange",
+   "rsp": ""
+  },
+  {
+   "id": 11121,
+   "name": "CSProtoSkillEffectDone",
+   "rsp": ""
+  },
+  {
+   "id": 11122,
+   "name": "CSProtoSkillTimelinePosInfo",
+   "rsp": ""
+  },
+  {
+   "id": 11138,
+   "name": "CSProtoBlackboardUpdate",
+   "rsp": ""
+  },
+  {
+   "id": 11139,
+   "name": "CSProtoBattleHateListInfoChange",
+   "rsp": ""
+  },
+  {
+   "id": 11143,
+   "name": "CSReboundBulletReq",
+   "rsp": ""
+  },
+  {
+   "id": 11145,
+   "name": "CSReboundBulletNtfReq",
+   "rsp": ""
+  },
+  {
+   "id": 11150,
+   "name": "CSProtoSkillFailVec",
+   "rsp": ""
+  },
+  {
+   "id": 11158,
+   "name": "CSProtoAddBulletBattleLinkNode",
+   "rsp": ""
+  },
+  {
+   "id": 11216,
+   "name": "CSProtoCombineAttackBegin",
+   "rsp": "cs.CSUint32"
+  },
+  {
+   "id": 11218,
+   "name": "CSProtoCombineAttackEnd",
+   "rsp": ""
+  },
+  {
+   "id": 11220,
+   "name": "CSProtoRescueCancel",
+   "rsp": ""
+  },
+  {
+   "id": 11221,
+   "name": "CSProtoPresentationMsgs",
+   "rsp": ""
+  },
+  {
+   "id": 11223,
+   "name": "CSProtoCatchPetCard",
+   "rsp": "cs.SCCatchPetCard"
+  },
+  {
+   "id": 11224,
+   "name": "CSProtoCatchPetPlayOver",
+   "rsp": "cs.SCCatchPetPlayOver"
+  },
+  {
+   "id": 11231,
+   "name": "CSProtoComboStart",
+   "rsp": ""
+  },
+  {
+   "id": 11232,
+   "name": "CSProtoComboEnd",
+   "rsp": ""
+  },
+  {
+   "id": 11233,
+   "name": "CSProtoPerfectDefense",
+   "rsp": ""
+  },
+  {
+   "id": 11234,
+   "name": "CSProtoTryCreateWorldObj",
+   "rsp": "cs.SCTryCreateWorldObj"
+  },
+  {
+   "id": 11237,
+   "name": "CSProtoTryDeleteWorldObj",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11240,
+   "name": "CSProtoBreakCombineAttackBegin",
+   "rsp": ""
+  },
+  {
+   "id": 11244,
+   "name": "CSProtoBreakCombineAttackPlayerEnd",
+   "rsp": ""
+  },
+  {
+   "id": 11246,
+   "name": "CSProtoReportSKillVector3",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11271,
+   "name": "CSProtoPlayerStoryStop",
+   "rsp": ""
+  },
+  {
+   "id": 11401,
+   "name": "CSProtoWorldDifficultySwitch",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11402,
+   "name": "CSProtoWorldDifficultyRedPointSet",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11449,
+   "name": "CSProtoAbyssData",
+   "rsp": "cs.SCAbyssData"
+  },
+  {
+   "id": 11451,
+   "name": "CSProtoAbyssChallenge",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11452,
+   "name": "CSProtoAbyssGetPassReward",
+   "rsp": "cs.SCAbyssGetPassReward"
+  },
+  {
+   "id": 11453,
+   "name": "CSProtoAbyssGetStarReward",
+   "rsp": "cs.SCAbyssGetStarReward"
+  },
+  {
+   "id": 11454,
+   "name": "CSProtoAbyssGlobalView",
+   "rsp": "cs.SCAbyssGlobalView"
+  },
+  {
+   "id": 11457,
+   "name": "CSProtoAbyssChallengeRetry",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11458,
+   "name": "CSProtoAbyssChallengeNext",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11459,
+   "name": "CSProtoAbyssChallengeReset",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11462,
+   "name": "CSProtoAbyssChallengeRealStart",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11463,
+   "name": "CSProtoAbyssChallengeQuit",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11468,
+   "name": "CSProtoAbyssBossIntroDone",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11701,
+   "name": "CSProtoKiboDuelGroupChange",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11702,
+   "name": "CSProtoSetKiboDuelCurGroup",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11710,
+   "name": "CSProtoKiboDuelSurrender",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11810,
+   "name": "CSProtoKiboDuelArenaSummonReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11812,
+   "name": "CSProtoKiboDuelArenaSetFirstReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11813,
+   "name": "CSProtoKiboDuelArenaFirstConfirmReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11816,
+   "name": "CSProtoKiboDuelPlaySummonActionFinish",
+   "rsp": ""
+  },
+  {
+   "id": 11820,
+   "name": "CSProtoTeamV2CreateTeam",
+   "rsp": ""
+  },
+  {
+   "id": 11821,
+   "name": "CSProtoTeamV2DismissTeam",
+   "rsp": ""
+  },
+  {
+   "id": 11827,
+   "name": "CSProtoTeamV2InviteJoinTeam",
+   "rsp": ""
+  },
+  {
+   "id": 11829,
+   "name": "CSProtoTeamV2ReplyInviteJoin",
+   "rsp": ""
+  },
+  {
+   "id": 11830,
+   "name": "CSProtoSetSetting",
+   "rsp": ""
+  },
+  {
+   "id": 11831,
+   "name": "CSProtoUpdateSetting",
+   "rsp": ""
+  },
+  {
+   "id": 11833,
+   "name": "CSProtoTeamV2LeaveTeam",
+   "rsp": ""
+  },
+  {
+   "id": 11834,
+   "name": "CSProtoTeamV2KickoutMember",
+   "rsp": ""
+  },
+  {
+   "id": 11835,
+   "name": "CSProtoTeamV2StartMatch",
+   "rsp": ""
+  },
+  {
+   "id": 11836,
+   "name": "CSProtoTeamV2CancelMatch",
+   "rsp": ""
+  },
+  {
+   "id": 11839,
+   "name": "CSProtoTeamV2StartChangeTarget",
+   "rsp": ""
+  },
+  {
+   "id": 11841,
+   "name": "CSProtoTeamV2VoteChangeTarget",
+   "rsp": ""
+  },
+  {
+   "id": 11844,
+   "name": "CSProtoTeamV2StartPrepare",
+   "rsp": ""
+  },
+  {
+   "id": 11845,
+   "name": "CSProtoTeamV2CancelChangeTarget",
+   "rsp": ""
+  },
+  {
+   "id": 11846,
+   "name": "CSProtoTeamV2Prepare",
+   "rsp": ""
+  },
+  {
+   "id": 11850,
+   "name": "CSProtoMultiCampaignRestart",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11852,
+   "name": "CSProtoArenaRestartConfirm",
+   "rsp": "cs.CSKiboDuelArenaRestartConfirm"
+  },
+  {
+   "id": 11854,
+   "name": "CSProtoTeamV2WorldInvite",
+   "rsp": ""
+  },
+  {
+   "id": 11856,
+   "name": "CSProtoTeamV2CancelTeamMatch",
+   "rsp": ""
+  },
+  {
+   "id": 11857,
+   "name": "CSProtoTeamV2StartTeamMatch",
+   "rsp": ""
+  },
+  {
+   "id": 11858,
+   "name": "CSProtoTeamV2UpdateLimit",
+   "rsp": ""
+  },
+  {
+   "id": 11860,
+   "name": "CSProtoGetRankDetail",
+   "rsp": ""
+  },
+  {
+   "id": 11867,
+   "name": "CSProtoTeamV2Invite",
+   "rsp": ""
+  },
+  {
+   "id": 11868,
+   "name": "CSProtoTeamV2CancelInvite",
+   "rsp": ""
+  },
+  {
+   "id": 11869,
+   "name": "CSProtoTeamV2ReplyInvite",
+   "rsp": ""
+  },
+  {
+   "id": 11870,
+   "name": "CSProtoTeamV2ApplyEnterTeam",
+   "rsp": ""
+  },
+  {
+   "id": 11871,
+   "name": "CSProtoKiboDuelArenaAutoFightSync",
+   "rsp": ""
+  },
+  {
+   "id": 11873,
+   "name": "CSProtoPVEEnemySummonReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11875,
+   "name": "CSProtoKiboCastUltraSkill",
+   "rsp": ""
+  },
+  {
+   "id": 11881,
+   "name": "CSProtoJourneyClientTrace",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11882,
+   "name": "CSProtoJourneyReceivePointReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 11883,
+   "name": "CSProtoJourneyReceiveSpecialReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 11903,
+   "name": "CSProtoHeroUpdateSkin",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11912,
+   "name": "CSProtoKiboStarLinkSoulUpdate",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 11913,
+   "name": "CSProtoKiboTrain",
+   "rsp": "cs.SCPetTrainRsp"
+  },
+  {
+   "id": 11914,
+   "name": "CSProtoKiboCatchProbability",
+   "rsp": "cs.SCCatchPetProbability"
+  },
+  {
+   "id": 11931,
+   "name": "CSProtoHomeCollectBuildSwitchProduct",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 18001,
+   "name": "CSProtoBattlePassGetLevelReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 18002,
+   "name": "CSProtoBattlePassGetTaskReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 18003,
+   "name": "CSProtoBattlePassGetAllTaskReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 18004,
+   "name": "CSProtoBattlePassGetAllLevelReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 18010,
+   "name": "CSProtoBattlePassBuyLevel",
+   "rsp": "cs.SCBattlePassLevelExpPaySync"
+  },
+  {
+   "id": 18011,
+   "name": "CSProtoBattlePassSelectSoulEssence",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 18021,
+   "name": "CSProtoMonthlyCardReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 18031,
+   "name": "CSProtoPlayerMallBuyDiamondGoods",
+   "rsp": "cs.SCPlayerMallBuyDiamondGoods"
+  },
+  {
+   "id": 18033,
+   "name": "CSProtoPlayerMallBuyPayGoods",
+   "rsp": "cs.SCPlayerMallBuyPayGoods"
+  },
+  {
+   "id": 18034,
+   "name": "CSProtoPlayerMallCreatePayOrder",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 18041,
+   "name": "CSProtoMallGetNovicePackReward",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 18042,
+   "name": "CSProtoPlayerMallGetRechargeDiamond",
+   "rsp": "cs.SCPlayerMallGetRechargeDiamond"
+  },
+  {
+   "id": 18047,
+   "name": "CSProtoMallExchangeDiamond",
+   "rsp": "cs.Rewards"
+  },
+  {
+   "id": 18052,
+   "name": "CSProtoTrackPetReq",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 18060,
+   "name": "CSProtoSetClientCustomOptions",
+   "rsp": ""
+  },
+  {
+   "id": 19001,
+   "name": "CSProtoSaveEscBackgroundInfo",
+   "rsp": "cs.CSUint32"
+  },
+  {
+   "id": 19901,
+   "name": "CSProtoGMCommand",
+   "rsp": "cs.ProtoNullRsp"
+  },
+  {
+   "id": 19902,
+   "name": "CSProtoGMCommands",
+   "rsp": "cs.ProtoNullRsp"
+  }
+ ]
+}
