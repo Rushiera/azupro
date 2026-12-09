@@ -1,0 +1,37 @@
+# -*- coding: utf-8 -*-
+"""去 BOM 工具 — 对给定文件列表剥掉 UTF-8 BOM（幂等；非 BOM 文件跳过）。
+
+用法：
+  py-run workspace:azupro/tools/strip_bom.py <file1> <file2> ...
+
+判据：
+  - 输出逐件 `stripped|kept|<path>`；`kept` = 本来就无 BOM
+  - 只删前 3 字节 EF BB BF，其余字节不动（长度校验：新 = 旧 - 3）
+"""
+import os
+import sys
+
+
+def main():
+    paths = [a for a in sys.argv[1:] if a]
+    if not paths:
+        print('usage: strip_bom.py <file> [...]')
+        return 1
+    for p in paths:
+        if not os.path.isfile(p):
+            print('missing|%s' % p)
+            continue
+        with open(p, 'rb') as f:
+            data = f.read()
+        if data.startswith(b'\xef\xbb\xbf'):
+            body = data[3:]
+            with open(p, 'wb') as f:
+                f.write(body)
+            print('stripped|%d->%d|%s' % (len(data), len(body), p))
+        else:
+            print('kept|%d|%s' % (len(data), p))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
