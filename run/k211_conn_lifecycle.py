@@ -27,7 +27,8 @@ import sys
 import time
 
 SENT_EV = ("tcp_ack_sent", "gcm_sent", "worldmap_sent", "wm_battle_sent", "wm_keep_sent",
-           "scenemode_sent", "task_sync_sent", "udp_login_reply", "enter_game_rsp")
+           "scenemode_sent", "task_sync_sent", "udp_login_reply", "enter_game_rsp",
+           "mask_reply_sent")
 RX_EV = ("tcp_data", "gcm_open_ok")
 
 

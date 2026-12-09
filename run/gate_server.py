@@ -802,6 +802,7 @@ def handle_tcp_data(conn, d, st):
             try:
                 conn.sendall(ans)
                 log({"ev": "mask_reply_sent", "peer": peer, "msgId": mid,
+                     "seq": int.from_bytes(plain[9:13], "big"), "tail": plain[7:25].hex(),
                      "body_len": 0, "len": len(ans), "counter": int.from_bytes(ans[25:33], "big")})
             except OSError as e:
                 log({"ev": "mask_reply_fail", "peer": peer, "msgId": mid, "err": str(e)})
