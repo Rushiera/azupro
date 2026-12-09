@@ -1,0 +1,1071 @@
+{
+ "tag": "c9a",
+ "t0": "2026-12-09 08:33:21",
+ "clean": [],
+ "names": [
+  "Move",
+  "PlayerMove",
+  "MoveAction",
+  "PlayerMoveAction",
+  "MoveInput",
+  "PlayerMoveInput"
+ ],
+ "steps": [
+  {
+   "t": 0.07,
+   "msg": "agent alive",
+   "root": "{\"ok\":true,\"pid\":13428,\"uptime_ms\":320803,\"module\":\"D:\\\\SteamLibrary\\\\Game\\\\YostarGames\\\\AZUPRO_JP\\\\dwmapi.dll\",\"game_assembly\":\"0x7ffdd3780000\",\"unity_player\":\"0x7ffe0f6f0000\"}"
+  },
+  {
+   "t": 0.07,
+   "msg": "agent probe",
+   "alive": true,
+   "info": "ok"
+  },
+  {
+   "t": 0.5,
+   "msg": "bool selftest",
+   "empty": true,
+   "empty_src": "hdr+16",
+   "x_isnullorws": false,
+   "non_src": "hdr+16"
+  },
+  {
+   "t": 0.51,
+   "msg": "statics",
+   "n": 118,
+   "ignoreLock": "false",
+   "guard": {
+    "s_playerMoveFocusGuardActive": "true",
+    "s_playerMoveFocusGuardEpoch": "3",
+    "s_playerMoveFocusGuardRefocusedFrame": "-1",
+    "s_playerMoveFocusGuardMapChangedFrame": "8710",
+    "s_playerMoveFocusGuardSuppressedCount": "0",
+    "s_playerMoveFocusGuardPhysicalPassCount": "0",
+    "s_playerMoveFocusGuardLastLogFrame": "-1",
+    "s_playerMoveFocusGuardReleaseNotBeforeTime": "inf"
+   }
+  },
+  {
+   "t": 1.16,
+   "msg": "gates",
+   "IsForbid": [
+    true,
+    "hdr+16",
+    "000000000000000001000000000000005077781217000000",
+    null
+   ],
+   "IsInputSystemForbid": [
+    false,
+    "hdr+16",
+    "00000000000000000000000000000000f07c781217000000",
+    null
+   ],
+   "IsForceDisable": [
+    false,
+    "hdr+16",
+    "000000000000000000000000000000006013781217000000",
+    null
+   ]
+  },
+  {
+   "t": 2.19,
+   "msg": "map",
+   "method": 0,
+   "method_name": "BlanketInputMap",
+   "cache": 2,
+   "cache_name": "MainInputMap",
+   "name": "BlanketInput",
+   "prop": 0,
+   "inst": {
+    "m_CurrentInputMapType": {
+     "value": "0x149fa40000000000",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_CacheInputMapType": {
+     "value": "0x2",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_currentActionMapName": {
+     "value": null,
+     "type": null,
+     "error": null
+    },
+    "m_playerInput": {
+     "value": "0x171052e900",
+     "type": "UnityEngine.InputSystem.PlayerInput",
+     "error": null
+    }
+   }
+  },
+  {
+   "t": 2.39,
+   "msg": "diagnostic",
+   "value": "active=True,epoch=3,refocusFrame=-1,mapFrame=8710,settleRemaining=Infinity,hasAction=False,rawAxis=(0.00, 0.00),wasd=(False,False,False,False),leftStick=(0.00, 0.00)"
+  },
+  {
+   "t": 2.6,
+   "msg": "bHasInputLock",
+   "value": false,
+   "ret": "0",
+   "set_ptr": "0x171345caf0",
+   "set_count": 0
+  },
+  {
+   "t": 2.6,
+   "msg": "PlayerMoveActionNames",
+   "getfield": "null",
+   "type": "System.String[]",
+   "parsed": null
+  },
+  {
+   "t": 2.8,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "Move",
+   "value": false,
+   "ret": "0",
+   "hdr": "0000000000000000000000000000000090d3741217000000"
+  },
+  {
+   "t": 3.03,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "PlayerMove",
+   "value": false,
+   "ret": "0",
+   "hdr": "00000000000000000000000000000000e0d7741217000000"
+  },
+  {
+   "t": 3.23,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "MoveAction",
+   "value": false,
+   "ret": "0",
+   "hdr": "00000000000000000000000000000000a0db741217000000"
+  },
+  {
+   "t": 3.44,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "PlayerMoveAction",
+   "value": false,
+   "ret": "0",
+   "hdr": "0000000000000000000000000000000040426f1217000000"
+  },
+  {
+   "t": 3.64,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "MoveInput",
+   "value": false,
+   "ret": "0",
+   "hdr": "00000000000000000000000000000000e04d6f1217000000"
+  },
+  {
+   "t": 3.85,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "PlayerMoveInput",
+   "value": false,
+   "ret": "0",
+   "hdr": "0000000000000000000000000000000030b6581217000000"
+  },
+  {
+   "t": 3.89,
+   "msg": "task face",
+   "tm": "0x171257b480",
+   "nowPlay": {
+    "value": "-1",
+    "type": "System.Int32",
+    "error": null
+   },
+   "hasPlay": {
+    "value": "false",
+    "type": "System.Boolean",
+    "error": null
+   },
+   "core": "0x17126dc8a0",
+   "execLen": 0,
+   "queueLen": null
+  },
+  {
+   "t": 6.8,
+   "msg": "forbid reason ACTIVE",
+   "idx": 7,
+   "name": "LuaPageForbid",
+   "ret": "1",
+   "hdr": "000000000000000001000000000000000000000000000000"
+  },
+  {
+   "t": 17.24,
+   "msg": "forbid reason ACTIVE",
+   "idx": 27,
+   "name": "TaskRecovery",
+   "ret": "1",
+   "hdr": "000000000000000001000000000000006600740043006c00"
+  },
+  {
+   "t": 17.85,
+   "msg": "reasons pass1 done",
+   "active": [
+    "LuaPageForbid",
+    "TaskRecovery"
+   ]
+  },
+  {
+   "t": 24.55,
+   "msg": "reasons pass2 done",
+   "active": [
+    "TaskRecovery",
+    "LuaPageForbid"
+   ]
+  },
+  {
+   "t": 24.78,
+   "msg": "GetForbidReason",
+   "ptr": "0x171585b500",
+   "offsets": {
+    "0x10": 473934752,
+    "0x18": 473843104,
+    "0x20": 2,
+    "0x24": 3,
+    "0x28": 2,
+    "0x2c": 0,
+    "0x30": 332475040,
+    "0x38": 57
+   }
+  },
+  {
+   "t": 24.78,
+   "msg": "VERDICT",
+   "is_forbid_before": true,
+   "map_current_before": 0,
+   "map_cache_before": 2,
+   "bHasInputLock_before": false,
+   "setInputLocks_count_before": 0,
+   "active_reasons": [
+    "LuaPageForbid",
+    "TaskRecovery"
+   ],
+   "unstable_reasons": [],
+   "task_face_exec_len": 0,
+   "task_face_now_play_id": "-1",
+   "task_face_empty": true,
+   "inject_precondition_before": false
+  }
+ ],
+ "readings": {
+  "tool_selftest": {
+   "IsNullOrEmpty_empty": {
+    "ret": "1",
+    "hdr": "000000000000000001000000000000000000000000000000",
+    "value": true,
+    "src": "hdr+16"
+   },
+   "IsNullOrWhiteSpace_x": {
+    "ret": "0",
+    "hdr": "00000000000000000000000000000000d015811217000000",
+    "value": false,
+    "src": "hdr+16"
+   }
+  },
+  "statics_InputManager": {
+   "field_count": 118,
+   "text_len": 4289,
+   "guard": {
+    "s_playerMoveFocusGuardActive": "true",
+    "s_playerMoveFocusGuardEpoch": "3",
+    "s_playerMoveFocusGuardRefocusedFrame": "-1",
+    "s_playerMoveFocusGuardMapChangedFrame": "8710",
+    "s_playerMoveFocusGuardSuppressedCount": "0",
+    "s_playerMoveFocusGuardPhysicalPassCount": "0",
+    "s_playerMoveFocusGuardLastLogFrame": "-1",
+    "s_playerMoveFocusGuardReleaseNotBeforeTime": "inf"
+   },
+   "ignoreLock": "false",
+   "PlayerMoveActionNames_raw": "null"
+  },
+  "before": {
+   "tag": "before",
+   "IsForbid": {
+    "method": "IsForbid",
+    "args": "",
+    "ret": "1",
+    "hdr": "000000000000000001000000000000005077781217000000",
+    "value": true,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "err": null
+   },
+   "IsInputSystemForbid": {
+    "method": "IsInputSystemForbid",
+    "args": "",
+    "ret": "0",
+    "hdr": "00000000000000000000000000000000f07c781217000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "err": null
+   },
+   "IsForceDisable": {
+    "method": "IsForceDisable",
+    "args": "",
+    "ret": "0",
+    "hdr": "000000000000000000000000000000006013781217000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "err": null
+   },
+   "map_type_method": {
+    "method": "GetCurrentInputMapType",
+    "ret": "0x2f4b9fa60",
+    "hdr": "000000000000000000000000000000000019781217000000",
+    "value": 0,
+    "src": "hdr+16",
+    "exc": "0x0"
+   },
+   "map_cache_method": {
+    "method": "GetCacheInputMapType",
+    "ret": "0x2f4b9fa20",
+    "hdr": "00000000000000000200000000000000001c781217000000",
+    "value": 2,
+    "src": "hdr+16",
+    "exc": "0x0"
+   },
+   "map_name": {
+    "method": "GetCurrentInputMapName",
+    "ret": "0x17149fa400",
+    "ptr": "0x17149fa400",
+    "value": "BlanketInput",
+    "exc": "0x0"
+   },
+   "map_property": {
+    "method": "get_currentInputMapType",
+    "ret": "0x2f4b9f9a0",
+    "hdr": "0000000000000000000000000000000060d3771217000000",
+    "value": 0,
+    "src": "hdr+16",
+    "exc": "0x0"
+   },
+   "instance": {
+    "ret": "0x171052eb40",
+    "ptr": "0x171052eb40"
+   },
+   "instance_fields": {
+    "m_CurrentInputMapType": {
+     "value": "0x149fa40000000000",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_CacheInputMapType": {
+     "value": "0x2",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_currentActionMapName": {
+     "value": null,
+     "type": null,
+     "error": null
+    },
+    "m_playerInput": {
+     "value": "0x171052e900",
+     "type": "UnityEngine.InputSystem.PlayerInput",
+     "error": null
+    }
+   },
+   "diagnostic": {
+    "method": "GetPlayerMoveFocusGuardDiagnostic",
+    "ret": "0x179271aa10",
+    "ptr": "0x179271aa10",
+    "value": "active=True,epoch=3,refocusFrame=-1,mapFrame=8710,settleRemaining=Infinity,hasAction=False,rawAxis=(0.00, 0.00),wasd=(False,False,False,False),leftStick=(0.00, 0.00)",
+    "exc": "0x0"
+   },
+   "bHasInputLock": {
+    "method": "get_bHasInputLock",
+    "args": "",
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000040751217000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "err": null
+   },
+   "setInputLocks": {
+    "field": "s_setInputLocks",
+    "value": "0x171345caf0",
+    "type": "System.Collections.Generic.HashSet<Gameplay.Modules.BigWorld.MouseLockInputAction>",
+    "error": null
+   },
+   "setInputLocks_count_at_0x20": 0,
+   "PlayerMoveActionNames_getfield": {
+    "field": "PlayerMoveActionNames",
+    "value": "null",
+    "type": "System.String[]",
+    "error": null
+   },
+   "has_action": {
+    "Move": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:Move",
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000090d3741217000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "Move"
+    },
+    "PlayerMove": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:PlayerMove",
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000e0d7741217000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "PlayerMove"
+    },
+    "MoveAction": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:MoveAction",
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000a0db741217000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "MoveAction"
+    },
+    "PlayerMoveAction": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:PlayerMoveAction",
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000040426f1217000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "PlayerMoveAction"
+    },
+    "MoveInput": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:MoveInput",
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000e04d6f1217000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "MoveInput"
+    },
+    "PlayerMoveInput": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:PlayerMoveInput",
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000030b6581217000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "PlayerMoveInput"
+    }
+   }
+  },
+  "task_face": {
+   "azurworld_taskmgr": {
+    "field": "<TaskMgr>k__BackingField",
+    "value": "0x171257b480",
+    "type": "Azur.Gameplay.Task.TaskManager",
+    "error": null
+   },
+   "taskmgr_ptr": "0x171257b480",
+   "m_nowPlayId": {
+    "value": "-1",
+    "type": "System.Int32",
+    "error": null
+   },
+   "m_hasPlayTask": {
+    "value": "false",
+    "type": "System.Boolean",
+    "error": null
+   },
+   "m_isInitialTaskExecution": {
+    "value": "false",
+    "type": "System.Boolean",
+    "error": null
+   },
+   "m_hasInitialTaskLoadCompleted": {
+    "value": "true",
+    "type": "System.Boolean",
+    "error": null
+   },
+   "m_taskCore": {
+    "value": "0x17126dc8a0",
+    "type": "Azur.Gameplay.Task.TaskCore",
+    "error": null
+   },
+   "m_executeIdList": {
+    "value": "0x17126db570",
+    "type": "System.Collections.Generic.List<System.Int32>",
+    "error": null,
+    "len_at_0x18": 0
+   },
+   "m_refreshIdList": {
+    "value": "0x17126db540",
+    "type": "System.Collections.Generic.List<System.Int32>",
+    "error": null,
+    "len_at_0x18": 0
+   },
+   "m_exeTaskQueue": {
+    "value": "0x171259e500",
+    "type": "Azur.Gameplay.Task.TaskQueue",
+    "error": null
+   },
+   "taskcore_ptr": "0x17126dc8a0"
+  },
+  "reasons": {
+   "pass1": {
+    "0": {
+     "name": "Common",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000090bc581217000000"
+    },
+    "1": {
+     "name": "QQSpeedGameStart",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000e0bd581217000000"
+    },
+    "2": {
+     "name": "ReviveHeros",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000b084571217000000"
+    },
+    "3": {
+     "name": "PetCatch",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000d08b571217000000"
+    },
+    "4": {
+     "name": "PlayStory",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "5": {
+     "name": "PlayNoUIStory",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "6": {
+     "name": "EggTakeup",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "7": {
+     "name": "LuaPageForbid",
+     "value": true,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "1",
+     "hdr": "000000000000000001000000000000000000000000000000"
+    },
+    "8": {
+     "name": "MountRequest",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "9": {
+     "name": "PlayTimeline",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "10": {
+     "name": "BattleField",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "11": {
+     "name": "ReEnterDungeon",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "12": {
+     "name": "Task",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006600740043006c00"
+    },
+    "13": {
+     "name": "TaskPlayCamera",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006600740043006c00"
+    },
+    "14": {
+     "name": "AirWall",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "15": {
+     "name": "OpenChest",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006600740043006c00"
+    },
+    "16": {
+     "name": "RogueDugeon",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "17": {
+     "name": "Fondle",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006600740043006c00"
+    },
+    "18": {
+     "name": "UILoading",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "19": {
+     "name": "CountDown",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "20": {
+     "name": "Cutin",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "21": {
+     "name": "WorldCamera",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "22": {
+     "name": "PagePopup",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006700680074004300"
+    },
+    "23": {
+     "name": "Playable",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "24": {
+     "name": "CulDungeon",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006700680074004300"
+    },
+    "25": {
+     "name": "RuntimeDebugWindow",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "26": {
+     "name": "GMPanel",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "27": {
+     "name": "TaskRecovery",
+     "value": true,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "1",
+     "hdr": "000000000000000001000000000000006600740043006c00"
+    },
+    "28": {
+     "name": "SwitchWalkMove",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "29": {
+     "name": "WorldInteractAnimation",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006600740043006c00"
+    },
+    "30": {
+     "name": "KiboTransform",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006700680074004300"
+    }
+   },
+   "pass2": {
+    "30": {
+     "name": "KiboTransform",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000640043006c006f00"
+    },
+    "29": {
+     "name": "WorldInteractAnimation",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006700680074004300"
+    },
+    "28": {
+     "name": "SwitchWalkMove",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000"
+    },
+    "27": {
+     "name": "TaskRecovery",
+     "value": true,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "1",
+     "hdr": "000000000000000001000000000000000000000000000000"
+    },
+    "26": {
+     "name": "GMPanel",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000078712745d7003843"
+    },
+    "25": {
+     "name": "RuntimeDebugWindow",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000003000620033003700"
+    },
+    "24": {
+     "name": "CulDungeon",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000002200700063002200"
+    },
+    "23": {
+     "name": "Playable",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000003000300031002200"
+    },
+    "22": {
+     "name": "PagePopup",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000003000300031002200"
+    },
+    "21": {
+     "name": "WorldCamera",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000022004f0070006500"
+    },
+    "20": {
+     "name": "Cutin",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000200022006c006f00"
+    },
+    "19": {
+     "name": "CountDown",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000075006c0074002200"
+    },
+    "18": {
+     "name": "UILoading",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000200031002c002000"
+    },
+    "17": {
+     "name": "Fondle",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000002000220043006800"
+    },
+    "16": {
+     "name": "RogueDugeon",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000007400790070006500"
+    },
+    "15": {
+     "name": "OpenChest",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000007000650022003a00"
+    },
+    "14": {
+     "name": "AirWall",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000006c006f0063006100"
+    },
+    "13": {
+     "name": "TaskPlayCamera",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000002d00610075007400"
+    },
+    "12": {
+     "name": "Task",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000650022003a002000"
+    },
+    "11": {
+     "name": "ReEnterDungeon",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000002d00610075007400"
+    },
+    "10": {
+     "name": "BattleField",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000200022006c006f00"
+    },
+    "9": {
+     "name": "PlayTimeline",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000022002c0020002200"
+    },
+    "8": {
+     "name": "MountRequest",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000003a00200022006c00"
+    },
+    "7": {
+     "name": "LuaPageForbid",
+     "value": true,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "1",
+     "hdr": "000000000000000001000000000000006500730073006900"
+    },
+    "6": {
+     "name": "EggTakeup",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": false,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000007300730069006f00"
+    },
+    "5": {
+     "name": "PlayNoUIStory",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000630061006c002d00"
+    },
+    "4": {
+     "name": "PlayStory",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000022002c0020002200"
+    },
+    "3": {
+     "name": "PetCatch",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000610064006d006900"
+    },
+    "2": {
+     "name": "ReviveHeros",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "0000000000000000000000000000000063006b006e006100"
+    },
+    "1": {
+     "name": "QQSpeedGameStart",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "00000000000000000000000000000000650022003a002000"
+    },
+    "0": {
+     "name": "Common",
+     "value": false,
+     "src": "hdr+16",
+     "same_as_prev": true,
+     "ret": "0",
+     "hdr": "000000000000000000000000000000002c00200022007500"
+    }
+   },
+   "active": [
+    {
+     "idx": 7,
+     "name": "LuaPageForbid"
+    },
+    {
+     "idx": 27,
+     "name": "TaskRecovery"
+    }
+   ],
+   "unstable": [],
+   "hashset_probe": {
+    "ptr": "0x171585b500",
+    "ret": "0x171585b500",
+    "offsets": {
+     "0x10": 473934752,
+     "0x18": 473843104,
+     "0x20": 2,
+     "0x24": 3,
+     "0x28": 2,
+     "0x2c": 0,
+     "0x30": 332475040,
+     "0x38": 57
+    }
+   },
+   "reason_count_declared": 2
+  }
+ },
+ "verdict": {
+  "is_forbid_before": true,
+  "map_current_before": 0,
+  "map_cache_before": 2,
+  "bHasInputLock_before": false,
+  "setInputLocks_count_before": 0,
+  "active_reasons": [
+   "LuaPageForbid",
+   "TaskRecovery"
+  ],
+  "unstable_reasons": [],
+  "task_face_exec_len": 0,
+  "task_face_now_play_id": "-1",
+  "task_face_empty": true,
+  "inject_precondition_before": false
+ }
+}

@@ -189,6 +189,7 @@ def main():
             udp_win = [x for x in udp_abs if acc <= x[0] <= cls]
         rows.append({
             "conn": c["key"], "peer": c["peer"],
+            "accept_t": time.strftime("%H:%M:%S", time.localtime(acc / 1000.0)) if acc else None,
             "dur_ms": dur, "dur_s": round(dur / 1000.0, 2) if dur is not None else None,
             "reason": c["reason"] or "unknown", "errno": c["errno"],
             "rx_frames": c["rx_frames"], "msgIds": dict(c["msgIds"]),
@@ -278,10 +279,10 @@ def main():
              json.dumps(res["close_minus_last_tx_ms"]["hist"], ensure_ascii=False)))
     print("conns_with_udp=%d / %d · last_rx_msgId=%s"
           % (res["conns_with_udp"], len(rows), json.dumps(dict(lastrx_hist), ensure_ascii=False)))
-    print("  conn | peer | dur_s | reason(errno) | rx | first_rx | last_rx | close-last_rx | lastRx | last_tx(ev) | close-last_tx | udp")
+    print("  conn | accept | peer | dur_s | reason(errno) | rx | first_rx | last_rx | close-last_rx | lastRx | last_tx(ev) | close-last_tx | udp")
     for r in rows:
-        print("  %s | %s | %s | %s(%s) | %s | %s | %s | %s | %s%s | %s(%s) | %s | %s %s"
-              % (r["conn"], r["peer"], r["dur_s"], r["reason"], r["errno"],
+        print("  %s | %s | %s | %s | %s(%s) | %s | %s | %s | %s | %s%s | %s(%s) | %s | %s %s"
+              % (r["conn"], r["accept_t"], r["peer"], r["dur_s"], r["reason"], r["errno"],
                  r["rx_frames"], r["first_rx_el"], r["last_rx_el"], r["close_minus_last_rx"],
                  r["last_rx_mid"], r["last_rx_mid_last3"], r["last_tx_el"], r["last_tx_ev"],
                  r["close_minus_last_tx"], r["udp_n"], ",".join(r["udp_ev"][:4])))
