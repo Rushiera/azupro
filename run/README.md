@@ -32,6 +32,9 @@
 | **`k226_contract_reply_selftest.py`** | 契约层离线自检 14 例（9105 点数 / 10784 / 5900 / 18030 / 9134 / null 组 / 9132 传送 / skip 组） | `k226_contract_reply_selftest.py`；判据 = `ALL_PASS` |
 | **`k227_worldobj_static.py`** | 世界物件放置面静态统计（`worldmap_<city>` 的 appearCond / interactOptions / spawner 分布 + 与 `world_spawner` 关联） | `k227_worldobj_static.py [cityId …]`（默认 701 700）；判据 = 条件行数 / spawner 分布可复跑 |
 | **`k228_e8_callers.py`** | IDB 坏时的「谁调用某方法」：扫 `.text` 的 E8/E9 rel32 + `script.json` 方法表映射名字 | `k228_e8_callers.py <GameAssembly.dll> <target_rva_hex>`；判据 = `raw_hits` + 调用者列表（Lua / 指针调用扫不到，见 `F/2026-12-10_worldobj-static-original-data/`） |
+| **`k236_vstr_audit.py` / `k237_probe_snap.py` / `k238_vstr_bytes.py`** | vstring 容器取证三件：全量坏槽审计（可指定任意 `.r`）/ 指定 key 的 offset·len·字节（含快照对比）/ 字节搜索 + 快照结构带差异 | `k236 [<file.r>] [--json out]` · `k237 [file …]` · `k238` |
+| **`k239_disasm.py`** | 按 VA 或 RVA 反汇编任意方法（`pefile` + `capstone`）——IDB 坏（bad B-tree）时的读码面 | `k239_disasm.py 0x67E9D90 --n 400`（RVA 自动按 ImageBase 归一） |
+| **`k240…k246`（`#167` 修复链）** | 读错取证→修复→复验：`k240` ReadString Error 统计（key/offset/mod4096/size）· `k241` 「len 跨 4 KB 块」枚举 · `k242` 单 key 搬非跨块位 · `k243` 校验 `_sym` 修复（差异必须全落 mod[0,23]）· `k244` bad_utf8 的 CUR vs BAK 分类 · `k245` 批量修复（pairs 重建 + 非跨块追加）· `k246` 被引用串跨块检出（修后必须 0） | 判据全文 → `F/2026-12-10_vstring-cross-block-selftest/` · `H-本地化面.md` §十七 |
 | `gate_crypto.py` | 握手与帧库：X25519 / HKDF / GateGcmCipher / 5001·5014 编解码 | `selftest_gate_e2e.py` 自测 6/6 |
 | `gate_server_x25519.json` | 服务端密钥对（**持久**：客户端重连不能换 pub） | 删掉 = 换钥，客户端会 `MatchesKey` 失败 |
 | `gate_material.json` | 最近一次派生出的 40 B material | 双向加解密对账 |

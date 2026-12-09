@@ -70,18 +70,30 @@ class VPool(object):
         return m
 
     def _sym(self, blob, base_off):
+        """按真实 4 KB 块定相（块号 = 绝对位置 >> 12；块内相位 s = (q + k1) & 0xFFF）。
+
+        🔴 2026-12-10 修：旧实现按「固定 4096 步长从 base_off 起切」，
+        起点 BASE=4120 不 4 KB 对齐 ⇒ 每段末 24 B 跨入下一块却仍用上一块的 k1，
+        该 24 B（绝对偏移 mod 4096 ∈ [0,23]）解密/加密双向错位。
+        判据：与旧实现的 plain 差异只应落在 mod 4096 ∈ [0,23]。
+        """
         n = len(blob)
         out = bytearray(n)
-        for off in range(0, n, BATCH):
-            take = min(BATCH, n - off)
-            q0 = base_off + off
-            seg = blob[off:off + take]
-            m = bytearray(take)
-            for bo in range(0, take, BLK):
-                lnb = min(BLK, take - bo)
-                m[bo:bo + lnb] = self._mask(q0 + bo)[:lnb]
-            out[off:off + take] = (int.from_bytes(seg, 'little')
-                                   ^ int.from_bytes(bytes(m), 'little')).to_bytes(take, 'little')
+        i = 0
+        while i < n:
+            q = base_off + i
+            blk = q >> 12
+            take = min(n - i, ((blk + 1) << 12) - q)
+            k1 = self.keys[blk & 0xFF]
+            s = (q + k1) & 0xFFF
+            m = self._cache.get(s)
+            if m is None:
+                m = self.keys[s:] + self.keys[:s]
+                self._cache[s] = m
+            seg = blob[i:i + take]
+            out[i:i + take] = (int.from_bytes(seg, 'little')
+                               ^ int.from_bytes(bytes(m[:take]), 'little')).to_bytes(take, 'little')
+            i += take
         return bytes(out)
 
     def hdr(self):
