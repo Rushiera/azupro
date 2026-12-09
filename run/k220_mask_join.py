@@ -28,6 +28,8 @@ VERDICT：
 """
 import collections
 import json
+import os
+import re
 import sys
 import time
 
@@ -56,6 +58,22 @@ def pct(xs, q):
         return None
     s = sorted(xs)
     return s[min(len(s) - 1, max(0, int(round(q * (len(s) - 1)))))]
+
+
+def resolve(p):
+    """受控根前缀 / 同目录相对名解析（py-run 的 argv 是裸字符串，不吃 `workspace:` 寻址）。"""
+    if os.path.exists(p):
+        return p
+    m = re.match(r"^([A-Za-z_]+):(.*)$", p)
+    if m and not re.match(r"^[A-Za-z]:[\\/]", p):
+        roots = {"workspace": r"D:\Mau\WorkSpace", "ccbp": r"D:\Mau\CatCatBigParty"}
+        base = roots.get(m.group(1))
+        if base:
+            cand = os.path.join(base, m.group(2).replace("/", os.sep))
+            if os.path.exists(cand):
+                return cand
+    cand = os.path.join(os.path.dirname(os.path.abspath(__file__)), p)
+    return cand if os.path.exists(cand) else p
 
 
 def tail_seq(tail_hex):
@@ -164,8 +182,8 @@ def main():
         print("usage: k220_mask_join.py <gate.jsonl> <k219.jsonl> [--cand id,id] [--json]")
         return 2
 
-    conns, span, flags = load_gate(args[0])
-    samples = load_client(args[1])
+    conns, span, flags = load_gate(resolve(args[0]))
+    samples = load_client(resolve(args[1]))
     cand_set = set(cand)
 
     rows = []
@@ -174,8 +192,13 @@ def main():
         dur = c["dur_ms"]
         if acc is None and c["close_ms"] is None:
             continue
-        if dur is None and acc and c["close_ms"]:
-            dur = c["close_ms"] - acc
+        # 未关闭的连接（仍在活）：终点取日志尾，dur 只是**下界**。
+        # 不这么做时这类连接既算不出 dur，也拿不到任何客户端采样——曾把一次
+        # 110 s / 214 条采样的窗口整条丢成 samp=0（误读成「客户端无读数」）。
+        is_open = c["close_ms"] is None
+        end_ms = c["close_ms"] if c["close_ms"] else span[1]
+        if dur is None and acc and end_ms:
+            dur = end_ms - acc
         # 候选 rx（只看候选集；其余 msgId 只计数）
         pairs = []
         for r in c["rx"]:
@@ -197,8 +220,8 @@ def main():
 
         # 客户端采样（落在该连接窗口内）
         win = [s for s in samples
-               if s["ms"] is not None and acc and c["close_ms"]
-               and acc - 500 <= s["ms"] <= (c["close_ms"] or acc + (dur or 0)) + 500]
+               if s["ms"] is not None and acc and end_ms
+               and acc - 500 <= s["ms"] <= end_ms + 500]
         ns = [s.get("n") for s in win if isinstance(s.get("n"), int)]
         bad = [s for s in win if (s.get("selfcheck") or {}).get("ok") is False]
         cache_first_nz = next((s for s in win if isinstance(s.get("n"), int) and s["n"] > 0), None)
@@ -214,6 +237,7 @@ def main():
             "conn": c["conn"], "peer": c["peer"],
             "accept": time.strftime("%H:%M:%S", time.localtime(acc / 1000.0)) if acc else None,
             "dur_s": round(dur / 1000.0, 2) if dur is not None else None,
+            "open": is_open,
             "reason": c["reason"],
             "rx_n": len(c["rx"]), "tx_n": len(c["tx"]),
             "cand_rx": [{"msgId": p["msgId"], "seq": p["seq"]} for p in needed],
@@ -283,9 +307,11 @@ def main():
           % (len(n_cand_rows), len(fully_replied), len(not_replied), len(unresolved)))
     print("客户端采样 %d 条 · cache_max=%s" % (all_samples, res["cache_max_overall"]))
     print("---")
+    print("--- (* = 连接仍活，dur 为下界)")
     for r in rows:
         print("%s dur=%-6s %-10s rx=%-3d tx=%-3d cand=%s replied=%s miss=%s | samp=%-3d bad=%-2d cache_max=%s nz=%-3d zero_at=%s last=%s timer=%s"
-              % (r["accept"], r["dur_s"], r["reason"], r["rx_n"], r["tx_n"],
+              % (r["accept"], ("%s%s" % (r["dur_s"], "*" if r.get("open") else "")),
+                 r["reason"], r["rx_n"], r["tx_n"],
                  [(p["msgId"], p["seq"]) for p in r["cand_rx"]][:6],
                  [(p["msgId"], p["seq"]) for p in r["cand_replied"]][:6],
                  [(p["msgId"], p["seq"]) for p in r["cand_unreplied"]][:6],

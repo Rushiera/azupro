@@ -398,7 +398,9 @@ def main():
     st = {"tag": tag, "t0": now_iso(), "agent": hello, "channel": hex(ch) if ch else 0,
           "plugin": hex(pl) if pl else 0, "resolve": diag, "statics": statics_raw(NS_NET, CLS_NM)}
     for d in diag:
-        print("RESOLVE %s ret=%s ptr=%s exc=%s" % (d["step"], d["ret"], d["ptr"], d.get("exc")))
+        print("RESOLVE %s ret=%s ptr=%s argc=%s exc=%s" % (d["step"], d.get("ret"),
+                                                           d.get("ptr", d.get("how", "")),
+                                                           d.get("argc", "-"), d.get("exc", "-")))
     if not (ch and pl):
         out = os.path.join(RUN, "k219_%s_summary.json" % tag)
         st["verdict"] = "UNRESOLVED"
