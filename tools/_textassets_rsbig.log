@@ -1,0 +1,4 @@
+pkg=raw_streaming_package total=119 part=119 off=0 max_size=0 order=desc
+  ...50/119 t=0s errs=0
+  ...100/119 t=0s errs=0
+DONE part=119 errs=0 elapsed=0s out=D:\Mau\WorkSpace\azupro\tools\_textassets_rsbig.tsv

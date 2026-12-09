@@ -386,3 +386,25 @@ REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], '
 REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 13179522, 'foreground': False}
 REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
 REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 13179522, 'foreground': False}
+REQ {'cmd': 'kill', 'pid': 34136} -> {'ok': True, 'pid': 34136}
+REQ {'cmd': 'kill', 'pid': 12280} -> {'ok': False, 'pid': 12280, 'error': 'OpenProcess 0'}
+REQ {'cmd': 'kill', 'pid': 47272} -> {'ok': True, 'pid': 47272}
+REQ {'cmd': 'kill', 'pid': 42360} -> {'ok': True, 'pid': 42360}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 8132724, 'foreground': False}
+REQ {'cmd': 'kill', 'pid': 32076} -> {'ok': True, 'pid': 32076}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6696006, 'foreground': True}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 6696006, 'foreground': False}
+REQ {'cmd': 'kill', 'pid': 21176} -> {'ok': True, 'pid': 21176}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 2698294, 'foreground': True}
+REQ {'cmd': 'kill', 'pid': 37712} -> {'ok': True, 'pid': 37712}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': False, 'error': 'game window not found'}
+REQ {'cmd': 'activate'} -> {'ok': False, 'error': 'game window not found'}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': False, 'error': 'game window not found'}
+REQ {'cmd': 'activate'} -> {'ok': False, 'error': 'game window not found'}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 5385280, 'foreground': True}
+REQ {'cmd': 'kill', 'pid': 31284} -> {'ok': True, 'pid': 31284}

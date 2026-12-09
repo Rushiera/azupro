@@ -113,7 +113,7 @@
    {
     "cls": "XLua.CSObjectWrap.AzurCoreMMapVStringWrap",
     "asm": "Assembly-CSharp.dll",
-    "ptr": "0x44f46660"
+    "ptr": "0x44f5c210"
    }
   ]
  },
