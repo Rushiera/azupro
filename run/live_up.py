@@ -97,16 +97,10 @@ def apply_i18n(path):
     if items is None:
         print('I18N|scan_failed')
         return False
-    hit = [s for s in items if s in table]
-    changed = 0
-    for s in hit:
-        n = IL.set_one(s, table[s])
-        if n > 0:
-            changed += n
-    print('I18N|texts=%d|table=%d|hit=%d|changed=%d' % (len(items), len(table), len(hit), changed))
-    pat = IL.apply_patterns(items)
-    if pat:
-        print('I18N|pattern_changed=%d' % pat)
+    pairs, miss = IL.build_pairs(items, table)
+    changed = IL.set_many(pairs) if pairs else 0
+    print('I18N|texts=%d|table=%d|hit=%d|changed=%d|miss=%d'
+          % (len(items), len(table), len(pairs), changed, len(miss)))
     return True
 
 

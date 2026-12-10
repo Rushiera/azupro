@@ -36,6 +36,32 @@ AGENT = "http://127.0.0.1:18781/cmd"
 LOG_DIR = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\PersistentDataPath\Log'
 TAG = 'AZU_I18N::'
 KANA = re.compile(r'[\u3041-\u309f\u30a0-\u30ff\u30fc]')
+CJK = re.compile(r'[\u4e00-\u9fff]')
+# `lua_lit` 的字面量白名单：只放「不含引号 / 反斜杠 / 竖线」的简单 ASCII，其余一律 `string.char`。
+# 为什么排除 `|`：agent 的 `args` 以 `|` 分段（整条源码会被切成两半）→ 语法错。
+# 为什么排除 `"`：agent 的 `extract_str` 在双引号处截断（2026-12-10 `set_many` 首版即因此吃
+# `invoke_exc` 且没有日志标记；同族坑见 `L3/history/azupro/2026-12-10_agent-invoke-args-ansi-mojibake_判例.md`）。
+SAFE_ASCII = re.compile(r"^[0-9A-Za-z _\-\.,:;!?/()\[\]<>#%+=*&^~@{}]*$")
+
+class _NullIO(object):
+    """hidden 窗口起进程时 `sys.stdout is None`：任何 `print` 都会抛 `AttributeError` 把常驻进程带走
+    （判例 `2026-12-10_agent-procstart-hidden-stdout-none`；本轮 08:48:57 的 `STOP` 即同族——
+    `run()` 里的 `print('ERR|invoke_exc…')` 在 stdout=None 时炸）。哑 writer 兜住全部 print。"""
+
+    def write(self, *a):
+        return 0
+
+    def flush(self):
+        pass
+
+    def reconfigure(self, **k):
+        pass
+
+
+if sys.stdout is None:
+    sys.stdout = _NullIO()
+if sys.stderr is None:
+    sys.stderr = _NullIO()
 
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -150,9 +176,17 @@ def lua_lit(s):
     无双引号。判据：`string.char` 拼出的串能 `==` 到 `a[i].text`（`AZU_CMP2::1` 已验）。
     """
     raw = s.encode('utf-8')
-    if all(0x20 <= b < 0x7f for b in raw):
-        return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
-    return 'string.char(' + ','.join(str(b) for b in raw) + ')'
+    if SAFE_ASCII.match(s) and all(0x20 <= b < 0x7f for b in raw):
+        return "'" + s + "'"
+    # 每 150 字节一段：agent 侧的 `string.char` **实参数量**有上限（`k266` 实测 180 个实参过、
+    # 360 个必抛 `exc`，与源码总长无关 —— 8599 字节的纯字面量批块反而能过）。
+    # 超过就拆成多个 `string.char(...) .. string.char(...)`。
+    parts = []
+    for i in range(0, len(raw), 150):
+        parts.append('string.char(' + ','.join(str(b) for b in raw[i:i + 150]) + ')')
+    if len(parts) == 1:
+        return parts[0]
+    return '(' + ' .. '.join(parts) + ')'
 
 
 def set_one(old, new):
@@ -175,9 +209,164 @@ def set_one(old, new):
         return -1
 
 
+def _wait_idle(timeout=2.0):
+    """等 agent 的上一次 `invoke` 收尾。
+
+    为什么：agent 的 `invout` 是**单槽**；上一次 DoString 还在跑时再发一条，agent 会立刻抛
+    `exc`（回执耗时反而只有 20–30 ms，看着像「秒失败」）。`k264` 实测失败批全部紧跟一次慢批。
+    """
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        out = cmd({'cmd': 'invout'})
+        s = out.get('raw', '') if isinstance(out, dict) else str(out)
+        if s not in ('running', 'idle', 'started', ''):
+            return True
+        time.sleep(0.05)
+    return False
+
+
+def _batch_lua(frags):
+    """一次 `DoString` 跑一批 {old,new}：返回本次改到的实例数（失败 -1）。"""
+    body = ','.join(frags)
+    expr = ("(function() local ok,res=pcall(function() "
+            "local T=typeof(CS.TMPro.TextMeshProUGUI); "
+            "local a=CS.UnityEngine.Object.FindObjectsOfType(T); "
+            "local P={%s}; local c=0; "
+            "for i=0,a.Length-1 do local v=a[i].text; "
+            "for k=1,#P do local p=P[k]; "
+            "if v==p[1] then a[i].text=p[2]; c=c+1; break end end end; "
+            "return c end); "
+            "if not ok then return 'ERR::'..tostring(res) end; return res end)()" % body)
+    _wait_idle()
+    payload = run("CS.UnityEngine.Debug.Log('" + TAG + "' .. tostring(%s))" % expr)
+    if payload is None:
+        print('ERR|no_log_marker(batch)')
+        return -1
+    if payload.startswith('ERR::'):
+        print('ERR|lua_pcall|%s' % payload[5:])
+        return -1
+    try:
+        return int(payload)
+    except ValueError:
+        return -1
+
+
+def set_many(pairs, max_bytes=8000):
+    """一次 `DoString` 改多条 —— 把「N 条命中 = N 次往返」压成「N/批」。
+
+    为什么需要（2026-12-10 实测）：`set_one` 每条一次 `invoke` + 一次日志等待（≈0.1–0.4 s），
+    一屏 20+ 条命中就是 5–10 s —— 她按下快捷键「似乎没有立刻应用」的直接原因。
+    判据：`set_many` 的 `changed` 等于逐条 `set_one` 求和；批数 = ceil(源码字节/max_bytes)。
+    `max_bytes` 按**源码字节**切（非 ASCII 走 `string.char(…)`，一个汉字约 16–20 B），
+    不按条数切：历史坑是整张热表内联成一条 chunk 被 agent 截断（见 `L3/history/azupro/`）。
+    """
+    pairs = [(o, n) for (o, n) in pairs if o and n and o != n]
+    if not pairs:
+        return 0
+    changed = 0
+    frags = []
+    size = 0
+
+    def flush(part):
+        """一批发一次；失败退避重试（`k264`：失败批紧跟慢批，属 agent 单槽未收尾）。"""
+        for wait in (0.25, 0.6, 1.2):
+            c = _batch_lua(part)
+            if c >= 0:
+                return c
+            time.sleep(wait)
+        return -1
+
+    for o, n in pairs:
+        frag = '{%s,%s}' % (lua_lit(o), lua_lit(n))
+        if frags and size + len(frag) > max_bytes:
+            c = flush(frags)
+            if c < 0:
+                return -1
+            changed += c
+            frags, size = [], 0
+        frags.append(frag)
+        size += len(frag) + 1
+    if frags:
+        c = flush(frags)
+        if c < 0:
+            return -1
+        changed += c
+    return changed
+
+
 SCAN_PLACEHOLDER = ''  # 保留占位，防误删
 
 PATTERNS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_patterns.json')
+
+
+def load_patterns(path=None):
+    try:
+        return [p for p in json.load(open(path or PATTERNS, encoding='utf-8')) if p.get('re')]
+    except Exception:
+        return []
+
+
+def looks_translated(s, table, vals=None):
+    """「已经是 `中文（日文）` 形态 / 命中热表」的判定——`build_pairs` 与 `i18n_hotkey` 共用一条规则。
+
+    富文本外壳先剥掉再判：`<color=#ffffff>树精灵（ツリィフ）</color>` 直接判会因结尾是标签而落空，
+    于是同一条被反复记成「未翻」（`--report` 的 TODO 虚高、`miss` 虚高）。
+    """
+    if s in table:
+        return True
+    if vals is None:
+        vals = set(table.values())
+    if s in vals:
+        return True
+    t = re.sub(r'<[^>]*>', '', s)
+    if t in vals:
+        return True
+    if t in table:
+        return True
+    i = t.find('（')
+    if i > 0 and t.endswith('）'):
+        head = t[:i]
+        return (not KANA.search(head)) and bool(CJK.search(head))
+    return False
+
+
+def build_pairs(items, table, pats=None):
+    """屏上文本 → `[(old, new)]`：热表精确命中 + 模式派生。返回 `(pairs, miss)`。
+
+    `miss` = 含假名、既不在热表也不被模式覆盖的串 —— **「按了没反应」的量化口径**。
+    一个事实一个写入面：`live_up` 与 `i18n_hotkey` 都走这里，不各自拼一遍。
+    """
+    if pats is None:
+        pats = load_patterns()
+    pairs = [(s, table[s]) for s in items if s in table]
+    vals = set(table.values())
+    miss = []
+    for s in items:
+        if s in table or not KANA.search(s):
+            continue
+        matched = False
+        for p in pats:
+            try:
+                m = re.match(p['re'], s)
+            except Exception:
+                continue
+            if not m:
+                continue
+            matched = True
+            new = m.expand(p['rep'])
+            if new and new != s:
+                pairs.append((s, new))
+            break
+        if not matched:
+            # 富文本包着的基串（`<color=#ffffff>ツリィフ</color>`）：去掉标签再查一次热表，
+            # 命中就**保留标签**替换基串（`<color=…>特里夫（ツリィフ）</color>`）。
+            base = re.sub(r'<[^>]*>', '', s)
+            if base != s and base in table:
+                matched = True
+                pairs.append((s, s.replace(base, table[base])))
+        if not matched and not looks_translated(s, table, vals):
+            miss.append(s)
+    return pairs, miss
 
 
 def apply_patterns(items=None):

@@ -25,6 +25,24 @@ import urllib.request
 
 AGENT = "http://127.0.0.1:18781/cmd"
 
+class _NullIO(object):
+    """hidden 窗口起进程时 `sys.stdout is None`，`print` 会抛 `AttributeError`（同 `i18n_live`）。"""
+
+    def write(self, *a):
+        return 0
+
+    def flush(self):
+        pass
+
+    def reconfigure(self, **k):
+        pass
+
+
+if sys.stdout is None:
+    sys.stdout = _NullIO()
+if sys.stderr is None:
+    sys.stderr = _NullIO()
+
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 except Exception:
@@ -81,13 +99,13 @@ def ready():
     return st.get('ready') == 1 and st.get('on') == 1, st
 
 
-def find_go(name):
-    r = kv(invoke('UnityEngine', 'GameObject', 'Find', 'str:' + name))
+def find_go(name, wait=2.0):
+    r = kv(invoke('UnityEngine', 'GameObject', 'Find', 'str:' + name, wait=wait))
     return num(r.get('ret', '0')), r
 
 
-def active(go):
-    r = kv(invoke('UnityEngine', 'GameObject', 'get_activeSelf', '', go))
+def active(go, wait=2.0):
+    r = kv(invoke('UnityEngine', 'GameObject', 'get_activeSelf', '', go, wait=wait))
     return r.get('ret', '?')
 
 
