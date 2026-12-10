@@ -50,7 +50,10 @@ def read_pairs(path):
             continue
         p = line.rstrip('\n').split('\t')
         if len(p) >= 2 and p[0] and p[1]:
-            out.append((p[0], p[1]))
+            # pairs 文件用 `\n` 转义换行（一行一对）——落池前还原成真换行
+            jp = p[0].replace('\\n', '\n')
+            zh = p[1].replace('\\n', '\n')
+            out.append((jp, zh))
     return out
 
 

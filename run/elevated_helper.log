@@ -429,3 +429,7 @@ REQ {'cmd': 'start', 'path': 'D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\Az
 helper start pid=34092
 REQ {'cmd': 'close', 'pid': 33492} -> {'ok': True, 'pid': 33492, 'windows': 0, 'posted': []}
 REQ {'cmd': 'activate'} -> {'ok': False, 'error': 'game window not found'}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': False, 'error': 'game window not found'}
+REQ {'cmd': 'activate'} -> {'ok': False, 'error': 'game window not found'}
+REQ {'cmd': 'kill', 'pid': 43144} -> {'ok': True, 'pid': 43144}
+REQ {'cmd': 'kill', 'pid': 14536} -> {'ok': True, 'pid': 14536}
