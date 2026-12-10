@@ -44,6 +44,8 @@ def main(argv):
 
     stats = defaultdict(lambda: {"n": 0, "Error": 0, "Warning": 0, "Important": 0, "Info": 0})
     samples = defaultdict(list)
+    patterns = defaultdict(lambda: defaultdict(int))
+    num = re.compile(r"\d+")
     total = 0
     with io.open(path, encoding="utf-8", errors="replace") as f:
         for raw in f:
@@ -57,16 +59,23 @@ def main(argv):
             s["n"] += 1
             if lvl in s:
                 s[lvl] += 1
+            patterns[module][num.sub("N", (m.group(5) or "")[:160])] += 1
             if only and module == only and lvl == "Important" and len(samples[module]) < 30:
                 samples[module].append(m.group(1) + " " + (m.group(5) or "")[:180])
 
     rows = sorted(stats.items(), key=lambda kv: -kv[1]["n"])[:top]
     print("=== %s · 总行 %d · 模块 %d（列前 %d）===" % (path.split("/")[-1], total, len(stats), len(rows)))
-    print("| 模块 | 行 | Error | Warning | Important | Info |")
-    print("|:--|--:|--:|--:|--:|--:|")
+    print("| 模块 | 行 | Error | Warning | Important | Info | 去重模式 | 最大单模式 |")
+    print("|:--|--:|--:|--:|--:|--:|--:|--:|")
     for name, s in rows:
-        print("| %s | %d | %d | %d | %d | %d |" % (
-            name, s["n"], s["Error"], s["Warning"], s["Important"], s["Info"]))
+        pats = patterns.get(name) or {}
+        top_pat = max(pats.values()) if pats else 0
+        share = (100.0 * top_pat / s["n"]) if s["n"] else 0.0
+        print("| %s | %d | %d | %d | %d | %d | %d | %.0f%% |" % (
+            name, s["n"], s["Error"], s["Warning"], s["Important"], s["Info"], len(pats), share))
+    print("")
+    print("> 读法：`去重模式` = 数字/hex 归一化后的不同消息条数；`最大单模式` ≥ 90%% ⇒ 该模块是单条 tick 日志刷屏，"
+          "不能用原始行数判「系统活动量」——先按模式去重再看（判据来源：2026-12-11 `task 106010 node 199` 115,487 行同模式）。")
 
     if only:
         print("\n--- %s · Important 样本（前 30）---" % only)

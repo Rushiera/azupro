@@ -59,13 +59,19 @@ def main(argv):
     groups = {}
     total = 0
     lines = []
+    hour_total = {}
+    hour_lvl = {}
     with io.open(path, encoding="utf-8", errors="replace") as f:
         for idx, raw in enumerate(f, 1):
             s = raw.rstrip("\r\n")
             m = RE_HEAD.match(s)
             if not m:
                 continue
+            hh = m.group(1)[:2]
             lvl = m.group(3)
+            hour_total[hh] = hour_total.get(hh, 0) + 1
+            k2 = (hh, lvl)
+            hour_lvl[k2] = hour_lvl.get(k2, 0) + 1
             if level_filter and lvl.lower() != level_filter.lower():
                 continue
             module = m.group(4) or "-"
@@ -110,6 +116,16 @@ def main(argv):
 
     rows = sorted(groups.values(), key=lambda g: -g["count"])
     print("=== %s · %s=%d 组=%d ===" % (os.path.basename(path), level_filter, total, len(rows)))
+    print("> 口径：模块/级别只取**行首** `[hh:mm:ss.mmm][thread][Level]-[模块]-`；栈行与续行不计"
+          "（全文 grep 含 Error 字样的行会更多，两数不可直接比）。")
+    if hour_total:
+        print("")
+        print("| 小时 | 行 | Error | Warning | Important |（行数 = 该小时全部带头的日志行；用来判「活跃时段」）")
+        print("|:--|--:|--:|--:|--:|")
+        for hh in sorted(hour_total):
+            print("| %s | %d | %d | %d | %d |" % (
+                hh, hour_total[hh], hour_lvl.get((hh, "Error"), 0),
+                hour_lvl.get((hh, "Warning"), 0), hour_lvl.get((hh, "Important"), 0)))
     if not rows:
         print("NO_ERROR")
         return 0

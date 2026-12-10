@@ -121,8 +121,14 @@ def main():
         if s in hits:
             hits[s].append(off)
     plan = []
+    skipped_paren = 0
     for old, new in pairs:
         offs = hits[old]
+        if '（' in old:
+            skipped_paren += 1
+            if not quiet:
+                print('\n-- %r  SKIP|already_paren' % old)
+            continue
         disp = old + '（' + new + '）'
         if not quiet:
             print('\n-- %r -> %r  exact_hits=%d  new_bytes=%d'
@@ -142,6 +148,25 @@ def main():
                 print('   SKIP|no_key')
             continue
         plan.append((olds if False else offs[0], old, new, ks))
+    # #165：目标串若已在池里（同一句话已有「中文（日文）」形态），不再追加 —— 否则客户端报 repeat chinese
+    target = {old + '（' + new + '）' for _, old, new, _ in plan}
+    present = set()
+    for off, ln, b in pool.iter_strings():
+        try:
+            s = b.decode('utf-8')
+        except UnicodeDecodeError:
+            continue
+        if s in target:
+            present.add(s)
+    if present:
+        before = len(plan)
+        plan = [x for x in plan if (x[1] + '（' + x[2] + '）') not in present]
+        if not quiet:
+            for s in sorted(present)[:10]:
+                print('   SKIP|disp_exists %r' % s)
+            print('   disp_exists skipped=%d' % (before - len(plan)))
+    if skipped_paren and not quiet:
+        print('   already_paren skipped=%d' % skipped_paren)
     print('\nplan=%d' % len(plan))
     if '--apply' not in args:
         print('DRY-RUN|no_write')
