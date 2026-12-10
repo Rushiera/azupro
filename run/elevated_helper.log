@@ -426,3 +426,6 @@ REQ {'cmd': 'kill', 'pid': 17984} -> {'ok': True, 'pid': 17984}
 REQ {'cmd': 'kill', 'pid': 32368} -> {'ok': True, 'pid': 32368}
 REQ {'cmd': 'kill', 'pid': 10612} -> {'ok': True, 'pid': 10612}
 REQ {'cmd': 'start', 'path': 'D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\AzurPromiliaJP.exe', 'args': ['-start=azurpromilia_launcher']} -> {'ok': False, 'error': "unknown cmd: 'start'"}
+helper start pid=34092
+REQ {'cmd': 'close', 'pid': 33492} -> {'ok': True, 'pid': 33492, 'windows': 0, 'posted': []}
+REQ {'cmd': 'activate'} -> {'ok': False, 'error': 'game window not found'}

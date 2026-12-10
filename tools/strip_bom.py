@@ -13,10 +13,23 @@ import sys
 
 
 def main():
-    paths = [a for a in sys.argv[1:] if a]
-    if not paths:
-        print('usage: strip_bom.py <file> [...]')
+    argv = [a for a in sys.argv[1:] if a]
+    if not argv:
+        print('usage: strip_bom.py <file> [...] | --dir <目录> [--ext .md]')
         return 1
+    paths = []
+    if '--dir' in argv:
+        root = argv[argv.index('--dir') + 1]
+        ext = '.md'
+        if '--ext' in argv:
+            ext = argv[argv.index('--ext') + 1]
+        for base, _dirs, files in os.walk(root):
+            for n in files:
+                if n.lower().endswith(ext):
+                    paths.append(os.path.join(base, n))
+        print('walk|root=%s|ext=%s|files=%d' % (root, ext, len(paths)))
+    else:
+        paths = argv
     for p in paths:
         if not os.path.isfile(p):
             print('missing|%s' % p)

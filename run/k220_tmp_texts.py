@@ -84,7 +84,18 @@ if __name__ == "__main__":
     h = peek(arr, 0x20)
     n = struct.unpack("<Q", h[0x18:0x20])[0]
     print("array=%x len=%d" % (arr, n))
-    elems = peek(arr + 0x20, n * 8)
+    elems = b""
+    off = 0
+    while off < n * 8:
+        chunk = min(256, n * 8 - off)
+        part = peek(arr + 0x20 + off, chunk)
+        if not part:
+            break
+        elems += part
+        off += len(part)
+    if len(elems) < n * 8:
+        print("ERR elem_read_short got=%d want=%d" % (len(elems), n * 8))
+        sys.exit(2)
     ptrs = [struct.unpack("<Q", elems[k * 8:(k + 1) * 8])[0] for k in range(n)]
     hits = 0
     for p in ptrs:

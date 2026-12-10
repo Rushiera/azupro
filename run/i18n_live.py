@@ -139,13 +139,29 @@ def scan():
     return [s for s in payload.split('\t') if s]
 
 
+def lua_lit(s):
+    """把一个 Python 字符串安全地塞进 Lua **纯 ASCII 源码**。
+
+    为什么必须这么做（2026-12-10 实测）：
+      ① agent 的 `invoke args` 通道会把非 ASCII 转成本地 ANSI → 日文/中文到 Lua 里是乱码
+         （`AZU_ENC::����#6`：长度对、字节错），比较/赋值全部落空；
+      ② 源码里带双引号会被 agent 的 `extract_str` 截断 → Lua 语法错（实测 exc 非空）。
+    做法：非 ASCII 一律写成 `string.char(231,183,168,...)`（UTF-8 字节十进制），源码全 ASCII、
+    无双引号。判据：`string.char` 拼出的串能 `==` 到 `a[i].text`（`AZU_CMP2::1` 已验）。
+    """
+    raw = s.encode('utf-8')
+    if all(0x20 <= b < 0x7f for b in raw):
+        return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
+    return 'string.char(' + ','.join(str(b) for b in raw) + ')'
+
+
 def set_one(old, new):
     expr = ("(function() "
             "local T=typeof(CS.TMPro.TextMeshProUGUI); "
             "local a=CS.UnityEngine.Object.FindObjectsOfType(T); local c=0; "
-            "local o=[==[%s]==]; local n=[==[%s]==]; "
+            "local o=%s; local n=%s; "
             "for i=0,a.Length-1 do if a[i].text==o then a[i].text=n; c=c+1 end end; "
-            "return c end)()" % (old, new))
+            "return c end)()" % (lua_lit(old), lua_lit(new)))
     payload = run("CS.UnityEngine.Debug.Log('" + TAG + "' .. tostring(%s))" % expr)
     if payload is None:
         print('ERR|no_log_marker(set)')
@@ -160,6 +176,46 @@ def set_one(old, new):
 
 
 SCAN_PLACEHOLDER = ''  # 保留占位，防误删
+
+PATTERNS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_patterns.json')
+
+
+def apply_patterns(items=None):
+    """模式替换（**Python 侧**做匹配，再逐条走已验证的 `set_one`）。
+
+    为什么不在 Lua 里做：带 pattern 的整块 Lua 在 agent 上反复吃 `exc`（同样的代码手工发却能过，
+    见 `L3/history/azupro/2026-12-10_agent-invoke-args-ansi-mojibake_判例.md` 的同族坑）。
+    判据：`PAT|hits=n`。
+
+    规则文件：`run/i18n_patterns.json` = `[{"re": 正则, "rep": 模板(\\1…), …}]`
+    """
+    try:
+        pats = json.load(open(PATTERNS, encoding='utf-8'))
+    except Exception:
+        return 0
+    if not pats:
+        return 0
+    if items is None:
+        items = scan()
+        if items is None:
+            return -1
+    changed = 0
+    for s in items:
+        for p in pats:
+            try:
+                m = re.match(p['re'], s)
+            except Exception:
+                continue
+            if not m:
+                continue
+            new = m.expand(p['rep'])
+            if new == s:
+                continue
+            n = set_one(s, new)
+            if n > 0:
+                changed += n
+            break
+    return changed
 
 def load_json(path):
     try:

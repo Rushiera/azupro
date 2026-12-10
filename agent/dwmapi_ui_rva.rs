@@ -2496,14 +2496,16 @@ fn handle_request(method: &str, path: &str, body: &str) -> String {
                 &extract_str(body, "ns").unwrap_or_default(),
                 &extract_str(body, "name").unwrap_or_default(),
                 &extract_str(body, "method").unwrap_or_default(),
+                extract_str(body, "wait_ms")
+                    .unwrap_or_else(|| "250".to_string())
+                    .parse()
+                    .unwrap_or(250),
+                extract_str(body, "allow_static")
+                    .map(|v| v == "1" || v == "true")
+                    .unwrap_or(false),
             ),
             "mainstate" => mainstate_json(),
-            "mainoff" => {
-                MAIN_ON.store(0, Ordering::Relaxed);
-                "{\"ok\":true,\"on\":0,\"hooked\":".to_string()
-                    + if MAIN_HOOK_ORIG.load(Ordering::Relaxed) != 0 { "1" } else { "0" }
-                    + "}"
-            }
+            "mainoff" => mainoff_json(),
             // 进场景三闸（todo #75）：DealGameEnter 入口快照 + QueryBool(102) 强制真
             "hookcb" => hookcb_json(),
             "hookstate" => hookstate_json(),
@@ -2826,7 +2828,7 @@ fn find_method_by_name(cls: *mut c_void, name: &str, argc: i32) -> *mut c_void {
             if cstr((i.method_get_name)(m)) != name {
                 continue;
             }
-            if argc < 0 || i.method_get_param_count == 0 {
+            if argc < 0 {
                 return m;
             }
             let cnt: i32 =
@@ -3079,22 +3081,55 @@ fn invoke_slot() -> &'static std::sync::Mutex<String> {
 // 这条改完，**Lua / set_text 这类写操作才安全**，也才能做到「改翻译不重启」。
 static MAIN_Q: OnceLock<std::sync::Mutex<Vec<(String, String, String, String, String)>>> = OnceLock::new();
 static MAIN_ON: AtomicUsize = AtomicUsize::new(0);
-static MAIN_HOOK_ORIG: AtomicUsize = AtomicUsize::new(0);
-static MAIN_HOOK_TARGET: AtomicUsize = AtomicUsize::new(0);
-static MAIN_HITS: AtomicUsize = AtomicUsize::new(0);
 static MAIN_DONE: AtomicUsize = AtomicUsize::new(0);
+/// 槽数：每槽独立 target / mi / 旧指针 / 命中数——杜绝「幂等跳过却误报成功」。
+const MAIN_SLOTS: usize = 4;
+static MAIN_TARGET: [AtomicUsize; MAIN_SLOTS] = [
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+];
+static MAIN_MI: [AtomicUsize; MAIN_SLOTS] = [
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+];
+static MAIN_ORIG: [AtomicUsize; MAIN_SLOTS] = [
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+];
+static MAIN_HITS: [AtomicUsize; MAIN_SLOTS] = [
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+];
+/// 1 = 该槽的 hook 至少被调过一次（= 这个点确实在跑，队列有人消费）。
+static MAIN_TICK: [AtomicUsize; MAIN_SLOTS] = [
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+];
 
 fn main_q() -> &'static std::sync::Mutex<Vec<(String, String, String, String, String)>> {
     MAIN_Q.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 
-/// 主线程 hook：先转发原方法（保证不改行为），再从队列里取最多 4 个 invoke 执行。
-extern "C" fn hook_main_tick(this: usize) {
-    MAIN_HITS.fetch_add(1, Ordering::Relaxed);
-    let orig = MAIN_HOOK_ORIG.load(Ordering::Relaxed);
+/// 主线程 hook 体：先转发原方法（保证不改行为），再从队列里取最多 4 个 invoke 执行。
+/// 调用约定：IL2CPP 实例方法 = `(Il2CppObject* this, const MethodInfo* mi)`，**两个都要转发**
+/// —— 旧版只转 `this`，rdx 被 Rust 函数体改掉 ⇒ 原方法读到坏 mi。
+fn hook_mslot_body(slot: usize, this: usize, mi: usize) {
+    MAIN_HITS[slot].fetch_add(1, Ordering::Relaxed);
+    MAIN_TICK[slot].store(1, Ordering::Relaxed);
+    let orig = MAIN_ORIG[slot].load(Ordering::Relaxed);
     if orig != 0 {
-        let f: extern "C" fn(usize) = unsafe { std::mem::transmute(orig) };
-        f(this);
+        let f: extern "C" fn(usize, usize) = unsafe { std::mem::transmute(orig) };
+        f(this, mi);
     }
     for _ in 0..4 {
         let job = match main_q().try_lock() {
@@ -3120,55 +3155,260 @@ extern "C" fn hook_main_tick(this: usize) {
     }
 }
 
-/// `{"cmd":"mainhook","ns":..,"name":..,"method":..}` —— 装主线程消费 hook（幂等）并打开主线程模式。
-fn mainhook_json(ns: &str, name: &str, method: &str) -> String {
-    let (code, mi, image) = method_code(ns, name, method);
-    if code == 0 {
+extern "C" fn hook_mslot0(this: usize, mi: usize) {
+    hook_mslot_body(0, this, mi);
+}
+extern "C" fn hook_mslot1(this: usize, mi: usize) {
+    hook_mslot_body(1, this, mi);
+}
+extern "C" fn hook_mslot2(this: usize, mi: usize) {
+    hook_mslot_body(2, this, mi);
+}
+extern "C" fn hook_mslot3(this: usize, mi: usize) {
+    hook_mslot_body(3, this, mi);
+}
+
+/// 槽 → hook 函数地址（每槽一个独立函数，杜绝多点共用 trampoline 的串位）。
+fn main_slot_hook(slot: usize) -> usize {
+    match slot {
+        0 => hook_mslot0 as *const () as usize,
+        1 => hook_mslot1 as *const () as usize,
+        2 => hook_mslot2 as *const () as usize,
+        _ => hook_mslot3 as *const () as usize,
+    }
+}
+
+/// 写 8 字节到指定地址（先解页保护）。`MethodInfo` 在只读页里，直接写会 AV。
+fn ptr_write_usize(addr: usize, val: usize) -> bool {
+    if addr == 0 {
+        return false;
+    }
+    unsafe {
+        let p = addr as *mut usize;
+        let mut old = 0u32;
+        if VirtualProtect(p as *mut c_void, 8, 0x04, &mut old) == 0 {
+            return false;
+        }
+        *p = val;
+        let mut o2 = 0u32;
+        VirtualProtect(p as *mut c_void, 8, old, &mut o2);
+        FlushInstructionCache(GetCurrentProcess(), p as *const c_void, 8);
+    }
+    true
+}
+
+/// 某个 `MethodInfo` 的签名：(返回类型名, 参数个数)。取不到返回 `("", -1)`。
+fn method_sig(m: *mut c_void) -> (String, i32) {
+    let i = match il2() {
+        Some(v) => v,
+        None => return (String::new(), -1),
+    };
+    if m.is_null() || i.method_get_param_count == 0 || i.method_get_return_type == 0 {
+        return (String::new(), -1);
+    }
+    unsafe {
+        let mpc: extern "system" fn(*mut c_void) -> i32 =
+            std::mem::transmute(i.method_get_param_count);
+        let mrt: extern "system" fn(*mut c_void) -> *mut c_void =
+            std::mem::transmute(i.method_get_return_type);
+        let rt = cstr((i.type_get_name)(mrt(m))).to_string();
+        (rt, mpc(m))
+    }
+}
+
+fn main_slot_free() -> usize {
+    for s in 0..MAIN_SLOTS {
+        if MAIN_ORIG[s].load(Ordering::Relaxed) == 0 {
+            return s;
+        }
+    }
+    usize::MAX
+}
+
+/// 队列有人消费吗：`MAIN_ON=1` 且至少一个槽真的被调过（`tick=1`）。
+/// 没有 tick 就退回旧线程路径——否则一次失败装点会让 `invoke` 永远卡在 `running`。
+fn main_ready() -> bool {
+    if MAIN_ON.load(Ordering::Relaxed) != 1 {
+        return false;
+    }
+    for s in 0..MAIN_SLOTS {
+        if MAIN_TICK[s].load(Ordering::Relaxed) == 1 {
+            return true;
+        }
+    }
+    false
+}
+
+/// `{"cmd":"mainhook","ns":..,"name":..,"method":..[,"wait_ms":250][,"allow_static":1]}`
+/// —— 装主线程消费点。三条硬约束（`record.md` §11.3，写死在代码里）：
+///   ① 签名必须是 `System.Void` + 0 参数，否则 `bad_signature` 直接拒
+///      （`UnityEngine.Time.get_deltaTime` 返回 float → 返回值走 xmm0 → 调用方拿到垃圾 → 崩溃）；
+///   ② 每槽独立旧指针，天然支持多点，且不会「幂等跳过却回 ok」（旧版单槽假绿）；
+///   ③ 装后等 `wait_ms`（默认 250）看 `hits` 涨；不涨 = 这个点不在跑（或已内联）→ `hits_static`
+///      并**自动卸回**（要只看命中不看活性传 `allow_static=1`）。
+fn mainhook_json(ns: &str, name: &str, method: &str, wait_ms: u64, allow_static: bool) -> String {
+    if il2().is_none() {
+        return "{\"ok\":false,\"error\":\"il2cpp_not_ready\"}".to_string();
+    }
+    let (cls, image) = match find_class(ns, name) {
+        Some(v) => v,
+        None => return "{\"ok\":false,\"error\":\"class_not_found\"}".to_string(),
+    };
+    // argc=0：只要 0 参数的重载（多参重载在这里就是错的点）
+    let m = find_method_by_name(cls, method, 0);
+    if m.is_null() {
+        return "{\"ok\":false,\"error\":\"method_not_found\",\"argc\":0}".to_string();
+    }
+    let (rt, pc) = method_sig(m);
+    if pc != 0 || !(rt == "System.Void" || rt == "void") {
         return format!(
-            "{{\"ok\":false,\"error\":\"method_not_found\",\"image\":\"{}\"}}",
-            json_escape(&image)
+            "{{\"ok\":false,\"error\":\"bad_signature\",\"ret\":\"{}\",\"params\":{},\"why\":\"only void M() can be hooked: non-void loses the return register (xmm0/rax) and crashes Unity\"}}",
+            json_escape(&rt),
+            pc
         );
     }
-    if MAIN_HOOK_ORIG.load(Ordering::Relaxed) == 0 {
-        let tr = inline_hook(code, hook_main_tick as *const () as usize, 15);
-        log_line(&format!(
-            "INLINE hook main {}::{} @{:#x} tramp={:#x}",
-            name, method, code, tr
-        ));
-        if tr == 0 {
-            return "{\"ok\":false,\"error\":\"inline_hook_failed\"}".to_string();
+    let mi = m as usize;
+    let code = unsafe { *(m as *const usize) };
+    let mut slot = usize::MAX;
+    for s in 0..MAIN_SLOTS {
+        if MAIN_MI[s].load(Ordering::Relaxed) == mi && MAIN_ORIG[s].load(Ordering::Relaxed) != 0 {
+            slot = s;
+            break;
         }
-        MAIN_HOOK_TARGET.store(code, Ordering::Relaxed);
-        MAIN_HOOK_ORIG.store(tr, Ordering::Relaxed);
+    }
+    let already = slot != usize::MAX;
+    if !already {
+        slot = main_slot_free();
+        if slot == usize::MAX {
+            return format!(
+                "{{\"ok\":false,\"error\":\"slots_full\",\"slots\":{}}}",
+                MAIN_SLOTS
+            );
+        }
+        let old = unsafe { *(m as *const usize) };
+        if !ptr_write_usize(mi, main_slot_hook(slot)) {
+            return "{\"ok\":false,\"error\":\"vprotect_failed\"}".to_string();
+        }
+        MAIN_TARGET[slot].store(code, Ordering::Relaxed);
+        MAIN_MI[slot].store(mi, Ordering::Relaxed);
+        MAIN_ORIG[slot].store(old, Ordering::Relaxed);
+        MAIN_HITS[slot].store(0, Ordering::Relaxed);
+        MAIN_TICK[slot].store(0, Ordering::Relaxed);
+        log_line(&format!(
+            "MAINPTR hook slot{} {}::{} mi={:#x} code={:#x} old={:#x}",
+            slot, name, method, mi, code, old
+        ));
+    }
+    let h0 = MAIN_HITS[slot].load(Ordering::Relaxed);
+    if wait_ms > 0 {
+        unsafe { Sleep(wait_ms.min(3000) as u32) };
+    }
+    let h1 = MAIN_HITS[slot].load(Ordering::Relaxed);
+    let delta = h1.saturating_sub(h0);
+    let tick = MAIN_TICK[slot].load(Ordering::Relaxed);
+    if delta == 0 && !allow_static {
+        let orig = MAIN_ORIG[slot].load(Ordering::Relaxed);
+        if orig != 0 {
+            ptr_write_usize(MAIN_MI[slot].load(Ordering::Relaxed), orig);
+        }
+        MAIN_MI[slot].store(0, Ordering::Relaxed);
+        MAIN_ORIG[slot].store(0, Ordering::Relaxed);
+        MAIN_TARGET[slot].store(0, Ordering::Relaxed);
+        MAIN_HITS[slot].store(0, Ordering::Relaxed);
+        MAIN_TICK[slot].store(0, Ordering::Relaxed);
+        return format!(
+            "{{\"ok\":false,\"error\":\"hits_static\",\"image\":\"{}\",\"code\":\"{:#x}\",\"wait_ms\":{},\"hits\":{},\"why\":\"hits not growing: this point is not being called (not per-frame / inlined); auto-unhooked. pass allow_static=1 to keep it for hit-only logging\"}}",
+            json_escape(&image),
+            code,
+            wait_ms,
+            delta
+        );
     }
     MAIN_ON.store(1, Ordering::Relaxed);
     format!(
-        "{{\"ok\":true,\"hooked\":true,\"on\":1,\"image\":\"{}\",\"code\":\"{:#x}\",\"methodinfo\":\"{:#x}\"}}",
+        "{{\"ok\":true,\"hooked\":true,\"on\":1,\"slot\":{},\"already\":{},\"image\":\"{}\",\"code\":\"{:#x}\",\"methodinfo\":\"{:#x}\",\"ret\":\"{}\",\"params\":{},\"wait_ms\":{},\"hits\":{},\"tick\":{}}}",
+        slot,
+        already as u8,
         json_escape(&image),
         code,
-        mi
+        mi,
+        json_escape(&rt),
+        pc,
+        wait_ms,
+        delta,
+        tick
     )
 }
 
-/// `{"cmd":"mainstate"}` —— 主线程队列/hook 状态（hits 不涨 = 这个点不是每帧被调）。
+/// `{"cmd":"mainstate"}` —— 主线程队列 / 各槽状态。
+/// 判据：`tick=1` 表示该点真在被调；`hits` 不涨 = 这个点不是每帧（或已被内联）。
 fn mainstate_json() -> String {
     let q = main_q().try_lock().map(|v| v.len()).unwrap_or(usize::MAX);
+    let mut slots: Vec<String> = Vec::new();
+    let mut any = 0usize;
+    let mut hsum = 0usize;
+    for s in 0..MAIN_SLOTS {
+        if MAIN_MI[s].load(Ordering::Relaxed) == 0 && MAIN_ORIG[s].load(Ordering::Relaxed) == 0 {
+            continue;
+        }
+        any += 1;
+        let h = MAIN_HITS[s].load(Ordering::Relaxed);
+        hsum += h;
+        slots.push(format!(
+            "{{\"slot\":{},\"target\":\"{:#x}\",\"orig\":\"{:#x}\",\"mi\":\"{:#x}\",\"hits\":{},\"tick\":{}}}",
+            s,
+            MAIN_TARGET[s].load(Ordering::Relaxed),
+            MAIN_ORIG[s].load(Ordering::Relaxed),
+            MAIN_MI[s].load(Ordering::Relaxed),
+            h,
+            MAIN_TICK[s].load(Ordering::Relaxed)
+        ));
+    }
     format!(
-        "{{\"ok\":true,\"on\":{},\"hooked\":{},\"target\":\"{:#x}\",\"tramp\":\"{:#x}\",\"hits\":{},\"done\":{},\"queued\":{}}}",
+        "{{\"ok\":true,\"on\":{},\"hooked\":{},\"ready\":{},\"hits\":{},\"done\":{},\"queued\":{},\"slots\":[{}]}}",
         MAIN_ON.load(Ordering::Relaxed),
-        (MAIN_HOOK_ORIG.load(Ordering::Relaxed) != 0) as u8,
-        MAIN_HOOK_TARGET.load(Ordering::Relaxed),
-        MAIN_HOOK_ORIG.load(Ordering::Relaxed),
-        MAIN_HITS.load(Ordering::Relaxed),
+        any,
+        main_ready() as u8,
+        hsum,
         MAIN_DONE.load(Ordering::Relaxed),
-        q
+        q,
+        slots.join(",")
+    )
+}
+
+/// `{"cmd":"mainoff"}` —— 逃生门：把每槽的 `MethodInfo.methodPointer` 换回原值、关队列消费、清队。
+/// 判据：`restored` = 真正换回去的槽数（0 = 本来就没装）。
+fn mainoff_json() -> String {
+    let mut restored = 0usize;
+    for s in 0..MAIN_SLOTS {
+        let mi = MAIN_MI[s].load(Ordering::Relaxed);
+        let orig = MAIN_ORIG[s].load(Ordering::Relaxed);
+        if mi != 0 && orig != 0 && ptr_write_usize(mi, orig) {
+            restored += 1;
+        }
+        MAIN_MI[s].store(0, Ordering::Relaxed);
+        MAIN_ORIG[s].store(0, Ordering::Relaxed);
+        MAIN_TARGET[s].store(0, Ordering::Relaxed);
+        MAIN_HITS[s].store(0, Ordering::Relaxed);
+        MAIN_TICK[s].store(0, Ordering::Relaxed);
+    }
+    MAIN_ON.store(0, Ordering::Relaxed);
+    let mut q = 0usize;
+    if let Ok(mut v) = main_q().try_lock() {
+        q = v.len();
+        v.clear();
+    }
+    format!(
+        "{{\"ok\":true,\"on\":0,\"restored\":{},\"queued_dropped\":{}}}",
+        restored, q
     )
 }
 
 fn invoke_async(ns: String, name: String, method: String, args: String, obj: String) {
     *invoke_slot().lock().unwrap() = String::from("running");
-    // 主线程模式：入队，由 `hook_main_tick` 在主线程消费（Unity API 安全）
-    if MAIN_ON.load(Ordering::Relaxed) == 1 {
+    // 主线程模式：入队，由主线程 hook 消费（Unity API 安全）。
+    // 判据用 `main_ready()`：有槽真的被调过才入队，否则退回线程路径（否则 invoke 会永远卡 `running`）。
+    if main_ready() {
         if let Ok(mut v) = main_q().try_lock() {
             v.push((ns, name, method, args, obj));
             return;

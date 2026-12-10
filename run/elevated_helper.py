@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 import traceback
 from ctypes import wintypes as wt
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -191,6 +192,54 @@ def kill_pid(pid):
     return {"ok": ok, "pid": pid}
 
 
+def start_exe(path, args, cwd, wait_window_ms):
+    """以 helper 的提权令牌起一个进程（子进程继承 high IL）——「起游戏」的唯一自动化通道。
+
+    为什么必须在 helper 里起：这个游戏要 UAC（high IL）。medium 起的进程表现为
+    「进程活、无窗口、无 MJLog、agent 18781 拒连」——`todo #155/#168` 的形态。
+    判据：返回 pid + 可选窗口轮询；**进程活不等于引擎起来了**，调用方仍要看新 MJLog /
+    agent 18781 / `focus`（历史三次同形态失败）。
+    """
+    if not path or not os.path.exists(path):
+        return {"ok": False, "error": "exe not found", "path": path}
+    argv = [path] + [str(a) for a in (args or [])]
+    work = cwd or os.path.dirname(path)
+    try:
+        p = subprocess.Popen(argv, cwd=work, close_fds=True)
+    except Exception as e:
+        return {"ok": False, "error": "spawn failed: %r" % e}
+    try:
+        elevated = bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except Exception:
+        elevated = None
+    out = {
+        "ok": True,
+        "pid": p.pid,
+        "argv": argv,
+        "cwd": work,
+        "elevated_helper": elevated,
+    }
+    ms = int(wait_window_ms or 0)
+    if ms > 0:
+        hwnd = 0
+        deadline = time.time() + ms / 1000.0
+        while time.time() < deadline:
+            h = find_game()
+            if h:
+                owner = wt.DWORD()
+                user32.GetWindowThreadProcessId(h, ctypes.byref(owner))
+                if owner.value == p.pid:
+                    hwnd = h
+                    break
+            if p.poll() is not None:
+                break
+            time.sleep(0.25)
+        out["window"] = hwnd
+        out["wait_ms"] = ms
+    out["exit_code"] = p.poll()
+    return out
+
+
 class Handler(BaseHTTPRequestHandler):
     def _reply(self, obj):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -223,6 +272,13 @@ class Handler(BaseHTTPRequestHandler):
                 out = dump_meta(int(req.get("pid", 0)), str(req.get("outdir", "")))
             elif cmd == "close":
                 out = close_pid(int(req.get("pid", 0)))
+            elif cmd == "start":
+                out = start_exe(
+                    str(req.get("path", "")),
+                    req.get("args") or [],
+                    str(req.get("cwd", "") or ""),
+                    int(req.get("wait_window_ms", 0) or 0),
+                )
             elif cmd == "kill":
                 out = kill_pid(int(req.get("pid", 0)))
             else:
