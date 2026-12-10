@@ -58,6 +58,12 @@ def main(argv):
         print("ERR|EXISTS|%s（换 --version 或 --suffix，不覆盖别人正在部署的件）" % out)
         return 1
     cmd = [RUSTC, "-O", "--edition", "2021", "--crate-type", "cdylib", src, "-o", out]
+    # 导出序号契约（2026-12-11）：无 def 时 Rust 按名字导出、Base=1 —— 与系统 dwmapi
+    # （Base=100 / 103 项 / 44 具名 + 59 无名）错位，按序号取 dwmapi 的模块会弹
+    # 「无法定位序数 N」。def 由 `tools/gen_dwmapi_def.py` 从系统 DLL 的导出表生成。
+    deff = arg(argv, "--def", os.path.join(AGENT, "dwmapi.def"))
+    if os.path.exists(deff):
+        cmd += ["-C", "link-arg=/DEF:%s" % deff]
     p = subprocess.run(cmd, cwd=AGENT, capture_output=True, timeout=180)
     if p.returncode != 0:
         err = (p.stderr or b"").decode("utf-8", "replace").strip().splitlines()

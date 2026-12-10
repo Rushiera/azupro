@@ -153,6 +153,34 @@ fwds!(
     DwmpUpdateProxyWindowForCapture,
 );
 
+// ---- 无名序号导出（2026-12-11）：只为对齐系统 dwmapi 的导出序号契约 ----
+// 系统 dwmapi：Base=100、103 项（100..202），其中 59 项只有序号没有名字。
+// 我们的代理默认 Base=1、44 项 ⇒ 任何「按序号取」的模块（加壳壳层重建 IAT 的常规做法）
+// 全部错位，表现为启动弹「无法定位序数 N 于 dwmapi.dll」，点确认后游戏仍能起。
+// 这 59 个空实现 + `dwmapi.def` 的 NONAME 占位让序号区间与系统一致
+// （判据：tools/pe_exports.py 对照 → 103 项 / range=100..202 / 44 具名）。
+macro_rules! stub_noop {
+    ($($n:ident),* $(,)?) => {
+        $( #[no_mangle] pub extern "system" fn $n() -> i32 { 0 } )*
+    };
+}
+
+stub_noop!(
+    zu_stub_103, zu_stub_104, zu_stub_105, zu_stub_106, zu_stub_107, zu_stub_108,
+    zu_stub_109, zu_stub_110,
+    zu_stub_112, zu_stub_113, zu_stub_114,
+    zu_stub_124, zu_stub_132,
+    zu_stub_138, zu_stub_139, zu_stub_140, zu_stub_141, zu_stub_142,
+    zu_stub_144, zu_stub_145, zu_stub_146, zu_stub_147, zu_stub_148,
+    zu_stub_150, zu_stub_151, zu_stub_152, zu_stub_153, zu_stub_154, zu_stub_155,
+    zu_stub_157, zu_stub_158, zu_stub_159, zu_stub_160, zu_stub_161, zu_stub_162,
+    zu_stub_163, zu_stub_164, zu_stub_165, zu_stub_166, zu_stub_167, zu_stub_168,
+    zu_stub_169, zu_stub_170, zu_stub_171, zu_stub_172, zu_stub_173, zu_stub_174,
+    zu_stub_175, zu_stub_176, zu_stub_177, zu_stub_178, zu_stub_179, zu_stub_180,
+    zu_stub_181, zu_stub_182,
+    zu_stub_184, zu_stub_185, zu_stub_186, zu_stub_187,
+);
+
 // ---- il2cpp 绑定 ----
 
 struct Il2 {

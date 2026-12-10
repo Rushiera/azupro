@@ -182,6 +182,14 @@ def apply_screen(table, pats=None, do_hide=True):
                           'method': method, 'wait_ms': 600})
             if isinstance(out, dict) and out.get('ok'):
                 break
+    # 🔴 写前硬闸（2026-12-11 事故的结构补偿）：tick 装不上 = 没有主线程消费点，
+    # 此时任何 hide / DoString 都从 HTTP 线程写 Unity → Lua 栈溢出崩（H-本地化面 §18.3）。
+    # 历史：`i18n_hotkey.py` 在游戏起动瞬间（Main 场景未到、mainhook 装不上）仍继续写，崩了两次。
+    # 判据：这条闸让「装不上」变成一次 ABORT 日志，而不是一次崩溃。
+    if not UH.ready()[0]:
+        return {'texts': 0, 'hit': 0, 'changed': 0, 'miss': 0, 'miss0': [],
+                'wm': 0, 'items': [], 'abort': 'no_main_thread',
+                'hide_ms': 0, 'scan_ms': 0, 'apply_ms': 0}
     hid = 0
     t_hide = time.time()
     try:
@@ -224,6 +232,8 @@ def _pmatch(p, s):
 def fmt_result(res, ms):
     if res is None:
         return 'agent_down|ms=%d' % ms
+    if res.get('abort'):
+        return 'ABORT|%s|ms=%d' % (res['abort'], ms)
     tail = ''
     if res['miss0']:
         tail = '|miss0=' + json.dumps(res['miss0'], ensure_ascii=False)

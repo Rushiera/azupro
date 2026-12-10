@@ -1,0 +1,105 @@
+LIBRARY dwmapi
+EXPORTS
+    DwmpDxGetWindowSharedSurface @100
+    DwmpDxUpdateWindowSharedSurface @101
+    DwmEnableComposition @102
+    zu_stub_103 @103 NONAME
+    zu_stub_104 @104 NONAME
+    zu_stub_105 @105 NONAME
+    zu_stub_106 @106 NONAME
+    zu_stub_107 @107 NONAME
+    zu_stub_108 @108 NONAME
+    zu_stub_109 @109 NONAME
+    zu_stub_110 @110 NONAME
+    DllCanUnloadNow @111
+    zu_stub_112 @112 NONAME
+    zu_stub_113 @113 NONAME
+    zu_stub_114 @114 NONAME
+    DllGetClassObject @115
+    DwmAttachMilContent @116
+    DwmDefWindowProc @117
+    DwmDetachMilContent @118
+    DwmEnableBlurBehindWindow @119
+    DwmEnableMMCSS @120
+    DwmExtendFrameIntoClientArea @121
+    DwmFlush @122
+    DwmGetColorizationColor @123
+    zu_stub_124 @124 NONAME
+    DwmGetCompositionTimingInfo @125
+    DwmGetGraphicsStreamClient @126
+    DwmpGetColorizationParameters @127
+    DwmpDxgiIsThreadDesktopComposited @128
+    DwmGetGraphicsStreamTransformHint @129
+    DwmGetTransportAttributes @130
+    DwmpSetColorizationParameters @131
+    zu_stub_132 @132 NONAME
+    DwmGetUnmetTabRequirements @133
+    DwmGetWindowAttribute @134
+    DwmpRenderFlick @135
+    DwmpAllocateSecurityDescriptor @136
+    DwmpFreeSecurityDescriptor @137
+    zu_stub_138 @138 NONAME
+    zu_stub_139 @139 NONAME
+    zu_stub_140 @140 NONAME
+    zu_stub_141 @141 NONAME
+    zu_stub_142 @142 NONAME
+    DwmpEnableDDASupport @143
+    zu_stub_144 @144 NONAME
+    zu_stub_145 @145 NONAME
+    zu_stub_146 @146 NONAME
+    zu_stub_147 @147 NONAME
+    zu_stub_148 @148 NONAME
+    DwmInvalidateIconicBitmaps @149
+    zu_stub_150 @150 NONAME
+    zu_stub_151 @151 NONAME
+    zu_stub_152 @152 NONAME
+    zu_stub_153 @153 NONAME
+    zu_stub_154 @154 NONAME
+    zu_stub_155 @155 NONAME
+    DwmTetherTextContact @156
+    zu_stub_157 @157 NONAME
+    zu_stub_158 @158 NONAME
+    zu_stub_159 @159 NONAME
+    zu_stub_160 @160 NONAME
+    zu_stub_161 @161 NONAME
+    zu_stub_162 @162 NONAME
+    zu_stub_163 @163 NONAME
+    zu_stub_164 @164 NONAME
+    zu_stub_165 @165 NONAME
+    zu_stub_166 @166 NONAME
+    zu_stub_167 @167 NONAME
+    zu_stub_168 @168 NONAME
+    zu_stub_169 @169 NONAME
+    zu_stub_170 @170 NONAME
+    zu_stub_171 @171 NONAME
+    zu_stub_172 @172 NONAME
+    zu_stub_173 @173 NONAME
+    zu_stub_174 @174 NONAME
+    zu_stub_175 @175 NONAME
+    zu_stub_176 @176 NONAME
+    zu_stub_177 @177 NONAME
+    zu_stub_178 @178 NONAME
+    zu_stub_179 @179 NONAME
+    zu_stub_180 @180 NONAME
+    zu_stub_181 @181 NONAME
+    zu_stub_182 @182 NONAME
+    DwmpUpdateProxyWindowForCapture @183
+    zu_stub_184 @184 NONAME
+    zu_stub_185 @185 NONAME
+    zu_stub_186 @186 NONAME
+    zu_stub_187 @187 NONAME
+    DwmIsCompositionEnabled @188
+    DwmModifyPreviousDxFrameDuration @189
+    DwmQueryThumbnailSourceSize @190
+    DwmRegisterThumbnail @191
+    DwmRenderGesture @192
+    DwmSetDxFrameDuration @193
+    DwmSetIconicLivePreviewBitmap @194
+    DwmSetIconicThumbnail @195
+    DwmSetPresentParameters @196
+    DwmSetWindowAttribute @197
+    DwmShowContact @198
+    DwmTetherContact @199
+    DwmTransitionOwnedWindow @200
+    DwmUnregisterThumbnail @201
+    DwmUpdateThumbnailProperties @202

@@ -1,0 +1,497 @@
+{
+ "tag": "live1",
+ "t0": "2026-12-11 03:50:02",
+ "clean": [],
+ "names": [
+  "Move",
+  "PlayerMove",
+  "MoveAction",
+  "PlayerMoveAction",
+  "MoveInput",
+  "PlayerMoveInput"
+ ],
+ "steps": [
+  {
+   "t": 0.17,
+   "msg": "agent probe",
+   "alive": true,
+   "info": "ok"
+  },
+  {
+   "t": 0.59,
+   "msg": "bool selftest",
+   "empty": true,
+   "empty_src": "hdr+16",
+   "x_isnullorws": false,
+   "non_src": "hdr+16"
+  },
+  {
+   "t": 0.59,
+   "msg": "statics",
+   "n": 118,
+   "ignoreLock": "false",
+   "guard": {
+    "s_playerMoveFocusGuardActive": "true",
+    "s_playerMoveFocusGuardEpoch": "4",
+    "s_playerMoveFocusGuardRefocusedFrame": "-1",
+    "s_playerMoveFocusGuardMapChangedFrame": "5398",
+    "s_playerMoveFocusGuardSuppressedCount": "0",
+    "s_playerMoveFocusGuardPhysicalPassCount": "0",
+    "s_playerMoveFocusGuardLastLogFrame": "-1",
+    "s_playerMoveFocusGuardReleaseNotBeforeTime": "inf"
+   }
+  },
+  {
+   "t": 1.21,
+   "msg": "gates",
+   "IsForbid": [
+    false,
+    "hdr+16",
+    "000000000000000000000000000000000000000000000000",
+    null
+   ],
+   "IsInputSystemForbid": [
+    false,
+    "hdr+16",
+    "000000000000000000000000000000000000000000000000",
+    null
+   ],
+   "IsForceDisable": [
+    false,
+    "hdr+16",
+    "000000000000000000000000000000000000000000000000",
+    null
+   ]
+  },
+  {
+   "t": 2.06,
+   "msg": "map",
+   "method": 2,
+   "method_name": "MainInputMap",
+   "cache": 0,
+   "cache_name": "BlanketInputMap",
+   "name": "MainInput",
+   "prop": 2,
+   "inst": {
+    "m_CurrentInputMapType": {
+     "value": "0x16f2b0f000000002",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_CacheInputMapType": {
+     "value": "0x200000000",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_currentActionMapName": {
+     "value": null,
+     "type": null,
+     "error": null
+    },
+    "m_playerInput": {
+     "value": "0x1716f366c0",
+     "type": "UnityEngine.InputSystem.PlayerInput",
+     "error": null
+    }
+   }
+  },
+  {
+   "t": 2.27,
+   "msg": "diagnostic",
+   "value": "active=True,epoch=4,refocusFrame=-1,mapFrame=5398,settleRemaining=Infinity,hasAction=True,rawAxis=(0.00, 0.00),wasd=(False,False,False,False),leftStick=(0.00, 0.00)"
+  },
+  {
+   "t": 2.48,
+   "msg": "bHasInputLock",
+   "value": false,
+   "ret": "0",
+   "set_ptr": "0x2f61e5eb0",
+   "set_count": 0
+  },
+  {
+   "t": 2.48,
+   "msg": "PlayerMoveActionNames",
+   "getfield": "null",
+   "type": "System.String[]",
+   "parsed": null
+  },
+  {
+   "t": 2.69,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "Move",
+   "value": false,
+   "ret": "0",
+   "hdr": "000000000000000000000000000000000000000000000000"
+  },
+  {
+   "t": 4.33,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "PlayerMove",
+   "value": false,
+   "ret": "0",
+   "hdr": "000000000000000000000000000000000000000000000000"
+  },
+  {
+   "t": 5.97,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "MoveAction",
+   "value": false,
+   "ret": "0",
+   "hdr": "000000000000000000000000000000000000000000000000"
+  },
+  {
+   "t": 6.17,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "PlayerMoveAction",
+   "value": false,
+   "ret": "0",
+   "hdr": "000000000000000000000000000000000a00000000000000"
+  },
+  {
+   "t": 7.8,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "MoveInput",
+   "value": false,
+   "ret": "0",
+   "hdr": "000000000000000000000000000000000a00000000000000"
+  },
+  {
+   "t": 7.81,
+   "msg": "CheckCurrentInputMapHasAction",
+   "name": "PlayerMoveInput",
+   "value": false,
+   "ret": "0",
+   "hdr": "000000000000000000000000000000000000000000000000"
+  },
+  {
+   "t": 7.82,
+   "msg": "task face",
+   "tm": "0x1711ec6240",
+   "nowPlay": {
+    "value": "-1",
+    "type": "System.Int32",
+    "error": null
+   },
+   "hasPlay": {
+    "value": "false",
+    "type": "System.Boolean",
+    "error": null
+   },
+   "core": "0x1711f138a0",
+   "execLen": 0,
+   "queueLen": null
+  },
+  {
+   "t": 7.82,
+   "msg": "reasons skipped",
+   "why": "IsForbid()=false ⇒ 31 个 reason 必全 false（集合 count>0 才 true），不逐个问"
+  },
+  {
+   "t": 7.82,
+   "msg": "VERDICT",
+   "is_forbid_before": false,
+   "map_current_before": 2,
+   "map_cache_before": 0,
+   "bHasInputLock_before": false,
+   "setInputLocks_count_before": 0,
+   "active_reasons": [],
+   "unstable_reasons": [],
+   "task_face_exec_len": 0,
+   "task_face_now_play_id": "-1",
+   "task_face_empty": true,
+   "inject_precondition_before": true
+  }
+ ],
+ "readings": {
+  "tool_selftest": {
+   "IsNullOrEmpty_empty": {
+    "ret": "1",
+    "hdr": "000000000000000001000000000000000000000000000000",
+    "value": true,
+    "src": "hdr+16"
+   },
+   "IsNullOrWhiteSpace_x": {
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": false,
+    "src": "hdr+16"
+   }
+  },
+  "statics_InputManager": {
+   "field_count": 118,
+   "text_len": 4288,
+   "guard": {
+    "s_playerMoveFocusGuardActive": "true",
+    "s_playerMoveFocusGuardEpoch": "4",
+    "s_playerMoveFocusGuardRefocusedFrame": "-1",
+    "s_playerMoveFocusGuardMapChangedFrame": "5398",
+    "s_playerMoveFocusGuardSuppressedCount": "0",
+    "s_playerMoveFocusGuardPhysicalPassCount": "0",
+    "s_playerMoveFocusGuardLastLogFrame": "-1",
+    "s_playerMoveFocusGuardReleaseNotBeforeTime": "inf"
+   },
+   "ignoreLock": "false",
+   "PlayerMoveActionNames_raw": "null"
+  },
+  "before": {
+   "tag": "before",
+   "IsForbid": {
+    "method": "IsForbid",
+    "args": "",
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "err": null
+   },
+   "IsInputSystemForbid": {
+    "method": "IsInputSystemForbid",
+    "args": "",
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "err": null
+   },
+   "IsForceDisable": {
+    "method": "IsForceDisable",
+    "args": "",
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "err": null
+   },
+   "map_type_method": {
+    "method": "GetCurrentInputMapType",
+    "ret": "0x2f05860a0",
+    "hdr": "000000000000000002000000000000000000000000000000",
+    "value": 2,
+    "src": "hdr+16",
+    "exc": "0x0"
+   },
+   "map_cache_method": {
+    "method": "GetCacheInputMapType",
+    "ret": "0x2f058bfe0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": 0,
+    "src": "hdr+16",
+    "exc": "0x0"
+   },
+   "map_name": {
+    "method": "GetCurrentInputMapName",
+    "ret": "0x1716f2b0f0",
+    "ptr": "0x1716f2b0f0",
+    "value": "MainInput",
+    "exc": "0x0"
+   },
+   "map_property": {
+    "method": "get_currentInputMapType",
+    "ret": "0x2f058bda0",
+    "hdr": "000000000000000002000000000000000000000000000000",
+    "value": 2,
+    "src": "hdr+16",
+    "exc": "0x0"
+   },
+   "instance": {
+    "ret": "0x1716f36900",
+    "ptr": "0x1716f36900"
+   },
+   "instance_fields": {
+    "m_CurrentInputMapType": {
+     "value": "0x16f2b0f000000002",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_CacheInputMapType": {
+     "value": "0x200000000",
+     "type": "Lens.Framework.Managers.EInputMapType",
+     "error": null
+    },
+    "m_currentActionMapName": {
+     "value": null,
+     "type": null,
+     "error": null
+    },
+    "m_playerInput": {
+     "value": "0x1716f366c0",
+     "type": "UnityEngine.InputSystem.PlayerInput",
+     "error": null
+    }
+   },
+   "diagnostic": {
+    "method": "GetPlayerMoveFocusGuardDiagnostic",
+    "ret": "0x1898c775c0",
+    "ptr": "0x1898c775c0",
+    "value": "active=True,epoch=4,refocusFrame=-1,mapFrame=5398,settleRemaining=Infinity,hasAction=True,rawAxis=(0.00, 0.00),wasd=(False,False,False,False),leftStick=(0.00, 0.00)",
+    "exc": "0x0"
+   },
+   "bHasInputLock": {
+    "method": "get_bHasInputLock",
+    "args": "",
+    "ret": "0",
+    "hdr": "000000000000000000000000000000000000000000000000",
+    "value": false,
+    "src": "hdr+16",
+    "exc": "0x0",
+    "err": null
+   },
+   "setInputLocks": {
+    "field": "s_setInputLocks",
+    "value": "0x2f61e5eb0",
+    "type": "System.Collections.Generic.HashSet<Gameplay.Modules.BigWorld.MouseLockInputAction>",
+    "error": null
+   },
+   "setInputLocks_count_at_0x20": 0,
+   "PlayerMoveActionNames_getfield": {
+    "field": "PlayerMoveActionNames",
+    "value": "null",
+    "type": "System.String[]",
+    "error": null
+   },
+   "has_action": {
+    "Move": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:Move",
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "Move"
+    },
+    "PlayerMove": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:PlayerMove",
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "PlayerMove"
+    },
+    "MoveAction": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:MoveAction",
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "MoveAction"
+    },
+    "PlayerMoveAction": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:PlayerMoveAction",
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000a00000000000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "PlayerMoveAction"
+    },
+    "MoveInput": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:MoveInput",
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000a00000000000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "MoveInput"
+    },
+    "PlayerMoveInput": {
+     "method": "CheckCurrentInputMapHasAction",
+     "args": "str:PlayerMoveInput",
+     "ret": "0",
+     "hdr": "000000000000000000000000000000000000000000000000",
+     "value": false,
+     "src": "hdr+16",
+     "exc": "0x0",
+     "err": null,
+     "name": "PlayerMoveInput"
+    }
+   }
+  },
+  "task_face": {
+   "azurworld_taskmgr": {
+    "field": "<TaskMgr>k__BackingField",
+    "value": "0x1711ec6240",
+    "type": "Azur.Gameplay.Task.TaskManager",
+    "error": null
+   },
+   "taskmgr_ptr": "0x1711ec6240",
+   "m_nowPlayId": {
+    "value": "-1",
+    "type": "System.Int32",
+    "error": null
+   },
+   "m_hasPlayTask": {
+    "value": "false",
+    "type": "System.Boolean",
+    "error": null
+   },
+   "m_isInitialTaskExecution": {
+    "value": "false",
+    "type": "System.Boolean",
+    "error": null
+   },
+   "m_hasInitialTaskLoadCompleted": {
+    "value": "true",
+    "type": "System.Boolean",
+    "error": null
+   },
+   "m_taskCore": {
+    "value": "0x1711f138a0",
+    "type": "Azur.Gameplay.Task.TaskCore",
+    "error": null
+   },
+   "m_executeIdList": {
+    "value": "0x1711f10570",
+    "type": "System.Collections.Generic.List<System.Int32>",
+    "error": null,
+    "len_at_0x18": 0
+   },
+   "m_refreshIdList": {
+    "value": "0x1711f10540",
+    "type": "System.Collections.Generic.List<System.Int32>",
+    "error": null,
+    "len_at_0x18": 0
+   },
+   "m_exeTaskQueue": {
+    "value": "0x1711edf300",
+    "type": "Azur.Gameplay.Task.TaskQueue",
+    "error": null
+   },
+   "taskcore_ptr": "0x1711f138a0"
+  },
+  "reasons": {
+   "pass1": null,
+   "pass2": null,
+   "active": [],
+   "unstable": [],
+   "skipped": "IsForbid()=false ⇒ 31 个 reason 必全 false（集合 count>0 才 true），不逐个问"
+  }
+ },
+ "verdict": {
+  "is_forbid_before": false,
+  "map_current_before": 2,
+  "map_cache_before": 0,
+  "bHasInputLock_before": false,
+  "setInputLocks_count_before": 0,
+  "active_reasons": [],
+  "unstable_reasons": [],
+  "task_face_exec_len": 0,
+  "task_face_now_play_id": "-1",
+  "task_face_empty": true,
+  "inject_precondition_before": true
+ }
+}

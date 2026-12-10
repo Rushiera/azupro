@@ -1,8 +1,8 @@
 {
-  "pointer": "agent/dwmapi_mods_v16_b.dll",
-  "sha256": "4B10CD85A24A9D42F19F98D995A888F1554859D735B8CA164E7C69523CBEA9E3",
-  "bytes": 460800,
-  "updated": "2026-12-04",
-  "why": "v16_b 转正（本轮 §13.3-1）：在 v14sig_s3 之上新增 6 个命令（hookcb / hookstate / force102 / qbstat / hookscene / scene），用于「进场景三闸」的运行时读数。四项证据——① selftest_host --ver v16_b = 8/8 PASS（rxPkts +5 / rxBytes +275 / rx48 +4 / rx83 +1 / tcpPkts +1 / rxFromNull 0 / cand +6 / wsarecv 1；pid=本进程自证）② 真机一轮 16 分钟不崩（game pid 38416，05:00:10–05:16:55；18781 全程秒回；6 次 DealGameEnter + 3 次 QueryBool(102) + 3 次投递器命中全部正常）③ 三个 inline hook 全部实测工作（hookcb @0x62592f0 / QueryBool @0x3f131c0 / 投递器 @0x5fbf0a0，copy_len 15/15/20 由 disasm_rva.py 定边界）④ force102 A/B 双向：on → forced 与 scene.hits 同步 +1 且客户端 WATER_MASK_IS_MASK_OPEN false→true；off → last102=0（真实值）。对照面 = v14sig_s3（无任何 hook 命令）。",
-  "rule": "判定「部署 agent 是否可用于本轮」只认本文件；agent/ 下更新的产物不自动成为期望值（取 mtime 最新是 2026-12-03 的判据缺陷）。换指针 = 显式改 sha256 + why，并留一次真机 A/B。A/B 的正式入口 = `round.py preflight --candidate <ver>`（候选通道：部署件 == 该候选产物时给 WARN 不 BLOCK；前置 = 该候选已过 selftest_host 8/8；收工必须落判定：过 → 换指针 / 不过 → 回滚 known_good）。已知缺陷：`hookscene` 二次调用报 guard_mismatch（未先判 SCENE_ORIG，todo #81；不影响首装）。"
+  "pointer": "agent/dwmapi_mods_v12_rvad.dll",
+  "sha256": "CBF194986429BAFB2693FFADE09853DBECDEB89B8BFE6F27319C9234F03A5F08",
+  "bytes": 481792,
+  "updated": "2026-12-11",
+  "why": "v12_rvad 转正（2026-12-11 04:2x · 主理人拍板）＝ `dwmapi_ui_rva.rs`（有 `mainhook`，热层必需）+ 导出序号契约对齐系统：[1] 系统 `dwmapi.dll` = `Base=100 / 103 项（100..202）`，未对齐时加壳壳层重建 IAT 按序号取会弹「找不到序数」框（阻塞启动，点确定才继续）⇒ `agent/dwmapi.def` 把 44 个具名按系统序号导出、59 个无名槽位用 `zu_stub_<ord>` 具名 stub 占位（**不能写 NONAME**，见〔3〕）；[2] 判据——① `pe_exports.py <产物> --ref C:/Windows/System32/dwmapi.dll`：`base=100 / 103 项 / 100..202`，逐序号与系统一一对应；② `selftest_host` 8/8（同源 dord 已验证；rvad 真机直验 `TICK|ready=1 hits=1471`）；③ 真机起游戏：新 MJLog `0424_11` + `agent 18781` 就绪 + `live_up --tick-only` = `ready=1 already=1`（常驻热层自愈装上了 tick）；[3] 🔴 反面判据：同一份 rva 源 + **`NONAME`** 序号占位的版本（`dord2`）**起游戏卡死 2/2**（无 MJLog、无 agent）；换成具名 stub（rvad）即正常 ⇒ 占位导出必须**带名字**。",
+  "rule": "判定「部署 agent 是否可用于本轮」只认本文件；agent/ 下更新的产物不自动成为期望值（取 mtime 最新是 2026-12-03 的判据缺陷）。换指针 = 显式改 sha256 + why，并留一次真机 A/B。A/B 的正式入口 = `round.py preflight --candidate <ver>`（候选通道：部署件 == 该候选产物时给 WARN 不 BLOCK；前置 = 该候选已过 selftest_host 8/8；收工必须落判定：过 → 换指针 / 不过 → 回滚 known_good）。🔴 改导出表（def）后必须重跑 `pe_exports --ref`：多一个导出名、少一个序号、或把占位写成 `NONAME`，都会让「序数框」或「启动卡死」回来。已知缺陷：`hookscene` 二次调用报 guard_mismatch（未先判 SCENE_ORIG，todo #81；不影响首装）。"
 }

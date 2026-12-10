@@ -21,6 +21,7 @@
   py-run workspace:azupro/run/start_game.py --no-focus   # 起但不抢前台（登录链不会推进，只用于看进程）
   py-run workspace:azupro/run/start_game.py --kill-residual
   py-run workspace:azupro/run/start_game.py --wait 200
+  py-run workspace:azupro/run/start_game.py --no-hot-layer  # 只起游戏，不自动拉起热层常驻
 
 退出码：0 = 起成功（新 MJLog + 窗口 + 置前命中）· 2 = 前置不过 · 1 = 起了但判据不过
 """
@@ -172,6 +173,32 @@ def new_mjlog(t0):
         return None
 
 
+def ensure_hotkey():
+    """起完游戏后把热层常驻拉起来（2026-12-11 主理人拍板）。
+
+    为什么不在这里同步跑 `live_up.py`：tick 要等主界面（实测起游戏本身已吃满 `--wait`），
+    同步跑会把这条命令拖到超时。热层常驻自己就会装 tick（`apply_screen` 的 `if not ok:` 分支），
+    所以「确保它在跑」= 热层会自动就位；装不上时它按写前硬闸 `ABORT`，不会崩。
+    判据：已在跑 → `already`；新拉起 → `spawned`；失败 → `ERR …`（只告警，不影响 verdict）。
+    """
+    try:
+        out = subprocess.run(["wmic", "process", "where", "name='python.exe'",
+                              "get", "ProcessId,CommandLine", "/format:list"],
+                             capture_output=True, text=True, timeout=20)
+        if "i18n_hotkey.py" in (out.stdout or ""):
+            return "already"
+    except Exception:  # noqa: BLE001
+        pass
+    live = os.path.join(os.path.dirname(os.path.abspath(__file__)), "i18n_hotkey.py")
+    try:
+        flags = 0x00000008 if os.name == "nt" else 0  # DETACHED_PROCESS：不随父进程退出
+        subprocess.Popen([sys.executable, live], cwd=os.path.dirname(live),
+                         creationflags=flags)
+        return "spawned"
+    except Exception as exc:  # noqa: BLE001
+        return "ERR %r" % (exc,)
+
+
 def main(argv):
     dry = "--dry" in argv
     no_focus = "--no-focus" in argv
@@ -286,6 +313,10 @@ def main(argv):
         rep["foreground_hwnd"] = fg
         rep["focus_is_game"] = (fg_pid == game_pid)
     rep["agent_18781_after"] = http_alive(AGENT)
+
+    # 7 热层自愈（主理人拍板）：agent 在而常驻热键不在 → 后台拉起；失败只告警，不改 verdict
+    if rep["agent_18781_after"] and "--no-hot-layer" not in argv:
+        rep["hot_layer"] = ensure_hotkey()
 
     crit = {
         "new_mjlog": bool(mjlog),
