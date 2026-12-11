@@ -1,0 +1,628 @@
+=== 类名命中 Dorm/Dress/Clothing : 625
+51745 |  | private struct HomeDormFurnitureEntity.<InitCom>d__13 : IAsyncStateMachine // TypeDefIndex: 1400
+51767 |  | private struct HomeDormFurnitureEntity.<InitSystem>d__14 : IAsyncStateMachine // TypeDefIndex: 1401
+51788 |  | private struct HomeDormFurnitureEntity.<Initialize>d__12 : IAsyncStateMachine // TypeDefIndex: 1402
+51809 | Gameplay.Modules.HomeDorm | public class HomeDormFurnitureEntity : AliveEntity // TypeDefIndex: 1403
+51901 | Gameplay.Modules.HomeDorm | public class HomeDormFurnitureEntityData : AliveData // TypeDefIndex: 1404
+51979 |  | private sealed class PreloadHomeDormObjectComponent.<>c__DisplayClass10_0 // TypeDefIndex: 1405
+51995 |  | private struct PreloadHomeDormObjectComponent.<Preload>d__10 : IAsyncStateMachine // TypeDefIndex: 1406
+52018 | Gameplay.Modules.HomeDorm | public class PreloadHomeDormObjectComponent : PreloadComponent // TypeDefIndex: 1407
+52071 | Gameplay.Modules.HomeDorm | public enum EDormFurnitureType // TypeDefIndex: 1409
+52082 | Gameplay.Modules.HomeDorm | public enum EDormInteractionType // TypeDefIndex: 1410
+52094 | Gameplay.Modules.HomeDorm | public enum EHomeDormFurnitureId // TypeDefIndex: 1411
+52111 | Gameplay.Modules.HomeDorm | public enum EHomeDormEvents // TypeDefIndex: 1413
+52124 |  | private sealed class HomeDormManager.<>c // TypeDefIndex: 1414
+52148 |  | private sealed class HomeDormManager.<>c__DisplayClass39_0 // TypeDefIndex: 1415
+52165 |  | private sealed class HomeDormManager.<>c__DisplayClass56_0 // TypeDefIndex: 1416
+52182 |  | private sealed class HomeDormManager.<>c__DisplayClass94_0 // TypeDefIndex: 1417
+52199 | Gameplay.Modules.HomeDorm | public class HomeDormManager : BasePlay<EHomeDormEvents> // TypeDefIndex: 1418
+52532 | Gameplay.Modules.HomeDorm | public class HomeDormInteractPlayEvent : EventAdapter<EHomeDormInteractPlayEvent> // TypeDefIndex: 1419
+52541 | Gameplay.Modules.HomeDorm | public enum EHomeDormInteractPlayEvent // TypeDefIndex: 1420
+52549 | Gameplay.Modules.HomeDorm | public class HomeDormPlayManager : BasePlay // TypeDefIndex: 1421
+52585 | Gameplay.Modules.HomeDorm | public class DormFurnitureBase // TypeDefIndex: 1422
+52628 | Gameplay.Modules.HomeDorm | public class DormFurnitureCommon : DormFurnitureBase // TypeDefIndex: 1423
+52637 | Gameplay.Modules.HomeDorm | public class DormFurnitureHammock : DormFurnitureBase // TypeDefIndex: 1424
+52646 | Gameplay.Modules.HomeDorm | public abstract class BaseHomeDormPlayCtrl // TypeDefIndex: 1425
+52676 |  | public enum HomeDormWipePlayCtrl.WipePlayStatus // TypeDefIndex: 1426
+52685 |  | public enum HomeDormWipePlayCtrl.ECursorState // TypeDefIndex: 1427
+52695 | Gameplay.Modules.HomeDorm | public class HomeDormWipePlayCtrl : BaseHomeDormPlayCtrl // TypeDefIndex: 1428
+53031 | Gameplay.Modules.HomeDorm.Runtime | public class DormPropsFade : MonoBehaviour // TypeDefIndex: 1433
+53053 | Gameplay.Modules.HomeDorm.Runtime | public class HomeDormRoleInteractionCameraChangeController : MonoBehaviour // TypeDefIndex: 1434
+53068 |  | public enum HomeDormRoleStockingsController.E_HomeDormRoleStockingsType // TypeDefIndex: 1435
+53078 |  | public class HomeDormRoleStockingsController.HomeDormRoleStockingsData // TypeDefIndex: 1436
+53146 |  | private sealed class HomeDormRoleStockingsController.<>c // TypeDefIndex: 1437
+53166 |  | private sealed class HomeDormRoleStockingsController.<>c__DisplayClass39_0 // TypeDefIndex: 1438
+53180 |  | private sealed class HomeDormRoleStockingsController.<>c__DisplayClass39_1 // TypeDefIndex: 1439
+53204 | Gameplay.Modules.HomeDorm.Runtime | public class HomeDormRoleStockingsController : MonoBehaviour // TypeDefIndex: 1440
+53309 |  | public class HomeDormRoleStockingsCurveConfig.CurveMapping // TypeDefIndex: 1441
+53327 |  | private sealed class HomeDormRoleStockingsCurveConfig.<>c // TypeDefIndex: 1442
+53347 | Gameplay.Modules.HomeDorm.Runtime | public class HomeDormRoleStockingsCurveConfig : ScriptableObject // TypeDefIndex: 1443
+53371 | Gameplay.Modules.HomeDorm.Runtime | public class HomeDormRoleStockingsTest : MonoBehaviour // TypeDefIndex: 1444
+54134 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleChangePajamasInteract : BaseDialogueInteract // TypeDefIndex: 1468
+54152 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleChangePajamasThenGoToTargetFurnitureInteract : BaseDialogueInteract // TypeDefIndex: 1469
+54171 |  | private sealed class HomeDormRoleDailyTopicInteract.<>c__DisplayClass2_0 // TypeDefIndex: 1470
+54187 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleDailyTopicInteract : BaseDialogueInteract // TypeDefIndex: 1471
+54210 |  | private sealed class HomeDormRoleDoubleInteractionInteract.<>c // TypeDefIndex: 1472
+54229 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleDoubleInteractionInteract : BaseDialogueInteract // TypeDefIndex: 1473
+54247 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleFinishSleepingInteract : BaseDialogueInteract // TypeDefIndex: 1474
+54265 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleFinishWashingInteract : BaseDialogueInteract // TypeDefIndex: 1475
+54283 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleGiftFurnitureInteract : BaseDialogueInteract // TypeDefIndex: 1476
+54304 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleOrderedNextFurnitureExceptDoubleTypeInteract : BaseDialogueInteract // TypeDefIndex: 1477
+54322 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleStopDialogueInteract : BaseDialogueInteract // TypeDefIndex: 1478
+54340 | Gameplay.Modules.DialogueInteract | public class HomeDormRoleSwitch2TargetFurnitureInteract : BaseDialogueInteract // TypeDefIndex: 1479
+62683 | VirtualTexture | public class AddressBlock // TypeDefIndex: 1713
+140062 |  | public class CharacterActor.MagicaClothData // TypeDefIndex: 3510
+140090 |  | public class CharacterActor.EMagicaClothItem // TypeDefIndex: 3512
+140103 |  | public enum CharacterActor.EMagicaClothType // TypeDefIndex: 3513
+156807 |  | private sealed class HomeModule_Dorm.<>c__DisplayClass37_0 // TypeDefIndex: 4009
+156823 | Lens.Gameplay.Home | public class HomeModule_Dorm : BaseHomeModule // TypeDefIndex: 4010
+157357 |  | public class HomeModule_Interact.VisitDormInteractInfo : HomeModule_Interact.BaseInteractInfo // TypeDefIndex: 4019
+164792 | Lens.Gameplay.Home | public class DormHomeRole<T> : IHomeAOI, IFrameUpdate, IComparable<IHomeAOI> // TypeDefIndex: 4171
+167195 | Lens.Gameplay.DormProcess | public class DormProcessCameraTacticsManager : NewCameraTacticsBase // TypeDefIndex: 4226
+167305 | Lens.Gameplay.DormProcess | public enum EDormProcessFragmentState // TypeDefIndex: 4227
+167316 | Lens.Gameplay.DormProcess | public enum EDormProcessFragmentType // TypeDefIndex: 4228
+167329 | Lens.Gameplay.DormProcess | public enum EDormProcessTimelineActionEnd // TypeDefIndex: 4229
+167344 | Lens.Gameplay.DormProcess | public enum EDormProcessState // TypeDefIndex: 4230
+167374 | Lens.Gameplay.DormProcess | public enum EDormProcessCharacterType // TypeDefIndex: 4231
+167388 | Lens.Gameplay.DormProcess | public enum EDormProcessCanOpenUIType // TypeDefIndex: 4232
+167397 | Lens.Gameplay.DormProcess | public enum EDormProcess2DRenderOrder // TypeDefIndex: 4233
+167415 | Lens.Gameplay.DormProcess | public enum EDormProcessAudioMode // TypeDefIndex: 4234
+167426 | Lens.Gameplay.DormProcess | public enum EDormProcessAutoNextBlockReason // TypeDefIndex: 4235
+167435 | Lens.Gameplay.DormProcess | public enum EDormProcessActorType // TypeDefIndex: 4236
+167447 | Lens.Gameplay.DormProcess | public class DormProcessConst // TypeDefIndex: 4237
+167507 | Lens.Gameplay.DormProcess | public class DormProcessManager : BasePlay<EDormProcessEvents> // TypeDefIndex: 4239
+167670 | Lens.Gameplay.DormProcess | public enum EDormProcessEvents // TypeDefIndex: 4240
+167679 | Lens.Gameplay.DormProcess | public interface IDormProcessActorDynaPara // TypeDefIndex: 4241
+167688 | Lens.Gameplay.DormProcess | public abstract class DormProcessActor : MonoBehaviour // TypeDefIndex: 4242
+167779 | Lens.Gameplay.DormProcess | public class DormProcessCameraActor : DormProcessActor // TypeDefIndex: 4243
+167829 |  | public class DormProcessCharacterActor.FakeLightData // TypeDefIndex: 4244
+167846 |  | public class DormProcessCharacterActor.BlinkEyeData // TypeDefIndex: 4245
+167864 |  | public class DormProcessCharacterActor.ShakeEyeData // TypeDefIndex: 4246
+167883 |  | public class DormProcessCharacterActor.MagicaClothData // TypeDefIndex: 4247
+167897 |  | public class DormProcessCharacterActor.BiologyAvatarData // TypeDefIndex: 4248
+167911 |  | public class DormProcessCharacterActor.EMagicaClothItem // TypeDefIndex: 4249
+167924 |  | public enum DormProcessCharacterActor.EMagicaClothType // TypeDefIndex: 4250
+167934 | Lens.Gameplay.DormProcess | public class DormProcessCharacterActor : DormProcessActor, IDormProcessActorDynaPara // TypeDefIndex: 4251
+168177 | Lens.Gameplay.DormProcess | public class DormProcessDormCameraActor : DormProcessActor, IDormProcessActorDynaPara // TypeDefIndex: 4252
+168253 | Lens.Gameplay.DormProcess | public class DormProcessDummyActor : DormProcessActor // TypeDefIndex: 4253
+168269 | Lens.Gameplay.DormProcess | public class DormProcessDynaItemActor : DormProcessActor // TypeDefIndex: 4254
+168308 | Lens.Gameplay.DormProcess | public class DormProcessDynaPropActor : DormProcessActor // TypeDefIndex: 4255
+168347 | Lens.Gameplay.DormProcess | public class DormProcessEffectActor : DormProcessActor // TypeDefIndex: 4256
+168388 | Lens.Gameplay.DormProcess | public class DormProcessFurnitureActor : DormProcessActor, IDormProcessActorDynaPara // TypeDefIndex: 4257
+168467 | Lens.Gameplay.DormProcess | public enum EDormProcessNpcIdType // TypeDefIndex: 4258
+168477 | Lens.Gameplay.DormProcess | public class DormProcessNpcIdData // TypeDefIndex: 4259
+168493 | Lens.Gameplay.DormProcess | public class DormProcessNpcIdData_TaskCreate : DormProcessNpcIdData // TypeDefIndex: 4260
+168511 | Lens.Gameplay.DormProcess | public class DormProcessPresetComponent : MonoBehaviour // TypeDefIndex: 4261
+168524 | Lens.Gameplay.DormProcess | public class DormProcessLookAtConfigData : IClass // TypeDefIndex: 4262
+168564 |  | public enum DormProcessCallPlayParam.EPlayCoordinateType // TypeDefIndex: 4263
+168573 |  | public enum DormProcessCallPlayParam.ECustomDisplayMode // TypeDefIndex: 4264
+168583 | Lens.Gameplay.DormProcess | public class DormProcessCallPlayParam // TypeDefIndex: 4265
+168624 | Lens.Gameplay.DormProcess | public struct DormProcessCharacterTrackParam : IDormProcessTrackParam // TypeDefIndex: 4266
+168639 | Lens.Gameplay.DormProcess | public struct DormProcessDormCameraTrackParam : IDormProcessTrackParam // TypeDefIndex: 4267
+168656 | Lens.Gameplay.DormProcess | public struct DormProcessDormFurnitureTrackParam : IDormProcessTrackParam // TypeDefIndex: 4268
+168671 | Lens.Gameplay.DormProcess | public enum EDormProcessTrackType // TypeDefIndex: 4269
+168681 | Lens.Gameplay.DormProcess | public class DormProcessDynaParam : IClass // TypeDefIndex: 4270
+168756 | Lens.Gameplay.DormProcess | public interface IDormProcessTrackParam // TypeDefIndex: 4271
+168768 | Lens.Gameplay.DormProcess | public class DormProcessPageMaskParam // TypeDefIndex: 4272
+168789 | Lens.Gameplay.DormProcess | public class DormProcessRealEndCallbackParam // TypeDefIndex: 4273
+168802 | Lens.Gameplay.DormProcess | public enum EDormProcessStopReason // TypeDefIndex: 4274
+168812 | Lens.Gameplay.DormProcess | public class DormProcessController : IClass // TypeDefIndex: 4275
+169035 | Lens.Gameplay.DormProcess | public class DormProcessEnvProcess : DormProcessProcess // TypeDefIndex: 4276
+169101 | Lens.Gameplay.DormProcess | public class DormProcessEndMaskProcess : DormProcessProcess // TypeDefIndex: 4277
+169152 | Lens.Gameplay.DormProcess | public class DormProcessLoadPrefabProcess : DormProcessProcess // TypeDefIndex: 4278
+169183 | Lens.Gameplay.DormProcess | public class DormProcessNoUIEnvProcess : DormProcessProcess // TypeDefIndex: 4279
+169201 | Lens.Gameplay.DormProcess | public class DormProcessOpenUIProcess : DormProcessProcess // TypeDefIndex: 4280
+169225 | Lens.Gameplay.DormProcess | public class DormProcessStartMaskProcess : DormProcessProcess // TypeDefIndex: 4281
+169249 | Lens.Gameplay.DormProcess | public class DormProcessSwitchCameraProcess : DormProcessProcess // TypeDefIndex: 4282
+169283 | Lens.Gameplay.DormProcess | public class DormProcessSwitchMountProcess : DormProcessProcess // TypeDefIndex: 4283
+169338 | Lens.Gameplay.DormProcess | public class DormProcessActorFollowTarget : MonoBehaviour // TypeDefIndex: 4284
+169378 | Lens.Gameplay.DormProcess | public class DormProcessLayout : MonoBehaviour // TypeDefIndex: 4285
+169428 |  | private sealed class DormProcessOrderedDictionary.<GetEnumerator>d__15<TKey, TValue> : IEnumerator<KeyValuePair<TKey, TValue>>, IEnumerator,
+169506 | Lens.Gameplay.DormProcess | public class DormProcessOrderedDictionary<TKey, TValue> : IDictionary<TKey, TValue>, ICollection<KeyValuePair<TKey, TValue>>, IEnumerable<Ke
+169677 | Lens.Gameplay.DormProcess | public class DormProcessReplaceParam // TypeDefIndex: 4288
+169690 | Lens.Gameplay.DormProcess | public enum EDormProcessReplaceType // TypeDefIndex: 4289
+169700 | Lens.Gameplay.DormProcess | public class DormProcessReplaceItem // TypeDefIndex: 4290
+169721 | Lens.Gameplay.DormProcess | public class DormProcessReplaceRecord : IClass // TypeDefIndex: 4291
+169781 | Lens.Gameplay.DormProcess | public class DormProcessResManager : Singleton<DormProcessResManager> // TypeDefIndex: 4292
+169811 | Lens.Gameplay.DormProcess | public class DormProcessReturnParam // TypeDefIndex: 4293
+169836 | Lens.Gameplay.DormProcess | public class DormProcessReturnCharacterInfo // TypeDefIndex: 4294
+169921 | Lens.Gameplay.DormProcess | public enum EDormProcessType // TypeDefIndex: 4295
+169934 |  | private sealed class DormProcessSection.<>c__DisplayClass51_0 // TypeDefIndex: 4296
+169956 |  | private sealed class DormProcessSection.<>c__DisplayClass59_0 // TypeDefIndex: 4297
+169976 |  | private sealed class DormProcessSection.<>c__DisplayClass62_0 // TypeDefIndex: 4298
+169991 | Lens.Gameplay.DormProcess | public class DormProcessSection : MonoBehaviour // TypeDefIndex: 4299
+170190 | Lens.Gameplay.DormProcess | public class DormProcessSerializedDictionary<TKey, TValue> : ISerializationCallbackReceiver // TypeDefIndex: 4300
+170240 | Lens.Gameplay.DormProcess | public abstract class DormProcessReplaceAliveEntityFinder // TypeDefIndex: 4301
+170253 | Lens.Gameplay.DormProcess | public class DormProcessSerializeStoryTimelineInfo // TypeDefIndex: 4302
+170269 | Lens.Gameplay.DormProcess | public class DormProcessCharacterModelTimelineInfo // TypeDefIndex: 4303
+170283 | Lens.Gameplay.DormProcess | public enum EDormProcessFragmentBlackScreen // TypeDefIndex: 4304
+170293 | Lens.Gameplay.DormProcess | public enum EDormProcessFragmentBgAudio // TypeDefIndex: 4305
+170304 |  | public enum DormProcessFragment.EMovieBGColor // TypeDefIndex: 4306
+170314 |  | private sealed class DormProcessFragment.<>c__DisplayClass61_0 // TypeDefIndex: 4307
+170330 | Lens.Gameplay.DormProcess | public abstract class DormProcessFragment : MonoBehaviour // TypeDefIndex: 4308
+170530 | Lens.Gameplay.DormProcess | public class CommonDormStoryFragment : DormProcessFragment // TypeDefIndex: 4309
+170558 | Lens.Gameplay.DormProcess | public abstract class DormProcessBaseHandler : AssembledComponent // TypeDefIndex: 4310
+170567 |  | public struct DormProcessWaitFlowPlayStoryHandler.PlayStoryData // TypeDefIndex: 4311
+170579 | Lens.Gameplay.DormProcess | public class DormProcessWaitFlowPlayStoryHandler : DormProcessBaseHandler // TypeDefIndex: 4312
+170635 |  | public enum DormProcessRuntimeHelper.EAniType // TypeDefIndex: 4313
+170647 |  | private sealed class DormProcessRuntimeHelper.<>c__DisplayClass15_0 // TypeDefIndex: 4314
+170663 | Lens.Gameplay.DormProcess | public class DormProcessRuntimeHelper // TypeDefIndex: 4315
+170837 | Lens.Gameplay.DormProcess | public interface IDormProcessClip // TypeDefIndex: 4316
+170846 | Lens.Gameplay.DormProcess | public enum EDormProcessProcessState // TypeDefIndex: 4317
+170857 | Lens.Gameplay.DormProcess | public class DormProcessProcess : IClass // TypeDefIndex: 4318
+170950 | Lens.Gameplay.DormProcess | public class DormProcessBlackScreenAsset : PlayableBehaviour // TypeDefIndex: 4319
+170981 | Lens.Gameplay.DormProcess | public class DormProcessBlackScreenClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4320
+171020 | Lens.Gameplay.DormProcess | public class DormProcessBlackScreenMixer : PlayableBehaviour // TypeDefIndex: 4321
+171051 | Lens.Gameplay.DormProcess | public class DormProcessBlackScreenTrack : TrackAsset // TypeDefIndex: 4322
+171072 | Lens.Gameplay.DormProcess | public class DormProcessOpenEyesBlackScreenClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4323
+171097 | Lens.Gameplay.DormProcess | public class DormProcessOpenEyesBlackScreenBehaviour : PlayableBehaviour // TypeDefIndex: 4324
+171113 | Lens.Gameplay.DormProcess | public class DormProcessOpenEyesBlackScreenTrack : TrackAsset // TypeDefIndex: 4325
+171140 | Lens.Gameplay.DormProcess | public class DormProcessOpenEyesBlackScreenMixer : PlayableBehaviour // TypeDefIndex: 4326
+171158 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAnimationClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4327
+171188 |  | private sealed class DormProcessCharacterAnimationAsset.<>c // TypeDefIndex: 4328
+171208 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAnimationAsset : PlayableBehaviour // TypeDefIndex: 4329
+171237 |  | public enum DormProcessCharacterAnimationControl.EAniLayer // TypeDefIndex: 4330
+171258 |  | private struct DormProcessCharacterAnimationControl.DestroyNonPlayingStateParam // TypeDefIndex: 4331
+171268 |  | public enum DormProcessCharacterAnimationControl.EBlendType // TypeDefIndex: 4332
+171278 |  | internal struct DormProcessCharacterAnimationControl.BlendShapeValue // TypeDefIndex: 4333
+171291 |  | internal struct DormProcessCharacterAnimationControl.BlendShapeRecord // TypeDefIndex: 4334
+171300 |  | internal enum DormProcessCharacterAnimationControl.EPropertySetType // TypeDefIndex: 4335
+171310 |  | internal struct DormProcessCharacterAnimationControl.TransformValue // TypeDefIndex: 4336
+171320 |  | internal struct DormProcessCharacterAnimationControl.CustomStoryAnimationJob : IAnimationJob // TypeDefIndex: 4337
+171339 |  | internal struct DormProcessCharacterAnimationControl.ScaleValue // TypeDefIndex: 4338
+171347 |  | public enum DormProcessCharacterAnimationControl.EEyeOffsetReason // TypeDefIndex: 4339
+171357 |  | internal struct DormProcessCharacterAnimationControl.CustomEyeAnimationJob : IAnimationJob // TypeDefIndex: 4340
+171376 |  | public class DormProcessCharacterAnimationControl.BlendShapeMinValue // TypeDefIndex: 4341
+171389 |  | public class DormProcessCharacterAnimationControl.BlendShapeData : IClass // TypeDefIndex: 4342
+171430 |  | public enum DormProcessCharacterAnimationControl.BlendShapeSource // TypeDefIndex: 4343
+171441 |  | public class DormProcessCharacterAnimationControl.BlendShapeSourceData // TypeDefIndex: 4344
+171460 |  | private sealed class DormProcessCharacterAnimationControl.<>c // TypeDefIndex: 4345
+171488 |  | private sealed class DormProcessCharacterAnimationControl.<>c__DisplayClass131_0 // TypeDefIndex: 4346
+171504 |  | private sealed class DormProcessCharacterAnimationControl.<>c__DisplayClass132_0 // TypeDefIndex: 4347
+171520 |  | private sealed class DormProcessCharacterAnimationControl.<>c__DisplayClass33_0 // TypeDefIndex: 4348
+171540 |  | private sealed class DormProcessCharacterAnimationControl.<>c__DisplayClass34_0 // TypeDefIndex: 4349
+171556 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAnimationControl : MonoBehaviour // TypeDefIndex: 4350
+171818 |  | private struct DormProcessCharacterAnimationMixer.ActiveAnimationData // TypeDefIndex: 4351
+171826 |  | private enum DormProcessCharacterAnimationMixer.StoryFrameState // TypeDefIndex: 4352
+171837 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAnimationMixer : PlayableBehaviour // TypeDefIndex: 4353
+171905 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAnimationOverrideTrack : AnimationTrack // TypeDefIndex: 4354
+171922 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAnimationTrack : TrackAsset // TypeDefIndex: 4355
+171934 | Lens.Gameplay.DormProcess | public class DormProcessMultiClipTransition : AnimancerTransition<DormProcessMultiClipState>, DormProcessMultiClipState.ITransition, ITransi
+171988 |  | public interface DormProcessMultiClipState.ITransition : ITransition<DormProcessMultiClipState>, ITransition, IHasKey, IPolymorphic // TypeD
+171992 | Lens.Gameplay.DormProcess | public class DormProcessMultiClipState : AnimancerState // TypeDefIndex: 4358
+172043 | Lens.Gameplay.DormProcess | public class DormProcessCharacterExpressionAsset : PlayableBehaviour // TypeDefIndex: 4359
+172201 | Lens.Gameplay.DormProcess | public class DormProcessCharacterExpressionClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4360
+172225 | Lens.Gameplay.DormProcess | public class DormProcessCharacterExpressionMixer : PlayableBehaviour, IDormProcessFragmentLifeCycle // TypeDefIndex: 4361
+172286 | Lens.Gameplay.DormProcess | public class DormProcessCharacterExpressionTrack : TrackAsset, ILayerable // TypeDefIndex: 4362
+172315 |  | private enum DormProcessCharacterLookAtAsset.LookAtAutoCloseEyeStatus // TypeDefIndex: 4363
+172326 | Lens.Gameplay.DormProcess | public class DormProcessCharacterLookAtAsset : PlayableBehaviour // TypeDefIndex: 4364
+172384 | Lens.Gameplay.DormProcess | public class DormProcessCharacterLookAtClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4365
+172413 | Lens.Gameplay.DormProcess | public class DormProcessCharacterLookAtMixer : PlayableBehaviour // TypeDefIndex: 4366
+172440 | Lens.Gameplay.DormProcess | public class DormProcessCharacterLookAtTrack : TrackAsset // TypeDefIndex: 4367
+172453 | Lens.Gameplay.DormProcess | public class DormProcessCharacterMouthShapeAsset : PlayableBehaviour // TypeDefIndex: 4368
+172523 | Lens.Gameplay.DormProcess | public class DormProcessCharacterMouthShapeClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4369
+172547 |  | private struct DormProcessStoryCharacterMouthShapeMixer.ActiveMouthAnimationData // TypeDefIndex: 4370
+172555 | Lens.Gameplay.DormProcess | public class DormProcessStoryCharacterMouthShapeMixer : PlayableBehaviour, IDormProcessFragmentLifeCycle // TypeDefIndex: 4371
+172613 | Lens.Gameplay.DormProcess | public class DormProcessCharacterMouthShapeTrack : TrackAsset, ILayerable // TypeDefIndex: 4372
+172629 | Lens.Gameplay.DormProcess | public class DormProcessCharacterStockingAnimancerAsset : PlayableBehaviour // TypeDefIndex: 4373
+172663 | Lens.Gameplay.DormProcess | public class DormProcessCharacterStockingAnimancerClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4374
+172692 |  | public struct DormProcessCharacterStockingAnimancerControl.StockingConfig // TypeDefIndex: 4375
+172700 | Lens.Gameplay.DormProcess | public class DormProcessCharacterStockingAnimancerControl : MonoBehaviour // TypeDefIndex: 4376
+172767 | Lens.Gameplay.DormProcess | public class DormProcessCharacterStockingAnimancerMixer : PlayableBehaviour, IDormProcessFragmentLifeCycle // TypeDefIndex: 4377
+172809 | Lens.Gameplay.DormProcess | public class DormProcessCharacterStockingAnimancerTrack : TrackAsset // TypeDefIndex: 4378
+172835 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAddWetnessClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4380
+172859 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAddWetnessBehaviour : PlayableBehaviour // TypeDefIndex: 4381
+172875 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAddWetnessTrack : TrackAsset // TypeDefIndex: 4382
+172890 | Lens.Gameplay.DormProcess | public class DormProcessCharacterAddWetnessMixer : PlayableBehaviour // TypeDefIndex: 4383
+172939 | Lens.Gameplay.DormProcess | public class DormProcessCharacterWipeClip : PlayableAsset, ITimelineClipAsset // TypeDefIndex: 4385
+172963 | Lens.Gameplay.DormProcess | public class DormProcessCharacterWipeBehaviour : PlayableBehaviour // TypeDefIndex: 4386
+172979 | Lens.Gameplay.DormProcess | public class DormProcessCharacterWipeTrack : TrackAsset // TypeDefIndex: 4387
+172994 | Lens.Gameplay.DormProcess | public class DormProcessCharacterWipeMixer : PlayableBehaviour // TypeDefIndex: 4388
+173023 | Lens.Gameplay.DormProcess | public class DormProcessDynaPropApplyData // TypeDefIndex: 4389
+173044 | Lens.Gameplay.DormProcess | public class DormProcessDynaPropAsset : PlayableBehaviour // TypeDefIndex: 4390
+173069 | Lens.Gameplay.DormProcess | public class DormProcessDynaPropClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4391
+173097 |  | public enum DormProcessDynaPropControl.ENoActiveClipAction // TypeDefIndex: 4392
+173106 | Lens.Gameplay.DormProcess | public class DormProcessDynaPropControl : MonoBehaviour // TypeDefIndex: 4393
+173167 | Lens.Gameplay.DormProcess | public class DormProcessDynaPropMixer : PlayableBehaviour // TypeDefIndex: 4394
+173194 | Lens.Gameplay.DormProcess | public class DormProcessDynaPropTrack : TrackAsset // TypeDefIndex: 4395
+173207 | Lens.Gameplay.DormProcess | public class DormProcessDynaItemApplyData // TypeDefIndex: 4396
+173228 | Lens.Gameplay.DormProcess | public class DormProcessDynaItemAsset : PlayableBehaviour // TypeDefIndex: 4397
+173253 | Lens.Gameplay.DormProcess | public class DormProcessDynaItemClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4398
+173281 |  | public enum DormProcessDynaItemControl.ENoActiveClipAction // TypeDefIndex: 4399
+173290 | Lens.Gameplay.DormProcess | public class DormProcessDynaItemControl : MonoBehaviour // TypeDefIndex: 4400
+173352 | Lens.Gameplay.DormProcess | public class DormProcessDynaItemMixer : PlayableBehaviour // TypeDefIndex: 4401
+173379 | Lens.Gameplay.DormProcess | public class DormProcessDynaItemTrack : TrackAsset // TypeDefIndex: 4402
+173392 | Lens.Gameplay.DormProcess | public class DormProcessDepthOfFieldAsset : PlayableBehaviour // TypeDefIndex: 4403
+173488 | Lens.Gameplay.DormProcess | public class DormProcessDepthOfFieldClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4404
+173513 | Lens.Gameplay.DormProcess | public class DormProcessDepthOfFieldMixer : PlayableBehaviour // TypeDefIndex: 4405
+173537 | Lens.Gameplay.DormProcess | public class DormProcessDepthOfFieldTrack : TrackAsset // TypeDefIndex: 4406
+173693 | Lens.Gameplay.DormProcess | public class DormProcessCameraAnimancerAsset : PlayableBehaviour // TypeDefIndex: 4408
+173720 | Lens.Gameplay.DormProcess | public class DormProcessCameraAnimancerClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4409
+173749 |  | private sealed class DormProcessCameraAnimancerControl.<>c__DisplayClass10_0 // TypeDefIndex: 4410
+173765 | Lens.Gameplay.DormProcess | public class DormProcessCameraAnimancerControl : MonoBehaviour // TypeDefIndex: 4411
+173825 | Lens.Gameplay.DormProcess | public class DormProcessCameraAnimancerMixer : PlayableBehaviour, IDormProcessFragmentLifeCycle // TypeDefIndex: 4412
+173861 | Lens.Gameplay.DormProcess | public class DormProcessCameraAnimancerTrack : TrackAsset // TypeDefIndex: 4413
+173874 | Lens.Gameplay.DormProcess | public class DormProcessFurnitureAnimancerAsset : PlayableBehaviour // TypeDefIndex: 4414
+173901 | Lens.Gameplay.DormProcess | public class DormProcessFurnitureAnimancerClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4415
+173930 |  | private sealed class DormProcessFurnitureAnimancerControl.<>c__DisplayClass10_0 // TypeDefIndex: 4416
+173946 | Lens.Gameplay.DormProcess | public class DormProcessFurnitureAnimancerControl : MonoBehaviour // TypeDefIndex: 4417
+174003 | Lens.Gameplay.DormProcess | public class DormProcessFurnitureAnimancerMixer : PlayableBehaviour // TypeDefIndex: 4418
+174033 | Lens.Gameplay.DormProcess | public class DormProcessFurnitureAnimancerTrack : TrackAsset // TypeDefIndex: 4419
+174045 | Lens.Gameplay.DormProcess | public interface IDormProcessFragmentLifeCycle // TypeDefIndex: 4420
+174067 | Lens.Gameplay.DormProcess | public class DormProcessLookAtParam // TypeDefIndex: 4421
+174086 | Lens.Gameplay.DormProcess | public class DormProcessLookAtAsset : PlayableBehaviour // TypeDefIndex: 4422
+174118 | Lens.Gameplay.DormProcess | public class DormProcessLookAtClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4423
+174143 | Lens.Gameplay.DormProcess | public class DormProcessLookAtMixer : PlayableBehaviour // TypeDefIndex: 4424
+174168 | Lens.Gameplay.DormProcess | public class DormProcessLookAtTrack : TrackAsset // TypeDefIndex: 4425
+174181 | Lens.Gameplay.DormProcess | public class DormProcessNothingBehaviour : PlayableBehaviour // TypeDefIndex: 4426
+174192 | Lens.Gameplay.DormProcess | public class DormProcessNothingClip : PlayableAsset, ITimelineClipAsset // TypeDefIndex: 4427
+174216 | Lens.Gameplay.DormProcess | public class DormProcessNothingTrack : TrackAsset // TypeDefIndex: 4428
+174225 |  | private sealed class DormProcessQteBtnView.ProgressHeadBinding // TypeDefIndex: 4429
+174239 |  | private sealed class DormProcessQteBtnView.<>c__DisplayClass31_0 // TypeDefIndex: 4430
+174255 |  | private sealed class DormProcessQteBtnView.<>c__DisplayClass32_0 // TypeDefIndex: 4431
+174270 | Lens.Gameplay.DormProcess | public class DormProcessQteBtnView : QTEPresentationViewBase // TypeDefIndex: 4432
+174368 |  | private sealed class DormProcessQteControl.<>c // TypeDefIndex: 4433
+174391 | Lens.Gameplay.DormProcess | public class DormProcessQteControl : MonoBehaviour // TypeDefIndex: 4434
+174597 | Lens.Gameplay.DormProcess | public class DormProcessQteGlobalConfig // TypeDefIndex: 4435
+174612 | Lens.Gameplay.DormProcess | public class DormProcessQteGlobalConfigClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4436
+174637 | Lens.Gameplay.DormProcess | public class DormProcessQteBehaviour : PlayableBehaviour // TypeDefIndex: 4437
+174653 | Lens.Gameplay.DormProcess | public class DormProcessQteGlobalConfigTrack : TrackAsset // TypeDefIndex: 4438
+174665 | Lens.Gameplay.DormProcess | public class DormProcessQteGlobalConfigMixer : PlayableBehaviour // TypeDefIndex: 4439
+174680 |  | public enum DormProcessQteInputCheckConfig.EInputCheckResult // TypeDefIndex: 4440
+174690 | Lens.Gameplay.DormProcess | public class DormProcessQteInputCheckConfig // TypeDefIndex: 4441
+174703 | Lens.Gameplay.DormProcess | public class DormProcessQteInputCheckClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4442
+174729 | Lens.Gameplay.DormProcess | public class DormProcessQteInputCheckBehaviour : PlayableBehaviour // TypeDefIndex: 4443
+174747 | Lens.Gameplay.DormProcess | public class DormProcessQteInputCheckTrack : TrackAsset // TypeDefIndex: 4444
+174759 | Lens.Gameplay.DormProcess | public class DormProcessQteInputCheckMixer : PlayableBehaviour // TypeDefIndex: 4445
+174798 | Lens.Gameplay.DormProcess | public class DormProcessSingleQteConfig // TypeDefIndex: 4446
+174817 | Lens.Gameplay.DormProcess | public class DormProcessSingleQteClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4447
+174843 | Lens.Gameplay.DormProcess | public class DormProcessQteUIBehaviour : PlayableBehaviour // TypeDefIndex: 4448
+174861 | Lens.Gameplay.DormProcess | public class DormProcessSingleQteTrack : TrackAsset // TypeDefIndex: 4449
+174873 | Lens.Gameplay.DormProcess | public class DormProcessSingleQteMixer : PlayableBehaviour // TypeDefIndex: 4450
+174890 |  | public enum DormProcessSceneObjectActiveAsset.ESceneObjectType // TypeDefIndex: 4451
+174900 |  | public class DormProcessSceneObjectActiveAsset.SceneObjectParam // TypeDefIndex: 4452
+174914 | Lens.Gameplay.DormProcess | public class DormProcessSceneObjectActiveAsset : PlayableBehaviour // TypeDefIndex: 4453
+174939 | Lens.Gameplay.DormProcess | public class DormProcessSceneObjectActiveClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4454
+174966 | Lens.Gameplay.DormProcess | public class DormProcessSceneObjectActiveTrack : TrackAsset // TypeDefIndex: 4455
+174976 | Lens.Gameplay.DormProcess | public class DormProcessSubtitleAsset : PlayableBehaviour // TypeDefIndex: 4456
+174989 | Lens.Gameplay.DormProcess | public class DormProcessSubtitleClip : PlayableAsset, ITimelineClipAsset, IDormProcessClip // TypeDefIndex: 4457
+175013 | Lens.Gameplay.DormProcess | public class DormProcessSubtitleMixer : PlayableBehaviour // TypeDefIndex: 4458
+175041 | Lens.Gameplay.DormProcess | public class DormProcessSubtitleTrack : TrackAsset // TypeDefIndex: 4459
+175054 | Lens.Gameplay.DormProcess | public class PageHomeDormQte : Page, IEscSystem, IUISystem // TypeDefIndex: 4460
+223875 | Lens.Gameplay.Modules.Azur.WorldHud | public class HomeDormView : HudViewHandler // TypeDefIndex: 5691
+244058 | Lens.Gameplay.Modules.BigWorld | public enum EMagicClothType // TypeDefIndex: 6098
+255305 | Lens.Gameplay.Modules.BigWorld | public class ArmIKLockClothWeightTransmitArgs : BaseTransmitArgs // TypeDefIndex: 6394
+255959 | Lens.Gameplay.Modules.BigWorld | public class ChangeMagicClothArgs : BaseTransmitArgs // TypeDefIndex: 6433
+256754 | Lens.Gameplay.Modules.BigWorld | public class GroundIKClothConstraintTransmitArgs : BaseTransmitArgs // TypeDefIndex: 6472
+294557 | Lens.Gameplay.Modules.BigWorld | public class MagicClothWeightBehavior : SkillBehaviorBase // TypeDefIndex: 7195
+299065 | Lens.Gameplay.Modules.BigWorld | public class MagicClothWeightBehaviorData : SkillBehaviorData // TypeDefIndex: 7316
+330857 |  | private struct EntityManager.<CreateHomeDormFurnitureEntityTask>d__509 : IAsyncStateMachine // TypeDefIndex: 8079
+430619 | Lens.Gameplay.Modules.BigWorld.AnimatorStateTimeLine | public class AnimatorTimelineMagicClothWeightBehavior : IAnimatorTimelineBehavior, IClass // TypeDefIndex: 10210
+431405 | Lens.Gameplay.Modules.BigWorld.AnimatorStateTimeLine | public class AnimatorTimelineMagicClothWeightBehaviorData : AnimatorTimelineBehaviorData // TypeDefIndex: 10243
+446960 | Lens.Gameplay.Modules.BigWorld.BattleSimulator | public class CellHeroClothingItem : CellBaseItem // TypeDefIndex: 10609
+447454 | Lens.Gameplay.Modules.BigWorld.BattleSimulator | public class CellSlotHeroClothing : CellSlot // TypeDefIndex: 10628
+494847 | Lens.Gameplay.Modules.BigWorld.UI | public class CellHomeDormBubble : UIModule // TypeDefIndex: 11735
+494882 | Lens.Gameplay.Modules.BigWorld.UI | public class HudHomeDormComponent : MonoBehaviour // TypeDefIndex: 11736
+494933 | Lens.Gameplay.Modules.BigWorld.UI | public class HudHomeDormRoleDailyTopicComponent : HudSubBaseComponent // TypeDefIndex: 11737
+498475 | Lens.Gameplay.UI | public class HomeDormRoleInteractPointDatasScriptableObject : ScriptableObject // TypeDefIndex: 11855
+501541 |  | public enum DataConst.PlayerDressType // TypeDefIndex: 11965
+529711 | Lens.Gameplay.UI | public class PageDressUpObtainOptions : UIOptions // TypeDefIndex: 12583
+529746 |  | private sealed class PageDressUpObtain.<>c__DisplayClass71_0 // TypeDefIndex: 12584
+529762 | Lens.Gameplay.UI | public class PageDressUpObtain : Page // TypeDefIndex: 12585
+533041 | Lens.Gameplay.UI | public class PageCommonClothPaintingParams : UIOptions // TypeDefIndex: 12659
+533055 | Lens.Gameplay.UI | public class PageCommonClothPainting : Page, IEscSystem, IUISystem, IUpdateSystem // TypeDefIndex: 12660
+537287 | Lens.Gameplay.UI | public class CellClothesItemParams // TypeDefIndex: 12759
+537317 |  | private sealed class CellClothesItem.<>c__DisplayClass18_0 // TypeDefIndex: 12760
+537333 | Lens.Gameplay.UI | public class CellClothesItem : UIModule // TypeDefIndex: 12761
+537376 | Lens.Gameplay.UI | public class CellClothTabItem : UIModule // TypeDefIndex: 12762
+537957 | Lens.Gameplay.UI | public class ModuleClothPreview : UIModule // TypeDefIndex: 12778
+538023 | Lens.Gameplay.UI | public class PageClothesPresetSaveParams : UIOptions // TypeDefIndex: 12779
+538043 | Lens.Gameplay.UI | public class PageClothesPresetSave : Page // TypeDefIndex: 12780
+538106 | Lens.Gameplay.UI | public class PageCustomClothesParams : UIOptions // TypeDefIndex: 12781
+538123 |  | private enum PageCustomClothes.SelectionMode // TypeDefIndex: 12782
+538132 |  | private struct PageCustomClothes.TabConfig // TypeDefIndex: 12783
+538140 |  | private enum PageCustomClothes.ClothesEditValueType // TypeDefIndex: 12784
+538152 |  | private struct PageCustomClothes.ClothesEditEntry : IEquatable<PageCustomClothes.ClothesEditEntry> // TypeDefIndex: 12785
+538174 |  | private sealed class PageCustomClothes.<>c // TypeDefIndex: 12786
+538247 |  | private sealed class PageCustomClothes.<>c__DisplayClass164_0 // TypeDefIndex: 12787
+538268 |  | private sealed class PageCustomClothes.<>c__DisplayClass226_0 // TypeDefIndex: 12788
+538285 |  | private sealed class PageCustomClothes.<>c__DisplayClass240_0 // TypeDefIndex: 12789
+538302 |  | private sealed class PageCustomClothes.<>c__DisplayClass242_0 // TypeDefIndex: 12790
+538320 |  | private sealed class PageCustomClothes.<>c__DisplayClass243_0 // TypeDefIndex: 12791
+538341 |  | private sealed class PageCustomClothes.<>c__DisplayClass248_0 // TypeDefIndex: 12792
+538357 |  | private sealed class PageCustomClothes.<>c__DisplayClass263_0 // TypeDefIndex: 12793
+538375 |  | private sealed class PageCustomClothes.<>c__DisplayClass279_0 // TypeDefIndex: 12794
+538393 | Lens.Gameplay.UI | public class PageCustomClothes : Page, IEscSystem, IUISystem, ITopBarRefreshable, ICheckable, IUpdateSystem // TypeDefIndex: 12795
+561857 | Lens.Gameplay.UI | public class CellClothingItemParams // TypeDefIndex: 13267
+561879 | Lens.Gameplay.UI | public class CellClothingItem : UIModule // TypeDefIndex: 13268
+561935 | Lens.Gameplay.UI | public class HeroClothingInfos : ScriptableObject // TypeDefIndex: 13269
+561954 |  | private struct HeroClothingUIScene.<LoadBg>d__63 : IAsyncStateMachine // TypeDefIndex: 13270
+561975 |  | private struct HeroClothingUIScene.<LoadCharacter>d__65 : IAsyncStateMachine // TypeDefIndex: 13271
+561997 |  | private struct HeroClothingUIScene.<LoadWeapon>d__68 : IAsyncStateMachine // TypeDefIndex: 13272
+562017 |  | private struct HeroClothingUIScene.<SetupCameraWithTransition>d__72 : IAsyncStateMachine // TypeDefIndex: 13273
+562044 | Lens.Gameplay.UI | public class HeroClothingUIScene : UIModule, IUpdateSystem // TypeDefIndex: 13274
+562337 | Lens.Gameplay.UI | public class PageHeroClothingOptions : UIOptions // TypeDefIndex: 13278
+562353 |  | private sealed class PageHeroClothing.<>c // TypeDefIndex: 13279
+562373 |  | private sealed class PageHeroClothing.<>c__DisplayClass90_0 // TypeDefIndex: 13280
+562391 | Lens.Gameplay.UI | public class PageHeroClothing : Page, IEscSystem, IUISystem, ITopBarRefreshable // TypeDefIndex: 13281
+565915 |  | public struct CellHomeDormitoryStyleSwitch.RefreshViewParams // TypeDefIndex: 13352
+565933 |  | public struct CellHomeDormitoryStyleSwitch.RefreshSpecialViewParams // TypeDefIndex: 13353
+565944 |  | private sealed class CellHomeDormitoryStyleSwitch.<>c__DisplayClass77_0 // TypeDefIndex: 13354
+565960 |  | private sealed class CellHomeDormitoryStyleSwitch.<>c__DisplayClass78_0 // TypeDefIndex: 13355
+565976 |  | private sealed class CellHomeDormitoryStyleSwitch.<>c__DisplayClass79_0 // TypeDefIndex: 13356
+565991 | Lens.Gameplay.UI | public class CellHomeDormitoryStyleSwitch : UIModule // TypeDefIndex: 13357
+566235 | Lens.Gameplay.UI | public class PageHomeDormitoryStyleSwitchUIOptions : UIOptions // TypeDefIndex: 13358
+566254 |  | private sealed class PageHomeDormitoryStyleSwitch.<>c__DisplayClass47_0 // TypeDefIndex: 13359
+566277 | Lens.Gameplay.UI | public class PageHomeDormitoryStyleSwitch : Page // TypeDefIndex: 13360
+566440 |  | private enum PageHomeDormRoleInteraction.m_interactType // TypeDefIndex: 13361
+566451 |  | private sealed class PageHomeDormRoleInteraction.<>c // TypeDefIndex: 13362
+566471 | Lens.Gameplay.UI | public class PageHomeDormRoleInteraction : Page, IEscSystem, IUISystem // TypeDefIndex: 13363
+566756 | Lens.Gameplay.UI | public class PageHomeDormRoleWipePlay : Page, IEscSystem, IUISystem // TypeDefIndex: 13364
+569515 | Lens.Gameplay.UI | public class PageGetDormFashion : Page // TypeDefIndex: 13418
+584441 | Lens.Gameplay.UI | public class ModuleHomeDorm : UIModule // TypeDefIndex: 13740
+585432 | Lens.Gameplay.UI | public class ModuleMainMenuDormitoryBG : UIModule, ICriWareMovieManager // TypeDefIndex: 13760
+653595 |  | private sealed class ModuleShopDormEntry.<>c // TypeDefIndex: 15092
+653615 |  | private sealed class ModuleShopDormEntry.<>c__DisplayClass53_0 // TypeDefIndex: 15093
+653631 | Lens.Gameplay.UI | public class ModuleShopDormEntry : UIModule // TypeDefIndex: 15094
+676037 | Lens.Gameplay.UI | public struct PresetClothColorData // TypeDefIndex: 15587
+694391 | Lens.Gameplay.UI.Home | public class HomeDormStoreEvent : EventAdapter<EHomeDormStoreEvent> // TypeDefIndex: 16035
+694400 | Lens.Gameplay.UI.Home | public enum EHomeDormStoreEvent // TypeDefIndex: 16036
+694414 |  | private sealed class HomeDormStore.<>c__DisplayClass14_0 // TypeDefIndex: 16037
+694429 | Lens.Gameplay.UI.Home | public class HomeDormStore : BaseStore // TypeDefIndex: 16038
+694490 | Lens.Gameplay.UI.Home | public class HomeDormHeroBackGroundData : BaseStoreData // TypeDefIndex: 16039
+694539 | Lens.Gameplay.UI.Home | public class HomeDormStoreRolePajamasData : BaseStoreData // TypeDefIndex: 16040
+696372 | Lens.Gameplay.UI.ShopContent | public class CellShopRecommendPetDress : UIModule // TypeDefIndex: 16083
+696997 | Lens.Gameplay.UI.ShopContent | public class ModuleShopRecommendDressSpecial : MoudleShopRecommendBase // TypeDefIndex: 16095
+697679 | Lens.Gameplay.UI.ShopContent | public class ModuleShopRecommendPetDress : MoudleShopRecommendBase // TypeDefIndex: 16104
+697815 | Lens.Gameplay.UI.ShopContent | public class ModuleShopRecommendPetDressSpecial : ModuleShopRecommendDressSpecial // TypeDefIndex: 16105
+698127 | Lens.Gameplay.UI.ShopContent | public class ModuleShopRecommendVehicleDressSpecial : ModuleShopRecommendDressSpecial // TypeDefIndex: 16110
+736471 |  | public class ExportEffectData.UpdateMagicaBoneCloth : ExportEffectData.UpdateBase // TypeDefIndex: 17054
+736597 |  | public class ExportEffectData.UpdateMagicaCloth2 : ExportEffectData.UpdateBase // TypeDefIndex: 17060
+736617 |  | public class ExportEffectData.UpdateMagicaCloth2CapsuleCollider : ExportEffectData.UpdateBase // TypeDefIndex: 17061
+736638 |  | public class ExportEffectData.UpdateMagicaCloth2SphereCollider : ExportEffectData.UpdateBase // TypeDefIndex: 17062
+736659 |  | public class ExportEffectData.UpdateMagicaCloth2PlaneCollider : ExportEffectData.UpdateBase // TypeDefIndex: 17063
+747887 |  | public enum BiologyAvatar.MagicaClothParamType // TypeDefIndex: 17280
+748990 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothDataHashList : HashListBase<int, MagicaClothData> // TypeDefIndex: 17295
+749003 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothColliderHashList : HashListBase<int, MagicaClothCollider> // TypeDefIndex: 17296
+749016 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2DataHashList : HashListBase<int, MagicaCloth2Data> // TypeDefIndex: 17297
+749029 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothAvatarPartHashList : HashListBase<string, MagicaClothAvatarPart> // TypeDefIndex: 17298
+749042 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2AvatarPartHashList : HashListBase<string, MagicaCloth2AvatarPart> // TypeDefIndex: 17299
+749055 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2ColliderHashList : HashListBase<int, MagicaCloth2Collider> // TypeDefIndex: 17300
+749268 |  | private sealed class MagicaCloth2SerializeData.<>c // TypeDefIndex: 17306
+749292 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2SerializeData // TypeDefIndex: 17307
+749362 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2Collider // TypeDefIndex: 17308
+749376 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2Data // TypeDefIndex: 17309
+749392 |  | private sealed class MagicaClothSerializeData.<>c // TypeDefIndex: 17310
+749416 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothSerializeData // TypeDefIndex: 17311
+749477 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothData // TypeDefIndex: 17312
+749497 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothCollider // TypeDefIndex: 17313
+750552 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2AvatarModel : AvatarModelBase // TypeDefIndex: 17338
+750638 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothAvatarModel : AvatarModelBase // TypeDefIndex: 17339
+751271 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2AvatarPart // TypeDefIndex: 17349
+751327 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothAvatarPart // TypeDefIndex: 17350
+751796 | Lens.Gameplay.Managers.CostumeChangeManager | public class BaseClothComponentAsset : ScriptableObject // TypeDefIndex: 17369
+751811 | Lens.Gameplay.Managers.CostumeChangeManager | public class BoneClothComponentAsset : BaseClothComponentAsset // TypeDefIndex: 17370
+751896 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothAsset : ScriptableObject // TypeDefIndex: 17374
+751940 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2Asset : ScriptableObject // TypeDefIndex: 17377
+751960 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2CapsuleColliderAsset : MagicaCloth2ColliderAsset // TypeDefIndex: 17378
+751981 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2ColliderAsset : ScriptableObject // TypeDefIndex: 17379
+752004 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2ComponentAsset : ScriptableObject // TypeDefIndex: 17380
+752037 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2PlaneColliderAsset : MagicaCloth2ColliderAsset // TypeDefIndex: 17381
+752047 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaCloth2SphereColliderAsset : MagicaCloth2ColliderAsset // TypeDefIndex: 17382
+752407 |  | public class PartIKConfig.ClothChainInfo // TypeDefIndex: 17404
+752704 |  | public enum ClothesControl.EClothesRegion // TypeDefIndex: 17418
+752718 |  | public struct ClothesControl.SStockingInfo // TypeDefIndex: 17419
+752732 | Lens.Gameplay.Managers.CostumeChangeManager | public class ClothesControl // TypeDefIndex: 17420
+752883 | Lens.Gameplay.Managers.CostumeChangeManager | public class ClothesData : IClass // TypeDefIndex: 17423
+754060 |  | public class BiologyData.MagicaClothCollider // TypeDefIndex: 17461
+754074 |  | public class BiologyData.MagicaClothData // TypeDefIndex: 17462
+754685 | Lens.Gameplay.Managers.CostumeChangeManager | public class MagicaClothPartData // TypeDefIndex: 17467
+762865 |  | public sealed class MagicaCloth2Utility.GetHashTransform : MulticastDelegate // TypeDefIndex: 17680
+762883 |  | public sealed class MagicaCloth2Utility.GetHashCollider : MulticastDelegate // TypeDefIndex: 17681
+762902 |  | private sealed class MagicaCloth2Utility.<>c__DisplayClass2_0 // TypeDefIndex: 17682
+808538 | Azur.Core.MMap | public struct ConfigAnimatorTimelineMagicClothWeightBehaviorData : IAzurConfig, IConfigAnimatorTimelineBehaviorData // TypeDefIndex: 18705
+817396 | Azur.Core.MMap | public struct ConfigMagicClothWeightBehaviorData : IAzurConfig, IConfigSkillBehaviorData // TypeDefIndex: 18790
+938036 | Azur.Gameplay.Table | public struct TDHeroClothing // TypeDefIndex: 19042
+938434 | Azur.Gameplay.Table | public struct TDClothingItem // TypeDefIndex: 19044
+938989 | Azur.Gameplay.Table | public struct TDPlayercardDress // TypeDefIndex: 19047
+939332 | Azur.Gameplay.Table | public struct TDHomeDormItem // TypeDefIndex: 19050
+941501 | Azur.Gameplay.Table | public class TDClothingItemTable : TDBaseTable<TDClothingItemTable, TDClothingItem, int> // TypeDefIndex: 19099
+941565 | Azur.Gameplay.Table | public struct TDClothingStocking // TypeDefIndex: 19100
+941656 | Azur.Gameplay.Table | public class TDClothingWardrobeSceneTable : TDBaseTable<TDClothingWardrobeSceneTable, TDClothingWardrobeScene, int> // TypeDefIndex: 19101
+946914 | Azur.Gameplay.Table | public class TDHeroClothingTable : TDBaseTable<TDHeroClothingTable, TDHeroClothing, int> // TypeDefIndex: 19212
+948564 | Azur.Gameplay.Table | public struct TDHomeDormFurnitureCamera // TypeDefIndex: 19242
+948621 | Azur.Gameplay.Table | public class TDHomeDormFurnitureCameraTable : TDBaseTable<TDHomeDormFurnitureCameraTable, TDHomeDormFurnitureCamera, int> // TypeDefIndex: 1
+948649 | Azur.Gameplay.Table | public struct TDHomeDormFurniture // TypeDefIndex: 19244
+948770 | Azur.Gameplay.Table | public class TDHomeDormFurnitureInteractpointTable : TDBaseTable<TDHomeDormFurnitureInteractpointTable, TDHomeDormFurnitureInteractpoint, in
+948798 | Azur.Gameplay.Table | public class TDHomeDormFurnitureTable : TDBaseTable<TDHomeDormFurnitureTable, TDHomeDormFurniture, int> // TypeDefIndex: 19246
+948856 |  | public struct TDHomeDormScene.HomeDormRoleDailyTopicConfigInfo // TypeDefIndex: 19247
+948864 |  | public struct TDHomeDormScene.DormSceneIdInfo // TypeDefIndex: 19248
+948873 |  | private sealed class TDHomeDormScene.<>c__DisplayClass16_0 // TypeDefIndex: 19249
+948889 |  | private sealed class TDHomeDormScene.<>c__DisplayClass17_0 // TypeDefIndex: 19250
+948905 |  | private sealed class TDHomeDormScene.<>c__DisplayClass18_0 // TypeDefIndex: 19251
+948921 |  | private sealed class TDHomeDormScene.<>c__DisplayClass19_0 // TypeDefIndex: 19252
+948936 | Azur.Gameplay.Table | public struct TDHomeDormScene // TypeDefIndex: 19253
+949115 | Azur.Gameplay.Table | public class TDHomeDormSceneTable : TDBaseTable<TDHomeDormSceneTable, TDHomeDormScene, int> // TypeDefIndex: 19254
+972055 | Azur.Gameplay.Table | public struct TDClothingFormula // TypeDefIndex: 19708
+972122 | Azur.Gameplay.Table | public class TDClothingFormulaTable : TDBaseTable<TDClothingFormulaTable, TDClothingFormula, int> // TypeDefIndex: 19709
+972147 | Azur.Gameplay.Table | public struct TDClothingOccupy // TypeDefIndex: 19710
+972178 | Azur.Gameplay.Table | public class TDClothingOccupyTable : TDBaseTable<TDClothingOccupyTable, TDClothingOccupy, int> // TypeDefIndex: 19711
+972203 | Azur.Gameplay.Table | public class TDClothingStockingTable : TDBaseTable<TDClothingStockingTable, TDClothingStocking, int> // TypeDefIndex: 19712
+972228 | Azur.Gameplay.Table | public struct TDClothingTab // TypeDefIndex: 19713
+972279 | Azur.Gameplay.Table | public class TDClothingTabTable : TDBaseTable<TDClothingTabTable, TDClothingTab, int> // TypeDefIndex: 19714
+972304 | Azur.Gameplay.Table | public struct TDClothingWardrobeScene // TypeDefIndex: 19715
+988817 | Azur.Gameplay.Table | public struct TDHomeDormFurnitureInteractpoint // TypeDefIndex: 20074
+988908 | Azur.Gameplay.Table | public class TDHomeDormItemTable : TDBaseTable<TDHomeDormItemTable, TDHomeDormItem, int> // TypeDefIndex: 20075
+988933 | Azur.Gameplay.Table | public struct TDHomeDormPlayerStandPos // TypeDefIndex: 20076
+988972 | Azur.Gameplay.Table | public class TDHomeDormPlayerStandPosTable : TDBaseTable<TDHomeDormPlayerStandPosTable, TDHomeDormPlayerStandPos, int> // TypeDefIndex: 2007
+988997 | Azur.Gameplay.Table | public struct TDHomeDormStoryText // TypeDefIndex: 20078
+989032 | Azur.Gameplay.Table | public class TDHomeDormStoryTextTable : TDBaseTable<TDHomeDormStoryTextTable, TDHomeDormStoryText, int> // TypeDefIndex: 20079
+1001985 | Azur.Gameplay.Table | public struct TDPlayercardDressList // TypeDefIndex: 20366
+1002036 | Azur.Gameplay.Table | public class TDPlayercardDressListTable : TDBaseTable<TDPlayercardDressListTable, TDPlayercardDressList, int> // TypeDefIndex: 20367
+1002061 | Azur.Gameplay.Table | public class TDPlayercardDressTable : TDBaseTable<TDPlayercardDressTable, TDPlayercardDress, int> // TypeDefIndex: 20368
+1024423 | Azur.Gameplay.StatisticPoint | public class StatisticHomeDormFurnitureInteract : IStatistic // TypeDefIndex: 20914
+1024447 | Azur.Gameplay.StatisticPoint | public class StatisticHomeDormFurnitureStocking : IStatistic // TypeDefIndex: 20915
+1029923 | Azur.Gameplay.World.WorldInteract | public class HomeDormRoleDefaultAction : WorldInteractActionBase // TypeDefIndex: 21039
+1029941 | Azur.Gameplay.World.WorldInteract | public class HomeDormRoleStateChangeAction : WorldInteractActionBase // TypeDefIndex: 21040
+1029964 |  | private sealed class HomeDormRoleTwoInteractAction.<>c // TypeDefIndex: 21041
+1029983 | Azur.Gameplay.World.WorldInteract | public class HomeDormRoleTwoInteractAction : WorldInteractActionBase // TypeDefIndex: 21042
+1030001 |  | public class HomeDormStoryBranchAction.ActionParams // TypeDefIndex: 21043
+1030015 | Azur.Gameplay.World.WorldInteract | public class HomeDormStoryBranchAction : WorldInteractActionBase // TypeDefIndex: 21044
+1030039 | Azur.Gameplay.World.WorldInteract | public class HomeDormVisitHeroInteractAction : WorldInteractActionBase // TypeDefIndex: 21045
+1036665 | Azur.Gameplay.World.Proxy | public class HomeDormProxy : SceneProxy, IProxyPrepare // TypeDefIndex: 21224
+1050213 | Azur.Gameplay.Units.World | public class HomeDormRole : WorldUnit // TypeDefIndex: 21519
+1050314 | Azur.Gameplay.Units.World | public class HomeDormRoleDailyTopicComponent : AzurUnitComponent // TypeDefIndex: 21520
+1072740 |  | private struct ActorLoadPipeline.<WaitForMagicaClothReadyAsync>d__10 : IAsyncStateMachine // TypeDefIndex: 22093
+1074395 | Azur.Gameplay.Timeline | public class ClothesOutlineHelper // TypeDefIndex: 22147
+1074461 |  | private class CustomClothesTimeline.CustomClothesTimelineState // TypeDefIndex: 22148
+1074479 |  | private sealed class CustomClothesTimeline.<>c // TypeDefIndex: 22149
+1074499 |  | private sealed class CustomClothesTimeline.<>c__DisplayClass18_0 // TypeDefIndex: 22150
+1074515 | Azur.Gameplay.Timeline | public sealed class CustomClothesTimeline : TimelineModule // TypeDefIndex: 22151
+1131942 | Azur.Gameplay.UI | public class UIDormProcessSubtitleWindowParams : UIOptions // TypeDefIndex: 23509
+1131958 | Azur.Gameplay.UI | public class PageDormProcess : Page, IEscSystem, IUISystem // TypeDefIndex: 23510
+1135276 | Azur.Gameplay.UI | public struct CellHomeDormitoryHeroBaseData // TypeDefIndex: 23590
+1135292 | Azur.Gameplay.UI | public class CellHomeDormitoryHero : UIModule // TypeDefIndex: 23591
+1135368 | Azur.Gameplay.UI | public struct CellHomeDormitoryHeroPixelBaseData // TypeDefIndex: 23592
+1135379 | Azur.Gameplay.UI | public class CellHomeDormitoryHeroPixel : UIModule // TypeDefIndex: 23593
+1135434 | Azur.Gameplay.UI | public struct CellManageDormitoryBaseData // TypeDefIndex: 23594
+1135444 | Azur.Gameplay.UI | public class CellManageDormitory : UIModule // TypeDefIndex: 23595
+1135492 | Azur.Gameplay.UI | public struct CellManageDormitoryHeroBaseData // TypeDefIndex: 23596
+1135501 | Azur.Gameplay.UI | public class CellManageDormitoryHero : UIModule // TypeDefIndex: 23597
+1135544 | Azur.Gameplay.UI | public enum EPageHomeDormitoryEvent // TypeDefIndex: 23598
+1135553 | Azur.Gameplay.UI | public class PageHomeDormitoryEvent : EventAdapter<EPageHomeDormitoryEvent> // TypeDefIndex: 23599
+1135562 | Azur.Gameplay.UI | public class PageHomeDormitoryUIOptions : UIOptions // TypeDefIndex: 23600
+1135579 |  | private sealed class PageHomeDormitory.<>c__DisplayClass61_0 // TypeDefIndex: 23601
+1135599 |  | private sealed class PageHomeDormitory.<>c__DisplayClass63_0 // TypeDefIndex: 23602
+1135615 |  | private struct PageHomeDormitory.<DelayEnableNav>d__44 : IAsyncStateMachine // TypeDefIndex: 23603
+1135636 | Azur.Gameplay.UI | public class PageHomeDormitory : CheckBattleStatePageBase, IEscSystem, IUISystem // TypeDefIndex: 23604
+1135809 | Azur.Gameplay.UI | public class PageHomeDormitoryManageEvent : EventAdapter<EPageHomeDromitoryManageEvent> // TypeDefIndex: 23606
+1135820 |  | private sealed class PageHomeDormitoryManage.<>c // TypeDefIndex: 23607
+1135840 | Azur.Gameplay.UI | public class PageHomeDormitoryManage : Page // TypeDefIndex: 23608
+1233586 | Azur.Gameplay.EditorTool.Config | public class HomeDormFurnitureCsv // TypeDefIndex: 26030
+1291360 | XLua.CSObjectWrap | public class GameplayModulesHomeDormHomeDormManagerWrap // TypeDefIndex: 27067
+1302828 | XLua.CSObjectWrap | public class LensGameplayHomeHomeModule_DormWrap // TypeDefIndex: 27158
+2200180 | Protocal.Cs | public class CardDressListInfo : ProtoPoolBase, IExtensible // TypeDefIndex: 30594
+2203577 | Protocal.Cs | public class ClothesInfo : ProtoPoolBase, IExtensible // TypeDefIndex: 30635
+2218101 | Protocal.Cs | public class SCClothesInfo : ProtoPoolBase, IExtensible // TypeDefIndex: 30818
+2218918 | Protocal.Cs | public class PresetClothesInfo : ProtoPoolBase, IExtensible // TypeDefIndex: 30832
+2243916 | Protocal.Cs | public class HomeDormInfo : ProtoPoolBase, IExtensible // TypeDefIndex: 31254
+2244087 | Protocal.Cs | public class HomeDormData : ProtoPoolBase, IExtensible // TypeDefIndex: 31256
+2244136 | Protocal.Cs | public class DormHeroPajamas : ProtoPoolBase, IExtensible // TypeDefIndex: 31257
+2244193 | Protocal.Cs | public class DormHeroBackGround : ProtoPoolBase, IExtensible // TypeDefIndex: 31258
+2244286 | Protocal.Cs | public class DormHerosInfo : ProtoPoolBase, IExtensible // TypeDefIndex: 31259
+2244343 | Protocal.Cs | public class CSRoleDormDressUp : ProtoPoolBase, IExtensible // TypeDefIndex: 31260
+2244400 | Protocal.Cs | public class CSHomeDormCheckInfo : ProtoPoolBase, IExtensible // TypeDefIndex: 31261
+2244493 | Protocal.Cs | public class CSHomeDormName : ProtoPoolBase, IExtensible // TypeDefIndex: 31262
+2244551 | Protocal.Cs | public class SCDormHeroInfo : ProtoPoolBase, IExtensible // TypeDefIndex: 31263
+2244590 | Protocal.Cs | public class CSHomeDormEnter : ProtoPoolBase, IExtensible // TypeDefIndex: 31264
+2374649 |  | private sealed class IPAddress.ReadOnlyIPAddress : IPAddress // TypeDefIndex: 34042
+2374659 | System.Net | public class IPAddress // TypeDefIndex: 34043
+2374839 | System.Net | internal class IPAddressParser // TypeDefIndex: 34044
+2378185 | System.Net | public class SocketAddress // TypeDefIndex: 34142
+2381123 |  | private sealed class Dns.GetHostAddressesCallback : MulticastDelegate // TypeDefIndex: 34231
+2385565 | System.Net.NetworkInformation | public enum DuplicateAddressDetectionState // TypeDefIndex: 34315
+2385577 | System.Net.NetworkInformation | public abstract class GatewayIPAddressInformation // TypeDefIndex: 34316
+2385593 | System.Net.NetworkInformation | public class GatewayIPAddressInformationCollection : ICollection<GatewayIPAddressInformation>, IEnumerable<GatewayIPAddressInformation>, IEn
+2385640 | System.Net.NetworkInformation | public class IPAddressCollection : ICollection<IPAddress>, IEnumerable<IPAddress>, IEnumerable // TypeDefIndex: 34318
+2385686 | System.Net.NetworkInformation | public abstract class IPAddressInformation // TypeDefIndex: 34319
+2385710 | System.Net.NetworkInformation | public class IPAddressInformationCollection : ICollection<IPAddressInformation>, IEnumerable<IPAddressInformation>, IEnumerable // TypeDefIn
+2385896 | System.Net.NetworkInformation | public abstract class MulticastIPAddressInformation : IPAddressInformation // TypeDefIndex: 34328
+2385906 | System.Net.NetworkInformation | public class MulticastIPAddressInformationCollection : ICollection<MulticastIPAddressInformation>, IEnumerable<MulticastIPAddressInformation
+2386069 | System.Net.NetworkInformation | public class PhysicalAddress // TypeDefIndex: 34334
+2386166 | System.Net.NetworkInformation | internal class SystemGatewayIPAddressInformation : GatewayIPAddressInformation // TypeDefIndex: 34339
+2386184 | System.Net.NetworkInformation | internal class SystemIPAddressInformation : IPAddressInformation // TypeDefIndex: 34340
+2386212 | System.Net.NetworkInformation | internal class SystemMulticastIPAddressInformation : MulticastIPAddressInformation // TypeDefIndex: 34341
+2386238 | System.Net.NetworkInformation | public abstract class UnicastIPAddressInformation : IPAddressInformation // TypeDefIndex: 34342
+2386282 | System.Net.NetworkInformation | public class UnicastIPAddressInformationCollection : ICollection<UnicastIPAddressInformation>, IEnumerable<UnicastIPAddressInformation>, IEn
+2386624 | System.Net.NetworkInformation | internal class Win32IPAddressCollection : IPAddressCollection // TypeDefIndex: 34358
+2387001 | System.Net.NetworkInformation | internal struct Win32_IP_ADAPTER_ADDRESSES // TypeDefIndex: 34376
+2387119 | System.Net.NetworkInformation | internal struct Win32_IP_ADAPTER_ANYCAST_ADDRESS // TypeDefIndex: 34380
+2387128 | System.Net.NetworkInformation | internal struct Win32_IP_ADAPTER_DNS_SERVER_ADDRESS // TypeDefIndex: 34381
+2387137 | System.Net.NetworkInformation | internal struct Win32_IP_ADAPTER_MULTICAST_ADDRESS // TypeDefIndex: 34382
+2387146 | System.Net.NetworkInformation | internal struct Win32_IP_ADAPTER_GATEWAY_ADDRESS // TypeDefIndex: 34383
+2387155 | System.Net.NetworkInformation | internal struct Win32_IP_ADAPTER_WINS_SERVER_ADDRESS // TypeDefIndex: 34384
+2387164 | System.Net.NetworkInformation | internal struct Win32_IP_ADAPTER_UNICAST_ADDRESS // TypeDefIndex: 34385
+2387188 | System.Net.NetworkInformation | internal struct Win32_SOCKET_ADDRESS // TypeDefIndex: 34387
+2387201 | System.Net.NetworkInformation | internal class Win32UnicastIPAddressInformation : UnicastIPAddressInformation // TypeDefIndex: 34388
+2389374 | System.Net.Sockets | public enum AddressFamily // TypeDefIndex: 34427
+2390606 | System.Net.Mail | public class MailAddress // TypeDefIndex: 34466
+2442752 | UnityEngine.UIElements | internal enum AddressMode // TypeDefIndex: 35524
+2576673 |  | private struct FixedUpdate.PhysicsClothFixedUpdate // TypeDefIndex: 37154
+2576709 |  | internal struct PreUpdate.PhysicsClothUpdate // TypeDefIndex: 37161
+2577077 |  | public struct PostLateUpdate.PhysicsSkinnedClothBeginUpdate // TypeDefIndex: 37234
+2577082 |  | public struct PostLateUpdate.PhysicsSkinnedClothFinishUpdate // TypeDefIndex: 37235
+2684255 | YoStar.SDK.Net.Bean | public class DetectionAddress // TypeDefIndex: 39599
+2690196 |  | public class Aliyun.DETECTION_ADDRESS // TypeDefIndex: 39767
+2798743 |  | private struct ProximaEmbeddedServer.<GetIpAddress>d__12 : IAsyncStateMachine // TypeDefIndex: 41928
+2891401 | MagicaCloth2 | public interface IMagicaCloth // TypeDefIndex: 42831
+2891460 | MagicaCloth2 | public abstract class ClothBehaviour : MonoBehaviour // TypeDefIndex: 42834
+2891490 | MagicaCloth2 | public enum ClothForceMode // TypeDefIndex: 42835
+2891503 |  | private sealed class ClothInitSerializeData.<>c__DisplayClass13_0 // TypeDefIndex: 42836
+2891522 |  | private sealed class ClothInitSerializeData.<>c__DisplayClass14_0 // TypeDefIndex: 42837
+2891541 |  | private sealed class ClothInitSerializeData.<>c__DisplayClass15_0 // TypeDefIndex: 42838
+2891560 |  | private sealed class ClothInitSerializeData.<>c__DisplayClass16_0 // TypeDefIndex: 42839
+2891579 | MagicaCloth2 | public class ClothInitSerializeData : ITransform // TypeDefIndex: 42840
+2891623 | MagicaCloth2 | public enum ClothMeshWriteMode // TypeDefIndex: 42841
+2891632 | MagicaCloth2 | public enum ClothNormalAxis // TypeDefIndex: 42842
+2891651 | MagicaCloth2 | public struct ClothParameters // TypeDefIndex: 42843
+2891679 |  | private struct ClothProcess.GenerateSelectionJob : IJobParallelFor // TypeDefIndex: 42844
+2891707 |  | public class ClothProcess.RenderMeshInfo // TypeDefIndex: 42845
+2891722 |  | public class ClothProcess.PaintMapData // TypeDefIndex: 42846
+2891740 |  | public enum ClothProcess.ClothType // TypeDefIndex: 42847
+2891752 |  | private sealed class ClothProcess.<>c // TypeDefIndex: 42848
+2891772 |  | private sealed class ClothProcess.<>c__DisplayClass10_0 // TypeDefIndex: 42849
+2891791 |  | private sealed class ClothProcess.<>c__DisplayClass10_1 // TypeDefIndex: 42850
+2891814 |  | private sealed class ClothProcess.<>c__DisplayClass125_0 // TypeDefIndex: 42851
+2891833 |  | private sealed class ClothProcess.<>c__DisplayClass126_0 // TypeDefIndex: 42852
+2891852 |  | private struct ClothProcess.<RuntimeBuildAsync>d__10 : IAsyncStateMachine // TypeDefIndex: 42853
+2891876 | MagicaCloth2 | public class ClothProcess : IDisposable, IValid, ITransform // TypeDefIndex: 42854
+2892175 |  | public enum ClothSerializeData.PaintMode // TypeDefIndex: 42855
+2892187 |  | private class ClothSerializeData.TempBuffer // TypeDefIndex: 42856
+2892230 |  | private sealed class ClothSerializeData.<>c // TypeDefIndex: 42857
+2892254 | MagicaCloth2 | public class ClothSerializeData : IDataValidate, IValid, ITransform // TypeDefIndex: 42858
+2892352 | MagicaCloth2 | public class ClothSerializeData2 : IDataValidate, IValid, ITransform // TypeDefIndex: 42859
+2892385 | MagicaCloth2 | public enum ClothUpdateMode // TypeDefIndex: 42860
+2894061 |  | public enum MagicaCloth.EMagicClothType // TypeDefIndex: 42929
+2894078 | MagicaCloth2 | public class MagicaCloth : ClothBehaviour, IValid, IMagicaCloth // TypeDefIndex: 42930
+2894781 | MagicaCloth2 | public class ClothManager : IManager, IDisposable, IValid // TypeDefIndex: 42948
+2899597 |  | public enum ClothDebugSettings.DebugAxis // TypeDefIndex: 43062
+2899608 | MagicaCloth2 | public class ClothDebugSettings // TypeDefIndex: 43063
+2908650 | MagicaCloth2 | public class MagicaClothProcessingException : Exception // TypeDefIndex: 43114
+2908666 | MagicaCloth2 | public class MagicaClothCanceledException : Exception // TypeDefIndex: 43115
+2909565 |  | private struct VirtualMesh.Proxy_BoneClothApplayTransformFlagJob : IJobParallelFor // TypeDefIndex: 43150
+2911754 |  | public enum BaseCloth.EMagicClothType // TypeDefIndex: 43227
+2911771 |  | private sealed class BaseCloth.<>c // TypeDefIndex: 43228
+2911790 | Lens.Gameplay.Tools.MagicaCloth | public abstract class BaseCloth : PhysicsTeam, IMagicaCloth // TypeDefIndex: 43229
+2913247 |  | public enum BoneClothTarget.ConnectionMode // TypeDefIndex: 43246
+2913263 | Lens.Gameplay.Tools.MagicaCloth | public class BoneClothTarget : IDataHash, IBoneReplace // TypeDefIndex: 43247
+2913341 |  | private class ClothData.RestoreDistanceWork // TypeDefIndex: 43248
+2913354 |  | private class ClothData.PenetrationBone // TypeDefIndex: 43249
+2913367 |  | private class ClothData.PenetrationWork // TypeDefIndex: 43250
+2913383 |  | private class ClothData.VertexInfo // TypeDefIndex: 43251
+2913401 |  | private sealed class ClothData.<>c // TypeDefIndex: 43252
+2913429 |  | private sealed class ClothData.<>c__DisplayClass110_0 // TypeDefIndex: 43253
+2913445 |  | private sealed class ClothData.<>c__DisplayClass111_0 // TypeDefIndex: 43254
+2913461 |  | private sealed class ClothData.<>c__DisplayClass114_0 // TypeDefIndex: 43255
+2913478 | Lens.Gameplay.Tools.MagicaCloth | public class ClothData : ShareDataObject // TypeDefIndex: 43256
+2913694 |  | public enum ClothParams.Algorithm // TypeDefIndex: 43257
+2913705 |  | public enum ClothParams.TeleportMode // TypeDefIndex: 43258
+2913716 |  | public enum ClothParams.AdjustMode // TypeDefIndex: 43259
+2913727 |  | public enum ClothParams.PenetrationMode // TypeDefIndex: 43260
+2913736 |  | public enum ClothParams.PenetrationAxis // TypeDefIndex: 43261
+2913749 |  | public enum ClothParams.ParamType // TypeDefIndex: 43262
+2913781 | Lens.Gameplay.Tools.MagicaCloth | public class ClothParams // TypeDefIndex: 43263
+2914430 |  | private sealed class ClothSetup.<>c__DisplayClass2_0 // TypeDefIndex: 43264
+2914453 | Lens.Gameplay.Tools.MagicaCloth | public class ClothSetup // TypeDefIndex: 43265
+2914506 | Lens.Gameplay.Tools.MagicaCloth | public class MagicaBoneCloth : BaseCloth // TypeDefIndex: 43266
+2914839 | Lens.Gameplay.Tools.MagicaCloth | public class MagicaMeshCloth : BaseCloth // TypeDefIndex: 43268
+2921974 |  | public class DressUpControl.AvatarPartsGroup // TypeDefIndex: 43448
+2921990 | Lens.Gameplay.Tools.MagicaCloth | public class DressUpControl : MonoBehaviour // TypeDefIndex: 43449
+2922440 | Lens.Gameplay.Tools.MagicaCloth | public interface IEditorCloth // TypeDefIndex: 43462
+2987758 |  | public class GrounderIK.ClothBoneChain // TypeDefIndex: 44078
+3045982 | BestHTTP | internal enum SOCKSAddressTypes // TypeDefIndex: 45424
+3299844 |  | public class X520.EmailAddress : X520.AttributeTypeAndValue // TypeDefIndex: 50020
+3424297 | UnityEngine | public struct ClothSphereColliderPair // TypeDefIndex: 53362
+3424310 | UnityEngine | public struct ClothSkinningCoefficient // TypeDefIndex: 53363
+3424321 | UnityEngine | public sealed class Cloth : Component // TypeDefIndex: 53364
+
+=== HomeDorm* 成员 : 0

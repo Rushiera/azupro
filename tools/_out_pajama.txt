@@ -1,0 +1,141 @@
+
+===== class HomeDormStore @line 694429: public class HomeDormStore : BaseStore // TypeDefIndex: 16038
+694430 | {
+694431 | // Fields
+694432 | private HomeRoleDailyTopicData m_homeDormRoleDailyTopicData; // 0x18
+694433 | private ulong m_DormRoleGuid; // 0x20
+694434 | public bool IsHomeDormTwoInteractionAchievementCompleteCache; // 0x28
+694435 | [CompilerGenerated]
+694436 | private HomeDormHeroBackGroundData <homeDormHeroBackGroundData>k__BackingField; // 0x30
+694438 | // Properties
+694439 | public HomeRoleDailyTopicData HomeRoleDailyTopicData { get; }
+694440 | public HomeDormHeroBackGroundData homeDormHeroBackGroundData { get; set; }
+694442 | // Methods
+694444 | // RVA: 0x367D9C0 Offset: 0x367C7C0 VA: 0x18367D9C0
+694445 | public HomeRoleDailyTopicData get_HomeRoleDailyTopicData() { }
+694447 | // RVA: 0x367CD90 Offset: 0x367BB90 VA: 0x18367CD90 Slot: 4
+694448 | public override void Initialize() { }
+694450 | // RVA: 0x367D3F0 Offset: 0x367C1F0 VA: 0x18367D3F0
+694451 | public void OnSCDormHeroInfo_6217(int errorCode, SCDormHeroInfo dormHeroInfo) { }
+694453 | // RVA: 0x367D220 Offset: 0x367C020 VA: 0x18367D220
+694454 | public void OnHomeSync(int errCode, SCHomeSync scHomeSync) { }
+694456 | // RVA: 0x367CBE0 Offset: 0x367B9E0 VA: 0x18367CBE0 Slot: 5
+694457 | public override void Clear() { }
+694459 | // RVA: 0x367D2F0 Offset: 0x367C0F0 VA: 0x18367D2F0
+694460 | public void OnRegisterEvent(EHomeDormStoreEvent eventMessage, IEventDispatcher.Listener<EHomeDormStoreEvent> listener) { }
+694462 | // RVA: 0x367D4C0 Offset: 0x367C2C0 VA: 0x18367D4C0
+694463 | public void OnUnregisterEvent(EHomeDormStoreEvent eventMessage, IEventDispatcher.Listener<EHomeDormStoreEvent> listener) { }
+694465 | // RVA: 0x367D160 Offset: 0x367BF60 VA: 0x18367D160
+694466 | public int OnGetDormRoleId() { }
+694468 | // RVA: 0x367D110 Offset: 0x367BF10 VA: 0x18367D110
+694469 | public ulong OnGetDormRoleGuid() { }
+694471 | // RVA: 0x367CE50 Offset: 0x367BC50 VA: 0x18367CE50
+694472 | public List<int> OnGetAllFurnitureId(int roleId) { }
+694474 | // RVA: 0x367D5C0 Offset: 0x367C3C0 VA: 0x18367D5C0
+694475 | public void ReqHeroInOrOutHomeDormitory(uint buildingGuid, ulong heroGuidOfIn, ulong heroGuidOfOut, uint index, Action callback) { }
+694477 | [CompilerGenerated]
+694478 | // RVA: 0x367DA10 Offset: 0x367C810 VA: 0x18367DA10
+694479 | public HomeDormHeroBackGroundData get_homeDormHeroBackGroundData() { }
+694481 | [CompilerGenerated]
+694482 | // RVA: 0x367DA60 Offset: 0x367C860 VA: 0x18367DA60
+694483 | private void set_homeDormHeroBackGroundData(HomeDormHeroBackGroundData value) { }
+694485 | // RVA: 0x367D7B0 Offset: 0x367C5B0 VA: 0x18367D7B0
+694486 | public void .ctor() { }
+694487 | }
+694489 | // Namespace: Lens.Gameplay.UI.Home
+
+===== class HomeDormRole @line 1050213: public class HomeDormRole : WorldUnit // TypeDefIndex: 21519
+1050214 | {
+1050215 | // Fields
+1050216 | private const int INTERACT_STORY_BRANCH_ID = 116;
+1050217 | [CompilerGenerated]
+1050218 | private int <RoleId>k__BackingField; // 0x1B0
+1050219 | private int m_CurTalkId; // 0x1B4
+1050220 | [CompilerGenerated]
+1050221 | private EntityHandle <Entity>k__BackingField; // 0x1B8
+1050222 | private Dictionary<int, WorldInteractObject> m_interactDic; // 0x1C0
+1050223 | public List<Renderer> npcRendererList; // 0x1C8
+1050224 | public List<MaterialPropertyBlock> npcRendererMaterialPropertyBlockList; // 0x1D0
+1050226 | // Properties
+1050227 | public override string ClassName { get; }
+1050228 | public int RoleId { get; set; }
+1050229 | public EntityHandle Entity { get; set; }
+1050231 | // Methods
+1050233 | // RVA: 0x4471430 Offset: 0x4470230 VA: 0x184471430 Slot: 5
+1050234 | public override string get_ClassName() { }
+1050236 | [CompilerGenerated]
+1050237 | // RVA: 0x44714E0 Offset: 0x44702E0 VA: 0x1844714E0
+1050238 | public int get_RoleId() { }
+1050240 | [CompilerGenerated]
+1050241 | // RVA: 0x44715A0 Offset: 0x44703A0 VA: 0x1844715A0
+1050242 | private void set_RoleId(int value) { }
+1050244 | // RVA: 0x4470EC0 Offset: 0x446FCC0 VA: 0x184470EC0
+1050245 | public void Populate(int roleId) { }
+1050247 | [CompilerGenerated]
+1050248 | // RVA: 0x4471490 Offset: 0x4470290 VA: 0x184471490
+1050249 | public EntityHandle get_Entity() { }
+1050251 | [CompilerGenerated]
+1050252 | // RVA: 0x4471530 Offset: 0x4470330 VA: 0x184471530
+1050253 | private void set_Entity(EntityHandle value) { }
+1050255 | // RVA: 0x4470470 Offset: 0x446F270 VA: 0x184470470 Slot: 12
+1050256 | protected override void OnCreate(VarList varlist) { }
+1050258 | // RVA: 0x446F290 Offset: 0x446E090 VA: 0x18446F290 Slot: 74
+1050259 | public override void GenAOIObjectData() { }
+1050261 | // RVA: 0x4470BF0 Offset: 0x446F9F0 VA: 0x184470BF0 Slot: 83
+1050262 | protected override void OnWorldInstanceCreated(IWorldInstance worldInstance) { }
+1050264 | // RVA: 0x446FF00 Offset: 0x446ED00 VA: 0x18446FF00
+1050265 | protected void InitWorldEntitySystem() { }
+1050267 | // RVA: 0x446FF50 Offset: 0x446ED50 VA: 0x18446FF50 Slot: 85
+1050268 | protected override void OnAOIItemGoOutOfRange(IAOIItem aoiItem) { }
+1050270 | // RVA: 0x44706D0 Offset: 0x446F4D0 VA: 0x1844706D0
+1050271 | public void OnRefreshRegisterInteract(bool force = False) { }
+1050273 | // RVA: 0x44700A0 Offset: 0x446EEA0 VA: 0x1844700A0
+1050274 | private WorldInteractData OnAddInteractData(int interactId, string interactParam, LangString btnName, string btnIcon) { }
+1050276 | // RVA: 0x4470890 Offset: 0x446F690 VA: 0x184470890
+1050277 | private void OnRemoveAllInteract() { }
+1050279 | // RVA: 0x4470AD0 Offset: 0x446F8D0 VA: 0x184470AD0
+1050280 | private void OnRemoveInteractByInteractId(int interactId) { }
+1050282 | // RVA: 0x44704E0 Offset: 0x446F2E0 VA: 0x1844704E0
+1050283 | private int OnGetRoleTalkId() { }
+1050285 | // RVA: 0x446F880 Offset: 0x446E680 VA: 0x18446F880
+1050286 | private void InitModelHomeDormSettings() { }
+1050288 | // RVA: 0x446F5C0 Offset: 0x446E3C0 VA: 0x18446F5C0
+1050289 | public void InitMaterial() { }
+1050291 | // RVA: 0x446F1A0 Offset: 0x446DFA0 VA: 0x18446F1A0
+1050292 | private void DisposeMaterial() { }
+1050294 | // RVA: 0x446F430 Offset: 0x446E230 VA: 0x18446F430
+1050295 | private void InitMaterialWetnessParams() { }
+1050297 | // RVA: 0x4470F50 Offset: 0x446FD50 VA: 0x184470F50
+1050298 | public void ResetMaterialWetnessParams() { }
+1050300 | // RVA: 0x446F2E0 Offset: 0x446E0E0 VA: 0x18446F2E0
+1050301 | public float GetWetness() { }
+1050303 | // RVA: 0x44711D0 Offset: 0x446FFD0 VA: 0x1844711D0
+1050304 | public void SetWetness(float wetness) { }
+1050306 | // RVA: 0x4470FA0 Offset: 0x446FDA0 VA: 0x184470FA0
+1050307 | public void SetLookAtIkEnableStatus(bool isEnable) { }
+1050309 | // RVA: 0x44713E0 Offset: 0x44701E0 VA: 0x1844713E0
+1050310 | public void .ctor() { }
+1050311 | }
+1050313 | // Namespace: Azur.Gameplay.Units.World
+
+
+===== LurukaPS 源码 pajama / dorm 命中 =====
+proto\lua\proto\Home.proto:853: repeated .cs.DormHeroPajamas hero_pajamas = 1 [json_name = "heroPajamas"];
+proto\lua\proto\Home.proto:857: message DormHeroPajamas {
+proto\lua\proto\Home.proto:860: optional uint32 pajamas_itemid = 2 [json_name = "pajamasItemid"];
+src\home-dorm.js:82: home.dorm = { hero_pajamas: [], back_ground_scene: { rewards: [] }, hero_back_ground: [] }
+src\home-dorm.js:178: data.hero_pajamas === undefined || Array.isArray(data.hero_pajamas),
+src\home-dorm.js:179: 'Saved dorm pajamas are malformed',
+src\home-dorm.js:184: // Assignment projection only; preserve raw pajamas and style ownership.
+src\home-dorm.js:185: hero_pajamas: (data.hero_pajamas ?? []).filter((entry) => actorIds.has(String(entry.hero_id))),
+src\handlers\home-dorm.js:198: data.hero_pajamas = data.hero_pajamas.filter((entry) => entry.hero_id !== actor.guid)
+src\handlers\home-dorm.js:199: data.hero_pajamas.push({ hero_id: actor.guid, pajamas_itemid: background.itemid })
+test\home-dorm-availability-current.test.js:108: s.home.dorm.hero_pajamas.push({ hero_id: oldGuid, pajamas_itemid: 10400101 })
+test\home-dorm-availability-current.test.js:128: pajamas: before.home.dorm.hero_pajamas,
+test\home-dorm-availability-current.test.js:150: assert(!projected.hero_pajamas.some((h) => h.hero_id === oldGuid))
+test\home-dorm-availability-current.test.js:157: pajamas: copy.home.dorm.hero_pajamas,
+test\home-dorm.test.js:118: test('exclusive styles are immediately available, duplicate grants remain unique, and night scenes and pajamas work', () => {
+test\home-dorm.test.js:145: assert.equal(sync.dorm.hero_pajamas.find((x) => x.hero_id === f.actor(101010).guid).pajamas_itemid, 0)
+test\home-dorm.test.js:327: test('relogin migrates missing exclusive ownership, preserves selected styles and pajamas, and is idempotent', () => {
+test\home-dorm.test.js:334: pajamas = f.state().home.dorm.hero_pajamas
+test\home-dorm.test.js:348: assert.deepEqual(f.state().home.dorm.hero_pajamas, pajamas)
