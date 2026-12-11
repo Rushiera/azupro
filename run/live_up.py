@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 
 import ui_hide as UH    # noqa: E402
 import i18n_live as IL  # noqa: E402
+import wm_hide_all as WM  # noqa: E402
 
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -85,6 +86,10 @@ def apply_hide(path):
             bad += 1
             print('HIDE|FAIL|%s|after=%s|exc=%s' % (name, after, r.get('exc', '-')))
     print('HIDE|ok=%d|bad=%d|total=%d' % (ok, bad, len(items or [])))
+    # 补一刀全量：同名对象有多份实例（3 份 `[WaterMark]`），而 `GameObject.Find` 只回第一个激活的
+    # → 逐名循环漏隐，这里用「场景内 includeInactive + Resources 资产面」两路合并补全。
+    # 判据：`HIDE_ALL|tot=…hid=…err=`；hid=0 表示本来已全隐（幂等）。
+    print('HIDE_ALL|%s' % WM.hide_all())
     return bad == 0
 
 

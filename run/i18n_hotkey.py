@@ -35,6 +35,7 @@ sys.path.insert(0, HERE)
 
 import ui_hide as UH    # noqa: E402
 import i18n_live as IL  # noqa: E402
+import wm_hide_all as WM  # noqa: E402
 
 TABLE = os.path.join(HERE, 'i18n_live.json')
 HIDE = os.path.join(HERE, 'ui_hide.json')
@@ -205,6 +206,13 @@ def apply_screen(table, pats=None, do_hide=True):
             if go:
                 UH.set_active(go, False)
                 hid += 1
+        # 每 10 轮补一次全量（`Find` 只回**第一个激活**的同名对象——实测有 3 份 `[WaterMark]`，
+        # 换页 / 切场景新建的实例只有 includeInactive+Resources 那一路捡得到；todo #179）。
+        apply_screen.n = getattr(apply_screen, 'n', 0) + 1
+        if apply_screen.n % 10 == 1:
+            r = WM.hide_all(wait=1.5)
+            if r and 'hid=' in r and 'hid=0' not in r:
+                print('WM_ALL|%s' % r)
     hide_ms = int((time.time() - t_hide) * 1000)
     t_scan = time.time()
     items = IL.scan()

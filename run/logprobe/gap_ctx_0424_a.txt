@@ -1,0 +1,12 @@
+=== gap_ctx · MJLog_2026_1211_0424_11.log ===
+file_lines=672215 needles=2 before=1 max=2
+
+--- NEEDLE ["PausableClock] total=0 shown=0
+
+--- NEEDLE [Cannot] total=3 shown=2
+ 161689 | 
+ 161690 | [07:16:10.935][1][Error]-[AOI]-[AOI_DEBUG][EnemyGroupUnit][SetServerPresenceState] Cannot map server agent. Agent:216172782115283810 State:Appear ObjID:1500002 ObjIndex:-1
+
+ 465639 | 
+ 465640 | [19:33:56.180][1][Error]-[AOI]-[AOI_DEBUG][EnemyGroupUnit][SetServerPresenceState] Cannot map server agent. Agent:216172782114983828 State:Appear ObjID:1200020 ObjIndex:-1
+

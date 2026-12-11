@@ -1,0 +1,70 @@
+=== gap_ctx2 · MJLog_2026_1211_0424_11.log ===
+file_lines=674360 needles=5 max=1
+
+--- NEEDLE [rsp_syncHomeBuilding] total=51 shown=1
+  49814 | 	E:/JenkinsPipeline/P3.Daily.PC.JP.OB1.0.Release/Client/Assets\../Lua/src\core\ui\manager\store\baseStore.lua:294: in function 'core.ui.manager.store.baseStore.call'
+  49815 | 	E:/JenkinsPipeline/P3.Daily.PC.JP.OB1.0.Release/Client/Assets\../Lua/src\ui\store\home\homeAction.lua:159: in function 'ui.store.home.homeAction.rsp_syncHomeBuilding'
+  49816 | 	E:/JenkinsPipeline/P3.Daily.PC.JP.OB1.0.Release/Client/Assets\../Lua/src\ui\auxiliary\serverListener.lua:261: in function 'ui/auxiliary/serverListener.socket_6102'
+  49817 | 	[C]: in function 'xpcall'
+  49818 | 	E:/JenkinsPipeline/P3.Daily.PC.JP.OB1.0.Release/Client/Assets\../Lua/src\core\net.lua:182: in function 'core.net._receiveMessage'
+  49819 | 	(...tail calls...)
+
+
+--- NEEDLE [socket_6102] total=51 shown=1
+  49815 | 	E:/JenkinsPipeline/P3.Daily.PC.JP.OB1.0.Release/Client/Assets\../Lua/src\ui\store\home\homeAction.lua:159: in function 'ui.store.home.homeAction.rsp_syncHomeBuilding'
+  49816 | 	E:/JenkinsPipeline/P3.Daily.PC.JP.OB1.0.Release/Client/Assets\../Lua/src\ui\auxiliary\serverListener.lua:261: in function 'ui/auxiliary/serverListener.socket_6102'
+  49817 | 	[C]: in function 'xpcall'
+  49818 | 	E:/JenkinsPipeline/P3.Daily.PC.JP.OB1.0.Release/Client/Assets\../Lua/src\core\net.lua:182: in function 'core.net._receiveMessage'
+  49819 | 	(...tail calls...)
+
+
+--- NEEDLE [OnEventRefreshPet] total=51 shown=1
+  49791 |   at XLua.LuaTable.Get[T] (System.Object key) [0x00000] in <00000000000000000000000000000000>:0 
+  49792 |   at Lens.Gameplay.UI.ModuleProductInfoNormal.OnEventRefreshPet (XLua.LuaTable homeBuilds) [0x00000] in <00000000000000000000000000000000>:0 
+  49793 |   at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00000] in <00000000000000000000000000000000>:0 
+  49794 |   at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <00000000000000000000000000000000>:0 
+  49795 |   at XLua.OverloadMethodWrap.Call (System.IntPtr L) [0x00000] in <00000000000000000000000000000000>:0 
+  49796 |   at XLua.MethodWrap.Call (System.IntPtr L) [0x00000] in <00000000000000000000000000000000>:0 
+  49797 |   at XLua.StaticLuaCallbacks.DelegateCall (System.IntPtr L) [0x00000] in <00000000000000000000000000000000>:0 
+  49798 |   at XLua.LuaDLL.LuaRef.lua_pcall (System.IntPtr L, System.Int32 nArgs, System.Int32 nResults, System.Int32 errfunc) [0x00000] in <00000000000000000000000000000000>:0 
+  49799 |   at XLua.LuaFunction.Action[T] (T a) [0x00000] in <00000000000000000000000000000000>:0 
+  49800 |   at Azur.Gameplay.Core.Net.NetLuaPlugin.OnMsgReceive (Azur.Gameplay.Core.Net.INetMsg msg) [0x00000] in <00000000000000000000000000000000>:0 
+  49801 |   at Lens.Framework.Managers.NetMessage.ReceiveNetMsg (Azur.Gameplay.Core.Net.INetMsg msg) [0x00000] in <00000000000000000000000000000000>:0 
+  49802 |   at Azur.Gameplay.Core.Net.MainChannel.OnReceiveMsg (Azur.Gameplay.Core.Net.INetMsg msg) [0x00000] in <00000000000000000000000000000000>:0 
+  49803 |   at Lens.Framework.Managers.NetMsgProcessor.ProcessMsgQueue () [0x00000] in <00000000000000000000000000000000>:0 
+  49804 |   at Lens.Framework.Managers.TcpSocket.Update () [0x00000] in <00000000000000000000000000000000>:0 
+
+
+--- NEEDLE [ModuleProductInfo] total=51 shown=1
+  49791 |   at XLua.LuaTable.Get[T] (System.Object key) [0x00000] in <00000000000000000000000000000000>:0 
+  49792 |   at Lens.Gameplay.UI.ModuleProductInfoNormal.OnEventRefreshPet (XLua.LuaTable homeBuilds) [0x00000] in <00000000000000000000000000000000>:0 
+  49793 |   at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00000] in <00000000000000000000000000000000>:0 
+  49794 |   at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <00000000000000000000000000000000>:0 
+  49795 |   at XLua.OverloadMethodWrap.Call (System.IntPtr L) [0x00000] in <00000000000000000000000000000000>:0 
+  49796 |   at XLua.MethodWrap.Call (System.IntPtr L) [0x00000] in <00000000000000000000000000000000>:0 
+  49797 |   at XLua.StaticLuaCallbacks.DelegateCall (System.IntPtr L) [0x00000] in <00000000000000000000000000000000>:0 
+  49798 |   at XLua.LuaDLL.LuaRef.lua_pcall (System.IntPtr L, System.Int32 nArgs, System.Int32 nResults, System.Int32 errfunc) [0x00000] in <00000000000000000000000000000000>:0 
+  49799 |   at XLua.LuaFunction.Action[T] (T a) [0x00000] in <00000000000000000000000000000000>:0 
+  49800 |   at Azur.Gameplay.Core.Net.NetLuaPlugin.OnMsgReceive (Azur.Gameplay.Core.Net.INetMsg msg) [0x00000] in <00000000000000000000000000000000>:0 
+  49801 |   at Lens.Framework.Managers.NetMessage.ReceiveNetMsg (Azur.Gameplay.Core.Net.INetMsg msg) [0x00000] in <00000000000000000000000000000000>:0 
+  49802 |   at Azur.Gameplay.Core.Net.MainChannel.OnReceiveMsg (Azur.Gameplay.Core.Net.INetMsg msg) [0x00000] in <00000000000000000000000000000000>:0 
+  49803 |   at Lens.Framework.Managers.NetMsgProcessor.ProcessMsgQueue () [0x00000] in <00000000000000000000000000000000>:0 
+  49804 |   at Lens.Framework.Managers.TcpSocket.Update () [0x00000] in <00000000000000000000000000000000>:0 
+
+
+--- NEEDLE [can not assign nil to System.UInt64] total=51 shown=1
+  49789 | 
+  49790 | [06:25:27.481][1][Error]-[Lua]-c# exception:can not assign nil to System.UInt64,stack:  at XLua.LuaTable.Get[TKey,TValue] (TKey key, TValue& value) [0x00000] in <00000000000000000000000000000000>:0 
+  49791 |   at XLua.LuaTable.Get[T] (System.Object key) [0x00000] in <00000000000000000000000000000000>:0 
+  49792 |   at Lens.Gameplay.UI.ModuleProductInfoNormal.OnEventRefreshPet (XLua.LuaTable homeBuilds) [0x00000] in <00000000000000000000000000000000>:0 
+  49793 |   at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00000] in <00000000000000000000000000000000>:0 
+  49794 |   at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <00000000000000000000000000000000>:0 
+  49795 |   at XLua.OverloadMethodWrap.Call (System.IntPtr L) [0x00000] in <00000000000000000000000000000000>:0 
+  49796 |   at XLua.MethodWrap.Call (System.IntPtr L) [0x00000] in <00000000000000000000000000000000>:0 
+  49797 |   at XLua.StaticLuaCallbacks.DelegateCall (System.IntPtr L) [0x00000] in <00000000000000000000000000000000>:0 
+  49798 |   at XLua.LuaDLL.LuaRef.lua_pcall (System.IntPtr L, System.Int32 nArgs, System.Int32 nResults, System.Int32 errfunc) [0x00000] in <00000000000000000000000000000000>:0 
+  49799 |   at XLua.LuaFunction.Action[T] (T a) [0x00000] in <00000000000000000000000000000000>:0 
+  49800 |   at Azur.Gameplay.Core.Net.NetLuaPlugin.OnMsgReceive (Azur.Gameplay.Core.Net.INetMsg msg) [0x00000] in <00000000000000000000000000000000>:0 
+  49801 |   at Lens.Framework.Managers.NetMessage.ReceiveNetMsg (Azur.Gameplay.Core.Net.INetMsg msg) [0x00000] in <00000000000000000000000000000000>:0 
+  49802 |   at Azur.Gameplay.Core.Net.MainChannel.OnReceiveMsg (Azur.Gameplay.Core.Net.INetMsg msg) [0x00000] in <00000000000000000000000000000000>:0 
+
