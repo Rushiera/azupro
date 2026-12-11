@@ -1,0 +1,516 @@
+{
+ "tag": "v13",
+ "t0": "2026-12-12 01:32:00",
+ "steps": [
+  {
+   "t": 0.15,
+   "msg": "statics AzurWorld",
+   "ok": true,
+   "items": 142
+  },
+  {
+   "t": 0.15,
+   "msg": "getfield",
+   "field": "AzurWorld.<playerMgr>k__BackingField",
+   "ok": true,
+   "value": "0x17175f9bd0",
+   "type": "Azur.Gameplay.PlayerModule.PlayerManager"
+  },
+  {
+   "t": 0.15,
+   "msg": "getfield",
+   "field": "PlayerManager.m_PlayerDataCenter",
+   "ok": true,
+   "value": "0x17175fa0f0",
+   "type": "Azur.Gameplay.PlayerModule.PlayerDataCenter"
+  },
+  {
+   "t": 0.15,
+   "msg": "getfield",
+   "field": "PlayerDataCenter.myPlayerData",
+   "ok": true,
+   "value": "0x1717627dc0",
+   "type": "Azur.Gameplay.PlayerModule.MyPlayerData"
+  },
+  {
+   "t": 0.15,
+   "msg": "MyPlayerData",
+   "ptr": "0x1717627dc0"
+  },
+  {
+   "t": 0.16,
+   "msg": "getfield",
+   "field": "MyPlayerData.baseInfoData",
+   "ok": true,
+   "value": "0x1717627d10",
+   "type": "Azur.Gameplay.PlayerModule.PlayerInfoData"
+  },
+  {
+   "t": 0.16,
+   "msg": "getfield",
+   "field": "PlayerInfoData.id",
+   "ok": true,
+   "value": "1",
+   "type": "System.UInt32"
+  },
+  {
+   "t": 0.17,
+   "msg": "getfield",
+   "field": "PlayerInfoData.playerName",
+   "ok": false,
+   "value": null,
+   "type": null
+  },
+  {
+   "t": 0.17,
+   "msg": "identity",
+   "player_id": 1,
+   "name": null
+  },
+  {
+   "t": 0.17,
+   "msg": "getfield",
+   "field": "MyPlayerData.m_MainControlEntityId",
+   "ok": true,
+   "value": "90004",
+   "type": "System.Int32"
+  },
+  {
+   "t": 0.17,
+   "msg": "getfield",
+   "field": "MyPlayerData.<mainControlType>k__BackingField",
+   "ok": true,
+   "value": "1",
+   "type": "Azur.Gameplay.PlayerModule.EPlayerMainControlType"
+  },
+  {
+   "t": 0.18,
+   "msg": "getfield",
+   "field": "MyPlayerData.formationHeroes",
+   "ok": true,
+   "value": "0x1717629c60",
+   "type": "System.Collections.Generic.Dictionary<System.Int32,Azur.Gameplay.PlayerModule.FormationHero>"
+  },
+  {
+   "t": 0.18,
+   "msg": "getfield",
+   "field": "MyPlayerData.m_FormationMainControlIndex",
+   "ok": true,
+   "value": "0",
+   "type": "System.Int32"
+  },
+  {
+   "t": 0.18,
+   "msg": "getfield",
+   "field": "MyPlayerData.m_ReviveStatus",
+   "ok": true,
+   "value": "0",
+   "type": "Azur.Gameplay.PlayerModule.EPlayerReviveStatus"
+  },
+  {
+   "t": 0.39,
+   "msg": "invoke get_mainControlEntityId",
+   "ret": "90004",
+   "exc": "0x0",
+   "ret_type": "System.Int32"
+  },
+  {
+   "t": 0.39,
+   "msg": "getfield",
+   "field": "PlayerManager.<myPlayerUnit>k__BackingField",
+   "ok": true,
+   "value": "0x2f840ed00",
+   "type": "Azur.Gameplay.PlayerModule.MyPlayerUnit"
+  },
+  {
+   "t": 0.39,
+   "msg": "getfield",
+   "field": "PlayerManager.m_ControllerBox",
+   "ok": true,
+   "value": "0x17175fa180",
+   "type": "Azur.Gameplay.PlayerModule.ControllerBox"
+  },
+  {
+   "t": 0.39,
+   "msg": "unit",
+   "myPlayerUnit": "0x2f840ed00",
+   "controllerBox": "0x17175fa180"
+  },
+  {
+   "t": 0.6,
+   "msg": "invoke GetIsIdle",
+   "ret": "1",
+   "exc": "0x0"
+  },
+  {
+   "t": 0.8,
+   "msg": "invoke GetIsSwimming",
+   "ret": "0",
+   "exc": "0x0"
+  },
+  {
+   "t": 1.01,
+   "msg": "invoke GetIsReviveStatus",
+   "ret": "0",
+   "exc": "0x0"
+  },
+  {
+   "t": 1.24,
+   "msg": "pos(mainControlPosition)",
+   "ret": "0x18c2b4e600",
+   "xyz": [
+    -313.6683,
+    157.4438,
+    152.041
+   ],
+   "raw": "60daf5410000000000000000000000008bd59cc39e711d437f0a184300000000"
+  }
+ ],
+ "get": {
+  "AzurWorld.statics": {
+   "ok": true,
+   "class": "AzurWorld",
+   "image": "Assembly-CSharp.dll",
+   "statics": {
+    "m_Instance": "0x1717b58a20",
+    "<WorldCreated>k__BackingField": "true",
+    "<IsExiting>k__BackingField": "false",
+    "<proxyCenter>k__BackingField": "0x1717969de0",
+    "<service>k__BackingField": "0x171799b120",
+    "<unitMatrix>k__BackingField": "0x17179cd480",
+    "<WorldElapseMgr>k__BackingField": "0x17178bc8f0",
+    "<PausableClockMgr>k__BackingField": "0x170238e620",
+    "<GraphOwnerMgr>k__BackingField": "0x1717aec6c0",
+    "<EngineFunctionWrapMgr>k__BackingField": "0x170238e5b0",
+    "<AbsMgr>k__BackingField": "0x1717af15a0",
+    "<GamePermission>k__BackingField": "0x1717b20960",
+    "<HUDMgr>k__BackingField": "0x17178bd780",
+    "<HUDDispatcher>k__BackingField": "0x1717b1ff00",
+    "<screenHudMgr>k__BackingField": "0x1717b25000",
+    "<WorldCameraMgr>k__BackingField": "0x1717b61ea0",
+    "<MontageMgr>k__BackingField": "0x1717b467e0",
+    "<WorldInstanceMgr>k__BackingField": "0x17178bc820",
+    "<AOI>k__BackingField": "0x1717b09240",
+    "<worldUnitMgr>k__BackingField": "0x1719b3f200",
+    "<breakableItemMgr>k__BackingField": "0x1717b1fc80",
+    "<WorldMapMgr>k__BackingField": "0x1717453360",
+    "<worldNpcMgr>k__BackingField": "0x17178bd600",
+    "<AirWallRepatriateMgr>k__BackingField": "0x171749bd20",
+    "<actWaitMgr>k__BackingField": "0x1717b1fc00",
+    "<processMgr>k__BackingField": "0x171749bcb0",
+    "<playerMgr>k__BackingField": "0x17175f9bd0",
+    "<visbleMgr>k__BackingField": "0x1717627c60",
+    "<avatarMgr>k__BackingField": "0x17175f88c0",
+    "<formationMgr>k__BackingField": "0x1717b1f680",
+    "<mountMgr>k__BackingField": "0x1717627bb0",
+    "<positionMgr>k__BackingField": "0x17176a89c0",
+    "<heroMgr>k__BackingField": "0x17176e36c0",
+    "<petMgr>k__BackingField": "0x17176a8600",
+    "<buffMgr>k__BackingField": "0x17175f8370",
+    "<PuzzleMgr>k__BackingField": "0x1717b1f180",
+    "<TaskMgr>k__BackingField": "0x17022e1d80",
+    "<JourneyMgr>k__BackingField": "0x171793e900",
+    "<HomeMgr>k__BackingField": "0x1717904d10",
+    "<HomeDormMgr>k__BackingField": "0x1717601870",
+    "<HomeDormPlayMgr>k__BackingField": "0x1717906410",
+    "<ActivityManager>k__BackingField": "0x1717a50e00",
+    "<EcologyMgr>k__BackingField": "0x17179c0420",
+    "<StaminaChestMgr>k__BackingField": "0x171749bb60",
+    "<BossFirstChestMgr>k__BackingField": "0x171749baf0",
+    "<DungeonMgr>k__BackingField": "0x17176020e0",
+    "<ChallengeMgr>k__BackingField": "0x1717a50d80",
+    "<RVOMgr>k__BackingField": "0x1717a8e2d0",
+    "<CommonActionFactory>k__BackingField": "0x1717a97fa0",
+    "<STPMgr>k__BackingField": "0x1717a50d00",
+    "<EMPMgr>k__BackingField": "0x1717a50c80",
+    "<EEPMgr>k__BackingField": "0x1717b0ef30",
+    "<EnemyGroupMgr>k__BackingField": "0x17178bd3c0",
+    "<DropItemMgr>k__BackingField": "0x1717b0e2d0",
+    "<ItemCdMgr>k__BackingField": "0x1717a97c30",
+    "<SceneEffectHelper>k__BackingField": "0x1717a97b40",
+    "<ConditionMgr>k__BackingField": "0x1717b40ab0",
+    "<StatisticPointMgr>k__BackingField": "0x1717b40990",
+    "<FeatureControlMgr>k__BackingField": "0x1717b41a80",
+    "<ShortcutGuidePcMgr>k__BackingField": "0x1717a50b80",
+    "<RewardMsgMgr>k__BackingField": "0x1717a97780",
+    "<PlayableUnitMgr>k__BackingField": "0x1717627840",
+    "<ScanMgr>k__BackingField": "0x1717601780",
+    "<RedDotMgr>k__BackingField": "0x17178bd240",
+    "<RandomEvtMgr>k__BackingField": "0x17178bd180",
+    "<photoMgr>k__BackingField": "0x171748af00",
+    "<fishingMgr>k__BackingField": "0x171749b070",
+    "<PamiMgr>k__BackingField": "0x171749b000",
+    "<ScreenGuideMgr>k__BackingField": "0x17174cef50",
+    "<StoryMgr>k__BackingField": "0x17178bd0c0",
+    "<OnLookTimelineMgr>k__BackingField": "0x1717a50b00",
+    "<NpcDialogMgr>k__BackingField": "0x1717466360",
+    "<DormProcessMgr>k__BackingField": "0x17174fdf00",
+    "<UIBattleDataMgr>k__BackingField": "0x17174fde60",
+    "<FreedomDialogMgr>k__BackingField": "0x17174cee70",
+    "<InsertionDialogueCoordinator>k__BackingField": "0x1717a50a80",
+    "<WeatherMgr>k__BackingField": "0x1717627790",
+    "<QualityOverrideMgr>k__BackingField": "0x17174cee00",
+    "<InteractMgr>k__BackingField": "0x1717601690",
+    "<InteractHudMgr>k__BackingField": "0x1717a50a00",
+    "<ScreenUIMgr>k__BackingField": "0x17174ced20",
+    "<KiBoDuelSceneMgr>k__BackingField": "0x17022e1000",
+    "<KiboDuelArenaMgr>k__BackingField": "0x1719054930",
+    "<NestCoopKiboDuelMgr>k__BackingField": "0x17179cb640",
+    "<kiboRingSimulatorSceneMgr>k__BackingField": "0x1717b1e480",
+    "<FunctionModuleForbidMgr>k__BackingField": "0x17174cecb0",
+    "<FunctionJumpMgr>k__BackingField": "0x17175b65a0",
+    "<MapMgr>k__BackingField": "0x17178bc5b0",
+    "<PetCatchManagerMgr>k__BackingField": "0x17190547e0",
+    "<rogueMgr>k__BackingField": "0x1717a50680",
+    "<traceMgr>k__BackingField": "0x1717484240",
+    "<AreaTriggerBuffMgr>k__BackingField": "0x1717671a20",
+    "<AreaTriggerActionMgr>k__BackingField": "0x17174cec40",
+    "<WorldUnitGroupManager>k__BackingField": "0x17174fddc0",
+    "<MultipleDungeonMgr>k__BackingField": "0x1717671480",
+    "<MusicGameMgr>k__BackingField": "0x1719054690",
+    "<UIRestoreMgr>k__BackingField": "0x17174cebd0",
+    "<uiCommonDataMgr>k__BackingField": "0x1717670a00",
+    "<AreaCheckMgr>k__BackingField": "0x1717a50600",
+    "<DialogueInteractMgr>k__BackingField": "0x17174fdd20",
+    "<KiboDuelSystemMgr>k__BackingField": "0x171748ae00",
+    "<KiboDuelSystemSceneMgr>k__BackingField": "0x1717670780",
+    "<NestCoopMgr>k__BackingField": "0x17176276e0",
+    "<MultiTeamMgr>k__BackingField": "0x17178bd000",
+    "<IntegrateMgr>k__BackingField": "0x17174ceb60",
+    "<BagMgr>k__BackingField": "0x17177b2c00",
+    "<SoulEssenceMgr>k__BackingField": "0x17174fd460",
+    "<AccessoryMgr>k__BackingField": "0x17174fd3c0",
+    "<ItemMgr>k__BackingField": "0x1717ada300",
+    "<PriorityQueueManager>k__BackingField": "0x1717ada180",
+    "<FlymsgManager>k__BackingField": "0x17174fd320",
+    "<MythicalPetFlymsgMgr>k__BackingField": "0x1717b59be0",
+    "<ChatMgr>k__BackingField": "0x1717ab5080",
+    "<areaManager>k__BackingField": "0x17190542a0",
+    "<popperPartyMgr>k__BackingField": "0x17176013c0",
+    "<SpecialMonsterHudManager>k__BackingField": "0x171743b750",
+    "<abbysManager>k__BackingField": "0x1717b59780",
+    "<GachaMgr>k__BackingField": "0x1717ab5000",
+    "<KiboArenaSystemMgr>k__BackingField": "0x1717562660",
+    "<scenarioManager>k__BackingField": "0x1717627580",
+    "<CommonTimeManager>k__BackingField": "0x17173c5300",
+    "<RewardManager>k__BackingField": "0x17174ce310",
+    "<PlayTimerManager>k__BackingField": "0x17174ea880",
+    "<DungeonEntrustManager>k__BackingField": "0x17175a6900",
+    "<abyssMgr>k__BackingField": "0x1717627160",
+    "<culTrialMgr>k__BackingField": "0x17174ea800",
+    "<QuickItemMgr>k__BackingField": "0x17174fd280",
+    "<giftMgr>k__BackingField": "0x1717b02280",
+    "<guideMgr>k__BackingField": "0x17174b3480",
+    "<MultiPlayerCityMgr>k__BackingField": "0x17178bc270",
+    "<MallMgr>k__BackingField": "0x171757f640",
+    "<ManagedBattleMgr>k__BackingField": "0x17174ce2a0",
+    "<SettingManager>k__BackingField": "0x1717588c00",
+    "<JumpMgr>k__BackingField": "0x17174ea700",
+    "<FriendManager>k__BackingField": "0x17175889c0",
+    "<LeftHudFocusMgr>k__BackingField": "0x17174ea680",
+    "<AnniversaryManager>k__BackingField": "0x1717588720",
+    "<kiboFollowManager>k__BackingField": "0x17174fd0a0",
+    "<KiboAreaManager>k__BackingField": "0x1717acf380",
+    "<SettlementMgr>k__BackingField": "0x1717652dc0",
+    "<StandbyMgr>k__BackingField": "0x17174fd000",
+    "<SceneLayerMgr>k__BackingField": "0x1717653ba0"
+   }
+  },
+  "AzurWorld.<playerMgr>k__BackingField": {
+   "ok": true,
+   "value": "0x17175f9bd0",
+   "type": "Azur.Gameplay.PlayerModule.PlayerManager"
+  },
+  "PlayerManager.m_PlayerDataCenter": {
+   "ok": true,
+   "value": "0x17175fa0f0",
+   "type": "Azur.Gameplay.PlayerModule.PlayerDataCenter"
+  },
+  "PlayerDataCenter.myPlayerData": {
+   "ok": true,
+   "value": "0x1717627dc0",
+   "type": "Azur.Gameplay.PlayerModule.MyPlayerData"
+  },
+  "MyPlayerData.baseInfoData": {
+   "ok": true,
+   "value": "0x1717627d10",
+   "type": "Azur.Gameplay.PlayerModule.PlayerInfoData"
+  },
+  "PlayerInfoData.id": {
+   "ok": true,
+   "value": "1",
+   "type": "System.UInt32"
+  },
+  "PlayerInfoData.playerName": {
+   "ok": false,
+   "value": null,
+   "type": null
+  },
+  "MyPlayerData.m_MainControlEntityId": {
+   "ok": true,
+   "value": "90004",
+   "type": "System.Int32"
+  },
+  "MyPlayerData.<mainControlType>k__BackingField": {
+   "ok": true,
+   "value": "1",
+   "type": "Azur.Gameplay.PlayerModule.EPlayerMainControlType"
+  },
+  "MyPlayerData.formationHeroes": {
+   "ok": true,
+   "value": "0x1717629c60",
+   "type": "System.Collections.Generic.Dictionary<System.Int32,Azur.Gameplay.PlayerModule.FormationHero>"
+  },
+  "MyPlayerData.m_FormationMainControlIndex": {
+   "ok": true,
+   "value": "0",
+   "type": "System.Int32"
+  },
+  "MyPlayerData.m_ReviveStatus": {
+   "ok": true,
+   "value": "0",
+   "type": "Azur.Gameplay.PlayerModule.EPlayerReviveStatus"
+  },
+  "PlayerManager.<myPlayerUnit>k__BackingField": {
+   "ok": true,
+   "value": "0x2f840ed00",
+   "type": "Azur.Gameplay.PlayerModule.MyPlayerUnit"
+  },
+  "PlayerManager.m_ControllerBox": {
+   "ok": true,
+   "value": "0x17175fa180",
+   "type": "Azur.Gameplay.PlayerModule.ControllerBox"
+  }
+ },
+ "playerMgr": "0x17175f9bd0",
+ "myPlayerData": "0x1717627dc0",
+ "identity": {
+  "baseInfoData": "0x1717627d10",
+  "player_id": 1,
+  "name": null
+ },
+ "fields": {
+  "m_MainControlEntityId": 90004,
+  "mainControlType": 1,
+  "formationHeroes": "0x1717629c60",
+  "formationMainControlIndex": 0,
+  "reviveStatus": 0
+ },
+ "invoke_get_mainControlEntityId": {
+  "ok": true,
+  "raw": "OK method=get_mainControlEntityId argc=0 ret_type=System.Int32 ret=90004 exc=0x0 hdr=0000000000000000945f0100000000000000000000000000",
+  "parsed": {
+   "method": "get_mainControlEntityId",
+   "argc": "0",
+   "ret_type": "System.Int32",
+   "ret": "90004",
+   "exc": "0x0",
+   "hdr": "0000000000000000945f0100000000000000000000000000"
+  },
+  "method": "get_mainControlEntityId",
+  "argc": "0",
+  "ret_type": "System.Int32",
+  "ret": "90004",
+  "exc": "0x0",
+  "hdr": "0000000000000000945f0100000000000000000000000000"
+ },
+ "unit": {
+  "myPlayerUnit": "0x2f840ed00",
+  "m_ControllerBox": "0x17175fa180"
+ },
+ "invoke_GetIsIdle": {
+  "ok": true,
+  "raw": "OK method=GetIsIdle argc=0 ret_type=System.Boolean ret=1 exc=0x0 hdr=000000000000000001000000000000000000000000000000",
+  "parsed": {
+   "method": "GetIsIdle",
+   "argc": "0",
+   "ret_type": "System.Boolean",
+   "ret": "1",
+   "exc": "0x0",
+   "hdr": "000000000000000001000000000000000000000000000000"
+  },
+  "method": "GetIsIdle",
+  "argc": "0",
+  "ret_type": "System.Boolean",
+  "ret": "1",
+  "exc": "0x0",
+  "hdr": "000000000000000001000000000000000000000000000000"
+ },
+ "invoke_GetIsSwimming": {
+  "ok": true,
+  "raw": "OK method=GetIsSwimming argc=0 ret_type=System.Boolean ret=0 exc=0x0 hdr=000000000000000000000000000000000000000000000000",
+  "parsed": {
+   "method": "GetIsSwimming",
+   "argc": "0",
+   "ret_type": "System.Boolean",
+   "ret": "0",
+   "exc": "0x0",
+   "hdr": "000000000000000000000000000000000000000000000000"
+  },
+  "method": "GetIsSwimming",
+  "argc": "0",
+  "ret_type": "System.Boolean",
+  "ret": "0",
+  "exc": "0x0",
+  "hdr": "000000000000000000000000000000000000000000000000"
+ },
+ "invoke_GetIsReviveStatus": {
+  "ok": true,
+  "raw": "OK method=GetIsReviveStatus argc=0 ret_type=System.Boolean ret=0 exc=0x0 hdr=000000000000000000000000000000000000000000000000",
+  "parsed": {
+   "method": "GetIsReviveStatus",
+   "argc": "0",
+   "ret_type": "System.Boolean",
+   "ret": "0",
+   "exc": "0x0",
+   "hdr": "000000000000000000000000000000000000000000000000"
+  },
+  "method": "GetIsReviveStatus",
+  "argc": "0",
+  "ret_type": "System.Boolean",
+  "ret": "0",
+  "exc": "0x0",
+  "hdr": "000000000000000000000000000000000000000000000000"
+ },
+ "invoke_get_mainControlPosition": {
+  "ok": true,
+  "raw": "OK method=get_mainControlPosition argc=0 ret_type=UnityEngine.Vector3 ret=0x18c2b4e600 exc=0x0 hdr=00000000000000008bd59cc39e711d437f0a184300000000",
+  "parsed": {
+   "method": "get_mainControlPosition",
+   "argc": "0",
+   "ret_type": "UnityEngine.Vector3",
+   "ret": "0x18c2b4e600",
+   "exc": "0x0",
+   "hdr": "00000000000000008bd59cc39e711d437f0a184300000000"
+  },
+  "method": "get_mainControlPosition",
+  "argc": "0",
+  "ret_type": "UnityEngine.Vector3",
+  "ret": "0x18c2b4e600",
+  "exc": "0x0",
+  "hdr": "00000000000000008bd59cc39e711d437f0a184300000000"
+ },
+ "pos_raw": {
+  "ret": "0x18c2b4e600",
+  "hex": "60daf5410000000000000000000000008bd59cc39e711d437f0a184300000000"
+ },
+ "pos": [
+  -313.6683,
+  157.4438,
+  152.041
+ ],
+ "verdict": {
+  "identity_ok": false,
+  "field_nonzero": true,
+  "invoke_nonzero": true,
+  "consistent": true,
+  "formationHeroes_nonnull": true,
+  "mainControlType": 1,
+  "entity_id": 90004,
+  "pos": [
+   -313.6683,
+   157.4438,
+   152.041
+  ]
+ }
+}

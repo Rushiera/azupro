@@ -227,6 +227,8 @@ struct Il2 {
     method_get_return_type: usize,
     thread_attach: usize,
     string_new: usize,
+    class_from_il2cpp_type: usize,
+    class_is_enum: usize,
 }
 
 static IL2: OnceLock<Option<Il2>> = OnceLock::new();
@@ -279,6 +281,8 @@ fn il2() -> Option<&'static Il2> {
             let mrt = gp(ga, b"il2cpp_method_get_return_type\0");
             let tatt = gp(ga, b"il2cpp_thread_attach\0");
             let snew = gp(ga, b"il2cpp_string_new\0");
+            let cfit = gp(ga, b"il2cpp_class_from_il2cpp_type\0");
+            let cie = gp(ga, b"il2cpp_class_is_enum\0");
             if [
                 dg as usize, dga as usize, agi as usize, ign as usize, cfn as usize, cgm as usize,
                 cmfn as usize, mgn as usize, cgt as usize, tgo as usize, cgn as usize, gns as usize,
@@ -328,6 +332,8 @@ fn il2() -> Option<&'static Il2> {
                 method_get_return_type: mrt as usize,
                 thread_attach: tatt as usize,
                 string_new: snew as usize,
+                class_from_il2cpp_type: cfit as usize,
+                class_is_enum: cie as usize,
             })
         }
     })
@@ -793,6 +799,26 @@ fn read_str_at(ptr: *mut c_void) -> String {
     }
 }
 
+/// 判 Il2CppType 是否 enum（值类型，按 4 字节读）。导出缺失时返回 false（行为回退到原样）。
+fn ty_is_enum(tp: *mut c_void) -> bool {
+    unsafe {
+        let i = match il2() {
+            Some(v) => v,
+            None => return false,
+        };
+        if i.class_from_il2cpp_type == 0 || i.class_is_enum == 0 || tp.is_null() {
+            return false;
+        }
+        let cls = std::mem::transmute::<usize, extern "system" fn(*mut c_void) -> *mut c_void>(
+            i.class_from_il2cpp_type,
+        )(tp);
+        if cls.is_null() {
+            return false;
+        }
+        std::mem::transmute::<usize, extern "system" fn(*mut c_void) -> u8>(i.class_is_enum)(cls) != 0
+    }
+}
+
 fn read_value(raw: *mut u8, ty: &str) -> String {
     unsafe {
         match ty {
@@ -879,10 +905,16 @@ fn statics_json(ns: &str, name: &str) -> String {
                 continue;
             }
             let nm = cstr((i.field_get_name)(f));
-            let ty = cstr((i.type_get_name)((i.field_get_type)(f)));
+            let ftype = (i.field_get_type)(f);
+            let ty = cstr((i.type_get_name)(ftype));
+            let ty_read = if ty_is_enum(ftype) {
+                "System.UInt32".to_string()
+            } else {
+                ty.clone()
+            };
             let mut buf = [0u8; 8];
             fsv(f, buf.as_mut_ptr() as *mut c_void);
-            out.push(format!("\"{}\":\"{}\"", nm, read_value(buf.as_mut_ptr(), &ty)));
+            out.push(format!("\"{}\":\"{}\"", nm, read_value(buf.as_mut_ptr(), &ty_read)));
         }
     }
     format!(
@@ -915,7 +947,14 @@ fn getfield_json(ns: &str, name: &str, field: &str, obj_hex: &str) -> String {
             if cstr((i.field_get_name)(f)) != field {
                 continue;
             }
-            let ty = cstr((i.type_get_name)((i.field_get_type)(f)));
+            let ftype = (i.field_get_type)(f);
+            let ty = cstr((i.type_get_name)(ftype));
+            // 🔴 enum 是值类型（4 字节）。按引用读 8 字节会拼上相邻字段 ⇒ 读成垃圾（实测 `_currentBattleType` = 0x5f9d370002627879）。
+            let ty_read = if ty_is_enum(ftype) {
+                "System.UInt32".to_string()
+            } else {
+                ty.clone()
+            };
             let mut buf = [0u8; 8];
             let flags = if i.field_get_flags != 0 {
                 std::mem::transmute::<usize, extern "system" fn(*mut c_void) -> i32>(
@@ -945,7 +984,7 @@ fn getfield_json(ns: &str, name: &str, field: &str, obj_hex: &str) -> String {
                 "{{\"ok\":true,\"field\":\"{}\",\"type\":\"{}\",\"value\":\"{}\"}}",
                 field,
                 ty,
-                read_value(buf.as_mut_ptr(), &ty)
+                read_value(buf.as_mut_ptr(), &ty_read)
             );
         }
     }
