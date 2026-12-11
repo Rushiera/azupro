@@ -1,16 +1,16 @@
 {
- "t": "2026-12-11 02:53:57",
+ "t": "2026-12-12 01:32:01",
  "title_query": "AzurPromiliaJP",
  "foreground": {
   "hwnd": 3474036,
-  "text": "并发协议面板 - Google Chrome",
+  "text": "GitHub PR含义 - DeepSeek - Google Chrome",
   "pid": 39248,
-  "proc": "\"chrome.exe\",\"39248\",\"Console\",\"1\",\"390,152 K\""
+  "proc": "\"chrome.exe\",\"39248\",\"Console\",\"1\",\"384,152 K\""
  },
  "game": {
-  "hwnd": 6564490,
+  "hwnd": 15604268,
   "text": "AzurPromiliaJP",
-  "pid": 21948
+  "pid": 20936
  },
  "is_game_foreground": false,
  "fg_visible": true,

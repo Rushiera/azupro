@@ -1,0 +1,7 @@
+=== gap_ctx2 · MJLog_2026_1212_0134_50.log ===
+file_lines=73818 needles=1 max=5
+
+--- NEEDLE [Cannot map server agent] total=1 shown=1
+  58848 | [03:14:01.826][1][Important]-[MJSDK相关]-[YoStarSDK][2026-12-12 03:14:01.826 +08:00] [JapanSDKStrategy:373 -> LogGameEvent] eveName=[client_loading]dict=[Dictionary`2={"baseData":"{\"log_id\":\"42_client_loading_1797016441816_504\",\"log_timestamp\":1797016441816,\"device_id\":\"7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c\",\"open_id\":\"10001\",\"role_id\":1,\"game_id\":42,\"app_id\":424,\"platform\":\"WindowsPlayer\",\"server_id\":\"LurukaPS\",\"role_level\":17,\"node_id\":\"lurukaps-0\",\"related_event_log_id\":\"42_1_1797016441816_504\",\"init_trace_id\":\"\",\"previous_trace_id\":\"\",\"current_trace_id\":\"\",\"appver\":\"1.0.0.16\",\"session_id\":\"\",\"player_uuid\":1}","eventData":"{\"map_before\":200,\"map_after\":6370,\"time\":8}","customData":""}]
+  58849 | [03:14:31.551][1][Error]-[AOI]-[AOI_DEBUG][EnemyGroupUnit][SetServerPresenceState] Cannot map server agent. Agent:216172782115283809 State:Appear ObjID:1500001 ObjIndex:-1
+

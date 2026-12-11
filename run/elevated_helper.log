@@ -453,3 +453,5 @@ REQ {'cmd': 'kill', 'pid': 39260} -> {'ok': True, 'pid': 39260}
 REQ {'cmd': 'kill', 'pid': 6036} -> {'ok': True, 'pid': 6036}
 REQ {'cmd': 'kill', 'pid': 25900} -> {'ok': True, 'pid': 25900}
 REQ {'cmd': 'kill', 'pid': 47408} -> {'ok': True, 'pid': 47408}
+REQ {'cmd': 'click', 'x': 100, 'y': 100} -> {'ok': True, 'client': [100, 100], 'screen': [100, 100]}
+REQ {'cmd': 'activate'} -> {'ok': True, 'hwnd': 15604268, 'foreground': False}
