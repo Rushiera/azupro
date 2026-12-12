@@ -63,3 +63,14 @@ raw/dump-index/types.json
 # 落点 backups/（现役 azur_backup.py，内容寻址）与 data-backups/*.sqlite（早期 k292 的历史快照，保留不删）
 backups/
 data-backups/*.sqlite
+
+# 运行期大日志（2026-12-13 QualityCheck BLOCK：run/probe_requests.jsonl = 398.84 MB，纯运行时请求流水）
+run/probe_requests.jsonl
+
+# bundle 名 / 图形枚举索引（可由 .r 原件重建；单件 0.4–3.7 MB，条数随资源版本变）
+run/idx_*.jsonl
+run/idx_*.jsonl.cur
+run/idx_*.jsonl.bad
+
+# 运行期截图（binary，非判据源；判据看 MJLog 与台账）
+run/*.png
