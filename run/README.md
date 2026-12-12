@@ -10,6 +10,7 @@
 
 | 件 | 作用 | 判据 / 用法 |
 |:--|:--|:--|
+| **`azur_backup.py`**（2026-12-12 新增） | **存档 + 服务端码定时快照与一键整体回滚**：每 180 s 拍 `data/azur.sqlite`（sqlite3 backup API 热备，失败退化 db+wal+shm 复制）+ `LurukaPS/src`、`configs` 树（树哈希不变则复用 tgz）；内容寻址存 `backups/objects/`；**只在游戏进程在跑时**按 180 s 拍（游戏不在不拍）；**不设上限、不自动删**（`--gc` 仅手动诊断） | `--once` · `--period 180`（常驻）· `--status` · `--list` · `--gc [--apply]` · `--restore <ts\|latest> [--apply] [--force-stop]`；判据 = `SNAP\|<ts>\|rev=\|map=\|tasks=\|db=` 与 `--status` 的 `age_s/stale`；回滚前自动把现役存 `vendor-backup/pre-restore-<ts>/`，32001 有 node 时拒绝恢复（`--force-stop` 才停）；**取代 2026-12-12 09:47 停用的 `k292_autobackup.py`**（其 `data-backups/` 5 份历史快照保留不删） |
 | **`round.py`** | 实验轮现场检查 + 占轮 + 探针结果收敛 | `status` / `preflight [--candidate <ver>]` / `claim` / `release` / `report <jsonl>`；**`--candidate`** = 候选轮通道（部署件 == `agent/dwmapi_mods_<ver>.dll` → `[WARN]` 不 BLOCK，lock 记 `candidate`；前置 selftest 8/8，收工必写判定）；口径表 → `ccbp:L3/azupro/G-观测面.md` |
 | **`probe.py`** | 统一探针骨架（阶段机 + 动作列表）——一轮可验多假设 | `--tag X --actions "wait_engine,stats,wait_round,instance,kcp,poke:k48,sleep:3,stats,log,judge:rxPkts>=1"`；输出 `<tag>_probe.jsonl` |
 | **`deploy_agent.py`** | 部署 agent dll：游戏在跑则拒 + 原子写 tmp→replace + SHA 核对 + 备份 + `deploy_log.jsonl` | `--ver v10` / `--dry` / `--restore` / `--wait 100` |

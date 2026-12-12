@@ -58,3 +58,8 @@ vendor-backup/i18n_flip/
 
 # dump.cs 类型索引（52,860 类型；k182_dump_index.py --build 4 s 可重建）
 raw/dump-index/types.json
+
+# 存档快照（主理人 2026-12-12：进游戏才拍 · 不设上限 · 不进历史；单份 ≈6 MB）
+# 落点 backups/（现役 azur_backup.py，内容寻址）与 data-backups/*.sqlite（早期 k292 的历史快照，保留不删）
+backups/
+data-backups/*.sqlite
