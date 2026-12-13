@@ -40,6 +40,8 @@ set "RUNDIR=D:\Mau\WorkSpace\azupro\run"
 set "GAMEDIR=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 set "GEXE=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP.exe"
 set "VSTR=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r"
+set "ROCKETDIR=D:\SteamLibrary\Game\YostarGames\Rocket 管理器"
+set "ROCKET=D:\SteamLibrary\Game\YostarGames\Rocket 管理器\Rocket.exe"
 
 echo ==========================================
 echo   azupro 启动链
@@ -87,21 +89,40 @@ if errorlevel 1 (
 )
 echo.
 
-echo [6/8] 独占打开探针（显示 BUSY 说明旧进程没退干净，起游戏会报 error code 32）...
+echo [6/10] 独占打开探针（显示 BUSY 说明旧进程没退干净，起游戏会报 error code 32）...
 "%PY%" "%RUNDIR%\vstr_lock_probe.py" "%VSTR%"
 echo.
 
-echo [7/8] 启动游戏（工作目录必须是游戏根 + 带 launcher 启动参数，否则会提示「请使用启动器启动游戏」）...
+echo [7/10] 确保 3DMigoto 文件在位（缺失才补；d3dx.ini 已存在则不动，保护本地服改动）...
+if not exist "%GAMEDIR%\d3d11.dll" copy /y "%ROCKETDIR%\backing\Config\AP\d3d11.dll" "%GAMEDIR%\d3d11.dll" >nul
+if not exist "%GAMEDIR%\d3dx.ini" copy /y "%ROCKETDIR%\backing\Config\AP\d3dx.ini" "%GAMEDIR%\d3dx.ini" >nul
+if not exist "%GAMEDIR%\APMI\main.ini" xcopy /y /i /e /q "%ROCKETDIR%\backing\Config\AP\APMI" "%GAMEDIR%\APMI\" >nul
+if not exist "%GAMEDIR%\Rocket" copy /y "%ROCKETDIR%\backing\Config\AP\Rocket" "%GAMEDIR%\Rocket" >nul
+if exist "%GAMEDIR%\d3d11.dll" (echo       d3d11.dll OK) else (echo       [警告] d3d11.dll 仍缺失)
+echo.
+
+echo [8/10] 启动游戏（工作目录必须是游戏根 + 带 launcher 启动参数，否则会提示「请使用启动器启动游戏」）...
 start "" /d "%GAMEDIR%" "%GEXE%" -start=azurpromilia_launcher
 echo.
 
-echo [8/8] 等待游戏可注入（35 秒）后应用热层：隐藏水印 + 界面中文...
+echo [9/10] 等 6 秒后拉起 Rocket 管理器（先有游戏进程它才能「链接」上；已在跑则跳过）...
+timeout /t 6 /nobreak >nul
+tasklist /fi "imagename eq Rocket.exe" | findstr /i "Rocket.exe" >nul
+if not errorlevel 1 (
+    echo       已在运行，跳过
+) else (
+    echo       启动 Rocket...
+    start "Rocket" /d "%ROCKETDIR%" "%ROCKET%"
+)
+echo.
+
+echo [10/10] 等 35 秒后应用热层：隐藏水印 + 界面中文...
 timeout /t 35 /nobreak >nul
 "%PY%" "%RUNDIR%\live_up.py"
 "%PY%" "%RUNDIR%\k274_wm_guard.py"
 echo.
 echo 完成。
-echo   - 若第 8 步报 tick 未就位：等游戏进主界面后，再双击本 bat 同目录的 azurpro-hotlayer.bat
+echo   - 若第 10 步报 tick 未就位：等游戏进主界面后，再双击本 bat 同目录的 azurpro-hotlayer.bat
 echo   - 若弹「网络异常」：等 5 秒，KCP 超时后自动走 TCP
 echo   - 服务端存档：%LURU%\data\azur.sqlite
 echo.

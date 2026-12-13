@@ -2579,6 +2579,8 @@ fn handle_request(method: &str, path: &str, body: &str) -> String {
             "force102" => force102_json(&extract_str(body, "on").unwrap_or_default()),
             "qbstat" => qbstat_json(),
             "hookscene" => hookscene_json(),
+            "posthook" => posthook_json(&extract_str(body, "which").unwrap_or_default()),
+            "poststate" => poststate_json(),
             "scene" => scene_json(),
             "mods" => modules_dump(),
             other => format!(
@@ -4406,5 +4408,479 @@ fn scene_json() -> String {
         SCENE_A2.load(Ordering::Relaxed),
         SCENE_A3.load(Ordering::Relaxed),
         GA_BASE.load(Ordering::Relaxed) + SCENE_RVA
+    )
+}
+
+// ===== Wwise PostEvent 观测钩子（R7 语音面 · 2026-12-14）=====
+// 目的：把「这段剧情到底发了哪些 Wwise event」变成日志（本次唯一能区分
+//       「事件没发」与「发了没声」的观测点）。
+// 三条硬约束：
+//   ① 只挂 `AkSoundEngine.PostEvent` 的**确定重载**，挂前用 RVA 校验
+//      （base 取自 module_base("GameAssembly.dll")），RVA 不符直接拒绝——
+//      挂错重载 = 改错行为 + 崩；
+//   ② 全部原样转发（参数顺序不变、返回原值），只在出入口记一行；
+//   ③ 日志限量（`POST_CAP`），避免高频点刷屏。
+static POST_ORIG: [AtomicUsize; 7] = [
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+];
+static POST_TARGET: [AtomicUsize; 7] = [
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+];
+static POST_HITS: [AtomicUsize; 7] = [
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+    AtomicUsize::new(0),
+];
+static POST_CAP: AtomicUsize = AtomicUsize::new(2000);
+
+/// 读 `Il2CppString`（`+0x10 int32 len` / `+0x14 UTF-16 chars`）。越界一律返回空串。
+fn il2str(p: usize) -> String {
+    if p < 0x10000 {
+        return String::new();
+    }
+    unsafe {
+        let n = *((p + 0x10) as *const i32);
+        if n < 0 || n > 256 {
+            return String::new();
+        }
+        let chars = (p + 0x14) as *const u16;
+        let mut s = String::new();
+        for i in 0..(n as usize) {
+            let c = *chars.add(i);
+            s.push(char::from_u32(c as u32).unwrap_or('?'));
+        }
+        s
+    }
+}
+
+fn post_log(slot: usize, line: &str) {
+    let n = POST_HITS[slot].fetch_add(1, Ordering::Relaxed);
+    if n < POST_CAP.load(Ordering::Relaxed) {
+        log_line(line);
+    }
+}
+
+/// `PostEvent(uint in_eventID, GameObject in_gameObjectID)`
+extern "system" fn post_hook_id2(a1: usize, a2: usize, mi: usize) -> usize {
+    let orig = POST_ORIG[0].load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(usize, usize, usize) -> usize = unsafe { std::mem::transmute(orig) };
+    let r = f(a1, a2, mi);
+    post_log(
+        0,
+        &format!(
+            "POST2ID ev={} go={:#x} ret={}",
+            a1 as u32,
+            a2,
+            r as u32
+        ),
+    );
+    r
+}
+
+/// `PostEvent(string in_pszEventName, GameObject in_gameObjectID)`
+extern "system" fn post_hook_name2(a1: usize, a2: usize, mi: usize) -> usize {
+    let orig = POST_ORIG[1].load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(usize, usize, usize) -> usize = unsafe { std::mem::transmute(orig) };
+    let r = f(a1, a2, mi);
+    post_log(
+        1,
+        &format!(
+            "POST2NAME ev=\"{}\" go={:#x} ret={}",
+            il2str(a1),
+            a2,
+            r as u32
+        ),
+    );
+    r
+}
+
+/// `PostEvent(uint, GameObject, uint, EventCallback, object, uint, AkExternalSourceInfoArray, uint)`（全参版）
+extern "system" fn post_hook_id8(
+    a1: usize,
+    a2: usize,
+    a3: usize,
+    a4: usize,
+    a5: usize,
+    a6: usize,
+    a7: usize,
+    a8: usize,
+    mi: usize,
+) -> usize {
+    let orig = POST_ORIG[2].load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+    ) -> usize = unsafe { std::mem::transmute(orig) };
+    let r = f(a1, a2, a3, a4, a5, a6, a7, a8, mi);
+    post_log(
+        2,
+        &format!(
+            "POST8 ev={} go={:#x} flags={:#x} cb={:#x} ext={} pid={} ret={}",
+            a1 as u32,
+            a2,
+            a3 as u32,
+            a4,
+            a6 as u32,
+            a8 as u32,
+            r as u32
+        ),
+    );
+    r
+}
+
+/// `PostEvent(uint, ulong, uint, EventCallback, object, uint, AkExternalSourceInfoArray, uint)`（by-id · ulong 家族全参版）
+extern "system" fn post_hook_id8u(
+    a1: usize,
+    a2: usize,
+    a3: usize,
+    a4: usize,
+    a5: usize,
+    a6: usize,
+    a7: usize,
+    a8: usize,
+    mi: usize,
+) -> usize {
+    let orig = POST_ORIG[3].load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+    ) -> usize = unsafe { std::mem::transmute(orig) };
+    let r = f(a1, a2, a3, a4, a5, a6, a7, a8, mi);
+    post_log(
+        3,
+        &format!(
+            "POST8U ev={} go={:#x} flags={:#x} ext={} pid={} ret={}",
+            a1 as u32,
+            a2,
+            a3 as u32,
+            a6 as u32,
+            a8 as u32,
+            r as u32
+        ),
+    );
+    r
+}
+
+/// `PostEvent(string, ulong, uint, EventCallback, object, uint, AkExternalSourceInfoArray, uint)`（by-name · ulong 家族全参版）
+extern "system" fn post_hook_name8u(
+    a1: usize,
+    a2: usize,
+    a3: usize,
+    a4: usize,
+    a5: usize,
+    a6: usize,
+    a7: usize,
+    a8: usize,
+    mi: usize,
+) -> usize {
+    let orig = POST_ORIG[4].load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+        usize,
+    ) -> usize = unsafe { std::mem::transmute(orig) };
+    let r = f(a1, a2, a3, a4, a5, a6, a7, a8, mi);
+    post_log(
+        4,
+        &format!(
+            "POST8NAME ev=\"{}\" go={:#x} ret={}",
+            il2str(a1),
+            a2,
+            r as u32
+        ),
+    );
+    r
+}
+
+/// `PostEvent(uint, ulong, uint, EventCallback, object)`（by-id · 5 参）
+extern "system" fn post_hook_id5u(a1: usize, a2: usize, a3: usize, a4: usize, a5: usize, mi: usize) -> usize {
+    let orig = POST_ORIG[5].load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(usize, usize, usize, usize, usize, usize) -> usize =
+        unsafe { std::mem::transmute(orig) };
+    let r = f(a1, a2, a3, a4, a5, mi);
+    post_log(
+        5,
+        &format!(
+            "POST5U ev={} go={:#x} flags={:#x} ret={}",
+            a1 as u32,
+            a2,
+            a3 as u32,
+            r as u32
+        ),
+    );
+    r
+}
+
+/// `PostEvent(string, ulong, uint, EventCallback, object)`（by-name · 5 参）
+extern "system" fn post_hook_name5u(a1: usize, a2: usize, a3: usize, a4: usize, a5: usize, mi: usize) -> usize {
+    let orig = POST_ORIG[6].load(Ordering::Relaxed);
+    if orig == 0 {
+        return 0;
+    }
+    let f: extern "system" fn(usize, usize, usize, usize, usize, usize) -> usize =
+        unsafe { std::mem::transmute(orig) };
+    let r = f(a1, a2, a3, a4, a5, mi);
+    post_log(
+        6,
+        &format!(
+            "POST5NAME ev=\"{}\" go={:#x} ret={}",
+            il2str(a1),
+            a2,
+            r as u32
+        ),
+    );
+    r
+}
+
+/// 按「名字 + 参数个数 + 参数类型名序列」找方法（同名重载只能靠类型区分）。
+fn find_method_sig(cls: *mut c_void, name: &str, types: &[&str]) -> *mut c_void {
+    let i = match il2() {
+        Some(v) => v,
+        None => return std::ptr::null_mut(),
+    };
+    unsafe {
+        let mut it: *mut c_void = std::ptr::null_mut();
+        let mut guard = 0;
+        loop {
+            let m = (i.class_get_methods)(cls, &mut it);
+            if m.is_null() || guard > 900 {
+                break;
+            }
+            guard += 1;
+            if cstr((i.method_get_name)(m)) != name {
+                continue;
+            }
+            let cnt = std::mem::transmute::<usize, extern "system" fn(*mut c_void) -> i32>(
+                i.method_get_param_count,
+            )(m);
+            if cnt != types.len() as i32 {
+                continue;
+            }
+            let mut ok = true;
+            for (k, want) in types.iter().enumerate() {
+                let tp = std::mem::transmute::<usize, extern "system" fn(*mut c_void, i32) -> *mut c_void>(
+                    i.method_get_param,
+                )(m, k as i32);
+                if tp.is_null() || cstr((i.type_get_name)(tp)) != *want {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok {
+                return m;
+            }
+        }
+    }
+    std::ptr::null_mut()
+}
+
+/// `{"cmd":"posthook","which":"id2|name2|id8"}` —— 装 `AkSoundEngine.PostEvent` 观测钩子（幂等）。
+fn posthook_json(which: &str) -> String {
+    let plan: (&str, usize, &[&str], usize) = match which {
+        "id2" => ("id2", 0, &["System.UInt32", "UnityEngine.GameObject"][..], 0x15F1250),
+        "name2" => ("name2", 1, &["System.String", "UnityEngine.GameObject"][..], 0x15F1320),
+        "id8" => (
+            "id8",
+            2,
+            &[
+                "System.UInt32",
+                "UnityEngine.GameObject",
+                "System.UInt32",
+                "AkCallbackManager.EventCallback",
+                "System.Object",
+                "System.UInt32",
+                "AkExternalSourceInfoArray",
+                "System.UInt32",
+            ][..],
+            0x15F1400,
+        ),
+        "id8u" => (
+            "id8u",
+            3,
+            &[
+                "System.UInt32",
+                "System.UInt64",
+                "System.UInt32",
+                "AkCallbackManager.EventCallback",
+                "System.Object",
+                "System.UInt32",
+                "AkExternalSourceInfoArray",
+                "System.UInt32",
+            ][..],
+            0x15F0C30,
+        ),
+        "name8u" => (
+            "name8u",
+            4,
+            &[
+                "System.String",
+                "System.UInt64",
+                "System.UInt32",
+                "AkCallbackManager.EventCallback",
+                "System.Object",
+                "System.UInt32",
+                "AkExternalSourceInfoArray",
+                "System.UInt32",
+            ][..],
+            0x15F1FD0,
+        ),
+        "id5u" => (
+            "id5u",
+            5,
+            &[
+                "System.UInt32",
+                "System.UInt64",
+                "System.UInt32",
+                "AkCallbackManager.EventCallback",
+                "System.Object",
+            ][..],
+            0x15F0AE0,
+        ),
+        "name5u" => (
+            "name5u",
+            6,
+            &[
+                "System.String",
+                "System.UInt64",
+                "System.UInt32",
+                "AkCallbackManager.EventCallback",
+                "System.Object",
+            ][..],
+            0x15F1CB0,
+        ),
+        _ => {
+            return "{\"ok\":false,\"error\":\"bad_which\",\"allowed\":\"id2|name2|id8|id8u|name8u|id5u|name5u\"}".to_string()
+        }
+    };
+    let (tag, slot, types, want_rva) = plan;
+    if il2().is_none() {
+        return "{\"ok\":false,\"error\":\"il2cpp_not_ready\"}".to_string();
+    }
+    let (cls, image) = match find_class("", "AkSoundEngine") {
+        Some(v) => v,
+        None => return "{\"ok\":false,\"error\":\"class_not_found\"}".to_string(),
+    };
+    let m = find_method_sig(cls, "PostEvent", types);
+    if m.is_null() {
+        return format!(
+            "{{\"ok\":false,\"error\":\"overload_not_found\",\"which\":\"{}\"}}",
+            tag
+        );
+    }
+    let code = unsafe { *(m as *const usize) };
+    let base = module_base("GameAssembly.dll");
+    let rva = if base != 0 && code > base { code - base } else { 0 };
+    if base == 0 || rva != want_rva {
+        return format!(
+            "{{\"ok\":false,\"error\":\"rva_mismatch\",\"which\":\"{}\",\"rva\":\"{:#x}\",\"want\":\"{:#x}\",\"base\":\"{:#x}\"}}",
+            tag, rva, want_rva, base
+        );
+    }
+    if POST_ORIG[slot].load(Ordering::Relaxed) == 0 {
+        let hook_fn = match slot {
+            0 => post_hook_id2 as *const () as usize,
+            1 => post_hook_name2 as *const () as usize,
+            2 => post_hook_id8 as *const () as usize,
+            3 => post_hook_id8u as *const () as usize,
+            4 => post_hook_name8u as *const () as usize,
+            5 => post_hook_id5u as *const () as usize,
+            _ => post_hook_name5u as *const () as usize,
+        };
+        let tr = inline_hook(code, hook_fn, 15);
+        if tr == 0 {
+            return "{\"ok\":false,\"error\":\"inline_hook_failed\"}".to_string();
+        }
+        POST_TARGET[slot].store(code, Ordering::Relaxed);
+        POST_ORIG[slot].store(tr, Ordering::Relaxed);
+        log_line(&format!(
+            "POSTHOOK {} @{:#x} rva={:#x} tramp={:#x}",
+            tag, code, rva, tr
+        ));
+    }
+    format!(
+        "{{\"ok\":true,\"which\":\"{}\",\"slot\":{},\"image\":\"{}\",\"code\":\"{:#x}\",\"rva\":\"{:#x}\",\"tramp\":\"{:#x}\",\"hits\":{}}}",
+        tag,
+        slot,
+        json_escape(&image),
+        code,
+        rva,
+        POST_ORIG[slot].load(Ordering::Relaxed),
+        POST_HITS[slot].load(Ordering::Relaxed)
+    )
+}
+
+/// `{"cmd":"poststate"}` —— 各槽的挂载与命中状态（`id2`/`name2`/`id8`/`id8u`/`name8u`/`id5u`/`name5u`）。
+fn poststate_json() -> String {
+    const NAMES: [&str; 7] = ["id2", "name2", "id8", "id8u", "name8u", "id5u", "name5u"];
+    let mut body = String::new();
+    for (i, n) in NAMES.iter().enumerate() {
+        if i > 0 {
+            body.push(',');
+        }
+        body.push_str(&format!(
+            "\"{}\":{{\"on\":{},\"hits\":{}}}",
+            n,
+            (POST_ORIG[i].load(Ordering::Relaxed) != 0) as u8,
+            POST_HITS[i].load(Ordering::Relaxed)
+        ));
+    }
+    format!(
+        "{{\"ok\":true,\"cap\":{},{}}}",
+        POST_CAP.load(Ordering::Relaxed),
+        body
     )
 }

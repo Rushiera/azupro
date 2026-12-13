@@ -1,0 +1,140 @@
+POOL	1502485	金麦の種
+POOL	1502498	まんぷくコーンの種
+POOL	1502508	紅あまダイコンの種
+POOL	1502518	シンゲツイモの種
+POOL	1502528	レッチルフの種
+POOL	1502538	潤いトマトの種
+POOL	1502548	スイミツカの種
+POOL	1502558	あまキャベツの種
+POOL	1502568	キンサカボチャの種
+POOL	1502587	ペペの種
+POOL	1502694	金麦
+POOL	1502705	シンゲツイモ
+POOL	1502713	まんぷくコーン
+POOL	1502721	紅あまダイコン
+POOL	1502729	潤いトマト
+POOL	1502737	あまキャベツ
+POOL	1502745	レッチルフ
+POOL	1502753	スイミツカ
+POOL	1502761	キンサカボチャ
+POOL	1502769	ペペ
+POOL	1503031	金麦粉
+POOL	1503043	イモペースト
+POOL	1503053	レッチルフの粉
+POOL	1503063	潤いトマトソース
+POOL	1503073	コーンミール
+POOL	1503083	ペペパウダー
+POOL	1503969	金麦パン
+POOL	1503983	コーンクラッカー
+POOL	1503994	弾けるどっきりコーン
+POOL	1504005	若鳥のブリトー
+POOL	1504016	がっつり炭火炙り肉
+POOL	1504027	卵くるくる巻き
+POOL	1504038	クリーミーポテト
+POOL	1504049	潤いトマトジュース
+POOL	1504060	トマトミートボール
+POOL	1504071	ポカポカポトフ
+POOL	1504082	トマトと肉のシチュー
+POOL	1504093	シンゲツイモの煮込み
+POOL	1504104	ウルフリット
+POOL	1504115	シャルル流串焼き
+POOL	1504125	蜜漬けピクルス
+POOL	1504136	濃厚トマトパスタ
+POOL	1504147	紅あまコンソメスープ
+POOL	1504158	金麦とハムのサンド
+POOL	1504169	たっぷり卵トースト
+POOL	1504180	ポポクッキー（小）
+POOL	1504191	さっぱりリーフサラダ
+POOL	1504197	ウィンドフィールパイ
+POOL	1504208	ハーベストグリル
+POOL	1504219	カボチャ霊のケーキ
+POOL	1504230	クロディキャンディ
+POOL	1504241	ハニーハーベスト
+POOL	1504252	うっとりカボチャパン
+POOL	1504263	二色のペペアメ
+POOL	1504272	ルルカの特製料理
+POOL	1504283	星臨者の野菜肉団子
+POOL	1504289	蜜焼き潤いトマト
+POOL	1504302	ホロホロ肉煮込み
+POOL	1504316	ペペパイ
+POOL	1504327	真珠ポテトピュレ
+POOL	1504338	俊足焼き
+POOL	1504349	蜜がけシンゲツイモ
+POOL	1504358	宵越しの金麦
+POOL	1504369	超激辛エイプル
+POOL	1504380	豊作の悦び
+POOL	1504394	友愛団子
+POOL	1504405	幸運の蒸しパン
+POOL	1504416	潤いトマトのオムレツ
+POOL	1504427	ハチミツパンケーキ
+POOL	1504438	金麦ミルクの朝食
+DS	common_item	310001	金麦种子
+DS	common_item	310006	丰盈玉米种子
+DS	common_item	310011	脆心红萝种子
+DS	common_item	310016	新月薯种子
+DS	common_item	310021	狼椒种子
+DS	common_item	310026	红茄种子
+DS	common_item	310031	水灵瓜种子
+DS	common_item	310036	糖心包菜种子
+DS	common_item	310046	金沙南瓜种子
+DS	common_item	311909	派派种子
+DS	common_item	400101	金麦
+DS	common_item	400201	新月薯
+DS	common_item	400301	丰盈玉米
+DS	common_item	400401	脆心红萝
+DS	common_item	400501	红茄
+DS	common_item	400601	糖心包菜
+DS	common_item	400701	狼椒
+DS	common_item	400801	水灵瓜
+DS	common_item	400901	金沙南瓜
+DS	common_item	401001	派派
+DS	common_item	1400101	金麦面粉
+DS	common_item	1400201	新月薯泥
+DS	common_item	1400301	狼椒粉
+DS	common_item	1400401	红茄酱
+DS	common_item	1400501	玉米粉
+DS	common_item	1400601	派派粉
+DS	common_item	9000101	金麦面包
+DS	common_item	9000201	玉米煎饼
+DS	common_item	9000301	惊奇爆谷
+DS	common_item	9000401	禽肉卷饼
+DS	common_item	9000601	大块头炭烤肉
+DS	common_item	9000701	卷卷蛋饼
+DS	common_item	9001001	奶香薯泥
+DS	common_item	9001101	红茄汁
+DS	common_item	9001201	茄红肉丸
+DS	common_item	9001401	暖洋洋炖菜
+DS	common_item	9001501	红烩肉排
+DS	common_item	9001601	新月炖肉
+DS	common_item	9001701	狼牙月薯
+DS	common_item	9001801	夏露露风味烤串
+DS	common_item	9002101	甘味酱菜
+DS	common_item	9002401	浓郁茄汁烩面
+DS	common_item	9002501	红萝排骨汤
+DS	common_item	9002601	金麦腿扒千层
+DS	common_item	9002701	蛋烧满味
+DS	common_item	9002901	小份波波饼
+DS	common_item	9003001	清爽沙拉
+DS	common_item	9003101	风拂麦田
+DS	common_item	9003201	丰获恩典
+DS	common_item	9003301	南瓜杰克蛋糕
+DS	common_item	9003401	浮浮云朵糖
+DS	common_item	9003501	秋日田园派
+DS	common_item	9003601	圆滚滚南瓜包
+DS	common_item	9003901	双色派派糖
+DS	common_item	9004101	璐璐卡营养餐
+DS	common_item	9004201	星临者素肉丸
+DS	common_item	9004301	红茄蜜
+DS	common_item	9004601	汁汁炖肉
+DS	common_item	9004901	派派酥
+DS	common_item	9005101	珍珠薯泥
+DS	common_item	9005301	跑得快
+DS	common_item	9005501	蜜汁新月薯
+DS	common_item	9005701	隔夜金麦
+DS	common_item	9005801	火辣辣辣红果
+DS	common_item	9006001	谷仓满溢
+DS	common_item	9006301	友爱团子
+DS	common_item	9006401	幸运甜糕
+DS	common_item	9006701	红茄烘蛋
+DS	common_item	9007401	蜂蜜松饼
+DS	common_item	9007501	金麦奶早餐
