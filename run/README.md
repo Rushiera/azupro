@@ -144,7 +144,7 @@
 | **`k209_taskrecovery.py`** | `TaskRecoveryHandler` 状态（`0x54/0x58`） | `py-run run/k209_taskrecovery.py --tag <t>` |
 | **`k219_mask_state.py` / `k220_mask_join.py`** | 遮罩面客户端采样 / 与 gate 台账联合判据（六种 VERDICT） | `k219 --probe` · `k219 --for 120` · `k220 <gate.jsonl> <k219.jsonl>` |
 | **`k256_text_surface.py`** | 屏上 TMP 文本面全量（含非激活对象 / 子类扫描） | `py-run run/k256_text_surface.py` |
-| **`k283`–`k288`（2026-12-12 六件）** | `k283` 副本怪组静态探针 · `k284` 只读玩家档 · `k285` 运行时上下文 · `k286` 方法调用点反汇编 · `k287` 方法名反查 · `k288` 生成启动 bat（`azurpro-start.bat` / `azurpro-hotlayer.bat`） | 全部 `py-run run/<件>.py [参数]`；`k288_write_bat.py` 改 bat 只能改它再跑（bat 是产物） |
+| **`k283`–`k288`（2026-12-12 六件）** | `k283` 副本怪组静态探针 · `k284` 只读玩家档 · `k285` 运行时上下文 · `k286` 方法调用点反汇编 · `k287` 方法名反查 · `k288` 生成启动 bat（`azurpro-start.bat` / `azurpro-hotlayer.bat`）+ `inject_game.ps1`（2026-12-15：第 8 步参数引号 + 读 `injector/last_inject.txt`） | 全部 `py-run run/<件>.py [参数]`；`k288_write_bat.py` 改 bat 只能改它再跑（bat 是产物） |
 | **`k290`–`k293`（改库三件 + 经验）** | `k290_rewind_task.py` 回滚任务节点 · `k291_rollback_tower.py` 回滚塔副本 · `k293_set_player_exp.py` 改经验（均须先停 node） | `py-run run/<件>.py <参数> [--apply]`；判据 = 自带备份 + 打印 BEFORE/AFTER |
 | **`pe_exports.py` / `pe_ordinal.py`** | PE 导出表逐序号对照（判 def 与系统 dwmapi 是否同序）/ 按序号导入审计 | `py-run run/pe_exports.py <dll> --ref C:/Windows/System32/dwmapi.dll`；判据 = `base=100 / named=44 / 100..202` 全对齐 |
 | **`gen_dwmapi_def.py`** | 生成 `agent/dwmapi.def`（**只列 44 具名**；`NONAME` 占位实测卡启动） | `py-run run/gen_dwmapi_def.py` → 改 def 后必须重跑 `pe_exports --ref` |

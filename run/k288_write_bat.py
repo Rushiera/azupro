@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
-"""k288_write_bat.py — 生成 azurpro 一键启动 bat（GBK + CRLF，cmd 才能正确解析）。
+"""k288_write_bat.py — 生成 azurpro 一键启动 bat（GBK + CRLF，cmd 才能正确解析）+ inject_game.ps1。
 
 为什么单独一个脚本：`.bat` 必须是 GBK + CRLF，text-write 写 UTF-8/LF 会让 cmd 解析崩。
+为什么另有 ps1：bat [8/10] 的 Start-Process -ArgumentList 会把含空格路径按空格拆参数
+（2026-12-15 实证：%DLLSRC% 的 "Rocket 管理器" 被拆成 "…\\Rocket" + "管理器\\…" ⇒ azur-inject 收到目录当 dll、静默失败）。
+ps1 里自己给每个参数加引号。
 用法：py-run workspace:azupro/run/k288_write_bat.py
 判据：stdout 打印 out / bytes / encoding + 七件路径存在性；双击后能起且进主界面。
 """
@@ -13,6 +16,42 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 
 OUT = r"D:\SteamLibrary\Game\YostarGames\azurpro-start.bat"
 OUT_HOT = r"D:\SteamLibrary\Game\YostarGames\azurpro-hotlayer.bat"
+OUT_PS1 = r"D:\Mau\WorkSpace\azupro\run\inject_game.ps1"
+
+INJECT_PS1 = r"""# inject_game.ps1 — 由 k288_write_bat.py 生成（勿手改）。
+# 为什么用它：Start-Process -ArgumentList 是空格拼接，含空格路径必须自己加双引号。
+# 为什么不用 -Wait：Windows PowerShell 5.1 的 -Wait 等的是「进程树」，会把游戏一起等住。
+# 判据：读 azur-inject 自己写的回执 last_inject.txt（OK| 即注入成功）。
+# 用法：powershell -NoProfile -ExecutionPolicy Bypass -File inject_game.ps1 -Inj .. -Exe .. -Dll ..
+param(
+    [Parameter(Mandatory=$true)][string]$Inj,
+    [Parameter(Mandatory=$true)][string]$Exe,
+    [Parameter(Mandatory=$true)][string]$Dll,
+    [string]$GameArg = '-start=azurpromilia_launcher'
+)
+$q = [char]34
+$argLine = $q + $Exe + $q + ' ' + $q + $Dll + $q + ' ' + $GameArg
+$receipt = Join-Path (Split-Path -Parent $Inj) 'last_inject.txt'
+if (Test-Path $receipt) { Remove-Item $receipt -Force }
+try {
+    Start-Process -FilePath $Inj -ArgumentList $argLine -Verb RunAs -ErrorAction Stop
+} catch {
+    Write-Output ("INJECT_START_FAILED|" + $_.Exception.Message)
+    exit 1
+}
+for ($i = 0; $i -lt 60; $i++) {
+    Start-Sleep -Milliseconds 500
+    if (Test-Path $receipt) {
+        $txt = Get-Content -Path $receipt -Raw
+        if ($txt) {
+            Write-Output ($txt.Trim())
+            if ($txt -match 'OK\|') { exit 0 } else { exit 1 }
+        }
+    }
+}
+Write-Output "INJECT_NO_RECEIPT（UAC 被拒，或 azur-inject 没跑）"
+exit 1
+"""
 
 HOT_BODY = r"""@echo off
 setlocal EnableExtensions
@@ -52,12 +91,12 @@ echo   + 游戏 + 热层（水印隐藏 / 界面中文）
 echo ==========================================
 echo.
 
-echo [1/8] 清理残留 python 轮询（i18n_hotkey / watch 等）...
+echo [1/10] 清理残留 python 轮询（i18n_hotkey / watch 等）...
 taskkill /f /im python.exe >nul 2>&1
 echo       完成（你自己其它的 python 程序也会被结束）
 echo.
 
-echo [2/8] 检查 32001/TCP 是否已被 LurukaPS 占用...
+echo [2/10] 检查 32001/TCP 是否已被 LurukaPS 占用...
 netstat -ano -p tcp | findstr ":32001" | findstr "LISTENING" >nul 2>&1
 if not errorlevel 1 (
     echo       已在监听，跳过启动
@@ -67,15 +106,15 @@ if not errorlevel 1 (
 )
 echo.
 
-echo [3/8] 启动 UDP 哑监听（32001/UDP，避免假的「网络异常」提示）...
+echo [3/10] 启动 UDP 哑监听（32001/UDP，避免假的「网络异常」提示）...
 start "udp_sink" /min "%PY%" "%RUNDIR%\udp_sink.py"
 echo.
 
-echo [4/8] 启动本地 HTTP 探针（8443：YSDK / patch / getcdn）...
+echo [4/10] 启动本地 HTTP 探针（8443：YSDK / patch / getcdn）...
 start "probe_server" /min "%PY%" "%RUNDIR%\probe_server.py"
 echo.
 
-echo [5/8] 等待服务就绪（8 秒）...
+echo [5/10] 等待服务就绪（8 秒）...
 timeout /t 8 /nobreak >nul
 netstat -ano -p tcp | findstr ":32001" | findstr "LISTENING" >nul 2>&1
 if errorlevel 1 (
@@ -92,20 +131,20 @@ if errorlevel 1 (
 echo.
 
 echo [5b/10] 检查两个常驻件（存档守护 azur_backup / 日志采集器 watch_mjlog）...
-"%PY%" "%RUNDIR%\azur_backup.py" --status | findstr /i "daemon=dead" >nul
-if not errorlevel 1 (
+rem 2026-12-15 修：判「在不在」看进程，不看心跳/mtime——第 1 步刚把 python 全杀，心跳还新鲜会被误判活着
+wmic process where "name='python.exe' and CommandLine like '%%azur_backup%%'" get ProcessId /value | findstr "ProcessId=" >nul
+if errorlevel 1 (
     echo       存档守护不在：拉起看门狗（--supervise，子进程崩了会自动重拉）
     start "azur_backup" /min "%PY%" "%RUNDIR%\azur_backup.py" --supervise --period 180
 ) else (
     echo       存档守护 OK
 )
-set COLL_AGE=999999
-for /f %%I in ('powershell -NoProfile -Command "if (Test-Path '%RUNDIR%\logprobe\mjlog_err.jsonl') { [int]((Get-Date) - (Get-Item '%RUNDIR%\logprobe\mjlog_err.jsonl').LastWriteTime).TotalSeconds } else { 999999 }"') do set COLL_AGE=%%I
-if %COLL_AGE% GTR 900 (
-    echo       采集器停摆 %COLL_AGE% 秒：拉起 watch_mjlog
+wmic process where "name='python.exe' and CommandLine like '%%watch_mjlog%%'" get ProcessId /value | findstr "ProcessId=" >nul
+if errorlevel 1 (
+    echo       采集器不在：拉起 watch_mjlog
     start "watch_mjlog" /min "%PY%" "%RUNDIR%\watch_mjlog.py"
 ) else (
-    echo       采集器 OK（%COLL_AGE% 秒前有写入）
+    echo       采集器 OK
 )
 echo.
 
@@ -128,13 +167,19 @@ if not errorlevel 1 (
     pause >nul
 ) else (
 echo [8/10] 启动游戏并内存注入 3DMigoto（不往游戏目录落 DLL；会弹一次 UAC，请点是）...
-powershell -NoProfile -Command "Start-Process -FilePath '%INJ%' -ArgumentList @('%GEXE%','%DLLSRC%','-start=azurpromilia_launcher') -Verb RunAs"
+rem 2026-12-15 修：改用 inject_game.ps1——Start-Process -ArgumentList 是空格拼接，含空格路径
+rem （%DLLSRC% 的 "Rocket 管理器"）会被拆成两个参数，azur-inject 收到目录当 dll、静默失败
+powershell -NoProfile -ExecutionPolicy Bypass -File "%RUNDIR%\inject_game.ps1" -Inj "%INJ%" -Exe "%GEXE%" -Dll "%DLLSRC%"
+if errorlevel 1 (
+    echo       [警告] 注入器启动失败（UAC 被拒 / azur-inject 报错）—— 看 %RUNDIR%\injector\last_inject.txt
+)
 timeout /t 15 /nobreak >nul
 tasklist /fi "imagename eq AzurPromiliaJP.exe" | findstr /i "AzurPromiliaJP.exe" >nul
 if errorlevel 1 (
     echo       [警告] 游戏没起来：UAC 被拒、或注入失败 —— 可改用 Rocket 里点 START
 ) else (
     echo       游戏已在运行（内存注入完成）
+    if exist "%RUNDIR%\injector\last_inject.txt" type "%RUNDIR%\injector\last_inject.txt"
 )
 )
 echo.
@@ -175,6 +220,10 @@ def main():
     with open(hot_path, "wb") as f:
         f.write(hot)
     print("out=%s bytes=%d encoding=gbk crlf=1" % (hot_path, len(hot)))
+    ps1 = INJECT_PS1.replace("\n", "\r\n").encode("utf-8-sig")
+    with open(OUT_PS1, "wb") as f:
+        f.write(ps1)
+    print("out=%s bytes=%d encoding=utf-8-sig crlf=1" % (OUT_PS1, len(ps1)))
     checks = [
         r"C:\Program Files\nodejs\node.exe",
         r"D:\Mau\WorkSpace\tools\bench\python\python.exe",
@@ -184,6 +233,8 @@ def main():
         r"D:\Mau\WorkSpace\azupro\run\live_up.py",
         r"D:\Mau\WorkSpace\azupro\run\injector\azur-inject.exe",
         r"D:\Mau\WorkSpace\azupro\run\k274_wm_guard.py",
+        r"D:\Mau\WorkSpace\azupro\run\inject_game.ps1",
+        r"D:\SteamLibrary\Game\YostarGames\Rocket 管理器\backing\Config\AP\d3d11.dll",
         r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP.exe",
     ]
     for p in checks:

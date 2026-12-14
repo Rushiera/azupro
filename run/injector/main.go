@@ -44,6 +44,8 @@ var (
 	procCloseHandle        = k32.NewProc("CloseHandle")
 	procGetProcAddress     = k32.NewProc("GetProcAddress")
 	procGetModuleHandleW   = k32.NewProc("GetModuleHandleW")
+	procGetExitCodeThread  = k32.NewProc("GetExitCodeThread")
+	procTerminateProcess   = k32.NewProc("TerminateProcess")
 )
 
 type startupInfoW struct {
@@ -75,9 +77,28 @@ type processInformation struct {
 	DwThreadId  uint32
 }
 
+var logFile *os.File
+
+func say(format string, a ...interface{}) {
+	s := fmt.Sprintf(format, a...)
+	fmt.Print(s)
+	if logFile != nil {
+		logFile.WriteString(s)
+	}
+}
+
 func fatal(stage string, err error) {
-	fmt.Printf("ERR|%s|%v\n", stage, err)
+	msg := fmt.Sprintf("ERR|%s|%v\n", stage, err)
+	fmt.Print(msg)
+	if logFile != nil {
+		logFile.WriteString(msg)
+	}
 	os.Exit(1)
+}
+
+func failProc(pi *processInformation, stage string, err error) {
+	procTerminateProcess.Call(uintptr(pi.HProcess), 1)
+	fatal(stage, err)
 }
 
 func mustPtr(s string) *uint16 {
@@ -92,11 +113,21 @@ func main() {
 	}
 	exe := os.Args[1]
 	dll := os.Args[2]
+	// 回执落 injector\last_inject.txt（Start-Process -Verb RunAs 的 stdout 看不到；2026-12-15）
+	if self, err := os.Executable(); err == nil {
+		logFile, _ = os.Create(filepath.Join(filepath.Dir(self), "last_inject.txt"))
+		if logFile != nil {
+			defer logFile.Close()
+		}
+	}
 	if _, err := os.Stat(exe); err != nil {
 		fatal("exe_not_found", err)
 	}
-	if _, err := os.Stat(dll); err != nil {
+	if st, err := os.Stat(dll); err != nil {
 		fatal("dll_not_found", err)
+	} else if st.IsDir() {
+		// 含空格路径被拆参数的典型后果：argv[2] 落在 "…\Rocket"（目录）上——必须当场出声
+		fatal("dll_is_directory", fmt.Errorf("%s", dll))
 	}
 
 	cmdline := `"` + exe + `"`
@@ -119,42 +150,49 @@ func main() {
 	if r == 0 {
 		fatal("CreateProcess", e)
 	}
-	fmt.Printf("PROC|pid=%d|cwd=%s\n", pi.DwProcessId, filepath.Dir(exe))
+	say("PROC|pid=%d|cwd=%s\n", pi.DwProcessId, filepath.Dir(exe))
 
 	dllU, _ := syscall.UTF16FromString(dll)
 	size := uintptr(len(dllU) * 2)
 	addr, _, e := procVirtualAllocEx.Call(uintptr(pi.HProcess), 0, size, memCommit|memReserve, pageReadWrite)
 	if addr == 0 {
-		fatal("VirtualAllocEx", e)
+		failProc(&pi, "VirtualAllocEx", e)
 	}
 	var written uintptr
 	r, _, e = procWriteProcessMemory.Call(uintptr(pi.HProcess), addr,
 		uintptr(unsafe.Pointer(&dllU[0])), size, uintptr(unsafe.Pointer(&written)))
 	if r == 0 {
-		fatal("WriteProcessMemory", e)
+		failProc(&pi, "WriteProcessMemory", e)
 	}
-	fmt.Printf("WRITE|addr=0x%x|bytes=%d\n", addr, written)
+	say("WRITE|addr=0x%x|bytes=%d\n", addr, written)
 
-	k32h, _, _ := procGetModuleHandleW.Call(uintptr(unsafe.Pointer(mustPtr("kernel32.dll"))))
-	loadLib, _, e := procGetProcAddress.Call(k32h, uintptr(unsafe.Pointer(mustPtr("LoadLibraryW"))))
+	// 2026-12-15 修：GetProcAddress 收的是 LPCSTR，原来传 UTF16 指针 = 字符串 "L" ⇒ 恒 127。
+	// 改用 LazyDLL 直接解析出的 kernel32!LoadLibraryW 地址。
+	loadLib := k32.NewProc("LoadLibraryW").Addr()
 	if loadLib == 0 {
-		fatal("GetProcAddress(LoadLibraryW)", e)
+		failProc(&pi, "LoadLibraryW_addr", fmt.Errorf("not found"))
 	}
 
 	var tid uint32
 	th, _, e := procCreateRemoteThread.Call(uintptr(pi.HProcess), 0, 0, loadLib, addr, 0, uintptr(unsafe.Pointer(&tid)))
 	if th == 0 {
-		fatal("CreateRemoteThread", e)
+		failProc(&pi, "CreateRemoteThread", e)
 	}
 	procWaitForSingleObject.Call(th, 8000)
+	var ec uint32
+	procGetExitCodeThread.Call(th, uintptr(unsafe.Pointer(&ec)))
+	if ec == 0 {
+		// 远程线程退出码 0 = LoadLibraryW 失败（failProc 先收掉挂起的子进程再报）
+		failProc(&pi, "LoadLibraryW_failed", fmt.Errorf("remote thread exit=0 dll=%s", dll))
+	}
 	procCloseHandle.Call(th)
-	fmt.Printf("INJECT|thread=%d|waited=8000ms\n", tid)
+	say("INJECT|thread=%d|waited=8000ms|loadlib=0x%x\n", tid, ec)
 
 	// 放行主线程：3DMigoto 的 hook 已在挂起期间装好
 	rt, _, e := procResumeThread.Call(uintptr(pi.HThread))
 	if rt == 0xFFFFFFFF {
-		fatal("ResumeThread", e)
+		failProc(&pi, "ResumeThread", e)
 	}
-	fmt.Printf("OK|pid=%d|dll=%s|t=%s\n", pi.DwProcessId, dll, time.Now().Format("15:04:05"))
+	say("OK|pid=%d|dll=%s|t=%s\n", pi.DwProcessId, dll, time.Now().Format("15:04:05"))
 	procCloseHandle.Call(uintptr(pi.HThread))
 }
