@@ -42,6 +42,8 @@ set "GEXE=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP.exe"
 set "VSTR=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r"
 set "ROCKETDIR=D:\SteamLibrary\Game\YostarGames\Rocket 管理器"
 set "ROCKET=D:\SteamLibrary\Game\YostarGames\Rocket 管理器\Rocket.exe"
+set "INJ=D:\Mau\WorkSpace\azupro\run\injector\azur-inject.exe"
+set "DLLSRC=D:\SteamLibrary\Game\YostarGames\Rocket 管理器\backing\Config\AP\d3d11.dll"
 
 echo ==========================================
 echo   azupro 启动链
@@ -89,20 +91,52 @@ if errorlevel 1 (
 )
 echo.
 
+echo [5b/10] 检查两个常驻件（存档守护 azur_backup / 日志采集器 watch_mjlog）...
+"%PY%" "%RUNDIR%\azur_backup.py" --status | findstr /i "daemon=dead" >nul
+if not errorlevel 1 (
+    echo       存档守护不在：拉起看门狗（--supervise，子进程崩了会自动重拉）
+    start "azur_backup" /min "%PY%" "%RUNDIR%\azur_backup.py" --supervise --period 180
+) else (
+    echo       存档守护 OK
+)
+set COLL_AGE=999999
+for /f %%I in ('powershell -NoProfile -Command "if (Test-Path '%RUNDIR%\logprobe\mjlog_err.jsonl') { [int]((Get-Date) - (Get-Item '%RUNDIR%\logprobe\mjlog_err.jsonl').LastWriteTime).TotalSeconds } else { 999999 }"') do set COLL_AGE=%%I
+if %COLL_AGE% GTR 900 (
+    echo       采集器停摆 %COLL_AGE% 秒：拉起 watch_mjlog
+    start "watch_mjlog" /min "%PY%" "%RUNDIR%\watch_mjlog.py"
+) else (
+    echo       采集器 OK（%COLL_AGE% 秒前有写入）
+)
+echo.
+
 echo [6/10] 独占打开探针（显示 BUSY 说明旧进程没退干净，起游戏会报 error code 32）...
 "%PY%" "%RUNDIR%\vstr_lock_probe.py" "%VSTR%"
 echo.
 
 echo [7/10] 确保 3DMigoto 文件在位（缺失才补；d3dx.ini 已存在则不动，保护本地服改动）...
-if not exist "%GAMEDIR%\d3d11.dll" copy /y "%ROCKETDIR%\backing\Config\AP\d3d11.dll" "%GAMEDIR%\d3d11.dll" >nul
+rem 游戏目录不放 d3d11.dll：改走第 8 步的内存注入（2026-12-14 主理人定：不落文件）
 if not exist "%GAMEDIR%\d3dx.ini" copy /y "%ROCKETDIR%\backing\Config\AP\d3dx.ini" "%GAMEDIR%\d3dx.ini" >nul
 if not exist "%GAMEDIR%\APMI\main.ini" xcopy /y /i /e /q "%ROCKETDIR%\backing\Config\AP\APMI" "%GAMEDIR%\APMI\" >nul
 if not exist "%GAMEDIR%\Rocket" copy /y "%ROCKETDIR%\backing\Config\AP\Rocket" "%GAMEDIR%\Rocket" >nul
-if exist "%GAMEDIR%\d3d11.dll" (echo       d3d11.dll OK) else (echo       [警告] d3d11.dll 仍缺失)
+if exist "%DLLSRC%" (echo       注入源 OK: %DLLSRC%) else (echo       [警告] 注入源缺失: %DLLSRC%)
 echo.
 
-echo [8/10] 启动游戏（工作目录必须是游戏根 + 带 launcher 启动参数，否则会提示「请使用启动器启动游戏」）...
-start "" /d "%GAMEDIR%" "%GEXE%" -start=azurpromilia_launcher
+tasklist /fi "imagename eq AzurPromiliaJP.exe" | findstr /i "AzurPromiliaJP.exe" >nul
+if not errorlevel 1 (
+    echo       [提示] 游戏已在运行：内存注入只能在启动瞬间做，请先退出游戏再运行本 bat
+    echo       按任意键继续（会跳过注入，只补热层）...
+    pause >nul
+) else (
+echo [8/10] 启动游戏并内存注入 3DMigoto（不往游戏目录落 DLL；会弹一次 UAC，请点是）...
+powershell -NoProfile -Command "Start-Process -FilePath '%INJ%' -ArgumentList @('%GEXE%','%DLLSRC%','-start=azurpromilia_launcher') -Verb RunAs"
+timeout /t 15 /nobreak >nul
+tasklist /fi "imagename eq AzurPromiliaJP.exe" | findstr /i "AzurPromiliaJP.exe" >nul
+if errorlevel 1 (
+    echo       [警告] 游戏没起来：UAC 被拒、或注入失败 —— 可改用 Rocket 里点 START
+) else (
+    echo       游戏已在运行（内存注入完成）
+)
+)
 echo.
 
 echo [9/10] 等 6 秒后拉起 Rocket 管理器（先有游戏进程它才能「链接」上；已在跑则跳过）...
@@ -148,6 +182,7 @@ def main():
         r"D:\Mau\WorkSpace\azupro\run\udp_sink.py",
         r"D:\Mau\WorkSpace\azupro\run\probe_server.py",
         r"D:\Mau\WorkSpace\azupro\run\live_up.py",
+        r"D:\Mau\WorkSpace\azupro\run\injector\azur-inject.exe",
         r"D:\Mau\WorkSpace\azupro\run\k274_wm_guard.py",
         r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP.exe",
     ]

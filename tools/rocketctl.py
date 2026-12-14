@@ -16,6 +16,12 @@
   mod <on|off> <子串>   启停（3DMigoto 约定：目录前缀 DISABLED_）
 
 判据：status 回 hwnd 且 shot 出的图能看到界面；click 后界面状态变化（下一张图对比）。
+
+🔴 列名纪律（2026-12-14）：`local_keys=` 与 `ini_consts=` **都是磁盘上的静态值**
+（`local_keys` ← `.Rocket_ModConfig.json` 的 keyNames；`ini_consts` ← `mod.ini` 的
+`[Constants] global $x = 0`）。它们**不是** 3DMigoto 报回的运行时状态——
+判「loader 有没有登记切换键 / mod 有没有渲染命中」只能看 Rocket 的 UI 状态行
+（`shot` + 转录）或游戏内目视，不要再用这两列下结论（判例：上一轮据此误判 `verified`）。
 """
 import ctypes
 import ctypes.wintypes as wt
@@ -195,7 +201,7 @@ def cmd_mods():
                 for f in files:
                     if f.lower().endswith(".ini"):
                         ini.append(os.path.relpath(os.path.join(root, f), mp))
-            print("MOD|%s|%s|%s|keys=%s|ini=%s"
+            print("MOD|%s|%s|%s|local_keys=%s|ini=%s"
                   % ("ON " if on else "OFF", role, name, keys, ";".join(ini[:6])))
             total += 1
     print("MODS|total=%d root=%s" % (total, MODS_AP))
@@ -447,7 +453,7 @@ def cmd_state(full=False):
     rows = scan_mods_detail()
     for r in rows:
         vars_ = ",".join(v for _f, v in r["consts"] if not v.startswith("namespace"))
-        print("MOD|%s|%s|%s|keys=%s|vars=%s|inis=%s"
+        print("MOD|%s|%s|%s|local_keys=%s|ini_consts=%s|inis=%s"
               % ("ON " if r["on"] else "OFF", r["role"], r["name"],
                  ",".join(r["keys"]), vars_[:300], ";".join(r["inis"][:4])))
     print("MODS|total=%d root=%s" % (len(rows), MODS_AP))

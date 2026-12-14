@@ -272,6 +272,32 @@ def lock_state():
 
 # ---------- 子命令 ----------
 
+def aux_liveness(game_running=False):
+    """辅助常驻件存活（2026-12-14 新开：采集器丢 2 天、存档守护三次静默死亡各 10–20 h）。
+
+    判据：采集器 = `run/logprobe/mjlog_err.jsonl` 的 mtime 年龄（游戏在跑且 >600 s 判停摆；游戏没跑时它本就闲着）；
+    守护 = `backups/heartbeat.json` 的 epoch 年龄（游戏在跑且 >900 s 判停摆）。
+    只报不拦——停摆不该阻止起游戏，但必须一屏可见。
+    """
+    out = []
+    now = time.time()
+    p = os.path.join(RUN, "logprobe", "mjlog_err.jsonl")
+    age = int(now - os.path.getmtime(p)) if os.path.exists(p) else None
+    out.append(("采集器 watch_mjlog", age, bool(game_running) and (age is None or age > 600)))
+    hb = os.path.join(os.path.dirname(RUN), "backups", "heartbeat.json")
+    age2 = None
+    running = False
+    try:
+        with open(hb, encoding="utf-8") as f:
+            rec = json.load(f)
+        age2 = int(now - int(rec.get("epoch") or 0))
+        running = bool(rec.get("game_running"))
+    except Exception:
+        pass
+    out.append(("存档守护 azur_backup", age2, age2 is None or (running and age2 > 900)))
+    return out
+
+
 def cmd_status():
     print("=== azupro 实验轮现场 · %s ===" % now_s())
 
@@ -335,6 +361,10 @@ def cmd_status():
     gl, ev = latest_gate_log()
     if gl:
         print("gate 日志: %s · 末事件 %s" % (os.path.basename(gl), ev))
+
+    for name, age, stale in aux_liveness(bool(gp)):
+        age_s = "无心跳" if age is None else ("%ds 前" % age)
+        print("辅助    : %s %s%s" % (name, age_s, " ⚠ 停摆" if stale else "（活）"))
 
     # 结论
     blocks = []

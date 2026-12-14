@@ -65,7 +65,9 @@ backups/
 data-backups/*.sqlite
 
 # 运行期大日志（2026-12-13 QualityCheck BLOCK：run/probe_requests.jsonl = 398.84 MB，纯运行时请求流水）
+# 2026-12-14：probe_server.py 内置 64 MB 轮转（run/probe_requests.1.jsonl），两者都忽略；436→504 MB 曾拦死 QC
 run/probe_requests.jsonl
+run/probe_requests.1.jsonl
 
 # bundle 名 / 图形枚举索引（可由 .r 原件重建；单件 0.4–3.7 MB，条数随资源版本变）
 run/idx_*.jsonl

@@ -1,0 +1,160 @@
+// azur-inject.exe — 起游戏并内存注入 d3d11.dll（3DMigoto loader 语义），给 azurpro-start.bat 用。
+//
+// 为什么需要它：Rocket 的注入只发生在「它自己起的游戏」上（High 子进程 CreateProcess + 内存注入，
+// 不落文件）。要在 bat 里复现同样效果，就得自己当那个 loader：
+//   1) CreateProcess(游戏 exe, CREATE_SUSPENDED) —— 必须在主线程放行前注入，3DMigoto 才能 hook 到 d3d11
+//   2) VirtualAllocEx + WriteProcessMemory 写入 DLL 全路径
+//   3) CreateRemoteThread(LoadLibraryW) 让游戏进程自己加载 DLL
+//   4) ResumeThread 放行主线程
+//
+// 🔴 必须与游戏同完整性级别（High）运行：游戏 exe 会自提权，注入器若为 Medium 则注入无效。
+//    由 bat 以管理员启动（一次 UAC），游戏作为本进程子进程直接是 High，不再二次提权。
+//
+// 用法：
+//   azur-inject.exe <游戏 exe 绝对路径> <dll 绝对路径> [游戏参数...]
+// 判据：
+//   回执 `OK|pid=<n>|dll=<path>` 且游戏窗口出现；游戏内 mod 生效（不进游戏目录落任何 DLL）。
+package main
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"syscall"
+	"time"
+	"unsafe"
+)
+
+const (
+	createSuspended = 0x00000004
+	memCommit       = 0x00001000
+	memReserve      = 0x00002000
+	pageReadWrite   = 0x04
+	infinite        = 0xFFFFFFFF
+)
+
+var (
+	k32                    = syscall.NewLazyDLL("kernel32.dll")
+	procCreateProcessW     = k32.NewProc("CreateProcessW")
+	procVirtualAllocEx     = k32.NewProc("VirtualAllocEx")
+	procWriteProcessMemory = k32.NewProc("WriteProcessMemory")
+	procCreateRemoteThread = k32.NewProc("CreateRemoteThread")
+	procWaitForSingleObject = k32.NewProc("WaitForSingleObject")
+	procResumeThread       = k32.NewProc("ResumeThread")
+	procCloseHandle        = k32.NewProc("CloseHandle")
+	procGetProcAddress     = k32.NewProc("GetProcAddress")
+	procGetModuleHandleW   = k32.NewProc("GetModuleHandleW")
+)
+
+type startupInfoW struct {
+	Cb            uint32
+	_             uint32
+	LpReserved    *uint16
+	LpDesktop     *uint16
+	LpTitle       *uint16
+	DwX           uint32
+	DwY           uint32
+	DwXSize       uint32
+	DwYSize       uint32
+	DwXCountChars uint32
+	DwYCountChars uint32
+	DwFillAttr    uint32
+	DwFlags       uint32
+	WShowWindow   uint16
+	CbReserved2   uint16
+	LpReserved2   *byte
+	HStdInput     syscall.Handle
+	HStdOutput    syscall.Handle
+	HStdError     syscall.Handle
+}
+
+type processInformation struct {
+	HProcess    syscall.Handle
+	HThread     syscall.Handle
+	DwProcessId uint32
+	DwThreadId  uint32
+}
+
+func fatal(stage string, err error) {
+	fmt.Printf("ERR|%s|%v\n", stage, err)
+	os.Exit(1)
+}
+
+func mustPtr(s string) *uint16 {
+	p, _ := syscall.UTF16PtrFromString(s)
+	return p
+}
+
+func main() {
+	if len(os.Args) < 3 {
+		fmt.Println("usage: azur-inject.exe <game.exe> <dll> [game args...]")
+		os.Exit(2)
+	}
+	exe := os.Args[1]
+	dll := os.Args[2]
+	if _, err := os.Stat(exe); err != nil {
+		fatal("exe_not_found", err)
+	}
+	if _, err := os.Stat(dll); err != nil {
+		fatal("dll_not_found", err)
+	}
+
+	cmdline := `"` + exe + `"`
+	for _, a := range os.Args[3:] {
+		cmdline += " " + a
+	}
+	exeW, _ := syscall.UTF16PtrFromString(exe)
+	cmdW, _ := syscall.UTF16PtrFromString(cmdline)
+	cwdW, _ := syscall.UTF16PtrFromString(filepath.Dir(exe))
+
+	var si startupInfoW
+	si.Cb = uint32(unsafe.Sizeof(si))
+	var pi processInformation
+
+	r, _, e := procCreateProcessW.Call(
+		uintptr(unsafe.Pointer(exeW)), uintptr(unsafe.Pointer(cmdW)),
+		0, 0, 0, createSuspended, 0,
+		uintptr(unsafe.Pointer(cwdW)),
+		uintptr(unsafe.Pointer(&si)), uintptr(unsafe.Pointer(&pi)))
+	if r == 0 {
+		fatal("CreateProcess", e)
+	}
+	fmt.Printf("PROC|pid=%d|cwd=%s\n", pi.DwProcessId, filepath.Dir(exe))
+
+	dllU, _ := syscall.UTF16FromString(dll)
+	size := uintptr(len(dllU) * 2)
+	addr, _, e := procVirtualAllocEx.Call(uintptr(pi.HProcess), 0, size, memCommit|memReserve, pageReadWrite)
+	if addr == 0 {
+		fatal("VirtualAllocEx", e)
+	}
+	var written uintptr
+	r, _, e = procWriteProcessMemory.Call(uintptr(pi.HProcess), addr,
+		uintptr(unsafe.Pointer(&dllU[0])), size, uintptr(unsafe.Pointer(&written)))
+	if r == 0 {
+		fatal("WriteProcessMemory", e)
+	}
+	fmt.Printf("WRITE|addr=0x%x|bytes=%d\n", addr, written)
+
+	k32h, _, _ := procGetModuleHandleW.Call(uintptr(unsafe.Pointer(mustPtr("kernel32.dll"))))
+	loadLib, _, e := procGetProcAddress.Call(k32h, uintptr(unsafe.Pointer(mustPtr("LoadLibraryW"))))
+	if loadLib == 0 {
+		fatal("GetProcAddress(LoadLibraryW)", e)
+	}
+
+	var tid uint32
+	th, _, e := procCreateRemoteThread.Call(uintptr(pi.HProcess), 0, 0, loadLib, addr, 0, uintptr(unsafe.Pointer(&tid)))
+	if th == 0 {
+		fatal("CreateRemoteThread", e)
+	}
+	procWaitForSingleObject.Call(th, 8000)
+	procCloseHandle.Call(th)
+	fmt.Printf("INJECT|thread=%d|waited=8000ms\n", tid)
+
+	// 放行主线程：3DMigoto 的 hook 已在挂起期间装好
+	rt, _, e := procResumeThread.Call(uintptr(pi.HThread))
+	if rt == 0xFFFFFFFF {
+		fatal("ResumeThread", e)
+	}
+	fmt.Printf("OK|pid=%d|dll=%s|t=%s\n", pi.DwProcessId, dll, time.Now().Format("15:04:05"))
+	procCloseHandle.Call(uintptr(pi.HThread))
+}

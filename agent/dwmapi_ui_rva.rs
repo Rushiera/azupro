@@ -1191,7 +1191,13 @@ fn scanbytes_json(hex_s: &str, limit: usize, maxmb: usize) -> String {
                 break;
             }
             let prot = mbi.protect & 0xFF;
+            // PAGE_GUARD(0x100) / PAGE_NOACCESS(0x01) 必须显式排除：
+            // 2026-12-14 事故 —— 上面把 protect 只做 & 0xFF，带 guard 位的页会被当可读，
+            // 逐字节读触发 STATUS_GUARD_PAGE_VIOLATION(0x80000001)，把游戏进程直接打死。
+            let guard = (mbi.protect & 0x100) != 0;
             let readable = mbi.state == 0x1000
+                && !guard
+                && prot != 0x01
                 && (prot == 0x02
                     || prot == 0x04
                     || prot == 0x08

@@ -6,7 +6,18 @@ import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LOG = r"D:\Mau\WorkSpace\azupro\run\probe_requests.jsonl"
+LOG_ROT = r"D:\Mau\WorkSpace\azupro\run\probe_requests.1.jsonl"
+LOG_MAX = 64 * 1024 * 1024   # 2026-12-14：单文件上限 64 MB，超出即轮转（历史：单文件涨到 504 MB，把 QualityCheck / 兜底仓提交拦死）
 os.makedirs(os.path.dirname(LOG), exist_ok=True)
+
+
+def rotate_log():
+    """满 64 MB 就把现役改名成 .1（只留一代）——日志是流水不是判据源，不设归档。"""
+    try:
+        if os.path.getsize(LOG) >= LOG_MAX:
+            os.replace(LOG, LOG_ROT)
+    except OSError:
+        pass
 
 IDENT = {
     "OpenID": "local-admin", "OpenId": "local-admin", "openid": "local-admin",
@@ -251,6 +262,7 @@ class H(BaseHTTPRequestHandler):
             "body_len": len(body),
             "body_head": body[:4000].decode("latin-1", "replace"),
         }
+        rotate_log()
         with open(LOG, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         return rec

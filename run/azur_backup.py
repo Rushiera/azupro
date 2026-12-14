@@ -599,8 +599,9 @@ def cmd_daemon(period=PERIOD_DEFAULT, tick=5):
     n = 0
     last = 0.0
     hb_last = 0.0
-    try:
-        while True:
+    fails = 0
+    while True:
+        try:
             now = time.time()
             running = game_running()
             if now - hb_last >= 30:
@@ -613,11 +614,68 @@ def cmd_daemon(period=PERIOD_DEFAULT, tick=5):
                 if r:
                     n += 1
                     last = time.time()
+                    fails = 0
             time.sleep(tick)
-    except KeyboardInterrupt:
-        log("DAEMON_STOP pid=%d after=%d" % (os.getpid(), n))
-        print("DAEMON|stop|after=%d" % n)
-        return 0
+        except KeyboardInterrupt:
+            log("DAEMON_STOP pid=%d after=%d" % (os.getpid(), n))
+            print("DAEMON|stop|after=%d" % n)
+            return 0
+        except BaseException as e:
+            # 2026-12-14 结构补偿（三次静默死亡：12-12 12:27 16h / 12-13 20.5h / 本次 10.2h）：
+            # 任何异常一律记录 + 退避重试，绝不静默退出
+            fails += 1
+            import traceback
+            log("DAEMON_CRASH pid=%d n=%d fails=%d err=%r" % (os.getpid(), n, fails, e))
+            log("DAEMON_TRACE " + traceback.format_exc().replace("\n", " | ")[:2000])
+            print("DAEMON|crash|fails=%d|err=%r" % (fails, e))
+            time.sleep(min(60.0, float(tick) * (2 ** min(fails, 5))))
+
+
+# ---------------------------------------------------------------- 看门狗
+
+def heartbeat_age():
+    rec = read_heartbeat()
+    if not rec or not rec.get("epoch"):
+        return None
+    return max(0, int(time.time()) - int(rec["epoch"]))
+
+
+def cmd_supervise(period=PERIOD_DEFAULT, hb_stale=900, wait_s=30):
+    """看门狗：把 `--daemon` 当子进程拉起，子进程退出 / 心跳停摆即重启。
+
+    为什么需要（2026-12-14）：子进程三次静默死亡（12-12 12:27 空窗 16 h · 12-13 空窗 20.5 h ·
+    12-14 空窗 10.2 h），每次都只有 `--status` 才发现。命令级补偿：
+      · 子进程退出 → 立即记 SUPERVISE_CHILD_EXIT 并 5 s 后重拉；
+      · 子进程活着但心跳 > hb_stale（默认 900 s）→ 判挂起，杀掉重拉。
+    心跳只由子进程写，所以「子进程卡在 sqlite / tasklist」这类不退出也不干活的情况也能被抓到。
+    """
+    ensure_dirs()
+    log("SUPERVISE_START period=%s hb_stale=%s pid=%d" % (period, hb_stale, os.getpid()))
+    print("SUPERVISE|start|period=%ds|hb_stale=%ds|pid=%d" % (period, hb_stale, os.getpid()))
+    me = os.path.abspath(__file__)
+    while True:
+        child = subprocess.Popen([sys.executable, me, "--daemon", "--period", str(period)])
+        log("SUPERVISE_CHILD pid=%d period=%s" % (child.pid, period))
+        print("SUPERVISE|child|pid=%d" % child.pid)
+        started = time.time()
+        while True:
+            time.sleep(wait_s)
+            rc = child.poll()
+            if rc is not None:
+                log("SUPERVISE_CHILD_EXIT pid=%d rc=%s age=%ds" % (child.pid, rc, int(time.time() - started)))
+                print("SUPERVISE|child_exit|rc=%s|age=%ds" % (rc, int(time.time() - started)))
+                break
+            age = heartbeat_age()
+            if age is not None and age > hb_stale:
+                log("SUPERVISE_HUNG pid=%d hb_age=%ds -> kill+restart" % (child.pid, age))
+                print("SUPERVISE|hung|hb_age=%ds|restart" % age)
+                try:
+                    child.kill()
+                    child.wait(timeout=10)
+                except Exception as e:
+                    log("SUPERVISE_KILL_FAIL %r" % (e,))
+                break
+        time.sleep(5)
 
 
 # ---------------------------------------------------------------- main
@@ -627,6 +685,8 @@ def main():
     ap.add_argument("--once", action="store_true", help="拍一份快照后退出")
     ap.add_argument("--period", type=int, default=PERIOD_DEFAULT, help="守护间隔秒（默认 180）")
     ap.add_argument("--daemon", action="store_true", help="常驻（同 --period，默认模式）")
+    ap.add_argument("--supervise", action="store_true", help="看门狗：拉起并看住 --daemon 子进程（退出/心跳停摆即重启）")
+    ap.add_argument("--hb-stale", type=int, default=900, help="看门狗判挂起的心跳阈值秒（默认 900）")
     ap.add_argument("--list", action="store_true", help="列最近快照")
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--status", action="store_true", help="守护存活 / 最新快照")
@@ -648,6 +708,8 @@ def main():
     if a.once:
         r = take_snapshot(period=a.period)
         return 0 if r else 1
+    if a.supervise:
+        return cmd_supervise(a.period, hb_stale=a.hb_stale)
     return cmd_daemon(a.period)
 
 

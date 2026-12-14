@@ -1,6 +1,6 @@
 ﻿# run/ — 实验脚本与产物索引
 
-> 基线：2026-12-03 22:20 · 279 项 · 全部一次性脚本平铺（**不移动、不删**：`F-推理现场/` 的「复跑」段按路径引用它们）
+> 基线：2026-12-14 14:4x（`*.py` 实测 **552** 个 · 本页提到 **65 + §五 补登记 ~30**；余为 bench 一次性探针，处置见 §五）· 全部一次性脚本平铺（**不移动、不删**：`F-推理现场/` 的「复跑」段按路径引用它们）
 > 这页回答：现役件是哪几个、某个前缀属于哪条线、要改探针从哪抄。
 > 判据：找任何一件，本页三步内命中；找不到就去 `_archive`（不存在）或判例里查路径。
 
@@ -113,3 +113,49 @@
 - 一次性的日志 / 截图 / 编译中间件（`*.pdb`/`*.lib`/`*.exp`/`mods_out.txt`）→ 可清，产物权威在 `agent/`。
 
 **当前不清理**：279 项里绝大多数被判定记录引用，清理成本高于收益；先用本页做索引。
+
+---
+
+## 五、2026-12-14 补登记（现役但一直没进表）+ bench 件处置
+
+> 起因：`todo K/R4-4`（`#192`）与 `K/R4-20`（`#149b`）——「每个现役件都能从 README 查到入口，不靠记忆」。
+> 实读：`run/*.py` 共 **552** 个，本页提到 **65** 个。缺的 487 个里绝大多数是 12-02～12-09 的一次性探针
+> （`k63_*`～`k200_*`、`scan_*`、`meta_*`、`prefs_*`、`bundle_*` …），按 §二 前缀族归线、按 F 记录反查即可；
+> **下面这批是现在还在用的**，逐一给「怎么调 + 判据」。
+
+| 件 | 作用 | 怎么调 / 判据 |
+|:--|:--|:--|
+| **`watch_mjlog.py`** | **常驻只读采集器**：增量跟最新 3 份 MJLog，抓 `Error` 行 + 前 4 行 + 整段栈 → `run/logprobe/mjlog_err.jsonl`；异常不退出 | `py-run run/watch_mjlog.py [--interval 3] [--context 4]`；判据 = `logprobe/mjlog_err.jsonl` 的 mtime 在 10 min 内（`round.py status` 的「辅助 :」行会直报，2026-12-14 加） |
+| **`align_err_requests.py`** | 采集到的错误 × `request_log` ±30 s 对齐（判「这个错误是不是服务端往返引起」） | `py-run run/align_err_requests.py [--out x.txt]`；判据 = 抽样 `zero_window` 比例（窗口 0 请求 ⇒ 不来自服务端） |
+| **`accounts.py`** | 账号层：`list` / `create` / `use` / `show` / `set` / `export-data`；存档在 `run/accounts/<id>.json` | `py-run run/accounts.py list`；gate 默认读 active 账号（`--no-account` 回退） |
+| **`i18n_live.py`** | 热层文本翻译：`--scan` 扫屏 / `--apply --json` 应用热表 / `--watch --period N` 常驻 | `py-run run/i18n_live.py --scan`；🔴 必须先 `live_up.py --tick-only`（`TICK\|ready=1`） |
+| **`i18n_hotkey.py`** | 常驻热层：15 s 抓「含假名未翻」进 `run/i18n_seen.jsonl` + 2.5 s 应用热表 + 反引号手动应用 | `py-run run/i18n_hotkey.py [--once\|--probe\|--report]`；判据 = `WATCH\|…\|miss=N` / `GRAB\|untranslated=N` |
+| **`ui_hide.py`** | 按对象名隐藏 UI（水印等）：`--list` / `--hide` / `--show` | `py-run run/ui_hide.py --list`；单点只隐第一个激活同名对象 ⇒ 全量用 `wm_hide_all.py` |
+| **`udp_sink.py`** | **32001 UDP 哑监听（必常驻）**：LurukaPS 只占 TCP，UDP 无人听会 ICMP → 客户端弹「网络异常」 | `py-run run/udp_sink.py [--probe]`；判据 = `--probe` 回 `listening=1` |
+| **`k232_luru_start.py`** | 起 LurukaPS（Node，detach）+ 就绪判据 | `py-run run/k232_luru_start.py --http-port 20001 [--game-port 32001]`；判据 = 32001 `ESTABLISHED` + `data/luru-start.log` READY |
+| **`k233_luru_gap.py`** | 协议覆盖矩阵（protocol 1021 / registered-local 460 / 客户端实发过的 id） | `py-run run/k233_luru_gap.py`；判据 = 三数 + 未实现清单 |
+| **`k234_luru_db.py`** | 只读 `azur.sqlite`（账号 / 角色 / `request_log` 计数） | `py-run run/k234_luru_db.py [--table t]` |
+| **`k289_reqlog_tail.py`** | `request_log` 尾窗（她刚做了什么请求） | `py-run run/k289_reqlog_tail.py --tail 40` |
+| **`luru_req_tail.py` / `luru_req_msg.py`** | 请求流尾部 / 单条明细（带 body） | `py-run run/luru_req_tail.py [N]` · `py-run run/luru_req_msg.py <id>` |
+| **`k229_log_errors.py`** | 日志错误聚类（模块 × 异常 × 抛点 + 小时表） | `py-run run/k229_log_errors.py <MJLog> [--json out]` |
+| **`k235_log_modules.py`** | 模块行数矩阵（含「去重模式 / 最大单模式」——判 tick 刷屏） | `py-run run/k235_log_modules.py <MJLog>` |
+| **`k187_fg.py`** | 前台 / 焦点判定（`is_game_foreground` + `foreground.text`） | `py-run run/k187_fg.py`；判据 = 她不在用才允许上机 |
+| **`k190_forbid_read.py`** | 输入禁用读数（`GetForbidInput(0..30)` 双轮 + map 三口径 + 任务面） | `py-run run/k190_forbid_read.py --tag <t> [--wait 120] [--clean 7,27]` |
+| **`k209_taskrecovery.py`** | `TaskRecoveryHandler` 状态（`0x54/0x58`） | `py-run run/k209_taskrecovery.py --tag <t>` |
+| **`k219_mask_state.py` / `k220_mask_join.py`** | 遮罩面客户端采样 / 与 gate 台账联合判据（六种 VERDICT） | `k219 --probe` · `k219 --for 120` · `k220 <gate.jsonl> <k219.jsonl>` |
+| **`k256_text_surface.py`** | 屏上 TMP 文本面全量（含非激活对象 / 子类扫描） | `py-run run/k256_text_surface.py` |
+| **`k283`–`k288`（2026-12-12 六件）** | `k283` 副本怪组静态探针 · `k284` 只读玩家档 · `k285` 运行时上下文 · `k286` 方法调用点反汇编 · `k287` 方法名反查 · `k288` 生成启动 bat（`azurpro-start.bat` / `azurpro-hotlayer.bat`） | 全部 `py-run run/<件>.py [参数]`；`k288_write_bat.py` 改 bat 只能改它再跑（bat 是产物） |
+| **`k290`–`k293`（改库三件 + 经验）** | `k290_rewind_task.py` 回滚任务节点 · `k291_rollback_tower.py` 回滚塔副本 · `k293_set_player_exp.py` 改经验（均须先停 node） | `py-run run/<件>.py <参数> [--apply]`；判据 = 自带备份 + 打印 BEFORE/AFTER |
+| **`pe_exports.py` / `pe_ordinal.py`** | PE 导出表逐序号对照（判 def 与系统 dwmapi 是否同序）/ 按序号导入审计 | `py-run run/pe_exports.py <dll> --ref C:/Windows/System32/dwmapi.dll`；判据 = `base=100 / named=44 / 100..202` 全对齐 |
+| **`gen_dwmapi_def.py`** | 生成 `agent/dwmapi.def`（**只列 44 具名**；`NONAME` 占位实测卡启动） | `py-run run/gen_dwmapi_def.py` → 改 def 后必须重跑 `pe_exports --ref` |
+| **`probe_dialog.py`** | 枚举 `#32770` 弹窗全文（含 ACE / SDK 错误框；csrss 桌面的框抓不到） | `py-run run/probe_dialog.py` |
+| **`post_hold.py` / `hold_key.py` / `elevate_run.py`** | 输入注入三件：`PostMessage`（不抢前台）/ 提权 `SendInput` / 一次性 UAC 提权 helper（18780） | `py-run run/elevate_run.py <python> run/post_hold.py --vk 87 --ms 3000`；🔴 对 high 完整性游戏 `PostMessage` 被 UIPI 丢；判据 = `GetIsIdle()` 变 0 或位置变化，不认 `SendInput` 返回值 |
+| **`shot_game.py` / `shot_win.py` / `shot.py`** | 截图（游戏窗口 / 指定窗口 / 屏） | `py-run run/shot_game.py [--out x.png]` |
+| **`tail_file.py` / `tail_lines.py` / `tail_scan.py` / `tail_slice.py`** | 大日志尾窗四件（末 N 行 / 相对窗口含栈 / 关键词尾窗 / 时段切片） | `py-run run/tail_file.py <log> 6`；判据 = 行数 + 窗口边界自证 |
+| **`hold_key.py`**（同上） | 提权 `SendInput` 长按 | 回执必带 `sizeof(INPUT)` / `down` / `up` / `GetLastError` |
+
+**bench 件处置（487 − 上表 ≈ 455 个）**：一次性探针，**不逐一登记、不移动、不删**（F 记录按路径引用）。
+判据：① 需要复跑某条判定时，从 `F-推理现场/<日期>_<候选>/record.md` 的「复跑」段拿路径；
+② 某件被第二条判定记录用到，就补进上表（一次一条，按消费频率长）；
+③ 前缀族见 §二——`k6x/k7x` 探针族、`meta_*`、`scan_*`、`prefs_*`、`bundle_*`、`find_*` 都在其中。
+
