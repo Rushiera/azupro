@@ -1,19 +1,19 @@
 {
- "t": "2026-12-14 06:15:36",
+ "t": "2026-12-15 03:55:12",
  "title_query": "AzurPromiliaJP",
  "foreground": {
-  "hwnd": 4856584,
-  "text": "AzurPromiliaJP",
-  "pid": 27788,
-  "proc": "\"AzurPromiliaJP.exe\",\"27788\",\"Console\",\"1\",\"4,124,636 K\""
+  "hwnd": 3474036,
+  "text": "并发协议面板 - Google Chrome",
+  "pid": 39248,
+  "proc": "\"chrome.exe\",\"39248\",\"Console\",\"1\",\"641,788 K\""
  },
  "game": {
-  "hwnd": 4856584,
-  "text": "AzurPromiliaJP",
-  "pid": 27788
+  "hwnd": 0,
+  "text": null,
+  "pid": null
  },
- "is_game_foreground": true,
+ "is_game_foreground": false,
  "fg_visible": true,
- "game_visible": true,
- "game_minimized": false
+ "game_visible": null,
+ "game_minimized": null
 }
