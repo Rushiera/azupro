@@ -1,5 +1,9 @@
 # ---- azupro 兜底仓忽略面 ----
-# 判据：可从原件重建、且单件 >10 MB 的产物不入历史。
+# 2026-12-15 主理人定：raw 区全区 + 三个 tables 不入仓（历史已重写剔除）
+raw/
+tables/
+tables_self/
+tables_self_probe/
 
 # IDA 数据库与目标二进制副本（原件在 game:，库可重建）
 raw/ida-azupro/target/
