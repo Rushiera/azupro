@@ -6,7 +6,10 @@
 
 用法：
   py-run workspace:azupro/raw/azupro/run/k232_luru_start.py [--game-port 32001] [--http-port 20001]
-        [--tables <Tables 内层目录>] [--log <日志路径>] [--wait 40]
+        [--tables <Tables 内层目录>] [--log <日志路径>] [--wait 40] [--luru <LurukaPS 工程根>]
+
+  --luru（2026-12-16 增）：缺省 = 旧 LurukaPS-main 副本（自研本地服链路）；
+        传 D:\Mau\WorkSpace\azupro 则从新主仓（Rushiera/LurukaPS fork）起。
 
 判据（写死）：
   1. 进程起后 `--wait` 秒内日志出现 `LurukaPS ` 横幅行 → `START_OK`
@@ -44,7 +47,8 @@ def main(argv):
     game_port = 32001
     http_port = 20001  # 2026-12-16：LurukaPS 默认 20001（config.js AZUR_HTTP_PORT）；8443 归 probe_server
     tables = TABLES
-    log = os.path.join(LURU, "data", "luru-start.log")
+    luru = LURU
+    log = None
     wait = 40
     i = 1
     while i < len(argv):
@@ -57,16 +61,21 @@ def main(argv):
             tables = argv[i + 1]; i += 2
         elif k == "--log":
             log = argv[i + 1]; i += 2
+        elif k == "--luru":
+            luru = argv[i + 1]; i += 2
         elif k == "--wait":
             wait = int(argv[i + 1]); i += 2
         else:
             i += 1
 
+    if log is None:
+        log = os.path.join(luru, "data", "luru-start.log")
+
     if not os.path.exists(NODE):
         print("ERR|NODE_NOT_FOUND|%s" % NODE)
         return 2
-    if not os.path.exists(os.path.join(LURU, "src", "main.js")):
-        print("ERR|LURU_SRC_NOT_FOUND|%s" % LURU)
+    if not os.path.exists(os.path.join(luru, "src", "main.js")):
+        print("ERR|LURU_SRC_NOT_FOUND|%s" % luru)
         return 2
     os.makedirs(os.path.dirname(log), exist_ok=True)
 
@@ -81,7 +90,7 @@ def main(argv):
     flags = 0
     if os.name == "nt":
         flags = 0x00000008 | 0x00000200  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
-    p = subprocess.Popen([NODE, os.path.join("src", "main.js")], cwd=LURU, env=env,
+    p = subprocess.Popen([NODE, os.path.join("src", "main.js")], cwd=luru, env=env,
                          stdout=fh, stderr=subprocess.STDOUT, creationflags=flags)
     print("START|pid=%d|game=%d|http=%d|tables=%s|log=%s" % (p.pid, game_port, http_port, tables, log))
 

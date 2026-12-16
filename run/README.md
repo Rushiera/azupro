@@ -132,7 +132,7 @@
 | **`i18n_hotkey.py`** | 常驻热层：15 s 抓「含假名未翻」进 `run/i18n_seen.jsonl` + 2.5 s 应用热表 + 反引号手动应用 | `py-run run/i18n_hotkey.py [--once\|--probe\|--report]`；判据 = `WATCH\|…\|miss=N` / `GRAB\|untranslated=N` |
 | **`ui_hide.py`** | 按对象名隐藏 UI（水印等）：`--list` / `--hide` / `--show` | `py-run run/ui_hide.py --list`；单点只隐第一个激活同名对象 ⇒ 全量用 `wm_hide_all.py` |
 | **`udp_sink.py`** | **32001 UDP 哑监听（必常驻）**：LurukaPS 只占 TCP，UDP 无人听会 ICMP → 客户端弹「网络异常」 | `py-run run/udp_sink.py [--probe]`；判据 = `--probe` 回 `listening=1` |
-| **`k232_luru_start.py`** | 起 LurukaPS（Node，detach）+ 就绪判据 | `py-run run/k232_luru_start.py --http-port 20001 [--game-port 32001]`；判据 = 32001 `ESTABLISHED` + `data/luru-start.log` READY |
+| **`k232_luru_start.py`** | 起 LurukaPS（Node，detach）+ 就绪判据；**`--luru` 缺省 = 旧 LurukaPS-main，传 `D:\Mau\WorkSpace\azupro` 起新主仓**（新主仓要 `--tables …\azupro\Tables\Tables`，2026-12-16 加） | `py-run run/k232_luru_start.py --http-port 20001 [--game-port 32001] [--luru <工程根>] [--tables <Tables内层>]`；判据 = 32001 `ESTABLISHED` + `data/luru-start.log` READY |
 | **`k233_luru_gap.py`** | 协议覆盖矩阵（protocol 1021 / registered-local 460 / 客户端实发过的 id） | `py-run run/k233_luru_gap.py`；判据 = 三数 + 未实现清单 |
 | **`k234_luru_db.py`** | 只读 `azur.sqlite`（账号 / 角色 / `request_log` 计数） | `py-run run/k234_luru_db.py [--table t]` |
 | **`k289_reqlog_tail.py`** | `request_log` 尾窗（她刚做了什么请求） | `py-run run/k289_reqlog_tail.py --tail 40` |
