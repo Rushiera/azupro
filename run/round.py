@@ -163,6 +163,16 @@ def port_owners(port=PORT):
     return out
 
 
+def owner_is_new_chain(cmdline):
+    """32001 上的「新主仓常驻」判定（2026-12-16 起）＝ LurukaPS node `src\\main.js` + `udp_sink.py`。
+
+    新架构下 32001 常驻被占（bat 起）；这两种占用是预期，不构成 BLOCK。
+    其它占用者（旧 gate / 未知进程）才是「被占」。
+    """
+    c = (cmdline or "").lower()
+    return ("src\\main.js" in c) or ("src/main.js" in c) or ("udp_sink.py" in c)
+
+
 def proc_cmd(pid):
     obj = ps_json('$p=Get-CimInstance Win32_Process -Filter "ProcessId=%d"; '
                   'ConvertTo-Json @{cmd=$p.CommandLine; name=$p.Name} -Compress' % pid)
@@ -324,6 +334,7 @@ def cmd_status():
         print("agent   : 18781 不在（未到注入阶段 / 进程未起）")
 
     owners = port_owners()
+    owner_unexpected = []
     if not owners:
         print("32001   : 空闲")
     else:
@@ -333,7 +344,13 @@ def cmd_status():
                 continue
             seen.add(pid)
             name, cmdline = proc_cmd(pid)
-            print("32001   : 被占 %s pid=%s %s" % (proto, pid, (cmdline or name or "")[:90]))
+            if owner_is_new_chain(cmdline):
+                tag = "（新主仓常驻·预期）"
+            else:
+                tag = "（⚠ 非预期占用）"
+                owner_unexpected.append(pid)
+            print("32001   : 被占 %s pid=%s %s %s"
+                  % (proto, pid, (cmdline or name or "")[:90], tag))
 
     deployed = os.path.join(GAME, "dwmapi.dll")
     dh, ds = sha256(deployed) if os.path.exists(deployed) else (None, None)
@@ -370,8 +387,8 @@ def cmd_status():
     blocks = []
     if gp:
         blocks.append("游戏已在跑")
-    if owners:
-        blocks.append("32001 被占")
+    if owner_unexpected:
+        blocks.append("32001 被非预期进程占用（pid %s）" % ",".join(str(x) for x in owner_unexpected))
     if os.path.exists(d3):
         blocks.append("d3d9.dll 在游戏根")
     if dh and kh and dh != kh:
@@ -432,15 +449,25 @@ def cmd_preflight(purpose, candidate=None):
         fails.append("游戏在跑")
 
     owners = port_owners()
-    ok = not owners
-    info = ""
-    if owners:
-        pid = owners[0][1]
+    bad = []
+    seen = set()
+    for proto, pid in owners:
+        if pid in seen:
+            continue
+        seen.add(pid)
         _, cmdline = proc_cmd(pid)
-        info = "pid=%s %s" % (pid, (cmdline or "")[:80])
-    print("[%s] 2 32001 空闲 %s" % ("PASS" if ok else "BLOCK", "" if ok else info))
+        if not owner_is_new_chain(cmdline):
+            bad.append("%s pid=%s %s" % (proto, pid, (cmdline or "")[:80]))
+    if not owners:
+        msg = "空闲"
+    elif not bad:
+        msg = "新主仓常驻在位（%s）" % " · ".join("%s pid=%s" % (p, i) for p, i in owners)
+    else:
+        msg = "非预期占用: " + " / ".join(bad)
+    ok = not bad
+    print("[%s] 2 32001 %s" % ("PASS" if ok else "BLOCK", msg))
     if not ok:
-        fails.append("32001 被占")
+        fails.append("32001 被非预期进程占用")
 
     d3 = os.path.join(GAME, "d3d9.dll")
     ok = not os.path.exists(d3)

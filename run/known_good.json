@@ -1,8 +1,8 @@
 {
-  "pointer": "agent/dwmapi_mods_v15_rvad.dll",
-  "sha256": "EBE1727B92A2963C0541C8C4CBBF0E7940FB53D3DBDCC4AC2FC992119527C324",
+  "pointer": "agent/dwmapi_mods_v16_scanfix.dll",
+  "sha256": "9FC1CCDDB70717075EC84238C4450D24179189350DB182A7943FB14BE93AD1D9",
   "bytes": 493056,
   "updated": "2026-12-17",
-  "why": "v15_rvad 转正（2026-12-17 · 主理人「按交接件 §③ 执行」· K/R4-29 验收「agent 归 green」）＝ v12_rvad 全量 + posthook/poststate（7 个 AkSoundEngine.PostEvent 重载 0x15F1250/0x15F1320/0x15F1400/0x15F0C30/0x15F1FD0/0x15F0AE0/0x15F1CB0，K/R7-2 观测用）；导出契约与 mainhook 同 v12：base=100 / 103 项 / 44 具名 / 100..202，逐项与系统 dwmapi.dll 一致。判据（2026-12-17 实测）：① pe_exports v15 = base=100 funcs=103 names=44（与系统逐名逐序一致）；② selftest_host --ver v15_rvad 8/8 PASS；③ 真机 bat 端到端（MJLog_2026_1217_0346_10）：SceneReady unity_neutralfield_art @03:47:13.805 + TICK|ready=1（hits=1686）+ poststate ok（7 槽 on=0 hits=0）+ k168 9/10（client_perf 待游玩出现）。上一指针 v12_rvad（CBF194…·481,792 B）留盘可回滚。",
+  "why": "v16_scanfix 转正（2026-12-17 · 主理人「按交接件 §③ 执行」· K/R4-23 候选 A/B 通过）＝ v15_rvad 全量 + scanbytes 的 readable 加 !PAGE_GUARD(0x100) && prot!=0x01（2026-12-14 09:25 全进程扫打死了游戏：0x80000001 @ dwmapi+0x20211）；其余无差。判据（2026-12-17 实测）：① preflight --candidate v16_scanfix = PASS×5 + WARN（候选通道）；② 真机 scanbytes{hex:4d5a90,limit:4,maxmb:512} → ok / scanned_mb 14 / count 4 / hits 4 地址，33 ms 返回，游戏进程存活（pid 13820 · 4.7 GB）；③ selftest_host --ver v16_scanfix PASS 8/8；④ pe_exports = base=100 / 103 项 / 44 具名 / 493,056 B（与 v15_rvad 同契约）；⑤ 同轮真机 → SceneReady unity_neutralfield_art @04:17:37.364 · k168 9/10（唯一 FAIL = client_perf 未活动）。上一指针 v15_rvad（EBE1727B… · 493,056 B）留盘可回滚。注：第 2 次起游戏（04:22 轮）在进场景时遇 0xC0000028 ntdll+0x10fbbd 崩（与 12-03 23:48 同一签名，v15 时代亦出现 → 与本候选无关联证据），未作判否依据。",
   "rule": "判定「部署 agent 是否可用于本轮」只认本文件；agent/ 下更新的产物不自动成为期望值（取 mtime 最新是 2026-12-03 的判据缺陷）。换指针 = 显式改 sha256 + why，并留一次真机 A/B。A/B 的正式入口 = `round.py preflight --candidate <ver>`（候选通道：部署件 == 该候选产物时给 WARN 不 BLOCK；前置 = 该候选已过 selftest_host 8/8；收工必须落判定：过 → 换指针 / 不过 → 回滚 known_good）。🔴 改导出表（def）后必须重跑 `pe_exports --ref`：多一个导出名、少一个序号、或把占位写成 `NONAME`，都会让「序数框」或「启动卡死」回来。已知缺陷：`hookscene` 二次调用报 guard_mismatch（未先判 SCENE_ORIG，todo #81；不影响首装）。"
 }

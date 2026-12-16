@@ -1,19 +1,19 @@
 {
- "t": "2026-12-17 03:46:01",
+ "t": "2026-12-17 04:22:43",
  "title_query": "AzurPromiliaJP",
  "foreground": {
-  "hwnd": 31264912,
-  "text": "",
-  "pid": 55904,
-  "proc": "\"QQ.exe\",\"55904\",\"Console\",\"1\",\"562,988 K\""
+  "hwnd": 3280496,
+  "text": "黄仁勋回来了！他为什么必须先倒下？开源闭源之争，正在把世界推向2077_哔哩哔哩_bilibili - Google Chrome",
+  "pid": 39248,
+  "proc": "\"chrome.exe\",\"39248\",\"Console\",\"1\",\"783,400 K\""
  },
  "game": {
-  "hwnd": 49941732,
+  "hwnd": 31658326,
   "text": "AzurPromiliaJP",
-  "pid": 66004
+  "pid": 54412
  },
  "is_game_foreground": false,
- "fg_visible": false,
+ "fg_visible": true,
  "game_visible": true,
  "game_minimized": false
 }
