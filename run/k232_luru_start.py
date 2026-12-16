@@ -85,6 +85,11 @@ def main(argv):
     env["LURUKAPS_TABLES"] = tables
     env["LURUKAPS_DISCOVERY_PROFILE"] = os.environ.get("LURUKAPS_DISCOVERY_PROFILE", "obt")
     env["LURUKAPS_ADMIN_ENABLED"] = "0"
+    # K/R4-30（2026-12-17）三方对齐 —— 口径：认大更新（tables 变化），不追官方热更 3421686。
+    # JP 客户端实际持有 app 1.0.0.16 + asset 3075915×5 → /patch 回客户端值（否则 20001 面会回
+    # 1.0.0.30 / 2868078.3403586×4 构成版本门）。只在 tables 换大更新版本时人工改这两行。
+    env.setdefault("LURUKAPS_VERSION", "1.0.0.16")
+    env.setdefault("LURUKAPS_CLIENT_HOT_REVISION", "3075915.3075915.3075915.3075915.3075915")
 
     fh = io.open(log, "w", encoding="utf-8", errors="replace")
     flags = 0

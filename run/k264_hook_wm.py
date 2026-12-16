@@ -30,7 +30,7 @@ CODE = (
     "local orig=m[nm..'_orig'] "
     "if type(orig)=='function' then cur=orig end "
     "if type(cur)~='function' then out[#out+1]=nm..'=missing' else "
-    "m[nm..'_orig']=cur "
+    "rawset(m,nm..'_orig',cur) "
     "local cnt=0 "
     "m[nm]=function(...) "
     "cnt=cnt+1 "

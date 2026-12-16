@@ -27,7 +27,7 @@ CODE = (
     "local nm='refreshMarkNode' "
     "local cur=m[nm..'_orig'] or m[nm] "
     "if type(cur)~='function' then return 'MISSING' end "
-    "m[nm..'_orig']=cur "
+    "rawset(m,nm..'_orig',cur) "
     "local cache={} "
     "local function rescan() "
     "cache={} "

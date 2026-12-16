@@ -77,6 +77,10 @@ set "PY=D:\Mau\WorkSpace\tools\bench\python\python.exe"
 set "LURU=D:\Mau\WorkSpace\azupro"
 set "LURUKAPS_GAME_PORT=32001"
 set "LURUKAPS_TABLES=D:\Mau\WorkSpace\azupro\Tables\Tables"
+rem K/R4-30（2026-12-17）三方对齐：/patch 回客户端当前值（app 1.0.0.16 + asset 3075915×5）。
+rem 口径 = 认大更新（tables 变化）——tables 换大版本时人工改这两行；不自动读 tables 来回答。
+set "LURUKAPS_VERSION=1.0.0.16"
+set "LURUKAPS_CLIENT_HOT_REVISION=3075915.3075915.3075915.3075915.3075915"
 set "RUNDIR=D:\Mau\WorkSpace\azupro\raw\azupro\run"
 set "GAMEDIR=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 set "GEXE=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP.exe"
