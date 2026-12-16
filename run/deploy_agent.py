@@ -7,6 +7,7 @@
 用法
   py-run workspace:azupro/raw/azupro/run/deploy_agent.py --ver v8 --dry      # 只报告，不动文件
   py-run workspace:azupro/raw/azupro/run/deploy_agent.py --ver v8            # 真部署（游戏须已退出）
+  py-run workspace:azupro/raw/azupro/run/deploy_agent.py --ver v8 --game <游戏目录>   # 指定游戏目录（k343 setup 用）
   py-run workspace:azupro/raw/azupro/run/deploy_agent.py --restore           # 还原最近一次备份
 
 判据（全部满足才算部署成功）
@@ -61,10 +62,12 @@ def main(argv):
         pass
     argv = [a.strip('"').strip("'") for a in argv]
 
+    global GAME, TARGET
     ver = "v8"
     dry = "--dry" in argv
     restore = "--restore" in argv
     wait = 0
+    game = None
     for i, a in enumerate(argv):
         if a == "--ver" and i + 1 < len(argv):
             ver = argv[i + 1]
@@ -73,6 +76,12 @@ def main(argv):
                 wait = int(argv[i + 1])
             except Exception:
                 pass
+        if a == "--game" and i + 1 < len(argv):
+            game = argv[i + 1]
+
+    if game:
+        GAME = game
+        TARGET = os.path.join(GAME, "dwmapi.dll")
 
     if restore:
         baks = sorted(n for n in os.listdir(BAK_DIR)
