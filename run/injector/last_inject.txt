@@ -1,4 +1,4 @@
-PROC|pid=57324|cwd=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP
+PROC|pid=66004|cwd=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP
 WRITE|addr=0x180000|bytes=144
-INJECT|thread=29136|waited=8000ms|loadlib=0x18000000
-OK|pid=57324|dll=D:\SteamLibrary\Game\YostarGames\Rocket 管理器\backing\Config\AP\d3d11.dll|t=04:19:05
+INJECT|thread=65088|waited=8000ms|loadlib=0x67b80000
+OK|pid=66004|dll=D:\SteamLibrary\Game\YostarGames\Rocket 管理器\backing\Config\AP\d3d11.dll|t=03:45:49

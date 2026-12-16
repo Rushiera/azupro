@@ -1,8 +1,8 @@
 {
-  "pointer": "agent/dwmapi_mods_v12_rvad.dll",
-  "sha256": "CBF194986429BAFB2693FFADE09853DBECDEB89B8BFE6F27319C9234F03A5F08",
-  "bytes": 481792,
-  "updated": "2026-12-11",
-  "why": "v12_rvad 转正（2026-12-11 04:2x · 主理人拍板）＝ `dwmapi_ui_rva.rs`（有 `mainhook`，热层必需）+ 导出序号契约对齐系统：[1] 系统 `dwmapi.dll` = `Base=100 / 103 项（100..202）`，未对齐时加壳壳层重建 IAT 按序号取会弹「找不到序数」框（阻塞启动，点确定才继续）⇒ `agent/dwmapi.def` 把 44 个具名按系统序号导出、59 个无名槽位用 `zu_stub_<ord>` 具名 stub 占位（**不能写 NONAME**，见〔3〕）；[2] 判据——① `pe_exports.py <产物> --ref C:/Windows/System32/dwmapi.dll`：`base=100 / 103 项 / 100..202`，逐序号与系统一一对应；② `selftest_host` 8/8（同源 dord 已验证；rvad 真机直验 `TICK|ready=1 hits=1471`）；③ 真机起游戏：新 MJLog `0424_11` + `agent 18781` 就绪 + `live_up --tick-only` = `ready=1 already=1`（常驻热层自愈装上了 tick）；[3] 🔴 反面判据：同一份 rva 源 + **`NONAME`** 序号占位的版本（`dord2`）**起游戏卡死 2/2**（无 MJLog、无 agent）；换成具名 stub（rvad）即正常 ⇒ 占位导出必须**带名字**。",
+  "pointer": "agent/dwmapi_mods_v15_rvad.dll",
+  "sha256": "EBE1727B92A2963C0541C8C4CBBF0E7940FB53D3DBDCC4AC2FC992119527C324",
+  "bytes": 493056,
+  "updated": "2026-12-17",
+  "why": "v15_rvad 转正（2026-12-17 · 主理人「按交接件 §③ 执行」· K/R4-29 验收「agent 归 green」）＝ v12_rvad 全量 + posthook/poststate（7 个 AkSoundEngine.PostEvent 重载 0x15F1250/0x15F1320/0x15F1400/0x15F0C30/0x15F1FD0/0x15F0AE0/0x15F1CB0，K/R7-2 观测用）；导出契约与 mainhook 同 v12：base=100 / 103 项 / 44 具名 / 100..202，逐项与系统 dwmapi.dll 一致。判据（2026-12-17 实测）：① pe_exports v15 = base=100 funcs=103 names=44（与系统逐名逐序一致）；② selftest_host --ver v15_rvad 8/8 PASS；③ 真机 bat 端到端（MJLog_2026_1217_0346_10）：SceneReady unity_neutralfield_art @03:47:13.805 + TICK|ready=1（hits=1686）+ poststate ok（7 槽 on=0 hits=0）+ k168 9/10（client_perf 待游玩出现）。上一指针 v12_rvad（CBF194…·481,792 B）留盘可回滚。",
   "rule": "判定「部署 agent 是否可用于本轮」只认本文件；agent/ 下更新的产物不自动成为期望值（取 mtime 最新是 2026-12-03 的判据缺陷）。换指针 = 显式改 sha256 + why，并留一次真机 A/B。A/B 的正式入口 = `round.py preflight --candidate <ver>`（候选通道：部署件 == 该候选产物时给 WARN 不 BLOCK；前置 = 该候选已过 selftest_host 8/8；收工必须落判定：过 → 换指针 / 不过 → 回滚 known_good）。🔴 改导出表（def）后必须重跑 `pe_exports --ref`：多一个导出名、少一个序号、或把占位写成 `NONAME`，都会让「序数框」或「启动卡死」回来。已知缺陷：`hookscene` 二次调用报 guard_mismatch（未先判 SCENE_ORIG，todo #81；不影响首装）。"
 }
