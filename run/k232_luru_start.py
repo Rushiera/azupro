@@ -8,8 +8,8 @@
   py-run workspace:azupro/raw/azupro/run/k232_luru_start.py [--game-port 32001] [--http-port 20001]
         [--tables <Tables 内层目录>] [--log <日志路径>] [--wait 40] [--luru <LurukaPS 工程根>]
 
-  --luru（2026-12-16 增）：缺省 = 旧 LurukaPS-main 副本（自研本地服链路）；
-        传 D:\Mau\WorkSpace\azupro 则从新主仓（Rushiera/LurukaPS fork）起。
+  --luru（2026-12-17 改默认）：缺省 = 新主仓 `D:\Mau\WorkSpace\azupro`（Rushiera/LurukaPS fork · handlers 461）；
+        传旧副本路径则回旧 LurukaPS-main（自研本地服链路）。
 
 判据（写死）：
   1. 进程起后 `--wait` 秒内日志出现 `LurukaPS ` 横幅行 → `START_OK`
@@ -27,8 +27,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 NODE = r"C:\Program Files\nodejs\node.exe"
-LURU = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main"
-TABLES = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
+LURU = r"D:\Mau\WorkSpace\azupro"
+TABLES = r"D:\Mau\WorkSpace\azupro\Tables\Tables"
 
 
 def conn(port, timeout=1.0):

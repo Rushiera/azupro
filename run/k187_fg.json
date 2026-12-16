@@ -1,11 +1,11 @@
 {
- "t": "2026-12-15 03:55:12",
+ "t": "2026-12-17 02:30:24",
  "title_query": "AzurPromiliaJP",
  "foreground": {
   "hwnd": 3474036,
-  "text": "并发协议面板 - Google Chrome",
+  "text": "dsh-QingLanPierce/prompts/qinglan-core.md at main · QinglanSFR/dsh-QingLanPierce - Google Chrome",
   "pid": 39248,
-  "proc": "\"chrome.exe\",\"39248\",\"Console\",\"1\",\"641,788 K\""
+  "proc": "\"chrome.exe\",\"39248\",\"Console\",\"1\",\"772,836 K\""
  },
  "game": {
   "hwnd": 0,

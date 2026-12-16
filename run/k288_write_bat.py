@@ -74,7 +74,9 @@ setlocal EnableExtensions
 title azupro 一键启动链
 set "NODE=C:\Program Files\nodejs\node.exe"
 set "PY=D:\Mau\WorkSpace\tools\bench\python\python.exe"
-set "LURU=D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main"
+set "LURU=D:\Mau\WorkSpace\azupro"
+set "LURUKAPS_GAME_PORT=32001"
+set "LURUKAPS_TABLES=D:\Mau\WorkSpace\azupro\Tables\Tables"
 set "RUNDIR=D:\Mau\WorkSpace\azupro\raw\azupro\run"
 set "GAMEDIR=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 set "GEXE=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP.exe"
@@ -227,7 +229,7 @@ def main():
     checks = [
         r"C:\Program Files\nodejs\node.exe",
         r"D:\Mau\WorkSpace\tools\bench\python\python.exe",
-        r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\src\main.js",
+        r"D:\Mau\WorkSpace\azupro\src\main.js",
         r"D:\Mau\WorkSpace\azupro\raw\azupro\run\udp_sink.py",
         r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_server.py",
         r"D:\Mau\WorkSpace\azupro\raw\azupro\run\live_up.py",
