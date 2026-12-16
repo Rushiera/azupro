@@ -264,7 +264,7 @@ def main():
     else:
         print("    !! m_MMapTablePos 未取到 / 为 0")
 
-    out = "D:/Mau/WorkSpace/azupro/run/%s_tablepos.json" % TAG
+    out = "D:/Mau/WorkSpace/azupro/raw/azupro/run/%s_tablepos.json" % TAG
     with open(out, "w", encoding="utf-8") as f:
         json.dump(rec, f, ensure_ascii=False, indent=1)
     print("[saved]", out)

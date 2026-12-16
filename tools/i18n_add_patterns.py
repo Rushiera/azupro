@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """i18n_add_patterns —— 往 `run/i18n_patterns.json` 追加数值型替换模式（幂等，按 `re` 去重）。
 
-用法：py-run workspace:azupro/tools/i18n_add_patterns.py [--pats <json>] [--dry]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_add_patterns.py [--pats <json>] [--dry]
 
 判据：打印 added / same / total；写后 JSON 可解析；重跑 added=0。
 形态：rep 里用 `\\1` 回指；不强行带日文括号（这些是数值型 UI 提示，括号只会挤屏）。

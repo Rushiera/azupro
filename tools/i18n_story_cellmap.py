@@ -9,16 +9,16 @@
   中文 = `tables/Tables/story_text.json`（3217420 数据集）同 (row_id, 列名) 的值。
 
 用法：
-  py-run workspace:azupro/tools/i18n_story_cellmap.py --probe 2000
-  py-run workspace:azupro/tools/i18n_story_cellmap.py --map            # 全量校验 + 落 _story_cellmap.tsv
-  py-run workspace:azupro/tools/i18n_story_cellmap.py --pairs --out _story_pairs_rowmap.txt
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_cellmap.py --probe 2000
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_cellmap.py --map            # 全量校验 + 落 _story_cellmap.tsv
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_cellmap.py --pairs --out _story_pairs_rowmap.txt
 """
 import json
 import os
 import sys
 
-RUN = r'D:\Mau\WorkSpace\azupro\run'
-TOOLS = r'D:\Mau\WorkSpace\azupro\tools'
+RUN = r'D:\Mau\WorkSpace\azupro\raw\azupro\run'
+TOOLS = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 sys.path.insert(0, RUN)
 sys.path.insert(0, TOOLS)
 
@@ -31,7 +31,7 @@ except Exception:
     pass
 
 POOL = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
-TABLE = r'D:\Mau\WorkSpace\azupro\tables\Tables\story_text.json'
+TABLE = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables\story_text.json'
 START_KEY = 1536083
 START_ROW = 10000101
 OUTDIR = TOOLS

@@ -8,8 +8,8 @@
     判据：32001 无监听（或 `--force` 显式跳过检查，仅在你确知 node 已退时用）。
 
 用法：
-  py-run workspace:azupro/run/k293_set_player_exp.py --exp 4000            # dry
-  py-run workspace:azupro/run/k293_set_player_exp.py --exp 4000 --apply    # 落盘
+  py-run workspace:azupro/raw/azupro/run/k293_set_player_exp.py --exp 4000            # dry
+  py-run workspace:azupro/raw/azupro/run/k293_set_player_exp.py --exp 4000 --apply    # 落盘
 
 判据：
   - 输出 `OLD|x -> NEW|y`、`LV|z`（等级不动）
@@ -25,8 +25,8 @@ import sqlite3
 import sys
 import time
 
-DB = r"D:/Mau/WorkSpace/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
-BK_DIR = r"D:/Mau/WorkSpace/azupro/vendor-backup/pre-exp"
+DB = r"D:/Mau/WorkSpace/azupro/raw/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
+BK_DIR = r"D:/Mau/WorkSpace/azupro/raw/azupro/vendor-backup/pre-exp"
 
 
 def port_busy(port=32001, host="127.0.0.1", timeout=0.6):

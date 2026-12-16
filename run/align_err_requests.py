@@ -21,8 +21,8 @@ import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-ERR = r"D:\Mau\WorkSpace\azupro\run\logprobe\mjlog_err.jsonl"
-DB = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
+ERR = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\logprobe\mjlog_err.jsonl"
+DB = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
 WINDOW = 30
 OUT = None
 LIMIT = 200

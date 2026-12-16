@@ -2,7 +2,7 @@
 """i18n 缺口扫描 —— 从 MJLog 的 `AZU_I18N::` 行提取屏上文本，按热表/seen 对账出缺口清单。
 
 用法：
-  py-run workspace:azupro/tools/i18n_gap_scan.py <log1> [log2 ...] \
+  py-run workspace:azupro/raw/azupro/tools/i18n_gap_scan.py <log1> [log2 ...] \
       [--hot run/i18n_live.json] [--seen run/i18n_seen.jsonl] [--out <tsv>] [--top N]
 
 分类：

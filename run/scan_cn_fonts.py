@@ -53,7 +53,7 @@ def main():
     cn = scan(CN, "cn")
     jp = scan(JP, "jp")
     out = {"cn": cn, "jp": jp}
-    with open(r"D:\Mau\WorkSpace\azupro\run\font_settings_cmp.json", "w", encoding="utf-8") as f:
+    with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\font_settings_cmp.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     for side in (cn, jp):
         print(f"=== {side['tag']} fonts ({len(side['fonts'])}) ===")

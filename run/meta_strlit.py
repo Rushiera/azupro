@@ -19,7 +19,7 @@ except Exception:
 KEY_SIG = b"q.M*Q6M+G#`}`^<4"
 DATA_SIG = b"j\xea\x96\xacB\x9d\x18Q\x8f\xb2=O\xf7\xac>O"
 SIG = b"#$unity3dchina!@"
-META = r"D:\Mau\WorkSpace\azupro\raw\external\global-metadata.decrypted.dat"
+META = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\global-metadata.decrypted.dat"
 
 
 def check(kb):
@@ -57,7 +57,7 @@ def main():
     if len16:
         print("first len16 samples:", [s for s in len16[:20]], flush=True)
     if hits:
-        with open(r"D:\Mau\WorkSpace\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
+        with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
             f.write(hits[0].hex() + "\n")
         print("written run/bundle_key.txt")
     else:

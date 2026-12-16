@@ -16,7 +16,7 @@ except Exception:
 
 UnityPy.config.FALLBACK_UNITY_VERSION = '2022.3.62f3'
 LOCAL = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\resources.assets'
-PATCH = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\resources.assets'
+PATCH = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\resources.assets'
 
 
 def get(path, names):

@@ -26,7 +26,7 @@
   🔴 禁用 MetaType.GetFields（一调即崩；判例 2026-12-04_pbmeta-getfields-on-unwarmed-type）
   🔴 只读：不提权、不写内存、不装 hook
 
-用法：py-run workspace:azupro/run/k151_tables.py [tag]
+用法：py-run workspace:azupro/raw/azupro/run/k151_tables.py [tag]
 """
 import json
 import re
@@ -37,7 +37,7 @@ import urllib.request
 AGENT = "http://127.0.0.1:18781/cmd"
 PEEK_MAX = 128
 TAG = sys.argv[1] if len(sys.argv) > 1 else "k151"
-OUT = "D:/Mau/WorkSpace/azupro/run/readings.json"
+OUT = "D:/Mau/WorkSpace/azupro/raw/azupro/run/readings.json"
 
 NS_TABLE = "Azur.Gameplay.Table"
 

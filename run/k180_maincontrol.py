@@ -16,9 +16,9 @@
           formationHeroes / m_FormationMainControlIndex / baseInfoData
 
 用法：
-  py-run workspace:azupro/run/k180_maincontrol.py                # 一次读数（写 k180_mc.json）
-  py-run workspace:azupro/run/k180_maincontrol.py --tag before   # 打标签（对照轮前后各一次）
-  py-run workspace:azupro/run/k180_maincontrol.py --wait 180     # 等 agent 起来（默认 0=不等）
+  py-run workspace:azupro/raw/azupro/run/k180_maincontrol.py                # 一次读数（写 k180_mc.json）
+  py-run workspace:azupro/raw/azupro/run/k180_maincontrol.py --tag before   # 打标签（对照轮前后各一次）
+  py-run workspace:azupro/raw/azupro/run/k180_maincontrol.py --wait 180     # 等 agent 起来（默认 0=不等）
 """
 import json
 import os

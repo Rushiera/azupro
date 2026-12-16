@@ -8,7 +8,7 @@ trampoline 再跳回（`agent/dwmapi_ui_rva.rs::inline_hook`）：
      → 这种函数不能直接 inline_hook，要么改 hook 点，要么做重定位。
 
 用法:
-  py-run workspace:azupro/agent/disasm_rva.py <dll> <rva-hex> [rva-hex ...] [--bytes 48]
+  py-run workspace:azupro/raw/azupro/agent/disasm_rva.py <dll> <rva-hex> [rva-hex ...] [--bytes 48]
 判据: 输出的每个 cum 都是可选 copy_len；带 `RIP` 标的那一行若落在候选前缀里，该前缀不能用。
 """
 import struct

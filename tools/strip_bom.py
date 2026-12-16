@@ -2,7 +2,7 @@
 """去 BOM 工具 — 对给定文件列表剥掉 UTF-8 BOM（幂等；非 BOM 文件跳过）。
 
 用法：
-  py-run workspace:azupro/tools/strip_bom.py <file1> <file2> ...
+  py-run workspace:azupro/raw/azupro/tools/strip_bom.py <file1> <file2> ...
 
 判据：
   - 输出逐件 `stripped|kept|<path>`；`kept` = 本来就无 BOM

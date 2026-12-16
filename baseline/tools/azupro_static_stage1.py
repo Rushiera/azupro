@@ -3,7 +3,7 @@
 import struct, re, json, os
 
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
-OUT = r"D:\Mau\WorkSpace\azupro\baseline"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline"
 
 url_re = re.compile(rb'(?:https?|wss?)://[A-Za-z0-9\-\._~:/?#\[\]@!$&()*+,;=%]{4,160}')
 dom_re = re.compile(rb'\b[a-z][a-z0-9\-]{1,62}(?:\.[a-z0-9\-]{1,62}){1,5}\.(?:com|net|org|jp|cn|io|gg|co|tv|app|games|tech|dev|xyz|top|site|online|cloud|me|info|biz|cc|su|ru|kr|tw|hk|sg|uk|de|fr|eu|us|asia)\b')

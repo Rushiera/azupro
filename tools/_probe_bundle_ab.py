@@ -5,7 +5,7 @@ import io, json, sys, collections
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-P = r"D:\Mau\WorkSpace\azupro\run\bundle_names.jsonl"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_names.jsonl"
 rows = []
 with io.open(P, encoding="utf-8") as f:
     for line in f:

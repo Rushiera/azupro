@@ -27,9 +27,9 @@
   v3 = v2 + basic_info 最小集（id/name/sex/lv；只有前面仍卡时才用）
 
 用法：
-  py-run workspace:azupro/run/mk_sc_enter_data_k161.py                    # v2, conf=101010
-  py-run workspace:azupro/run/mk_sc_enter_data_k161.py --variant v1
-  py-run workspace:azupro/run/mk_sc_enter_data_k161.py --conf 199001 --gui 10001
+  py-run workspace:azupro/raw/azupro/run/mk_sc_enter_data_k161.py                    # v2, conf=101010
+  py-run workspace:azupro/raw/azupro/run/mk_sc_enter_data_k161.py --variant v1
+  py-run workspace:azupro/raw/azupro/run/mk_sc_enter_data_k161.py --conf 199001 --gui 10001
 产物：`run/sc_enter_data_k161.hex`（一行 hex，含字段 1 包装 `0a <len>`）
 """
 import os

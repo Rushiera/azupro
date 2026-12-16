@@ -5,8 +5,8 @@
 Windows loader 按序号匹配时只看序号，**不看名字**；序号区间不同就是结构性缺失。
 
 用法：
-  py-run workspace:azupro/tools/pe_exports.py <target.pe>                  # 只列自己的导出
-  py-run workspace:azupro/tools/pe_exports.py <target.pe> --ref <orig.pe>  # 与原件对照
+  py-run workspace:azupro/raw/azupro/tools/pe_exports.py <target.pe>                  # 只列自己的导出
+  py-run workspace:azupro/raw/azupro/tools/pe_exports.py <target.pe> --ref <orig.pe>  # 与原件对照
 
 输出：
   EXP|<path>|base=<n>|named=<n>|ordinals=<min..max>

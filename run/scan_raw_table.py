@@ -57,7 +57,7 @@ for p in files:
                  "jp": jp, "asc": asc, "pr": round(pr, 3)})
 
 rows.sort(key=lambda r: -(r["jp"] + r["asc"]))
-out = r"D:\Mau\WorkSpace\azupro\run\scan_raw_%s.jsonl" % PKG
+out = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\scan_raw_%s.jsonl" % PKG
 with open(out, "w", encoding="utf-8") as f:
     for r in rows:
         f.write(json.dumps(r, ensure_ascii=False) + "\n")

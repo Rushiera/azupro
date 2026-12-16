@@ -16,12 +16,12 @@
     backups/snapshots/<ts>/meta.json  一次快照 = 两条指针 + 元数据（revision / map / tasks）
 
 常用命令：
-    py-run workspace:azupro/run/azur_backup.py --once            # 手动拍一份
-    py-run workspace:azupro/run/azur_backup.py --period 180      # 常驻（默认 180 s）
-    py-run workspace:azupro/run/azur_backup.py --status          # 守护是否还活着
-    py-run workspace:azupro/run/azur_backup.py --list            # 快照清单
-    py-run workspace:azupro/run/azur_backup.py --restore latest  # 回滚演练（dry）
-    py-run workspace:azupro/run/azur_backup.py --restore <ts> --apply [--force-stop]
+    py-run workspace:azupro/raw/azupro/run/azur_backup.py --once            # 手动拍一份
+    py-run workspace:azupro/raw/azupro/run/azur_backup.py --period 180      # 常驻（默认 180 s）
+    py-run workspace:azupro/raw/azupro/run/azur_backup.py --status          # 守护是否还活着
+    py-run workspace:azupro/raw/azupro/run/azur_backup.py --list            # 快照清单
+    py-run workspace:azupro/raw/azupro/run/azur_backup.py --restore latest  # 回滚演练（dry）
+    py-run workspace:azupro/raw/azupro/run/azur_backup.py --restore <ts> --apply [--force-stop]
 
 回滚纪律：
     · 默认 dry，只打印计划；`--apply` 才动盘。
@@ -49,7 +49,7 @@ import sys
 import tarfile
 import time
 
-ROOT = r"D:\Mau\WorkSpace\azupro"
+ROOT = r"D:\Mau\WorkSpace\azupro\raw\azupro"
 LURU = os.path.join(ROOT, "raw", "external", "LurukaPS-src", "LurukaPS-main")
 DB = os.path.join(LURU, "data", "azur.sqlite")
 DATA_DIR = os.path.join(LURU, "data")

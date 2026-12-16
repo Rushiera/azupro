@@ -1,6 +1,6 @@
 """按体积找同类文件并打印头部（只读）。
 
-用法：py-run workspace:azupro/tools/find_by_size.py --pkg raw_streaming_package --size 28840170 --tol 0.15 [--head 48]
+用法：py-run workspace:azupro/raw/azupro/tools/find_by_size.py --pkg raw_streaming_package --size 28840170 --tol 0.15 [--head 48]
 """
 import os
 import sys

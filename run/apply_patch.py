@@ -3,8 +3,8 @@
 import os, shutil, hashlib, json
 
 RA = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\resources.assets"
-PATCHED = r"D:\Mau\WorkSpace\azupro\patch\resources.assets.patched"
-BACKUP = r"D:\Mau\WorkSpace\azupro\vendor-backup\resources.assets.orig"
+PATCHED = r"D:\Mau\WorkSpace\azupro\raw\azupro\patch\resources.assets.patched"
+BACKUP = r"D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\resources.assets.orig"
 
 def sha(p):
     h = hashlib.sha256()

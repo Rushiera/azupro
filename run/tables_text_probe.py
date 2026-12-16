@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-root = r"D:\Mau\WorkSpace\azupro\tables\Tables"
+root = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
 for name in ["origin_text", "origin_text_common", "words", "task_text"]:
     p = os.path.join(root, name + ".json")
     if not os.path.exists(p):

@@ -5,7 +5,7 @@ import io, json, re, sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-P = r"D:\Mau\WorkSpace\azupro\run\bundle_names.jsonl"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_names.jsonl"
 pat = re.compile(r"(playableconfig|aniname|animator|101029|101019)", re.I)
 
 rows = []

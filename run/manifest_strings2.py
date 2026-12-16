@@ -21,7 +21,7 @@ except Exception:
 
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\.res"
 KWS = sys.argv[1:] or ["NewTableMMap", "table_data", "Config/"]
-OUTDIR = r"D:\Mau\WorkSpace\azupro\run"
+OUTDIR = r"D:\Mau\WorkSpace\azupro\raw\azupro\run"
 
 
 def extract(b):

@@ -8,8 +8,8 @@
 表头解析沿用 k164（data_start 后：[u32 rowWidth][u32 offTableLen=rows*4][offTable][rows]）。
 
 用法：
-  py-run workspace:azupro/run/k161_tables_probe.py            # hero 前 30 行 id + game 前 25 行
-  py-run workspace:azupro/run/k161_tables_probe.py hero 60    # 指定表与前 N 行
+  py-run workspace:azupro/raw/azupro/run/k161_tables_probe.py            # hero 前 30 行 id + game 前 25 行
+  py-run workspace:azupro/raw/azupro/run/k161_tables_probe.py hero 60    # 指定表与前 N 行
 """
 import json
 import os

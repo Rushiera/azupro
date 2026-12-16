@@ -1,11 +1,11 @@
 """把任意 .r 当 vstring/MMap 容器解析（只读）：打印头部 6 个数 + 前若干条字符串。
 
-用法：py-run workspace:azupro/tools/i18n_probe_vstring_file.py <file1> [file2 ...]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_probe_vstring_file.py <file1> [file2 ...]
 """
 import struct
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 import i18n_vstring_patch as P  # noqa: E402
 
 try:

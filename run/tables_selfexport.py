@@ -7,8 +7,8 @@
   · 文本列（name/desc…）落出来的是「文本 id」（与社区导出的 *_id 同值）——本版不含本地化字典
 
 用法：
-  py-run workspace:azupro/run/tables_selfexport.py --all
-  py-run workspace:azupro/run/tables_selfexport.py --tables game,world_borthpos,scene_mode,hero,common_item
+  py-run workspace:azupro/raw/azupro/run/tables_selfexport.py --all
+  py-run workspace:azupro/raw/azupro/run/tables_selfexport.py --tables game,world_borthpos,scene_mode,hero,common_item
 """
 import hashlib, json, os, struct, sys, time
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

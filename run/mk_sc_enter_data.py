@@ -23,8 +23,8 @@
     groups[0].control 都设为 main.guid（**这是「主控实体」的唯一来源**）
 
 用法：
-  py-run workspace:azupro/run/mk_sc_enter_data.py                 # 生成 v1（编队最小集）→ run/sc_enter_data.hex
-  py-run workspace:azupro/run/mk_sc_enter_data.py --gui 10001 --conf 1001 --variant v2
+  py-run workspace:azupro/raw/azupro/run/mk_sc_enter_data.py                 # 生成 v1（编队最小集）→ run/sc_enter_data.hex
+  py-run workspace:azupro/raw/azupro/run/mk_sc_enter_data.py --gui 10001 --conf 1001 --variant v2
 变体：v0 = 现状 `0a 02 1a 00`（对照）· v1 = heros + group_mgrs · v2 = v1 + battle_infos
 """
 import sys

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k317 —— 命中 renderer 的网格资源名（MeshFilter / SkinnedMeshRenderer 两条路）（只读）。
 
-用法：py-run workspace:azupro/run/k317_soul_assetname.py [关键词]
+用法：py-run workspace:azupro/raw/azupro/run/k317_soul_assetname.py [关键词]
 输出：renderer | meshName | verts | subMeshes | pos
 """
 import os

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import struct, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-sys.path.insert(0, r"D:\Mau\WorkSpace\azupro\run")
+sys.path.insert(0, r"D:\Mau\WorkSpace\azupro\raw\azupro\run")
 import tables_selfscan as S
 from k178_vstring import VStr
 dec = open(S.DEC, "rb").read(); v = VStr()

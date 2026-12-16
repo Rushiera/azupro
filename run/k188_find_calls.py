@@ -2,7 +2,7 @@
 """k188_find_calls.py — 扫 PE 可执行段里的 E8 rel32 调用点，匹配给定目标 RVA 列表。
 
 用法:
-  py-run workspace:azupro/run/k188_find_calls.py <dll> <rva> [<rva> ...]
+  py-run workspace:azupro/raw/azupro/run/k188_find_calls.py <dll> <rva> [<rva> ...]
 
 输出:
   exec_bytes / e8_cands / 每目标命中数 + 调用点 RVA

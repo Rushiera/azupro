@@ -3,7 +3,7 @@
 import struct
 
 SRC = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\il2cpp_data\Metadata\global-metadata.dat"
-DST = r"D:\Mau\WorkSpace\azupro\dump\global-metadata.patched.dat"
+DST = r"D:\Mau\WorkSpace\azupro\raw\azupro\dump\global-metadata.patched.dat"
 
 with open(SRC, "rb") as f:
     data = bytearray(f.read())

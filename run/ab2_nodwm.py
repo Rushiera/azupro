@@ -17,8 +17,8 @@ EXE = os.path.join(ROOT, "AzurPromiliaJP.exe")
 DWM = os.path.join(ROOT, "dwmapi.dll")
 BAK = os.path.join(ROOT, "dwmapi.dll.bak")
 LOGDIR = os.path.join(ROOT, "PersistentDataPath", "Log")
-OUT = r"D:\Mau\WorkSpace\azupro\run\ab2_nodwm.json"
-PROGRESS = r"D:\Mau\WorkSpace\azupro\run\ab2_progress.log"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\ab2_nodwm.json"
+PROGRESS = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\ab2_progress.log"
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 EnumWindowsProc = ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)

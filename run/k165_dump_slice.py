@@ -5,12 +5,12 @@
 而 text-grep 只给 ±10 字符上下文。查类定义（字段 + ProtoMember 注解）需要整段。
 
 用法：
-  py-run workspace:azupro/run/k165_dump_slice.py 2220831 2220900
-  py-run workspace:azupro/run/k165_dump_slice.py 2210671 2210750 --grep ProtoMember
+  py-run workspace:azupro/raw/azupro/run/k165_dump_slice.py 2220831 2220900
+  py-run workspace:azupro/raw/azupro/run/k165_dump_slice.py 2210671 2210750 --grep ProtoMember
 """
 import sys
 
-DUMP = r"D:\Mau\WorkSpace\azupro\raw\external\il2cppdumper\dump.cs"
+DUMP = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\il2cppdumper\dump.cs"
 
 
 def main(argv):

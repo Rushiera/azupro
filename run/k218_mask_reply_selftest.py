@@ -7,7 +7,7 @@
   3) 应答帧形状：`build_plain_frame(mid, b"", <请求的 18 B 头尾>)` 的 msgId/空体/头尾与请求一致
      —— 客户端按 (msgId, seq) 匹配 `m_MsgMaskCache`，头尾必须沿用请求的
 
-用法：py-run workspace:azupro/run/k218_mask_reply_selftest.py
+用法：py-run workspace:azupro/raw/azupro/run/k218_mask_reply_selftest.py
 退出码：0 = 全过；1 = 有失败
 """
 import os

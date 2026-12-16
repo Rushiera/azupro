@@ -3,7 +3,7 @@
 尝试定位 s_AesKey/s_AesIv 的初始化数据（不依赖游戏进程）。
 
 VA：s_AesKey handle = 0x19109A4E8 · s_AesIv handle = 0x1910976C8 · EncryptKeysPath = 0x19112C200
-用法：py-run workspace:azupro/run/k153_pe_fieldhandle.py
+用法：py-run workspace:azupro/raw/azupro/run/k153_pe_fieldhandle.py
 """
 import os
 import struct

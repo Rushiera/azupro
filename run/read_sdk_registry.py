@@ -25,4 +25,4 @@ for k, v in res.items():
     if k.startswith(("YoSDK", "RELEASE", "eventDataInfo")):
         print("=" * 10, k)
         print(v[:1200])
-json.dump(res, open(r"D:\Mau\WorkSpace\azupro\run\sdk_registry.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(res, open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\sdk_registry.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -472,7 +472,7 @@ def main(argv):
     if cmd == "status":
         return cmd_status()
     if cmd == "shot":
-        out = argv[1] if len(argv) > 1 else r"D:\Mau\WorkSpace\azupro\run\rocket_shot.png"
+        out = argv[1] if len(argv) > 1 else r"D:\Mau\WorkSpace\azupro\raw\azupro\run\rocket_shot.png"
         return cmd_shot(out, front="--front" in argv)
     if cmd == "click":
         return cmd_click(int(argv[1]), int(argv[2]), int(argv[3]) if len(argv) > 3 else 1)

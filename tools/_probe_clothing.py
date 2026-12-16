@@ -2,7 +2,7 @@
 """临时探针：统计 hero_clothing 每角色套数 + hero 表结构。"""
 import json, sys, collections
 
-T = r"D:\Mau\WorkSpace\azupro\tables\Tables"
+T = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
 
 def load(n):
     with open(rf"{T}\{n}.json", encoding="utf-8") as f:

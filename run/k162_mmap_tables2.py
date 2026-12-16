@@ -9,7 +9,7 @@ record:
   +36 dataLen（LE）
   +40 起：fingerprint / comments / types / names / data
 types/names 段：重复 [u8 len][bytes]
-用法：py-run workspace:azupro/run/k162_mmap_tables2.py
+用法：py-run workspace:azupro/raw/azupro/run/k162_mmap_tables2.py
 """
 import json
 import os

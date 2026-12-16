@@ -5,7 +5,7 @@ key = c622794f...（32 B，runtime 实读）· iv = 9774562a...（16 B）
 步骤：① AES-CBC/PKCS7 解头部 4112 B → 4096 B encryptKeys
       ② 用 encryptKeys 按 MMapEncrypter 算法解 @4120 内容
       ③ 扫可读串（表名 / 列名）
-用法：py-run workspace:azupro/run/k156_mmap_decode.py
+用法：py-run workspace:azupro/raw/azupro/run/k156_mmap_decode.py
 """
 import os
 import re

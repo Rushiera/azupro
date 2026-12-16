@@ -20,7 +20,7 @@ try:
 except Exception:
     pass
 
-J = r"D:\Mau\WorkSpace\azupro\run\bundle_names.jsonl"
+J = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_names.jsonl"
 KWS = sys.argv[1:] or ["config", "table", "lang", "text", "program", "lua"]
 
 recs = []

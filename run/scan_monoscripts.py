@@ -40,6 +40,6 @@ for h in hits[:200]:
     print(f"  {h['asm']} | {h['ns']} | {h['cls']}")
 
 out = {"total": len(rows), "asmHist": dict(asm_hist), "hits": hits}
-with open(r"D:\Mau\WorkSpace\azupro\run\monoscripts.json", "w", encoding="utf-8") as f:
+with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\monoscripts.json", "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 print("out ok")

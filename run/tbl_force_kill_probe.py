@@ -11,8 +11,8 @@ import sys
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-T = "D:/Mau/WorkSpace/azupro/tables/Tables"
-RULES = ("D:/Mau/WorkSpace/azupro/raw/external/LurukaPS-src/LurukaPS-main/"
+T = "D:/Mau/WorkSpace/azupro/raw/azupro/tables/Tables"
+RULES = ("D:/Mau/WorkSpace/azupro/raw/azupro/raw/external/LurukaPS-src/LurukaPS-main/"
          "configs/battle-config/story-kill-rules.json")
 
 

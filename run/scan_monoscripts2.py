@@ -42,6 +42,6 @@ print(f"\n=== 本地化类 ({len(hit3)}) ===")
 for x in hit3:
     print("  ", x)
 
-with open(r"D:\Mau\WorkSpace\azupro\run\monoscripts_localize.json", "w", encoding="utf-8") as f:
+with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\monoscripts_localize.json", "w", encoding="utf-8") as f:
     json.dump({"yooasset": yoo, "crypt": hit2, "loc": hit3}, f, ensure_ascii=False, indent=1)
 print("\nout ok")

@@ -4,7 +4,7 @@ import io
 import sys
 
 # 1) 9,263 bundle 名单
-p = r"D:\Mau\WorkSpace\azupro\run\bundle_names.jsonl"
+p = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_names.jsonl"
 n = 0
 err = 0
 with io.open(p, "r", encoding="utf-8", errors="replace") as f:

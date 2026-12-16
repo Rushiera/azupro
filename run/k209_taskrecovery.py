@@ -14,7 +14,7 @@
 另附：同名属性 getter `get_IsFullReconnectPending` / `get_HasFullReconnectFailed` /
       `get_IsTaskRecoveryReady` / `get_CanResumeFullReconnect`（invoke，串位防护同 k190）
 
-用法：py-run workspace:azupro/run/k209_taskrecovery.py [--tag tr1]
+用法：py-run workspace:azupro/raw/azupro/run/k209_taskrecovery.py [--tag tr1]
 产物：run/k209_<tag>.json
 """
 import json

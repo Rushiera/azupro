@@ -3,7 +3,7 @@ import json
 import os
 import sys
 
-ROOT = os.path.join('D:\\Mau\\WorkSpace\\azupro\\tables', 'Tables')
+ROOT = os.path.join('D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\tables', 'Tables')
 WANT = ['game', 'world_city', 'scene_mode', 'world_borthpos', 'hero', 'task',
         'game_events_novice', 'tutorial', 'guide_group', 'system_unlock',
         'hero_grade', 'formation', 'battle', 'home_building']

@@ -5,7 +5,7 @@
       （判例 2026-12-05_protobuf-submessage-len-off-by-one：len 差 1 直接断连接）。
 
 用法：
-  py-run workspace:azupro/run/k161c_check_data.py [hexfile]
+  py-run workspace:azupro/raw/azupro/run/k161c_check_data.py [hexfile]
 """
 import os
 import sys

@@ -41,7 +41,7 @@ def main():
             n += 1
         print("sampled", n)
     if hits:
-        with open(r"D:\Mau\WorkSpace\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
+        with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
             for k in hits:
                 f.write(k.hex() + "\n")
         print("written:", hits)

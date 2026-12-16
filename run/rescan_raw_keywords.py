@@ -54,7 +54,7 @@ print("\n== 日文 top10（>500KB 里）==", flush=True)
 for r in sorted(rows, key=lambda r: -r["jp"])[:10]:
     print("  %12d jp=%-6d %-22s %s" % (r["size"], r["jp"], r["pkg"], r["file"]), flush=True)
 
-out = r"D:\Mau\WorkSpace\azupro\run\rescan_raw_keywords.json"
+out = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\rescan_raw_keywords.json"
 with open(out, "w", encoding="utf-8") as f:
     json.dump(rows, f, ensure_ascii=False, indent=1)
 print("\nwritten", out, flush=True)

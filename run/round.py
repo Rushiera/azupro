@@ -11,11 +11,11 @@
   report      把探针 jsonl 收敛成「每轮一行」
 
 用法
-  py-run workspace:azupro/run/round.py status
-  py-run workspace:azupro/run/round.py claim --purpose "1001 body type"
-  py-run workspace:azupro/run/round.py preflight
-  py-run workspace:azupro/run/round.py report run/k65e_probe.jsonl
-  py-run workspace:azupro/run/round.py release
+  py-run workspace:azupro/raw/azupro/run/round.py status
+  py-run workspace:azupro/raw/azupro/run/round.py claim --purpose "1001 body type"
+  py-run workspace:azupro/raw/azupro/run/round.py preflight
+  py-run workspace:azupro/raw/azupro/run/round.py report run/k65e_probe.jsonl
+  py-run workspace:azupro/raw/azupro/run/round.py release
 
 为什么存在：54 条推理现场里至少 9 条是观测面自身出错（假 0 / 口径漂移 / 产物误认 /
 并行会话抢绑 32001）。起游戏一次 ~60 s、KCP 窗口只有 5 s、每进程只一轮——一次被污染的

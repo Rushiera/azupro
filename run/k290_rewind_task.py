@@ -6,7 +6,7 @@
 再让客户端重走一次，是唯一能复现并观察整条链的起点。
 
 用法（**必须先停 LurukaPS**，否则会被内存态覆盖）：
-  py-run workspace:azupro/run/k290_rewind_task.py --task 104006 --node 7 [--map 6228] [--drop 104007,104011,104012] [--apply]
+  py-run workspace:azupro/raw/azupro/run/k290_rewind_task.py --task 104006 --node 7 [--map 6228] [--drop 104007,104011,104012] [--apply]
 
 判据：打印 tasks 前后对照（task_id / nodes / finish_nodes 数），以及清理掉的 worldObjects 条数。
 未加 --apply 时只 dry-run。
@@ -21,7 +21,7 @@ import time
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DB = r"D:/Mau/WorkSpace/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
+DB = r"D:/Mau/WorkSpace/azupro/raw/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
 
 
 def main(argv):

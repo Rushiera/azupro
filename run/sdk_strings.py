@@ -3,7 +3,7 @@
 import re, json
 
 P = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\GameAssembly.dll"
-OUT = r"D:\Mau\WorkSpace\azupro\run\sdk_strings.json"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\sdk_strings.json"
 data = open(P, "rb").read()
 
 pats = [b"/login", b"/account", b"/oauth", b"/pc/", b"/token", b"/user/", b"R_CODE",

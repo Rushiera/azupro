@@ -14,11 +14,11 @@ import time
 
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 EXE = os.path.join(ROOT, "AzurPromiliaJP.exe")
-SRC = r"D:\Mau\WorkSpace\azupro\run\d3d9_proxy.dll"
+SRC = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\d3d9_proxy.dll"
 DST = os.path.join(ROOT, "d3d9.dll")
 LOG = os.path.join(ROOT, "d3d9_proxy.log")
-OUT = r"D:\Mau\WorkSpace\azupro\run\d3d9_result.json"
-PROG = r"D:\Mau\WorkSpace\azupro\run\watcher_d3d9.log"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\d3d9_result.json"
+PROG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\watcher_d3d9.log"
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 EnumWindowsProc = ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)

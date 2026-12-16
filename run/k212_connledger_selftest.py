@@ -9,9 +9,9 @@
   B：发 1 帧后用 SO_LINGER(1,0) 强关（RST）  → 期望 reason=recv_err、errno=10054
 
 用法（两段）：
-  proc-start workspace:tools/bench/python/python.exe ["D:\\Mau\\WorkSpace\\azupro\\run\\gate_server.py",
-             "--log","D:\\Mau\\WorkSpace\\azupro\\run\\k212_selftest.jsonl"]  ready=port:32001
-  py-run workspace:azupro/run/k212_connledger_selftest.py <abs gate 日志>
+  proc-start workspace:tools/bench/python/python.exe ["D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\run\\gate_server.py",
+             "--log","D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\run\\k212_selftest.jsonl"]  ready=port:32001
+  py-run workspace:azupro/raw/azupro/run/k212_connledger_selftest.py <abs gate 日志>
 判据：逐条 PASS / FAIL；末行 ALL_PASS 或 FAIL。
 """
 import json

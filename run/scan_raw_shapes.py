@@ -51,6 +51,6 @@ for r in rows:
     print(f"{r['pkg']}/{r['name']} {r['bytes']}B")
     print("   hex:", r["hex"])
     print("   asc:", r["ascii"])
-with open(r"D:\Mau\WorkSpace\azupro\run\raw_file_shapes.json", "w", encoding="utf-8") as f:
+with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\raw_file_shapes.json", "w", encoding="utf-8") as f:
     json.dump(rows, f, ensure_ascii=False, indent=1)
 print("out ok")

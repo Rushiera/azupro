@@ -2,7 +2,7 @@
 """扫 dump.cs：与「家园 × 外观/服装/模型」相关的类与方法。"""
 import re, io
 
-P = r"D:\Mau\WorkSpace\azupro\raw\external\il2cppdumper\dump.cs"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\il2cppdumper\dump.cs"
 
 cls_re = re.compile(r"^(public |internal |private )?(sealed )?(abstract )?(class|struct|enum|interface) (\S+)")
 mem_re = re.compile(r"^\s{4,8}(public |private |protected |internal )")

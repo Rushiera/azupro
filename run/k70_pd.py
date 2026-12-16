@@ -12,7 +12,7 @@
   C agent/gate 不可用 → 记 `blocked` + 原因
 
 用法
-  py-run workspace:azupro/run/k70_pd.py --gate-log D:/Mau/WorkSpace/azupro/run/gate_k70d.jsonl
+  py-run workspace:azupro/raw/azupro/run/k70_pd.py --gate-log D:/Mau/WorkSpace/azupro/raw/azupro/run/gate_k70d.jsonl
 前置：gate 已在 32001 跑、游戏已到 `pagePlatformLogin`、agent 18781 活。
 """
 import json

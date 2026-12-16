@@ -1,6 +1,6 @@
 """xxHash64 纯 Python 实现 + 候选对比（用于判断 vstring 哈希表的 hash 函数）。
 
-用法：py-run workspace:azupro/tools/i18n_xxh64_probe.py <string> <target_u64>
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_xxh64_probe.py <string> <target_u64>
 """
 import sys
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k155_watch：盯 gate 日志，把 #103/#105 四判据所需的回执逐条打出来（不碰进程/端口）。
 
-用法：py-run workspace:azupro/run/k155_watch.py <gate.jsonl> [timeoutSec=240] [sinceHH:MM:SS]
+用法：py-run workspace:azupro/raw/azupro/run/k155_watch.py <gate.jsonl> [timeoutSec=240] [sinceHH:MM:SS]
 输出事件（有新记录才打印）：
   REQ | enter_game_req（reconnect / ntf_seq / crypto_version / device_grade / seq / push_seq）
   ACK | tcp_ack_sent（order / frames / seq/push 逐帧来自 sent）

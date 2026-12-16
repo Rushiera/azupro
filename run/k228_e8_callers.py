@@ -5,7 +5,7 @@
 （判据：命中点落在某方法的地址区间内 → 该方法的区间名即调用者，精度到方法，不到分支）。
 
 用法：
-  py-run workspace:azupro/run/k228_e8_callers.py <GameAssembly.dll> <target_rva_hex> [--max 40]
+  py-run workspace:azupro/raw/azupro/run/k228_e8_callers.py <GameAssembly.dll> <target_rva_hex> [--max 40]
 
 判据自证：dump.cs 的「调用点 0 命中」这种结论必须能复跑——本工具输出 raw 命中数 + 映射后名字。
 """

@@ -5,8 +5,8 @@
 手抄必丢；按 H2 / H3 切片是零改写，可核对（Σ 册行数 + 主件 §一 行数 ≈ 原文行数）。
 
 用法：
-  py-run workspace:azupro/run/k200_split_g.py --dry     # 只打印计划，不写盘
-  py-run workspace:azupro/run/k200_split_g.py --apply   # 写 7 册 + 覆写主件
+  py-run workspace:azupro/raw/azupro/run/k200_split_g.py --dry     # 只打印计划，不写盘
+  py-run workspace:azupro/raw/azupro/run/k200_split_g.py --apply   # 写 7 册 + 覆写主件
 """
 import io
 import os
@@ -51,7 +51,7 @@ BOOKS = [
 
 HEADER = """# G — 观测面与实验轮纪律（索引）
 
-> 基线：2026-12-05（拆域：481 行 → 主件 + 7 册）· 入口 `workspace:azupro/run/round.py`（现场检查）· 探针 `run/probe.py` · agent `agent/dwmapi_ui_mods.rs`
+> 基线：2026-12-05（拆域：481 行 → 主件 + 7 册）· 入口 `workspace:azupro/raw/azupro/run/round.py`（现场检查）· 探针 `run/probe.py` · agent `agent/dwmapi_ui_mods.rs`
 > 这域回答：一轮实验能看什么、每个计数器精确是什么口径、哪些读数已经作废、什么时机能调什么命令、怎么防止一次起游戏只验一个假设。
 > 边界：协议语义结论 → `B-接入面.md`；静态反编译 → `D-静态反编译面.md`；判定现场 → `F-推理现场/`。本域只管「怎么看、怎么算、什么时候别看」。
 > 🔴 **本件是索引，正文按节分 7 册**。**册内保留全局节号**（§二…§十一）——全库引用写 `G-观测面.md` §N，改号会让它们断裂。
@@ -62,8 +62,8 @@ HEADER = """# G — 观测面与实验轮纪律（索引）
 
 | 件 | 判据 | 复位 |
 |:--|:--|:--|
-| 现场一屏 | `py-run workspace:azupro/run/round.py status`：无锁 / 无游戏 / 32001 空闲 / 部署件 = `known_good` | 残留 → `round.py release` + helper `close` |
-| 判线 | `py-run workspace:azupro/run/k187_fg.py`：`foreground.text` 是不是她的窗口 | **她在用 → 只做静态**（§六-1） |
+| 现场一屏 | `py-run workspace:azupro/raw/azupro/run/round.py status`：无锁 / 无游戏 / 32001 空闲 / 部署件 = `known_good` | 残留 → `round.py release` + helper `close` |
+| 判线 | `py-run workspace:azupro/raw/azupro/run/k187_fg.py`：`foreground.text` 是不是她的窗口 | **她在用 → 只做静态**（§六-1） |
 | 口径 | 新 hook / 换 agent → `selftest` 先跑离线（§二） | `pass:false` → 先修口径，不做实验 |
 | 轮次锁 | `round.py preflight` → `claim --purpose "<本轮假设>"` | 他人轮在跑 → 只读，不抢 |
 

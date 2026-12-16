@@ -2,9 +2,9 @@
 """启动器 API 路径 + 启动游戏参数 + 资源/程序集熵分析"""
 import os, re, json, math
 
-BASE = r"D:\Mau\WorkSpace\azupro\baseline\asar"
+BASE = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline\asar"
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
-OUT = r"D:\Mau\WorkSpace\azupro\baseline"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline"
 
 idx = os.path.join(BASE, r"out\main\index.js")
 with open(idx, "r", encoding="utf-8", errors="replace") as f:

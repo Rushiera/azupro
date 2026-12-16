@@ -5,8 +5,8 @@ import os
 import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-LOG = r"D:\Mau\WorkSpace\azupro\run\probe_requests.jsonl"
-LOG_ROT = r"D:\Mau\WorkSpace\azupro\run\probe_requests.1.jsonl"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_requests.jsonl"
+LOG_ROT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_requests.1.jsonl"
 LOG_MAX = 64 * 1024 * 1024   # 2026-12-14：单文件上限 64 MB，超出即轮转（历史：单文件涨到 504 MB，把 QualityCheck / 兜底仓提交拦死）
 os.makedirs(os.path.dirname(LOG), exist_ok=True)
 

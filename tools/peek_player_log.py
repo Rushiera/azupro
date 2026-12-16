@@ -1,6 +1,6 @@
 """读取 Unity Player.log 尾部并筛关键字（只读，绝对路径在受控根外，只有 python 能到）。
 
-用法：py-run workspace:azupro/tools/peek_player_log.py [tailN] [关键字1,关键字2]
+用法：py-run workspace:azupro/raw/azupro/tools/peek_player_log.py [tailN] [关键字1,关键字2]
 判据：有输出即读到；无输出 = 日志里没有这些词。
 """
 import os

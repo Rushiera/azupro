@@ -11,10 +11,10 @@
   - ②③ 都是「当前实例化且激活」的对象 → 换页/重登后要重跑一次（这就是重载接口的意义）。
 
 用法：
-  py-run workspace:azupro/run/live_up.py                 # 全量：tick + hide + i18n
-  py-run workspace:azupro/run/live_up.py --tick-only     # 只装/查主线程点
-  py-run workspace:azupro/run/live_up.py --no-tick       # 只应用两份清单
-  py-run workspace:azupro/run/live_up.py --json-hide <p> --json-i18n <p>
+  py-run workspace:azupro/raw/azupro/run/live_up.py                 # 全量：tick + hide + i18n
+  py-run workspace:azupro/raw/azupro/run/live_up.py --tick-only     # 只装/查主线程点
+  py-run workspace:azupro/raw/azupro/run/live_up.py --no-tick       # 只应用两份清单
+  py-run workspace:azupro/raw/azupro/run/live_up.py --json-hide <p> --json-i18n <p>
 
 判据：`TICK|ready=1` + `HIDE|ok=n/bad=0` + `I18N|hit=n|changed=n`；任一步失败逐条打印，不静默。
 """

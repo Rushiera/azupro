@@ -21,9 +21,9 @@ conf_id 必须**在 `hero` 表内**（否则 HeroCreateData 取不到配置 → 
   本脚本默认从 MMap 容器离线读 `hero` 表（k166 的解析器），挑第一个 `isUsable=1` 且 `isCollect=1` 的行。
 
 用法：
-  py-run workspace:azupro/run/k167_sc_enter_data.py                 # 生成 v2 → run/sc_enter_data_k167.hex
-  py-run workspace:azupro/run/k167_sc_enter_data.py --verify        # 重新生成并回解校验（打印结构树）
-  py-run workspace:azupro/run/k167_sc_enter_data.py --variant v0 --out <path>
+  py-run workspace:azupro/raw/azupro/run/k167_sc_enter_data.py                 # 生成 v2 → run/sc_enter_data_k167.hex
+  py-run workspace:azupro/raw/azupro/run/k167_sc_enter_data.py --verify        # 重新生成并回解校验（打印结构树）
+  py-run workspace:azupro/raw/azupro/run/k167_sc_enter_data.py --variant v0 --out <path>
 变体：v0 = `1a 00`（PlayerData{heros_info:{}}，旧 gate 内建值）· v1 = heros + group_mgrs · v2 = v1 + battle_infos · v3（默认）= v2 + basic_info
 """
 import json

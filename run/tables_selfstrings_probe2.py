@@ -8,7 +8,7 @@ from k178_vstring import VStr
 dec = open(S.DEC, "rb").read()
 entries = dict(json.load(open(S.IDX, encoding="utf-8"))["entries"])
 v = VStr()
-comm_root = r"D:\Mau\WorkSpace\azupro\tables\Tables"
+comm_root = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
 
 def res(k):
     st, off, s = v.get(k)

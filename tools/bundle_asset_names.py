@@ -19,7 +19,7 @@ UnityPy.config.FALLBACK_UNITY_VERSION = '2022.3.62f3'
 UnityPy.set_assetbundle_decrypt_key(b'z4l23bh5#35h&321')
 
 LOCAL = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res'
-PATCH = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\StreamingAssets\.res'
+PATCH = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\StreamingAssets\.res'
 PAIRS = [('default_package', 'xlpsyuxnoz1cjmawi1wcxa.r'), ('default_package', 'e5e4oijae8zliat91bgbw.r'),
          ('default_package', 'awcxxitzquckttvmx0c5q.r'), ('default_package', 'hqqoy0ojvzpggukcf5m85w.r'),
          ('default_package', 'rpgxilrqhjgj9am5g799fa.r'), ('default_package', 'tqells6pca8ieju9qlbuw.r'),

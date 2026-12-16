@@ -4,7 +4,7 @@
 判据：
   1. magic 聚类 → 判断 bundle 封装形态（UnityFS / 自定义头 / 加密）
   2. only_jp / only_cn 的 <2 MB 小文件 → 文本表候选池
-输出：workspace:azupro/run/textprobe1.json  + 控制台摘要
+输出：workspace:azupro/raw/azupro/run/textprobe1.json  + 控制台摘要
 """
 import os, sys, json, collections
 
@@ -80,7 +80,7 @@ def main():
             "only_cn_small2m": [{"name": n, "bytes": cn["files"][n]} for n in only_cn if cn["files"][n] < 2 * 1024 * 1024][:60],
         },
     }
-    outp = r"D:\Mau\WorkSpace\azupro\run\textprobe1.json"
+    outp = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\textprobe1.json"
     with open(outp, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     print("=== JP pkgs ===")

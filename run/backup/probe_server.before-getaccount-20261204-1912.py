@@ -5,7 +5,7 @@ import os
 import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-LOG = r"D:\Mau\WorkSpace\azupro\run\probe_requests.jsonl"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_requests.jsonl"
 os.makedirs(os.path.dirname(LOG), exist_ok=True)
 
 IDENT = {

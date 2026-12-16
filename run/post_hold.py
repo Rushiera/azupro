@@ -8,7 +8,7 @@
     前提只是发送方完整性 ≥ 目标（本轮 hold_key 自证 HIGH，游戏 HIGH）。
 
 用法：
-  py-run workspace:azupro/run/post_hold.py --vk 87 --ms 3000 [--pid 34780]
+  py-run workspace:azupro/raw/azupro/run/post_hold.py --vk 87 --ms 3000 [--pid 34780]
 判据：回执 post_down/post_up 均为 true，且**保持期间** agent 侧 `GetIsIdle()` 变 0 / 位置变化。
 """
 import ctypes

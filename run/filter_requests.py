@@ -3,7 +3,7 @@
 import json
 import sys
 
-path = r"D:\Mau\WorkSpace\azupro\run\probe_requests.jsonl"
+path = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_requests.jsonl"
 since = sys.argv[1] if len(sys.argv) > 1 else "2026-12-02T22:41"
 wanted = set(sys.argv[2:]) if len(sys.argv) > 2 else {
     "/jp-sdk-api-/yostar/get-auth",

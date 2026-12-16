@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k166_read_table.py —— 通用 read_table(name)：MMap 容器 → 任意表 → 行/单元格。
 
-🔴 口径（#135）：MMap 是**对照面**——日常查表值先读 `workspace:azupro/tables/Tables/<表>.json`（3217420 数据集，2264 表 / 270,105 行）；只有核对容器本体、数据集缺表、或做行数对账时才走本脚本。
+🔴 口径（#135）：MMap 是**对照面**——日常查表值先读 `workspace:azupro/raw/azupro/tables/Tables/<表>.json`（3217420 数据集，2264 表 / 270,105 行）；只有核对容器本体、数据集缺表、或做行数对账时才走本脚本。
 
 依据（全部实读，见 ccbp:L3/azupro/D-静态反编译面/12-MMap容器与表解析.md §二十六–§二十八）：
   content.bin = k157 解出的整卷（file[4120:] XOR 后），表 offset 是**文件绝对偏移** ⇒ 记录起点 = offset − 4120
@@ -13,12 +13,12 @@
   类型码：0 未知 / 1..4 int（1/2/3/4 B 语义，行内仍 4 B）/ 5 float / 6 string / 7 Vector2|Vector3
 
 用法：
-  py-run workspace:azupro/run/k166_read_table.py --stats                     # 计数判据自检
-  py-run workspace:azupro/run/k166_read_table.py --list                      # 2264 表名
-  py-run workspace:azupro/run/k166_read_table.py scene_mode                  # 表概览 + 全部行
-  py-run workspace:azupro/run/k166_read_table.py world_city --row 700        # 按 id 取行
-  py-run workspace:azupro/run/k166_read_table.py hero --head 5               # 前 5 行
-  py-run workspace:azupro/run/k166_read_table.py game --grep HOME_ID         # 单元格子串过滤
+  py-run workspace:azupro/raw/azupro/run/k166_read_table.py --stats                     # 计数判据自检
+  py-run workspace:azupro/raw/azupro/run/k166_read_table.py --list                      # 2264 表名
+  py-run workspace:azupro/raw/azupro/run/k166_read_table.py scene_mode                  # 表概览 + 全部行
+  py-run workspace:azupro/raw/azupro/run/k166_read_table.py world_city --row 700        # 按 id 取行
+  py-run workspace:azupro/raw/azupro/run/k166_read_table.py hero --head 5               # 前 5 行
+  py-run workspace:azupro/raw/azupro/run/k166_read_table.py game --grep HOME_ID         # 单元格子串过滤
 """
 import json
 import os

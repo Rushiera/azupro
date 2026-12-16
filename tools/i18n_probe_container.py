@@ -4,7 +4,7 @@
 打印 totalBytes/startPosition/offsetStartPosition/hashStartPosition/bucketsCount/stringsCount，
 并标出「像 vstring」的（buckets 1e6 量级 或 strings 1e6 量级）。
 
-用法：py-run workspace:azupro/tools/i18n_probe_container.py <目录>
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_probe_container.py <目录>
 """
 import os
 import struct

@@ -11,7 +11,7 @@ except Exception:
     pass
 
 req = bytes.fromhex(open(sys.argv[1], encoding="utf-8").read().strip())
-keypath = sys.argv[2] if len(sys.argv) > 2 else r"D:\Mau\WorkSpace\azupro\run\obf_key.hex"
+keypath = sys.argv[2] if len(sys.argv) > 2 else r"D:\Mau\WorkSpace\azupro\raw\azupro\run\obf_key.hex"
 key = bytes.fromhex(open(keypath, encoding="utf-8").read().strip())
 
 n = len(req)

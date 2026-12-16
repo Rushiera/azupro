@@ -9,8 +9,8 @@
 最小体：SCTaskSync{ tasks=[Task{task_id, nodes=[TaskNode{node_id}]}], trace_list=[task_id], next_main_id=task_id }
 
 用法：
-  py-run workspace:azupro/run/k198_task_sync.py                 # 生成 + 校验（默认 106002 / node 63）
-  py-run workspace:azupro/run/k198_task_sync.py --task 106002 --node 63 --start 1764000000 --out run/task_sync_9853.hex
+  py-run workspace:azupro/raw/azupro/run/k198_task_sync.py                 # 生成 + 校验（默认 106002 / node 63）
+  py-run workspace:azupro/raw/azupro/run/k198_task_sync.py --task 106002 --node 63 --start 1764000000 --out run/task_sync_9853.hex
 判据（自检）：decode(gen(...)) == 期望结构；exit 0 = 全过，exit 1 = 任一断言失败。
 """
 import struct

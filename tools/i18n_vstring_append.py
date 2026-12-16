@@ -20,7 +20,7 @@ import struct
 import subprocess
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_patch import Pool, BASE, LOCAL, OFF_TABLE_FILE  # noqa: E402
 
 try:

@@ -15,7 +15,7 @@
   D `both` 兜底：新连接只发 9100（无 5001）→ push@9100 ×1
   E 哨兵：`--task-sync-every` 关 → 第二条连接的 5001 不再推（每进程一次）
 
-用法：py-run workspace:azupro/run/k204_task_sync_on_selftest.py
+用法：py-run workspace:azupro/raw/azupro/run/k204_task_sync_on_selftest.py
 退出码：0 = 全过；1 = 有失败
 """
 import importlib

@@ -5,7 +5,7 @@
 是野外普通传送点（客户端根本没请求），不可用。唯一可用的信号是**客户端实际发过 `9132` 且被拒**。
 
 用法：
-    py-run workspace:azupro/run/point_gap_from_errors.py [--limit 60] [--json out]
+    py-run workspace:azupro/raw/azupro/run/point_gap_from_errors.py [--limit 60] [--json out]
 判据：每行一个点 id + 被拒次数 + 缺哪几件（p=state.points / m=world_filter_mark / w=worldmap.expandId）
       + 该点所在 city 与名字；`--json` 落全量（给 `k297 --ids` 用）。
 """
@@ -19,9 +19,9 @@ from collections import Counter
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-TAB = r"D:\Mau\WorkSpace\azupro\tables\Tables"
-ERR = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\protocol-errors.jsonl"
-DB = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
+TAB = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
+ERR = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\protocol-errors.jsonl"
+DB = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
 
 
 def load(name):

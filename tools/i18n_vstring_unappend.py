@@ -41,8 +41,8 @@ KEY = bytes.fromhex('c622794f63860f3c6e18132e2f08892aff235ae89110595c1f1e3092c81
 IV = bytes.fromhex('9774562a1898c9f71b4a3a0af29edfeb')
 
 CUR = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
-BAK = r'D:\Mau\WorkSpace\azupro\vendor-backup\vstring_pool\sgxxa7se87k97fk2wumbma.r'
-SNAP_DIR = r'D:\Mau\WorkSpace\azupro\vendor-backup\vstring_pool'
+BAK = r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\vstring_pool\sgxxa7se87k97fk2wumbma.r'
+SNAP_DIR = r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\vstring_pool'
 
 
 class VPool(object):

@@ -15,7 +15,7 @@ try:
 except Exception:
     pass
 
-J = r"D:\Mau\WorkSpace\azupro\run\bundle_names.jsonl"
+J = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_names.jsonl"
 MIN = int(sys.argv[1] if len(sys.argv) > 1 else 1) * 1024 * 1024
 ART = {"Texture2D", "Sprite", "Mesh", "Material", "Shader", "AnimationClip", "AudioClip",
        "MeshFilter", "MeshRenderer", "SkinnedMeshRenderer", "ParticleSystem", "ComputeShader",

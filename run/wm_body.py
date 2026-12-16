@@ -23,8 +23,8 @@ map_id：客户端本局 9100 请求里 map_id=0（PlayerData 为空 → 无存�
 取 TDGameTable 的 HOME_ID（回落常量 DefaultHomeSceneId = 700，dump.cs:1159648）。
 
 用法：
-  py-run workspace:azupro/run/wm_body.py --map-id 700 --player-id 10001 --client-trans-data 0
-  py-run workspace:azupro/run/wm_body.py --print        # 只打印 hex，不落盘
+  py-run workspace:azupro/raw/azupro/run/wm_body.py --map-id 700 --player-id 10001 --client-trans-data 0
+  py-run workspace:azupro/raw/azupro/run/wm_body.py --print        # 只打印 hex，不落盘
 """
 import argparse
 import os

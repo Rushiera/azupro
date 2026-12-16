@@ -2,14 +2,14 @@
 """探针：unit 表所有行的 model 键 → VString 串，列出睡衣/角色模型家族。"""
 import json, struct, sys
 
-sys.path.insert(0, r"D:\Mau\WorkSpace\azupro\tools")
+sys.path.insert(0, r"D:\Mau\WorkSpace\azupro\raw\azupro\tools")
 from i18n_pool_align import Pool  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DEC = r"D:\Mau\WorkSpace\azupro\raw\table-decoded\content.bin"
-IDX = r"D:\Mau\WorkSpace\azupro\run\k158_index.json"
+DEC = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\table-decoded\content.bin"
+IDX = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\k158_index.json"
 POOL = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r"
 
 COL_W = {"int": 4, "float": 4, "string": 4, "long": 8, "Vector2": 8, "Vector3": 12}

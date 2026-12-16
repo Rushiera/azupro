@@ -13,7 +13,7 @@
   - `impl_not_seen`：已实现但客户端没发过（潜在可测功能面）
 
 用法：
-  py-run workspace:azupro/run/k233_luru_gap.py [--luru <目录>] [--gate-dir <目录>] [--out <json>]
+  py-run workspace:azupro/raw/azupro/run/k233_luru_gap.py [--luru <目录>] [--gate-dir <目录>] [--out <json>]
 """
 import glob
 import io
@@ -25,9 +25,9 @@ import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-LURU = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main"
-GATE_DIR = r"D:\Mau\WorkSpace\azupro\run"
-OUT = r"D:\Mau\WorkSpace\azupro\run\k233_luru_gap.json"
+LURU = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main"
+GATE_DIR = r"D:\Mau\WorkSpace\azupro\raw\azupro\run"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\k233_luru_gap.json"
 
 RE_MID = re.compile(r'"msgId":\s*(\d+)')
 

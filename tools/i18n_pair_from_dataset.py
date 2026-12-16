@@ -6,16 +6,16 @@
   ⇒ 同一 (表, id, 列名) 二元组直接配对，不需要人工翻译。
 
 用法：
-  py-run workspace:azupro/tools/i18n_pair_from_dataset.py [--tables a,b,c] [--out <tsv>] [--max-per-jp 1]
+  py-run workspace:azupro/raw/azupro/tools/i18n_pair_from_dataset.py [--tables a,b,c] [--out <tsv>] [--max-per-jp 1]
 输出：tsv 每行 `日文<TAB>中文`（去重；同一日文多个中文时取出现次数最多者）；stdout 给每表计数与样例。
 """
 import json
 import os
 import sys
 
-RUN = r'D:\Mau\WorkSpace\azupro\run'
-TOOLS = r'D:\Mau\WorkSpace\azupro\tools'
-TABLES = r'D:\Mau\WorkSpace\azupro\tables\Tables'
+RUN = r'D:\Mau\WorkSpace\azupro\raw\azupro\run'
+TOOLS = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
+TABLES = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables'
 sys.path.insert(0, RUN)
 sys.path.insert(0, TOOLS)
 

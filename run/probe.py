@@ -7,8 +7,8 @@
 动作用命令行声明，所以「一轮多假设」= 一串动作，不用改代码。
 
 用法
-  py-run workspace:azupro/run/probe.py --tag k68 --actions "wait_agent,selftest"
-  py-run workspace:azupro/run/probe.py --tag k68w --actions "wait_engine,stats,wait_round,instance,kcp,poke:k48,sleep:3,stats,judge:rxPkts>=1"
+  py-run workspace:azupro/raw/azupro/run/probe.py --tag k68 --actions "wait_agent,selftest"
+  py-run workspace:azupro/raw/azupro/run/probe.py --tag k68w --actions "wait_engine,stats,wait_round,instance,kcp,poke:k48,sleep:3,stats,judge:rxPkts>=1"
 
 动作（逗号分隔；参数用 ':' 追加）
   wait_agent[:秒]     等 18781 就绪（默认 420）

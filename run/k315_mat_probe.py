@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k315 —— 探针式读材质属性（Shader.GetPropertyCount 在本 RP 下回 0，改 HasProperty 逐个探）（只读）。
 
-用法：py-run workspace:azupro/run/k315_mat_probe.py [材质名关键词] [--shader SpiritFX]
+用法：py-run workspace:azupro/raw/azupro/run/k315_mat_probe.py [材质名关键词] [--shader SpiritFX]
 默认：筛 innerworld/soul/ghost 的材质，探针列表见 CAND。
 判据：每个材质输出 `属性=值`；`C` = Color(RGBA) · `F` = float · `V` = Vector4 · `T` = texture 名 · `-` = 不存在/读不出。
 """

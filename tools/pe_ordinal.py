@@ -5,7 +5,7 @@
 目标 DLL 没有该序数；要么别人按序号取我们的导出、我们没有。两种都要能一次看清。
 
 用法：
-  py-run workspace:azupro/tools/pe_ordinal.py <pe1> [<pe2> ...] [--sysdir C:/Windows/System32]
+  py-run workspace:azupro/raw/azupro/tools/pe_ordinal.py <pe1> [<pe2> ...] [--sysdir C:/Windows/System32]
 
 输出（行式，便于 grep）：
   PE|<path>|machine=<x>|imports=<n>

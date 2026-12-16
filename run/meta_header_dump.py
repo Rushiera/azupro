@@ -3,7 +3,7 @@
 import struct
 import sys
 
-P = r"D:\Mau\WorkSpace\azupro\dump\region_7C400000.bin"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\dump\region_7C400000.bin"
 data = open(P, "rb").read(0x100)
 for i in range(0, len(data), 4):
     v = struct.unpack_from("<I", data, i)[0]

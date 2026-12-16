@@ -12,9 +12,9 @@ judgment：
   ② 输出的 x/y/z/area_id 来自日志原文（不是猜的）；喂给 `accounts.py set <id> spawn=x,y,z`
 
 用法：
-  py-run workspace:azupro/run/k172_pos_from_log.py run/gate_k170_account2.jsonl
-  py-run workspace:azupro/run/k172_pos_from_log.py <log> --last 5
-  py-run workspace:azupro/run/k172_pos_from_log.py <log> --cmd        # 直接打印 accounts set 命令
+  py-run workspace:azupro/raw/azupro/run/k172_pos_from_log.py run/gate_k170_account2.jsonl
+  py-run workspace:azupro/raw/azupro/run/k172_pos_from_log.py <log> --last 5
+  py-run workspace:azupro/raw/azupro/run/k172_pos_from_log.py <log> --cmd        # 直接打印 accounts set 命令
 """
 import json
 import os
@@ -151,7 +151,7 @@ def main(argv):
         print("\n最后一条坐标（可直接回填账号）：")
         print("  pos=%s area_id=%s map_id=%s" % (p["pos"], p["area_id"], p["map_id"]))
         if want_cmd:
-            print("  py-run workspace:azupro/run/accounts.py set 10001 spawn=%d,%d,%d area=%s" % (
+            print("  py-run workspace:azupro/raw/azupro/run/accounts.py set 10001 spawn=%d,%d,%d area=%s" % (
                 p["pos"][0], p["pos"][1], p["pos"][2], p["area_id"] or 701001))
     return 0
 

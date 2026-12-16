@@ -15,8 +15,8 @@
   5. 另扫对象内所有 qword，找指向 UTF-16 `local-token` / `jp` / `n1` 的字符串对象（第二条腿）。
 
 用法
-  py-run workspace:azupro/run/k73_scan2.py                     # 立即扫当前堆
-  py-run workspace:azupro/run/k73_scan2.py --wait-ack 300      # 等 gate 新一次 tcp_ack_sent 再扫
+  py-run workspace:azupro/raw/azupro/run/k73_scan2.py                     # 立即扫当前堆
+  py-run workspace:azupro/raw/azupro/run/k73_scan2.py --wait-ack 300      # 等 gate 新一次 tcp_ack_sent 再扫
 """
 import json
 import os

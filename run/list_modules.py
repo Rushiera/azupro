@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """列目标进程模块（需同权限/提权）。用法：python list_modules.py <pid> [过滤子串]
-结果写 D:\\Mau\\WorkSpace\\azupro\\run\\mods_out.txt（不经 stdout，便于提权链路）。
+结果写 D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\run\\mods_out.txt（不经 stdout，便于提权链路）。
 """
 import ctypes
 import sys
 from ctypes import wintypes as wt
 
-OUT = r"D:\Mau\WorkSpace\azupro\run\mods_out.txt"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\mods_out.txt"
 k32 = ctypes.windll.kernel32
 psapi = ctypes.windll.psapi
 

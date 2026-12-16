@@ -84,7 +84,7 @@ for f in found[:60]:
         u16 = ""
     out.append({"pat": f["pat"], "addr": f["addr"], "txt": txt[:700], "u16": u16[:700]})
 
-json.dump(out, open(r"D:\Mau\WorkSpace\azupro\run\mem_scan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(out, open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\mem_scan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for o in out[:25]:
     print("=" * 10, o["pat"], hex(o["addr"]))
     print("TXT:", o["txt"][:500])

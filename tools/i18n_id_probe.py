@@ -1,11 +1,11 @@
 """静态：在池内容里找 64 位文本 id（u64 LE/BE），并看邻域是否指向另一串。
 
-用法：py-run workspace:azupro/tools/i18n_id_probe.py 345371643259915264 [345371643259915776]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_id_probe.py 345371643259915264 [345371643259915776]
 """
 import struct
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_patch import Pool, BASE  # noqa: E402
 
 try:

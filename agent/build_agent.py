@@ -6,7 +6,7 @@
 把先写者正在部署的字节截断。产物名带后缀后各会话各写各的，`agent/` 下永不互相覆盖。
 
 用法:
-  py-run workspace:azupro/agent/build_agent.py --suffix s5 [--version 12] [--src dwmapi_ui_mods.rs]
+  py-run workspace:azupro/raw/azupro/agent/build_agent.py --suffix s5 [--version 12] [--src dwmapi_ui_mods.rs]
 缺省 suffix = 环境变量 AZUPRO_AGENT_SUFFIX，再退到 "local"。
 
 判据: 回执 `OK|<dll>|<bytes>|<sha256前16>`；编译失败回 `ERR|RUSTC|<exit>` 并附 stderr 尾。

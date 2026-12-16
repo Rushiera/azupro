@@ -6,10 +6,10 @@
 实现 IPointerClickHandler），agent 的 `find` 能一次枚举全量活跃实例。
 
 用法：
-  py-run workspace:azupro/run/k234_ui_buttons.py                       # 默认 LButton，摘要 + 落盘
-  py-run workspace:azupro/run/k234_ui_buttons.py --rect                # 追加 RectTransform 几何
-  py-run workspace:azupro/run/k234_ui_buttons.py --cls Lens.Framework.UI/LSelectable
-  py-run workspace:azupro/run/k234_ui_buttons.py --out ../run/ui_buttons_<tag>.jsonl
+  py-run workspace:azupro/raw/azupro/run/k234_ui_buttons.py                       # 默认 LButton，摘要 + 落盘
+  py-run workspace:azupro/raw/azupro/run/k234_ui_buttons.py --rect                # 追加 RectTransform 几何
+  py-run workspace:azupro/raw/azupro/run/k234_ui_buttons.py --cls Lens.Framework.UI/LSelectable
+  py-run workspace:azupro/raw/azupro/run/k234_ui_buttons.py --out ../run/ui_buttons_<tag>.jsonl
 
 判据：
   ① `find` 回 count=N 且 array 非 0（N=0 也是结论：当前没有该类型活跃实例）

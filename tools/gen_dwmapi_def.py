@@ -11,9 +11,9 @@
   无名项  → `zu_stub_<ordinal> @<ordinal> NONAME`（Rust 侧有空实现，只为占位）
 
 用法：
-  py-run workspace:azupro/tools/gen_dwmapi_def.py [--sys C:/Windows/System32/dwmapi.dll]
-                                                  [--out D:/Mau/WorkSpace/azupro/agent/dwmapi.def]
-                                                  [--src D:/Mau/WorkSpace/azupro/agent/dwmapi_ui_mods.rs]
+  py-run workspace:azupro/raw/azupro/tools/gen_dwmapi_def.py [--sys C:/Windows/System32/dwmapi.dll]
+                                                  [--out D:/Mau/WorkSpace/azupro/raw/azupro/agent/dwmapi.def]
+                                                  [--src D:/Mau/WorkSpace/azupro/raw/azupro/agent/dwmapi_ui_mods.rs]
 判据：回执 `OK|entries=<n>|named=<n>|stub=<n>|range=<lo>..<hi>`；`named` 必须等于 include 里的名字数。
 """
 import os
@@ -27,7 +27,7 @@ except Exception:
 
 import pefile  # noqa: E402
 
-AGENT = r"D:\Mau\WorkSpace\azupro\agent"
+AGENT = r"D:\Mau\WorkSpace\azupro\raw\azupro\agent"
 
 
 def rows_of(path):

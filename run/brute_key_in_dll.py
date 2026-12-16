@@ -40,7 +40,7 @@ def main():
                 found.append((t, k))
         del data
     if found:
-        with open(r"D:\Mau\WorkSpace\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
+        with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
             for t, k in found:
                 f.write(f"{k.hex()}\t{k.decode('latin1')}\t{t}\n")
         print("written bundle_key.txt")

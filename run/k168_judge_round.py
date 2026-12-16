@@ -5,7 +5,7 @@
 而 #118 的判据要逐条可复跑：Task Exception / Lua 编队 / SceneReady / sceneMode / 解析失败。
 
 用法：
-  py-run workspace:azupro/run/k168_judge_round.py "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1205_0055_01.log"
+  py-run workspace:azupro/raw/azupro/run/k168_judge_round.py "D:\\SteamLibrary\\Game\\YostarGames\\AZUPRO_JP\\PersistentDataPath\\Log\\MJLog_2026_1205_0055_01.log"
 """
 import re
 import sys

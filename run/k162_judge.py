@@ -8,7 +8,7 @@
 
 旁证：CutWorld / SceneReady / sceneLevels / tableExr / EnterSceneInternal / 进程退出迹象。
 
-跑法：py-run workspace:azupro/run/k162_judge.py [MJLog 绝对路径]
+跑法：py-run workspace:azupro/raw/azupro/run/k162_judge.py [MJLog 绝对路径]
 不给路径时取 PersistentDataPath/Log 下 ctime 最新的 MJLog。
 """
 import os

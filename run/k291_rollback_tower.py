@@ -5,7 +5,7 @@
 （家园 701 / 主观景点），让这条链重新从入口走一次，是可复现的起点。
 
 用法（**必须先停 LurukaPS**）：
-  py-run workspace:azupro/run/k291_rollback_tower.py --to-map 701 --to-point 70101 \
+  py-run workspace:azupro/raw/azupro/run/k291_rollback_tower.py --to-map 701 --to-point 70101 \
         --px 34 --py 9961 --pz 8003 --drop 104006,104007,104011,104012 \
         [--clear-map 6228] [--apply]
 
@@ -21,7 +21,7 @@ import time
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DB = r"D:/Mau/WorkSpace/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
+DB = r"D:/Mau/WorkSpace/azupro/raw/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
 
 
 def brief(tasks):

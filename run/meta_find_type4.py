@@ -2,7 +2,7 @@
 """只读：对多组 (name_abs, ns_abs) 按差值搜索 type definition 候选。"""
 import struct
 
-P = r"D:\Mau\WorkSpace\azupro\dump\region_7C400000.bin"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\dump\region_7C400000.bin"
 data = open(P, "rb").read()
 NAMES = [0x9AEE14, 0x1FEB4EF, 0x1FEDB75]
 NSS = [0x9AECE9, 0x1FEB4A5, 0x1FEB4D6]

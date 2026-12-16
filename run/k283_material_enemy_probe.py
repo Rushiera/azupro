@@ -1,6 +1,6 @@
 """k283_material_enemy_probe.py — 日常委托（dungeon_material 三档）副本场景的刷怪面静态体检。
 
-用法：py-run workspace:azupro/run/k283_material_enemy_probe.py [--all] [--tag 1|2|3]
+用法：py-run workspace:azupro/raw/azupro/run/k283_material_enemy_probe.py [--all] [--tag 1|2|3]
 判据：逐个 material 行输出「dungeonId → city → dungeon_scene.mapId → worldmap 里 objectType=50 的组数」，
       末尾给汇总「无怪组 / 有怪组但 enemyList 空」的行数。tag 见 dungeon_material_tag（1 基础材料 / 2 首领挑战 / 3 武备获取）。
 """
@@ -12,7 +12,7 @@ from collections import Counter
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-BASE = "D:/Mau/WorkSpace/azupro/tables/Tables"
+BASE = "D:/Mau/WorkSpace/azupro/raw/azupro/tables/Tables"
 _cache = {}
 
 

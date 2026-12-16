@@ -1,13 +1,13 @@
 """列出池内「含假名、未带（中文）括号、长度 ≤ maxlen」的字符串（只读）。
 
 用法：
-  py-run workspace:azupro/tools/i18n_jp_pending.py [--from=120000000] [--to=129547005]
+  py-run workspace:azupro/raw/azupro/tools/i18n_jp_pending.py [--from=120000000] [--to=129547005]
         [--maxlen=40] [--out=...] [--limit=40]
 输出：out 文件每行 `文本<TAB>file offset<TAB>len`（按长度升序）；stdout 给计数与样例。
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_patch import Pool  # noqa: E402
 
 try:

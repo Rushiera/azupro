@@ -3,7 +3,7 @@
 
 GetRowCount = m_Row - 3（3 行是 scheme 头）→ 数据行 = rows-3。
 数据区 = data_start 起，每行 rowWidth = dataLen / (rows-3) 字节；int 列 LE。
-用法：py-run workspace:azupro/run/k163_mmap_rows.py
+用法：py-run workspace:azupro/raw/azupro/run/k163_mmap_rows.py
 """
 import json
 import os

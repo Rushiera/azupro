@@ -8,10 +8,10 @@
                    或失败态单列为 `blocked`（不把「按不动」当成「不可操作」）
 
 用法：
-  py-run workspace:azupro/run/k181_game_input.py --mode probe
-  py-run workspace:azupro/run/k181_game_input.py --mode tap  --vk 87 --times 10 --gap 120
-  py-run workspace:azupro/run/k181_game_input.py --mode hold --vk 87 --ms 1500
-  py-run workspace:azupro/run/k181_game_input.py --mode click --x 480 --y 300   # helper 客户区点击
+  py-run workspace:azupro/raw/azupro/run/k181_game_input.py --mode probe
+  py-run workspace:azupro/raw/azupro/run/k181_game_input.py --mode tap  --vk 87 --times 10 --gap 120
+  py-run workspace:azupro/raw/azupro/run/k181_game_input.py --mode hold --vk 87 --ms 1500
+  py-run workspace:azupro/raw/azupro/run/k181_game_input.py --mode click --x 480 --y 300   # helper 客户区点击
 判据：回执里 `integrity` / `channel` / `sent` 三件；真正效果看 k180（位置）与 gate 11073（上行帧）。
 """
 import ctypes

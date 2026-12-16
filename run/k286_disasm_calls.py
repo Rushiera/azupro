@@ -1,6 +1,6 @@
 """k286_disasm_calls.py — 反汇编某方法区间，打印每条 call 的目标方法名（IDB 坏时的替代）。
 
-用法：py-run workspace:azupro/run/k286_disasm_calls.py <GameAssembly.dll> <startRVA_hex> <size_hex>
+用法：py-run workspace:azupro/raw/azupro/run/k286_disasm_calls.py <GameAssembly.dll> <startRVA_hex> <size_hex>
 判据：输出指令地址 + 文本 + call 目标名（script.json 映射）；无 capstone 时明示不可用。
 """
 import json

@@ -2,7 +2,7 @@
 """k322 —— 最小探测：每个 SMR 的父节点名/位置/根名（只读，不做递归）。
 
 k320/k321 用 GetChild / GameObject.Find 都抛 exc，退回最小读取面：只读 transform.parent。
-用法：py-run workspace:azupro/run/k322_smr_parents.py
+用法：py-run workspace:azupro/raw/azupro/run/k322_smr_parents.py
 """
 import os
 import sys

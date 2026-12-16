@@ -69,7 +69,7 @@ def main() -> int:
     sec = int(sys.argv[1]) if len(sys.argv) > 1 else 300
     interval = int(sys.argv[2]) if len(sys.argv) > 2 else 15
     dll = sys.argv[3] if len(sys.argv) > 3 else r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\d3d9.dll"
-    log = sys.argv[4] if len(sys.argv) > 4 else r"D:\Mau\WorkSpace\azupro\run\watch.log"
+    log = sys.argv[4] if len(sys.argv) > 4 else r"D:\Mau\WorkSpace\azupro\raw\azupro\run\watch.log"
 
     t0 = time.time()
     first_missing = None

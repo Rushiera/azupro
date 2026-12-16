@@ -1,6 +1,6 @@
 """等 gate 日志出现 N 条 ab_data（或超时），打印进度与末事件。
 
-用法：py-run workspace:azupro/run/wait_ab.py <gate.jsonl> [目标条数=4] [超时秒=110]
+用法：py-run workspace:azupro/raw/azupro/run/wait_ab.py <gate.jsonl> [目标条数=4] [超时秒=110]
 """
 import json
 import os

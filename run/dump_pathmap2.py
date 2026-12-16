@@ -15,7 +15,7 @@ except Exception:
 
 UnityPy.config.FALLBACK_UNITY_VERSION = "2022.3.62f3"
 P = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\resources.assets"
-OUT = r"D:\Mau\WorkSpace\azupro\run\buildin_pathmap.txt"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\buildin_pathmap.txt"
 
 env = UnityPy.load(P)
 n = 0

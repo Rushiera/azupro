@@ -6,7 +6,7 @@
   EMPTY  = 只有 mask_reply_sent / 空体同 msgId 应答（能清遮罩，但功能没接）
   NONE   = 从未回过（功能必然不可用）
 
-用法：py-run workspace:azupro/run/k222_unwired_inventory.py <gate_*.jsonl> [more...] [--json out.json]
+用法：py-run workspace:azupro/raw/azupro/run/k222_unwired_inventory.py <gate_*.jsonl> [more...] [--json out.json]
 输出：按 rx 次数降序的三态表 + 未接线清单（EMPTY / NONE）。
 """
 import collections

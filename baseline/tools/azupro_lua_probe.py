@@ -4,7 +4,7 @@ import re, json
 
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 RA = ROOT + r"\AzurPromiliaJP_Data\resources.assets"
-OUT = r"D:\Mau\WorkSpace\azupro\baseline"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline"
 
 data = open(RA, "rb").read()
 res = {}

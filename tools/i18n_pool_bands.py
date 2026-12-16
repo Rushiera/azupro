@@ -1,10 +1,10 @@
 """池内「含假名、未带（中文）」串的分布矩阵（长度带 × 偏移带），只读。
 
-用法：py-run workspace:azupro/tools/i18n_pool_bands.py
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_pool_bands.py
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_patch import Pool  # noqa: E402
 
 try:

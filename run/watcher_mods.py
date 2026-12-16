@@ -15,11 +15,11 @@ import urllib.request
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 EXE = os.path.join(ROOT, "AzurPromiliaJP.exe")
 DWM = os.path.join(ROOT, "dwmapi.dll")
-NEW = r"D:\Mau\WorkSpace\azupro\run\dwmapi_mods.dll"
-BAK = r"D:\Mau\WorkSpace\azupro\run\dwmapi.orig.dll"
+NEW = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\dwmapi_mods.dll"
+BAK = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\dwmapi.orig.dll"
 MODS = os.path.join(ROOT, "azur_mods.txt")
-OUT = r"D:\Mau\WorkSpace\azupro\run\mods_result.json"
-LOG = r"D:\Mau\WorkSpace\azupro\run\watcher_mods.log"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\mods_result.json"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\watcher_mods.log"
 
 
 def plog(s):

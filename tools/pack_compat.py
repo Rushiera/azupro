@@ -5,7 +5,7 @@
 不写任何文件。
 
 用法：
-  py-run workspace:azupro/tools/pack_compat.py --pack-root <解出的补丁根> \
+  py-run workspace:azupro/raw/azupro/tools/pack_compat.py --pack-root <解出的补丁根> \
       --game-root <AZUPRO_JP> [--nofog-root <解出的反虚化根>] [--tables-root <解出的Tables根>]
 """
 import argparse

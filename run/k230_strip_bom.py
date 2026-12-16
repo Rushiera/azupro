@@ -5,7 +5,7 @@
 （BOM 会让首行匹配 / 分册切片 / 注入显示都出偏差，已踩过：`k201`）。
 
 用法：
-  py-run workspace:azupro/run/k230_strip_bom.py <文件> [<文件>...] [--dry]
+  py-run workspace:azupro/raw/azupro/run/k230_strip_bom.py <文件> [<文件>...] [--dry]
 
 判据：退出后回读首个字符不是 U+FEFF；`--dry` 只报计数不写盘。
 """

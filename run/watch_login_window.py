@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 
 URL = "http://127.0.0.1:18781/cmd"
-LOG = r"D:\Mau\WorkSpace\azupro\run\login_window.jsonl"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\login_window.jsonl"
 
 
 def post(obj, timeout=3.0):

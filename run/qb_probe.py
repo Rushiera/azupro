@@ -5,7 +5,7 @@
   - 若 QueryBool(id, 1) == 1 且 QueryBool(id, 0) == 0 → 该 id 查不到行，返回的是「默认值」参数（分支：row==null → return default）。
   - 若两个默认值下返回同一值 → 该 id 有行，返回的是表数据真值。
 
-用法：py-run workspace:azupro/run/qb_probe.py [id1,id2,...]
+用法：py-run workspace:azupro/raw/azupro/run/qb_probe.py [id1,id2,...]
 """
 
 import json
@@ -56,7 +56,7 @@ def main():
         r0 = invoke(f"{cid}|0")
         rows.append({"id": cid, "d1": parse_ret(r1), "d0": parse_ret(r0), "raw1": r1, "raw0": r0})
         print(f"id={cid:<6} QueryBool(id,1)={parse_ret(r1):<14} QueryBool(id,0)={parse_ret(r0)}")
-    with open(r"D:\Mau\WorkSpace\azupro\run\qb_probe.jsonl", "a", encoding="utf-8") as f:
+    with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\qb_probe.jsonl", "a", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 

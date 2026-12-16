@@ -3,7 +3,7 @@
 import json
 import sys
 
-LOG = r"D:\Mau\WorkSpace\azupro\run\probe_requests.jsonl"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_requests.jsonl"
 out = []
 with open(LOG, "r", encoding="utf-8", errors="replace") as f:
     for ln in f:
@@ -21,4 +21,4 @@ with open(LOG, "r", encoding="utf-8", errors="replace") as f:
 for r in out[-12:]:
     print(json.dumps(r, ensure_ascii=False))
 print("total", len(out))
-json.dump(out, open(r"D:\Mau\WorkSpace\azupro\run\sign_pairs.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(out, open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\sign_pairs.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -20,7 +20,7 @@ UnityPy.set_assetbundle_decrypt_key(b'z4l23bh5#35h&321')
 
 GAME = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data'
 ASSETS = os.path.join(GAME, 'resources.assets')
-PATCH_ASSETS = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\resources.assets'
+PATCH_ASSETS = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\resources.assets'
 RES = os.path.join(GAME, 'StreamingAssets', '.res')
 BUNDLES = [('default_package', 'xlpsyuxnoz1cjmawi1wcxa.r'), ('default_package', 'e5e4oijae8zliat91bgbw.r'),
            ('default_package', 'awcxxitzquckttvmx0c5q.r'), ('default_package', 'hqqoy0ojvzpggukcf5m85w.r'),

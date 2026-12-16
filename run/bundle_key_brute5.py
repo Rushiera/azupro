@@ -46,6 +46,6 @@ for path in sys.argv[1:]:
     for h in hits:
         print("  HIT %r hex=%s" % (h, h.hex()), flush=True)
     if hits:
-        with open(r"D:\Mau\WorkSpace\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
+        with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
             f.write(hits[0].hex() + "\n")
         print("written run/bundle_key.txt", flush=True)

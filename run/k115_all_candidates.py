@@ -6,8 +6,8 @@
 """
 import json
 
-IDX = r"D:\Mau\WorkSpace\azupro\raw\bundle-index\default_package-nodes.json"
-OUT = r"D:\Mau\WorkSpace\azupro\raw\bundle-index\all-bundles.json"
+IDX = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\bundle-index\default_package-nodes.json"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\bundle-index\all-bundles.json"
 
 with open(IDX, "r", encoding="utf-8") as f:
     idx = json.load(f)

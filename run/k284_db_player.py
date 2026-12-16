@@ -1,6 +1,6 @@
 """k284_db_player.py — 只读打印 LurukaPS players 表的结构与关键段（背包 / 材料副本记录）。
 
-用法：py-run workspace:azupro/run/k284_db_player.py [needle ...]（needle 默认 items,inventory,materialDungeon）
+用法：py-run workspace:azupro/raw/azupro/run/k284_db_player.py [needle ...]（needle 默认 items,inventory,materialDungeon）
 判据：打印列名 + 顶层键 + 命中 needle 的键路径与条目数（不打印大数组内容）。
 """
 import io
@@ -11,7 +11,7 @@ import sys
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-DB = r"D:/Mau/WorkSpace/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
+DB = r"D:/Mau/WorkSpace/azupro/raw/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
 
 
 def walk(obj, path, needles, hits, depth=0):

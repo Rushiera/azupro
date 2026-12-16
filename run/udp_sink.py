@@ -9,9 +9,9 @@ Windows 会给客户端回 ICMP port unreachable → `KcpSocket.EventReceiveFail
 有了 sink：UDP 只是静默无应答，KCP 照常 5 s 超时转 TCP，但不再触发 ReceiveFailed ⇒ 不弹提示。
 
 用法：
-  py-run workspace:azupro/run/udp_sink.py --seconds 30     # 前台跑 30 s（量一次）
-  proc-start ... python.exe ["D:/Mau/WorkSpace/azupro/run/udp_sink.py"]   # 常驻
-  py-run workspace:azupro/run/udp_sink.py --probe           # 只判「32001/UDP 有没有人听」
+  py-run workspace:azupro/raw/azupro/run/udp_sink.py --seconds 30     # 前台跑 30 s（量一次）
+  proc-start ... python.exe ["D:/Mau/WorkSpace/azupro/raw/azupro/run/udp_sink.py"]   # 常驻
+  py-run workspace:azupro/raw/azupro/run/udp_sink.py --probe           # 只判「32001/UDP 有没有人听」
 判据：`SINK|bind=0.0.0.0:32001|ok=1`；`STATS|pkts=<n>|bytes=<n>`；`PROBE|listening=<0|1>`。
 """
 import socket

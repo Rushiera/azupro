@@ -16,7 +16,7 @@
   S4 scanmem 找 VStringPool 实例 → stringWR(0x18) → peek 4 字段（拿到 offset 表位置）
   S5 若 S4 成功：invoke VStringWR.GetString(key) → 直接出字符串
 
-用法：py-run workspace:azupro/run/k179_vstr_probe.py
+用法：py-run workspace:azupro/raw/azupro/run/k179_vstr_probe.py
 """
 import json
 import os

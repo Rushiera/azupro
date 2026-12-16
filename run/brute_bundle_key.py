@@ -4,7 +4,7 @@
 判据：
   - 打印 UnityPy.decrypt_key 源码（确认算法）
   - 用 cryptography 复刻后对 metadata 里的 \w{16} 候选逐个试
-  - 命中 → key 打印 + 落盘 workspace:azupro/run/bundle_key.txt
+  - 命中 → key 打印 + 落盘 workspace:azupro/raw/azupro/run/bundle_key.txt
 """
 import re, inspect
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
@@ -57,7 +57,7 @@ for k in uniq:
             print("FOUND", k, vn, out)
 print(f"tested keys={tested} found={len(found)}")
 if found:
-    with open(r"D:\Mau\WorkSpace\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
+    with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
         for k, vn, out in found:
             f.write(f"{k.decode('latin1')}\t{vn}\t{out.hex()}\n")
     print("written bundle_key.txt")

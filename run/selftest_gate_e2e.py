@@ -12,11 +12,11 @@ import subprocess
 import sys
 import time
 
-sys.path.insert(0, r"D:\Mau\WorkSpace\azupro\run")
+sys.path.insert(0, r"D:\Mau\WorkSpace\azupro\raw\azupro\run")
 import gate_crypto as gc
 import gate_server as gs
 
-RUN = r"D:\Mau\WorkSpace\azupro\run"
+RUN = r"D:\Mau\WorkSpace\azupro\raw\azupro\run"
 PY = sys.executable
 TMP_LOG = os.path.join(RUN, "gate_e2e_test.jsonl")
 

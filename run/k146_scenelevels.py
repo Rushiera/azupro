@@ -25,7 +25,7 @@ UnityPy.config.FALLBACK_UNITY_VERSION = "2022.3.62f3"
 UnityPy.set_assetbundle_decrypt_key(KEY)
 
 ROOT = "D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/AzurPromiliaJP_Data/StreamingAssets/.res/default_package/"
-NAMES = "D:/Mau/WorkSpace/azupro/run/bundle_names.jsonl"
+NAMES = "D:/Mau/WorkSpace/azupro/raw/azupro/run/bundle_names.jsonl"
 
 rows = []
 with open(NAMES, "r", encoding="utf-8") as f:

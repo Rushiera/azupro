@@ -7,7 +7,7 @@
 输出：`MAT~材质名~shader~色槽=值;…~n=使用数~样例=renderer@位置`
 色槽探针：_MainColor / _Color / _BaseColor / _FresnelColor / _EmissionColor / _TintColor / _RimColor
 
-用法：py-run workspace:azupro/run/k319_color_census.py [--min N] [--keys a,b]
+用法：py-run workspace:azupro/raw/azupro/run/k319_color_census.py [--min N] [--keys a,b]
 判据：同一 shader 家族出现两个以上不同 `_MainColor`/`_FresnelColor` ⇒ 场景里确有"颜色有区别"的组。
 """
 import os

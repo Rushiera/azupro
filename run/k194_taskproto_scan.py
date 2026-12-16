@@ -9,8 +9,8 @@
 import io
 import sys
 
-DUMP = r"D:/Mau/WorkSpace/azupro/raw/external/il2cppdumper/dump.cs"
-OUT = r"D:/Mau/WorkSpace/azupro/raw/dump-index/taskproto_hits.txt"
+DUMP = r"D:/Mau/WorkSpace/azupro/raw/azupro/raw/external/il2cppdumper/dump.cs"
+OUT = r"D:/Mau/WorkSpace/azupro/raw/azupro/raw/dump-index/taskproto_hits.txt"
 NEEDLES = ("ETaskEntityDataProto", "TaskEntityConditionBase")
 
 

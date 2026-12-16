@@ -9,9 +9,9 @@
      run/k157_mmap_index.py（AES 头 + XOR 公式 + 容器路径）
 
 用法：
-  py-run workspace:azupro/tools/table_patch_cell.py --table unit --key 104029 --col model --to-key 1419699 --dry
-  py-run workspace:azupro/tools/table_patch_cell.py --table unit --key 104029 --col model --to-key 1419699 --apply
-  py-run workspace:azupro/tools/table_patch_cell.py --restore <备份文件名|latest>
+  py-run workspace:azupro/raw/azupro/tools/table_patch_cell.py --table unit --key 104029 --col model --to-key 1419699 --dry
+  py-run workspace:azupro/raw/azupro/tools/table_patch_cell.py --table unit --key 104029 --col model --to-key 1419699 --apply
+  py-run workspace:azupro/raw/azupro/tools/table_patch_cell.py --restore <备份文件名|latest>
 
 判据：dry 打印 表/行/列/文件偏移/原值/新值；apply 后重读同单元格 == 新值，且文件长度不变。
 回滚：--restore latest（从 vendor-backup/table_patch/ 最高时间戳副本整文件还原）。
@@ -34,8 +34,8 @@ TARGET = (r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data"
 KEY = bytes.fromhex("c622794f63860f3c6e18132e2f08892aff235ae89110595c1f1e3092c81cf297")
 IV = bytes.fromhex("9774562a1898c9f71b4a3a0af29edfeb")
 CONTENT = 4120
-RUN = r"D:\Mau\WorkSpace\azupro\run"
-BACKUP_DIR = r"D:\Mau\WorkSpace\azupro\vendor-backup\table_patch"
+RUN = r"D:\Mau\WorkSpace\azupro\raw\azupro\run"
+BACKUP_DIR = r"D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\table_patch"
 COL_W = {"int": 4, "float": 4, "string": 4, "long": 8, "Vector2": 8, "Vector3": 12}
 
 

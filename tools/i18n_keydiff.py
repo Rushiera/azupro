@@ -18,8 +18,8 @@ except Exception:
     pass
 
 UnityPy.config.FALLBACK_UNITY_VERSION = '2022.3.62f3'
-LOCAL = r'D:\Mau\WorkSpace\azupro\vendor-backup\i18n_zh\resources.assets.orig'
-PATCH = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\resources.assets'
+LOCAL = r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\i18n_zh\resources.assets.orig'
+PATCH = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\resources.assets'
 
 
 def texts(path, names):

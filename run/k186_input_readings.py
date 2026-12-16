@@ -25,8 +25,8 @@ v1 踩到的三处观测面缺陷（本版修复，见 ⑯④ 同型）：
 语义判据（G §十 10.1）= hold 期间 GetIsIdle 1→0 / mainControlPosition 变化。
 
 用法：
-  py-run workspace:azupro/run/k186_input_readings.py --tag r2
-  py-run workspace:azupro/run/k186_input_readings.py --tag r2i --inject post --vk 87 --ms 1500
+  py-run workspace:azupro/raw/azupro/run/k186_input_readings.py --tag r2
+  py-run workspace:azupro/raw/azupro/run/k186_input_readings.py --tag r2i --inject post --vk 87 --ms 1500
 产物：run/k186_<tag>.json
 """
 import ctypes

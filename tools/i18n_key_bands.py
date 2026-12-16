@@ -1,10 +1,10 @@
 """按 key 带统计（总数 / 含假名 / 长假名≥30B），并给每带长假名样例。
 
-用法：py-run workspace:azupro/tools/i18n_key_bands.py <file> [--band 50000] [--minlen 30] [--samples 2]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_key_bands.py <file> [--band 50000] [--minlen 30] [--samples 2]
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:

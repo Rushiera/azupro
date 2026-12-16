@@ -5,7 +5,7 @@
 而 helper 只有「瞬时 down+up」的 tap —— 对 hold-to-move 的 ARPG 等于没有输入。
 
 用法（提权拉起，会弹一次 UAC）：
-  py-run workspace:azupro/run/elevate_run.py <python.exe 绝对路径> D:\\Mau\\WorkSpace\\azupro\\run\\hold_key.py 87 3000
+  py-run workspace:azupro/raw/azupro/run/elevate_run.py <python.exe 绝对路径> D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\run\\hold_key.py 87 3000
 
 产物：run/hold_result.json（ok / foreground / down / up / ms / ts）；判据 = ok=true 且 foreground=true。
 """

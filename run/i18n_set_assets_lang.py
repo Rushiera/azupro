@@ -4,7 +4,7 @@
 原写法 "language": "jp",   （17 字节，带空格）
 新写法 "language":"cht",   （17 字节，去空格补 cht）—— 长度相等，不破坏序列化偏移。
 
-用法：py-run workspace:azupro/run/i18n_set_assets_lang.py [cht|jp]
+用法：py-run workspace:azupro/raw/azupro/run/i18n_set_assets_lang.py [cht|jp]
 判据：打印 hits=1 且 OK；返回原状用 jp（反向同样等长：">"language":"cht"," → ">"language": "jp","）
 """
 import pathlib
@@ -12,7 +12,7 @@ import shutil
 import sys
 
 P = pathlib.Path(r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\resources.assets")
-BAK = pathlib.Path(r"D:\Mau\WorkSpace\azupro\vendor-backup\resources.assets.before-lang.bak")
+BAK = pathlib.Path(r"D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\resources.assets.before-lang.bak")
 
 want = (sys.argv[1] if len(sys.argv) > 1 else "cht").strip()
 

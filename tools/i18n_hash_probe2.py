@@ -1,11 +1,11 @@
 """按字符串反查：key → 哈希表里的 u64 → 与候选哈希函数对比。
 
-用法：py-run workspace:azupro/tools/i18n_hash_probe2.py <file> <string> [string2 ...]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_hash_probe2.py <file> <string> [string2 ...]
 """
 import struct
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool, BASE  # noqa: E402
 
 try:

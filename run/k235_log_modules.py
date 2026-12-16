@@ -8,7 +8,7 @@
   - 哪些 Important 事件是「阶段里程碑」（进场景 / 切图 / 战斗）
 
 用法：
-  py-run workspace:azupro/run/k235_log_modules.py <MJLog> [--top 40] [--module 任务]
+  py-run workspace:azupro/raw/azupro/run/k235_log_modules.py <MJLog> [--top 40] [--module 任务]
 
 判据：
   1. 模块名取 `][级别]-[模块]-` 段；无模块名的记 `-`

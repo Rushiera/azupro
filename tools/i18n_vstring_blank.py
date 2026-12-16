@@ -11,9 +11,9 @@
   追加会涨文件长度 → 之后必须跑 `i18n_vstring_header_fix.py --apply`（头不会自动涨）。
 
 用法：
-  py-run workspace:azupro/tools/i18n_vstring_blank.py --scan  <needle文件>          # 只读：命中串 + key
-  py-run workspace:azupro/tools/i18n_vstring_blank.py --text  <文件>                # dry：计划置空的 key
-  py-run workspace:azupro/tools/i18n_vstring_blank.py --text  <文件> --apply        # 写（游戏在跑即拒）
+  py-run workspace:azupro/raw/azupro/tools/i18n_vstring_blank.py --scan  <needle文件>          # 只读：命中串 + key
+  py-run workspace:azupro/raw/azupro/tools/i18n_vstring_blank.py --text  <文件>                # dry：计划置空的 key
+  py-run workspace:azupro/raw/azupro/tools/i18n_vstring_blank.py --text  <文件> --apply        # 写（游戏在跑即拒）
   --keep <n>        追加内容（默认 1 个空格）；`--keep 0` = 空串（长度 0 的串客户端可能视为无）
   --by-key 123,456  直接按 key 置空（不走文本匹配）
 
@@ -26,7 +26,7 @@ import subprocess
 import sys
 import time
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool, CUR, SNAP_DIR, game_running  # noqa: E402
 
 try:

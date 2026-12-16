@@ -2,8 +2,8 @@
 """扫 asar 提取物里的域名/端点（排除 node_modules 噪音）"""
 import os, re, json
 
-BASE = r"D:\Mau\WorkSpace\azupro\baseline\asar"
-OUT = r"D:\Mau\WorkSpace\azupro\baseline\azupro_asar_domains.json"
+BASE = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline\asar"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline\azupro_asar_domains.json"
 
 url_re = re.compile(r'(?:https?|wss?)://[A-Za-z0-9\-\._~:/?#\[\]@!$&()*+,;=%]{4,200}')
 dom_re = re.compile(r'\b[a-z][a-z0-9\-]{1,62}(?:\.[a-z0-9\-]{1,62}){1,5}\.(?:com|net|org|jp|cn|io|gg|co|tv|app|games|tech|dev|xyz|top|site|online|cloud|me|info|biz|cc|su|ru|kr|tw|hk|sg|uk|de|fr|eu|us|asia)\b', re.I)

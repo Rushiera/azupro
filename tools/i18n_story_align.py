@@ -6,14 +6,14 @@
   story_text 的块从 key 1,536,083（row id 10000101 的 Dialog）起。
 
 用法：
-  py-run workspace:azupro/tools/i18n_story_align.py [--start-id 10000101] [--start-key 1536083] [--rows 40]
-  py-run workspace:azupro/tools/i18n_story_align.py --full        # 全量对齐统计（不打印逐条）
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_align.py [--start-id 10000101] [--start-key 1536083] [--rows 40]
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_align.py --full        # 全量对齐统计（不打印逐条）
 输出：逐条 row / 列 / 中文 / 日文；--full 时给统计与前后样例。
 """
 import json
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:
@@ -21,7 +21,7 @@ try:
 except Exception:
     pass
 
-TABLE = r'D:\Mau\WorkSpace\azupro\tables\Tables\story_text.json'
+TABLE = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables\story_text.json'
 POOL = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
 TEXT_COLS = ['Dialog_Detail', 'Option0', 'Option1', 'Option2', 'Option3', 'Option4', 'Option5',
              'Option6', 'Option7']

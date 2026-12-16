@@ -5,9 +5,9 @@
 查 manifest / 清单 / 缓存文件时需要「按 needle 在任意文件里定位」。
 
 用法：
-  py-run workspace:azupro/run/k174_bytes_grep.py <文件路径> <needle1,needle2,...> [--ctx 64]
-  py-run workspace:azupro/run/k174_bytes_grep.py <文件路径> --hex 4c524742   # 十六进制 needle
-  py-run workspace:azupro/run/k174_bytes_grep.py <文件路径> --strs 8         # 列 >=8 的可打印串（前 60 条）
+  py-run workspace:azupro/raw/azupro/run/k174_bytes_grep.py <文件路径> <needle1,needle2,...> [--ctx 64]
+  py-run workspace:azupro/raw/azupro/run/k174_bytes_grep.py <文件路径> --hex 4c524742   # 十六进制 needle
+  py-run workspace:azupro/raw/azupro/run/k174_bytes_grep.py <文件路径> --strs 8         # 列 >=8 的可打印串（前 60 条）
 
 判据：命中输出 offset + 上下文 ascii/hex；无命中明确打 NOT_FOUND（不是错误）。
 边界：只读，不写盘。

@@ -8,10 +8,10 @@
 改前备份当前态到 vendor-backup/resources.assets.before-lang.bak；`--restore` 一键还原。
 
 用法：
-  py-run workspace:azupro/run/i18n_patch_appconfig.py                       # dry-run（只读）
-  py-run workspace:azupro/run/i18n_patch_appconfig.py --apply               # 执行（默认 cht）
-  py-run workspace:azupro/run/i18n_patch_appconfig.py --apply --lang chs    # 切简体
-  py-run workspace:azupro/run/i18n_patch_appconfig.py --restore             # 从备份还原
+  py-run workspace:azupro/raw/azupro/run/i18n_patch_appconfig.py                       # dry-run（只读）
+  py-run workspace:azupro/raw/azupro/run/i18n_patch_appconfig.py --apply               # 执行（默认 cht）
+  py-run workspace:azupro/raw/azupro/run/i18n_patch_appconfig.py --apply --lang chs    # 切简体
+  py-run workspace:azupro/raw/azupro/run/i18n_patch_appconfig.py --restore             # 从备份还原
 """
 import argparse
 import hashlib
@@ -26,7 +26,7 @@ import time
 import UnityPy
 
 P = pathlib.Path(r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\resources.assets")
-BAKDIR = pathlib.Path(r"D:\Mau\WorkSpace\azupro\vendor-backup")
+BAKDIR = pathlib.Path(r"D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup")
 BAK = BAKDIR / "resources.assets.before-lang.bak"
 NEW = P.with_suffix(".assets.new")
 

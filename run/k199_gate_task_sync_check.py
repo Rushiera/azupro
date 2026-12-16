@@ -4,7 +4,7 @@
 为什么：同一段 wire 编码存在两处（gate_server.build_task_sync_body / k198.build_sctask_sync），
 双写必须可对账，否则「gate 推的体」与「自检过的体」会静默分叉。
 
-用法：py-run workspace:azupro/run/k199_gate_task_sync_check.py
+用法：py-run workspace:azupro/raw/azupro/run/k199_gate_task_sync_check.py
 判据：两份输出逐字节相等 → exit 0；不等 → exit 1 并打印首个差异偏移。
 """
 import importlib.util

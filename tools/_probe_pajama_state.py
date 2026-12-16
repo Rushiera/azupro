@@ -5,7 +5,7 @@ import io, json, sqlite3, sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DB = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
+DB = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
 con = sqlite3.connect("file:%s?mode=ro" % DB.replace("\\", "/"), uri=True)
 cols = [r[1] for r in con.execute("PRAGMA table_info(players)")]
 print("players cols =", cols)

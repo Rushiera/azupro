@@ -2,9 +2,9 @@
 """探针：HomeDormStore 全成员 + LurukaPS 源码里 pajama/睡衣 命中。"""
 import io, os, re
 
-P = r"D:\Mau\WorkSpace\azupro\raw\external\il2cppdumper\dump.cs"
-OUT = r"D:\Mau\WorkSpace\azupro\tools\_out_pajama.txt"
-LURU = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\il2cppdumper\dump.cs"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\tools\_out_pajama.txt"
+LURU = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main"
 
 cls_re = re.compile(r"^(public |internal |private )?(sealed )?(abstract )?(class|struct|enum|interface) (\S+)")
 target = re.compile(r"^HomeDorm(Store|Role)$")

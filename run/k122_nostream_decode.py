@@ -15,7 +15,7 @@ except Exception:
     pass
 
 BASE = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_nostreaming_package"
-OUTD = r"D:\Mau\WorkSpace\azupro\raw\nextable-decoded"
+OUTD = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\nextable-decoded"
 SAVE = "--save" in sys.argv
 
 os.makedirs(OUTD, exist_ok=True)
@@ -62,6 +62,6 @@ print("\n-- keyword hits: %d --" % len(kw_hits), flush=True)
 for f, sz, names, head in kw_hits[:25]:
     print("  %-26s %7d keys=%s\n      %s" % (f, sz, names, head), flush=True)
 
-with open(r"D:\Mau\WorkSpace\azupro\raw\nextable-decoded\index.json", "w", encoding="utf-8") as w:
+with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\nextable-decoded\index.json", "w", encoding="utf-8") as w:
     json.dump(index, w, ensure_ascii=False, indent=1)
 print("\nindex -> raw/nextable-decoded/index.json  saved_decoded=%s" % SAVE, flush=True)

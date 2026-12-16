@@ -5,7 +5,7 @@ import json, sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-T = r"D:\Mau\WorkSpace\azupro\tables\Tables"
+T = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
 
 
 def load(n):

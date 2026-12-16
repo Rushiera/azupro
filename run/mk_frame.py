@@ -3,7 +3,7 @@
 import importlib.util
 
 spec = importlib.util.spec_from_file_location(
-    "gs", r"D:\Mau\WorkSpace\azupro\run\gate_server.py")
+    "gs", r"D:\Mau\WorkSpace\azupro\raw\azupro\run\gate_server.py")
 gs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gs)
 

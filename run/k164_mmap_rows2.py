@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k164：修正数据区起点（data_start 后：[u32 rowWidth][u32 offTableLen=rows*4][offTable][rows]）。
 
-用法：py-run workspace:azupro/run/k164_mmap_rows2.py
+用法：py-run workspace:azupro/raw/azupro/run/k164_mmap_rows2.py
 """
 import json
 import os

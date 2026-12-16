@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-root = r"D:\Mau\WorkSpace\azupro\tables\Tables"
+root = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
 g = json.load(open(os.path.join(root, "game.json"), encoding="utf-8"))
 for row in g:
     if row.get("title") in ("HOME_ID", "ENGAGE_SPEED", "WATER_MASK_IS_MASK_OPEN"):

@@ -4,7 +4,7 @@ import struct, re, json, os
 
 Y = r"D:\SteamLibrary\Game\YostarGames"
 ROOT = os.path.join(Y, "AZUPRO_JP")
-OUT = r"D:\Mau\WorkSpace\azupro\baseline"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline"
 AP = os.path.join(Y, r"AZUPRO_JP_Gamelauncher\resources\app.asar")
 
 res = {}

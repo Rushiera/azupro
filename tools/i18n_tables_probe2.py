@@ -8,7 +8,7 @@ try:
 except Exception:
     pass
 
-ROOT = r'D:\Mau\WorkSpace\azupro\tables'
+ROOT = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables'
 T = os.path.join(ROOT, 'Tables')
 idx = json.load(open(os.path.join(ROOT, 'tables_index.json'), encoding='utf-8'))
 tabs = idx['tables']

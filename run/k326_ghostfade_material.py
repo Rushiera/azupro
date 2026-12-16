@@ -6,7 +6,7 @@
 默认特效路径 `Effect/Common/pre_common_ghostfade_01.prefab`。
 
 XLua 纪律：实例方法用冒号；类型不存在要用 pcall 包住（否则整条 Lua 崩）。
-用法：py-run workspace:azupro/run/k326_ghostfade_material.py [父节点子串=108004]
+用法：py-run workspace:azupro/raw/azupro/run/k326_ghostfade_material.py [父节点子串=108004]
 """
 import os
 import sys

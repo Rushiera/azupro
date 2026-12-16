@@ -1,12 +1,12 @@
 """story_text 行集对账：客户端表行 id ↔ 数据集（3217420）行 id（只读）。
 
 判据：两版行集若相同 → 行 id 可直接做对齐键；若有增删 → 报出差集与首分歧位置。
-用法：py-run workspace:azupro/tools/i18n_story_rowdiff.py
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_story_rowdiff.py
 """
 import json
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\run')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\run')
 import k166_read_table as K  # noqa: E402
 
 try:
@@ -14,7 +14,7 @@ try:
 except Exception:
     pass
 
-TABLE = r'D:\Mau\WorkSpace\azupro\tables\Tables\story_text.json'
+TABLE = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables\story_text.json'
 
 
 def main():

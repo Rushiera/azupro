@@ -19,10 +19,10 @@ import struct
 import sys
 import time
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import BASE, BAK, CUR, SNAP_DIR, VPool, game_running  # noqa: E402
 
-TOOLS = r'D:\Mau\WorkSpace\azupro\tools'
+TOOLS = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 PAIR_FILES = [
     '_pairs_clean.txt', '_pairs_dataset.tsv', '_pairs_static_lang.txt',
     '_i18n_append_test.txt', '_i18n_append_ui1.txt', '_i18n_append_ui2.txt',

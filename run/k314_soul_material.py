@@ -5,9 +5,9 @@
 （innerworld = 内心世界，character_soul = 角色灵魂）—— 幻影很可能就是它，只是名字不含 ghost。
 
 用法：
-  py-run workspace:azupro/run/k314_soul_material.py                 # 只列 renderer 明细
-  py-run workspace:azupro/run/k314_soul_material.py --props         # 另读材质全属性（走 Shader.GetProperty*）
-  py-run workspace:azupro/run/k314_soul_material.py --props "innerworld,soul"
+  py-run workspace:azupro/raw/azupro/run/k314_soul_material.py                 # 只列 renderer 明细
+  py-run workspace:azupro/raw/azupro/run/k314_soul_material.py --props         # 另读材质全属性（走 Shader.GetProperty*）
+  py-run workspace:azupro/raw/azupro/run/k314_soul_material.py --props "innerworld,soul"
 
 判据：`N=<renderer 数> MATS=<distinct 材质数>`；属性段每个材质给出 `命名=值`（C/F/V/T 前缀）。
 """

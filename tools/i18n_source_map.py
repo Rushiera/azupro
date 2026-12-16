@@ -31,9 +31,9 @@ DATA = os.path.join(GAME, 'AzurPromiliaJP_Data')
 ASSETS = os.path.join(DATA, 'resources.assets')
 STATIC_NAME = '6pq4a7hlp7zidu91dvvww.r'
 STATIC_LOCAL = os.path.join(DATA, 'StreamingAssets', '.res', 'static_package', STATIC_NAME)
-PATCH_ROOT = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game'
+PATCH_ROOT = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game'
 STATIC_PATCH = os.path.join(PATCH_ROOT, 'StreamingAssets', '.res', 'static_package', STATIC_NAME)
-TABLES = r'D:\Mau\WorkSpace\azupro\tables\Tables'
+TABLES = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables'
 
 KANA = re.compile(r'[\u3040-\u30ff]')
 HAN = re.compile(r'[\u4e00-\u9fff]')

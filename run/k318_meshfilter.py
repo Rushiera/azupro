@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k318 —— 直接枚举 MeshFilter 读网格资源名（避开 GetComponent）（只读）。
 
-用法：py-run workspace:azupro/run/k318_meshfilter.py [关键词]
+用法：py-run workspace:azupro/raw/azupro/run/k318_meshfilter.py [关键词]
 输出：mesh | verts | subMeshes | pos | 父链名
 判据：命中数 > 0 且 verts > 0 ⇒ 网格资源名可直接用于后续 spawn / 解包。
 """

@@ -11,7 +11,7 @@
 import struct
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import BASE, CUR, VPool  # noqa: E402
 
 
@@ -48,7 +48,7 @@ def main():
     lt = len(newp)
     import os as _os
     bak_size = _os.path.getsize(_os.path.join(
-        r'D:\Mau\WorkSpace\azupro\vendor-backup\vstring_pool', 'sgxxa7se87k97fk2wumbma.r'))
+        r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\vstring_pool', 'sgxxa7se87k97fk2wumbma.r'))
     hits = []
     for k in range(cnt):
         o = struct.unpack_from('<I', newp, ob + k * 4)[0]

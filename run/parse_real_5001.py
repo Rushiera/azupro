@@ -5,7 +5,7 @@
 """
 import sys
 
-sys.path.insert(0, r"D:\Mau\WorkSpace\azupro\run")
+sys.path.insert(0, r"D:\Mau\WorkSpace\azupro\raw\azupro\run")
 import gate_crypto as gc
 import gate_server as gs
 
@@ -14,7 +14,7 @@ try:
 except Exception:
     pass
 
-raw = bytes.fromhex(open(r"D:\Mau\WorkSpace\azupro\run\req_5001_s2.hex", encoding="utf-8").read().strip())
+raw = bytes.fromhex(open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\req_5001_s2.hex", encoding="utf-8").read().strip())
 plain = gs.deobfuscate(raw)
 print("frame len=%d flag=%d msgId=%d" % (
     int.from_bytes(plain[0:4], "big"), plain[4], int.from_bytes(plain[5:7], "big")))

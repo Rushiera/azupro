@@ -2,7 +2,7 @@
 """临时探针：数据集本地化来源结构。"""
 import json, os
 
-R = r"D:\Mau\WorkSpace\azupro\tables"
+R = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables"
 
 for n in ("tables_index.json", "decoded-sources.json"):
     p = os.path.join(R, n)

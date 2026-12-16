@@ -9,7 +9,7 @@ import sys
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-F = "D:/Mau/WorkSpace/azupro/tables/Tables/world_enemy_group.json"
+F = "D:/Mau/WorkSpace/azupro/raw/azupro/tables/Tables/world_enemy_group.json"
 
 
 def main(argv):

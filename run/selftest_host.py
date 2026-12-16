@@ -6,8 +6,8 @@ install_hooks(ws2_32) → http_thread(18781)。`selftest` 只用 ws2_32 + std so
 所以任意宿主进程都能验口径。
 
 用法
-  py-run workspace:azupro/run/selftest_host.py --ver v8
-  py-run workspace:azupro/run/selftest_host.py --ver v8 --wait 90
+  py-run workspace:azupro/raw/azupro/run/selftest_host.py --ver v8
+  py-run workspace:azupro/raw/azupro/run/selftest_host.py --ver v8 --wait 90
 
 判据（自己起的 agent 才算数）
   ① `GET /` 返回的 pid == 本进程 pid（否则打到游戏进程里的旧 agent → unknown_cmd）

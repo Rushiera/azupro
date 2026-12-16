@@ -9,7 +9,7 @@
 
 设计要点：
 - 标记块 BEGIN/END，revert = 整块摘除（逐字节还原其余内容）
-- apply 前把原文件备份到 workspace:azupro/run/hosts.bak.<ts>
+- apply 前把原文件备份到 workspace:azupro/raw/azupro/run/hosts.bak.<ts>
 - 写 CRLF（hosts 惯例）
 """
 
@@ -21,7 +21,7 @@ import time
 HOSTS = r"C:\Windows\System32\drivers\etc\hosts"
 BEGIN = "# >>> azupro-ace-telemetry-block >>>"
 END = "# <<< azupro-ace-telemetry-block <<<"
-BAK_DIR = r"D:\Mau\WorkSpace\azupro\run"
+BAK_DIR = r"D:\Mau\WorkSpace\azupro\raw\azupro\run"
 
 DOMAINS = [
     "pc.crashsight.wetest.net",

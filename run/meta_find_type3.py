@@ -2,7 +2,7 @@
 """只读：按差值 0x12B 搜索 (nameIndex, namespaceIndex) 对，反推 string table base。"""
 import struct
 
-P = r"D:\Mau\WorkSpace\azupro\dump\region_7C400000.bin"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\dump\region_7C400000.bin"
 data = open(P, "rb").read()
 NAME_ABS = 0x9AEE14
 NS_ABS = 0x9AECE9

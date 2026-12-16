@@ -16,7 +16,7 @@
   H  9132 → transport_applied + worldmap_sent(why=transport)（需 ACCOUNT）
   I  503/5001/9853 → 本层不碰（skip）
 
-用法：py-run workspace:azupro/run/k226_contract_reply_selftest.py
+用法：py-run workspace:azupro/raw/azupro/run/k226_contract_reply_selftest.py
 退出码：0 = 全过
 """
 import importlib

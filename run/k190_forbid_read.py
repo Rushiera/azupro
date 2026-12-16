@@ -31,10 +31,10 @@ peek 垃圾值会误导；GetForbidInput 是公开 API（汇编 = HashSet.Contai
                                                  转「观测面或时机」排查，不硬下结论
 
 用法：
-  py-run workspace:azupro/run/k190_forbid_read.py --tag fr1
-  py-run workspace:azupro/run/k190_forbid_read.py --tag fr1 --wait 120
-  py-run workspace:azupro/run/k190_forbid_read.py --tag fr1 --clean 18,22
-  py-run workspace:azupro/run/k190_forbid_read.py --tag fr1 --names "Move,PlayerMove"
+  py-run workspace:azupro/raw/azupro/run/k190_forbid_read.py --tag fr1
+  py-run workspace:azupro/raw/azupro/run/k190_forbid_read.py --tag fr1 --wait 120
+  py-run workspace:azupro/raw/azupro/run/k190_forbid_read.py --tag fr1 --clean 18,22
+  py-run workspace:azupro/raw/azupro/run/k190_forbid_read.py --tag fr1 --names "Move,PlayerMove"
 产物：run/k190_<tag>.json（逐步 steps + readings + verdict）
 """
 import json

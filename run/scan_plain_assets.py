@@ -45,7 +45,7 @@ def main():
         del env
         print(f"{fn}: {th.most_common(6)}")
         print("   mono names sample:", [n for n in names[:40]])
-    outp = r"D:\Mau\WorkSpace\azupro\run\plain_assets_jp.json"
+    outp = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\plain_assets_jp.json"
     with open(outp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print("hits:", len(out["hits"]))

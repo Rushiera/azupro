@@ -4,13 +4,13 @@
     totalBytes + startPosition(30,451,648) + 4,096 == 文件字节数
 字段位置：content 偏移 30,451,624（= 文件 30,455,744）。
 
-用法：py-run workspace:azupro/tools/i18n_vstring_header_fix.py [--apply]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_vstring_header_fix.py [--apply]
 """
 import os
 import struct
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_patch import Pool, BASE, LOCAL  # noqa: E402
 
 try:

@@ -4,11 +4,11 @@
   n = 串数 · kana = 含假名的串数 · han = 含汉字的串数 · pure_cn = 无假名有汉字
 输出：桶表 + 各段样例句（<=40 B 的短串优先）。
 
-用法：py-run workspace:azupro/tools/i18n_pool_map.py [--bucket 1048576]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_pool_map.py [--bucket 1048576]
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_patch import Pool  # noqa: E402
 
 try:

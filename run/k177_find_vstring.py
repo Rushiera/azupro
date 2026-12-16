@@ -9,10 +9,10 @@
   ⇒ vstring 是**裸 raw file**（不是 4120 MMap 容器），头从文件 0 起。
 
 用法：
-  py-run workspace:azupro/run/k177_find_vstring.py                 # 扫 raw_streaming（默认，>=1 MB）
-  py-run workspace:azupro/run/k177_find_vstring.py --pkg raw_base_package
-  py-run workspace:azupro/run/k177_find_vstring.py --min 0         # 不限大小（全扫，慢）
-  py-run workspace:azupro/run/k177_find_vstring.py --off 0 --limit 9000   # 分片
+  py-run workspace:azupro/raw/azupro/run/k177_find_vstring.py                 # 扫 raw_streaming（默认，>=1 MB）
+  py-run workspace:azupro/raw/azupro/run/k177_find_vstring.py --pkg raw_base_package
+  py-run workspace:azupro/raw/azupro/run/k177_find_vstring.py --min 0         # 不限大小（全扫，慢）
+  py-run workspace:azupro/raw/azupro/run/k177_find_vstring.py --off 0 --limit 9000   # 分片
 
 判据：输出候选 = (前 64 B 的 header 形状自洽) + (offset 表前 8 项递增且落在文件内)。
 边界：只读。

@@ -1,7 +1,7 @@
 """只读：在 3075915 的 vstring 容器里搜句子（4096 块大整数 XOR，纯 stdlib）。
 
 用法：
-  py-run workspace:azupro/tools/i18n_vstring_search.py --needles <utf8文件>
+  py-run workspace:azupro/raw/azupro/tools/i18n_vstring_search.py --needles <utf8文件>
 """
 import os
 import sys

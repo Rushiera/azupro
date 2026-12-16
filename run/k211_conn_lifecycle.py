@@ -9,7 +9,7 @@
   ⑤ dur 与两个差值是否集中在 10.0 s（定时器类）还是离散（事件类）
 
 用法：
-  py-run workspace:azupro/run/k211_conn_lifecycle.py <gate日志> [--json] [--bucket 0.5]
+  py-run workspace:azupro/raw/azupro/run/k211_conn_lifecycle.py <gate日志> [--json] [--bucket 0.5]
 
 判据（末行 VERDICT）：
   TIMER_10S      dur 在 10.0±1.0 s 的连接 ≥80% 且 ≥3 条 → 超时/定时器类，不是业务事件

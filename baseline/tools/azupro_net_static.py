@@ -68,7 +68,7 @@ for rel in FILES:
         "key_domains": keydoms[:200],
     }
 
-out = r"D:\Mau\WorkSpace\azupro\baseline\azupro_net_static.json"
+out = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline\azupro_net_static.json"
 with open(out, "w", encoding="utf-8") as f:
     json.dump(report, f, ensure_ascii=False, indent=1)
 

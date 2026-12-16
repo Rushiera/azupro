@@ -32,9 +32,9 @@ import warnings
 warnings.filterwarnings("ignore")
 
 D = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\default_package"
-OUT = r"D:\Mau\WorkSpace\azupro\run\bundle_names.jsonl"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_names.jsonl"
 
-LOG = r"D:\Mau\WorkSpace\azupro\run\bundle_names.log"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_names.log"
 _lf = open(LOG, "a", encoding="utf-8")
 
 

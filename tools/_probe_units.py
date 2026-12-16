@@ -2,8 +2,8 @@
 """探针：world_spawner / unit 表里 104018 104029 104030 104031 的记录（非空字段）。"""
 import json, io
 
-T = r"D:\Mau\WorkSpace\azupro\tables\Tables"
-OUT = r"D:\Mau\WorkSpace\azupro\tools\_out_units.txt"
+T = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\tools\_out_units.txt"
 IDS = {104018, 104029, 104030, 104031}
 
 lines = []

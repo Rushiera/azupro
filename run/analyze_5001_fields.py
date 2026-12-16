@@ -11,7 +11,7 @@ try:
 except Exception:
     pass
 
-BASE = r"D:\Mau\WorkSpace\azupro\run"
+BASE = r"D:\Mau\WorkSpace\azupro\raw\azupro\run"
 KEY = bytes.fromhex(open(BASE + r"\obf_key.hex", encoding="utf-8").read().strip())
 
 

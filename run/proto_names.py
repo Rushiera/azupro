@@ -10,7 +10,7 @@ import sys
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-COV = "D:/Mau/WorkSpace/azupro/raw/external/LurukaPS-coverage.json"
+COV = "D:/Mau/WorkSpace/azupro/raw/azupro/raw/external/LurukaPS-coverage.json"
 
 
 def main(argv):

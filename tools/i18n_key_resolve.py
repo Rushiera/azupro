@@ -1,11 +1,11 @@
 """解析 VString key → 字符串（按头部几何；key = offset 表下标，0 起）。
 
-用法：py-run workspace:azupro/tools/i18n_key_resolve.py <池文件> <key1> [key2 ...]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_key_resolve.py <池文件> <key1> [key2 ...]
 判据：打印 key / off / len / 字符串；NOT_FOUND 表示该 key 无有效串。
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_pool_align import Pool  # noqa: E402
 
 try:

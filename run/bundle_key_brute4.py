@@ -53,7 +53,7 @@ def main():
           % (path, start, end, stride, n, time.time() - t0), flush=True)
     if hit:
         print("HIT off=%#x key=%r hex=%s" % (hit[0], hit[1], hit[1].hex()), flush=True)
-        with open(r"D:\Mau\WorkSpace\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
+        with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
             f.write(hit[1].hex() + "\n")
     else:
         print("NOT FOUND in this range", flush=True)

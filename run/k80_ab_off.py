@@ -6,7 +6,7 @@
   反向：force=0 → qb.n102 +1、qb.forced 不变、**scene.hits 不变**
 
 用法
-  py-run workspace:azupro/run/k80_ab_off.py [timeoutSec=240] [pollSec=5]
+  py-run workspace:azupro/raw/azupro/run/k80_ab_off.py [timeoutSec=240] [pollSec=5]
 判据
   退出码 0 = 对照成立（cb 增长 + n102 增长，而 forced/scene 均不增长）
   退出码 1 = 超时 / 出现了反向证据（force=0 时 scene 仍增长）

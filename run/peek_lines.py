@@ -4,7 +4,7 @@
 为什么需要：`text-read_lines` 对 130 MB 的 dump.cs 跳大行号会报 `ArgumentOutOfRangeException|startLine`，
 而 protobuf 字段表都在 22 万行之后。本工具逐行遍历到区间再停，代价约 3–8 s。
 
-用法：py-run workspace:azupro/run/peek_lines.py <abs_path> <start> <end>
+用法：py-run workspace:azupro/raw/azupro/run/peek_lines.py <abs_path> <start> <end>
 """
 import sys
 

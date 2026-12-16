@@ -14,8 +14,8 @@
 prefab 资产的 `SetActive` 会抛异常 → 逐个 `pcall` 兜住并计数。
 
 用法：
-  py-run workspace:azupro/run/wm_hide_all.py             # 全隐，回执 hid/tot
-  py-run workspace:azupro/run/wm_hide_all.py --list      # 只读：逐对象 name/self/hier
+  py-run workspace:azupro/raw/azupro/run/wm_hide_all.py             # 全隐，回执 hid/tot
+  py-run workspace:azupro/raw/azupro/run/wm_hide_all.py --list      # 只读：逐对象 name/self/hier
 
 判据：`--list` 的 `hier=` 全 false 即「水印当前不可见」；`hid=<n>` 是本次真正改动的个数。
 零持久副作用：退出游戏全部还原（与 ui_hide 同）。

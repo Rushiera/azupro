@@ -4,7 +4,7 @@
 用途：决定「先接哪几条」——给出每条未接线请求的：id / name / 台账 status / 请求体 / 应答体 /
       应答体在 proto 里的字段清单（字段号 + 类型 + 名字）。字段清单=拼体的依据，不猜。
 
-用法：py-run workspace:azupro/run/k223_coverage_join.py [--inv <k222 json>]
+用法：py-run workspace:azupro/raw/azupro/run/k223_coverage_join.py [--inv <k222 json>]
 """
 import json
 import os

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """后台截图游戏窗口（PrintWindow，不抢前台、不改窗口状态）。
 
-用法：py-run workspace:azupro/run/shot_game_bg.py <输出png> [标题子串=AzurPromiliaJP]
+用法：py-run workspace:azupro/raw/azupro/run/shot_game_bg.py <输出png> [标题子串=AzurPromiliaJP]
 输出：OK <path> <w>x<h> | hwnd=<hex:title> | minimized=0/1 | fg=<前台窗口> | printwindow_ok=0/1
 判据：printwindow_ok=1 且像素非全黑 → 图可用；否则只作窗口状态读数。
 """
@@ -15,7 +15,7 @@ try:
 except Exception:
     pass
 
-out = sys.argv[1] if len(sys.argv) > 1 else r"D:\Mau\WorkSpace\azupro\run\shot_bg.png"
+out = sys.argv[1] if len(sys.argv) > 1 else r"D:\Mau\WorkSpace\azupro\raw\azupro\run\shot_bg.png"
 needle = sys.argv[2] if len(sys.argv) > 2 else "AzurPromiliaJP"
 
 user32 = ctypes.windll.user32

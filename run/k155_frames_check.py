@@ -7,7 +7,7 @@
   ② seq/pushSeq：token seq=0 push=req.push+1；5011 push=+2；5015 push=+3；5001 seq=req.seq、push=当前 ntfSeq
   ③ 5011 体字段 1 = reconnect，且无 7/8；5015 体 = `0803`；5001 体 2/9/10/14 = reconnect/ntf_seq/req_seq/908
 
-用法：py-run workspace:azupro/run/k155_frames_check.py <gate.jsonl> [sinceHH:MM:SS] [--verbose]
+用法：py-run workspace:azupro/raw/azupro/run/k155_frames_check.py <gate.jsonl> [sinceHH:MM:SS] [--verbose]
 退出码：0 = 全部 PASS；1 = 有 FAIL 或无记录
 """
 import json

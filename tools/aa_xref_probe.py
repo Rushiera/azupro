@@ -1,9 +1,9 @@
 """静态：在 GameAssembly.dll 里找函数调用点与字符串引用（capstone + pefile，只读）。
 
 用法：
-  py-run workspace:azupro/tools/aa_xref_probe.py --needle "vstring"            # 找字符串
-  py-run workspace:azupro/tools/aa_xref_probe.py --rva 0x67F17C0               # 找 call rel32 调用点并打印前文
-  py-run workspace:azupro/tools/aa_xref_probe.py --rva 0x67F17C0 --str "VString/vstring"
+  py-run workspace:azupro/raw/azupro/tools/aa_xref_probe.py --needle "vstring"            # 找字符串
+  py-run workspace:azupro/raw/azupro/tools/aa_xref_probe.py --rva 0x67F17C0               # 找 call rel32 调用点并打印前文
+  py-run workspace:azupro/raw/azupro/tools/aa_xref_probe.py --rva 0x67F17C0 --str "VString/vstring"
 判据：调用点 = E8 rel32 命中；前文用 capstone 反汇编，rip 相对 lea 自动解出目标串。
 """
 import struct

@@ -9,7 +9,7 @@ MPB 在 Unity 没有「列全部属性」的 API，用 `GetColor/GetFloat` 探�
 `_Color` `_MainColor` `_FresnelColor` `_EmissionColor` `_RimColor` `_TintColor`。
 未设置的槽返回 (0,0,0,0)/(0) —— 非零即说明运行时写过。
 
-用法：py-run workspace:azupro/run/k323_mpb_probe.py [父节点名子串=108004]
+用法：py-run workspace:azupro/raw/azupro/run/k323_mpb_probe.py [父节点名子串=108004]
 """
 import os
 import sys

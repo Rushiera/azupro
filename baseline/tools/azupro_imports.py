@@ -3,7 +3,7 @@
 import struct, os, json
 
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
-OUT = r"D:\Mau\WorkSpace\azupro\baseline"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline"
 
 def rva_to_off(sections, rva):
     for s in sections:

@@ -29,7 +29,7 @@ import struct
 import sys
 from collections import Counter
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool, CUR  # noqa: E402
 
 try:
@@ -37,7 +37,7 @@ try:
 except Exception:
     pass
 
-TABLES = r'D:\Mau\WorkSpace\azupro\tables\Tables'
+TABLES = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables'
 HAN = re.compile(r'[\u3400-\u9fff]')
 KANA = re.compile(r'[\u3040-\u30ff\u31f0-\u31ff]')
 SIG_RE = re.compile(r'\{[^{}]{1,32}\}|<[^<>]{1,48}>|[0-9]+(?:\.[0-9]+)?%?')

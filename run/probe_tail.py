@@ -3,7 +3,7 @@
 import json
 import sys
 
-PATH = r"D:\Mau\WorkSpace\azupro\run\probe_requests.jsonl"
+PATH = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_requests.jsonl"
 n = int(sys.argv[1]) if len(sys.argv) > 1 else 25
 
 rows = []

@@ -1,11 +1,11 @@
 """按子串找整串：打印 key / off / len / 全文（可同时给出哈希表里的 u64）。
 
-用法：py-run workspace:azupro/tools/i18n_str_find.py <file> <substr> [substr2 ...] [--limit 5]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_str_find.py <file> <substr> [substr2 ...] [--limit 5]
 """
 import struct
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool, BASE  # noqa: E402
 
 try:

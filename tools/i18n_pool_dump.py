@@ -1,10 +1,10 @@
 """列出指定 file offset 区间内的字符串（只读）。
 
-用法：py-run workspace:azupro/tools/i18n_pool_dump.py --from 117000000 --to 118000000 [--maxlen 40] [--pure-cn] [--limit 200]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_pool_dump.py --from 117000000 --to 118000000 [--maxlen 40] [--pure-cn] [--limit 200]
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_patch import Pool  # noqa: E402
 
 try:

@@ -5,14 +5,14 @@
       锚点之间的行按「局部偏移」成对（偏移 = zh_idx - jp_idx），再用 kana/han 校验。
 
 用法：
-  py-run workspace:azupro/tools/i18n_story_anchor.py [--jp-start 1536083] [--zh-start 1705758]
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_anchor.py [--jp-start 1536083] [--zh-start 1705758]
                                                      [--n 22800] [--out <pairs文件>]
 输出：锚点数 / 分段偏移 / 配对统计 / pairs 文件。
 """
 import re
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:
@@ -21,7 +21,7 @@ except Exception:
     pass
 
 JP = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
-ZH = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r'
+ZH = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r'
 
 
 def has_kana(s):

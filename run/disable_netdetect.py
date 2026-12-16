@@ -3,7 +3,7 @@
 import os, json, hashlib
 
 RA = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\resources.assets"
-BAK = r"D:\Mau\WorkSpace\azupro\vendor-backup\resources.assets.orig"
+BAK = r"D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\resources.assets.orig"
 
 def sha(p):
     h = hashlib.sha256()

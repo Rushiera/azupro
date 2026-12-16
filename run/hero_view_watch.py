@@ -1,7 +1,7 @@
 """幻影替身跟随守护：每 0.8 s 把 K265_ghost 对齐到主控，丢了就重建。
 
 用法（常驻，proc-stop 停）：
-  proc-start workspace:tools/bench/python/python.exe ["D:/Mau/WorkSpace/azupro/run/hero_view_watch.py"]
+  proc-start workspace:tools/bench/python/python.exe ["D:/Mau/WorkSpace/azupro/raw/azupro/run/hero_view_watch.py"]
 
 判据：MJLog 出现 `AZU_KH::sync` / `AZU_KH::rebuild`；她移动时替身跟手。
 回滚：proc-stop + py-run workspace:tools/CatTemp/k269_ghost_restore.py
@@ -9,7 +9,7 @@
 import sys
 import time
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\run')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\run')
 from i18n_live import invoke_do  # noqa: E402
 
 try:

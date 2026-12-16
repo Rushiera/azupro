@@ -1,7 +1,7 @@
 """枚举包内 TextAsset / MonoBehaviour 名字（UnityPy，只读，可分片、可按大小剪枝）。
 
 用法：
-  py-run workspace:azupro/tools/enum_textassets.py --pkg default_package --out <tsv> \
+  py-run workspace:azupro/raw/azupro/tools/enum_textassets.py --pkg default_package --out <tsv> \
         [--max-size 33554432] [--sort asc|desc] [--off N --limit M] [--log <log>]
 输出每行：`<包文件>\t<AssetBundle名>\t<对象类型>\t<对象名>\t<字节>`
 判据：能一次说清「文本资产都叫什么、在哪个包」。
@@ -28,8 +28,8 @@ ROOT = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\Streamin
 def main():
     args = sys.argv[1:]
     pkg = 'default_package'
-    out = r'D:\Mau\WorkSpace\azupro\tools\_textassets.tsv'
-    log = r'D:\Mau\WorkSpace\azupro\tools\_textassets.log'
+    out = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools\_textassets.tsv'
+    log = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools\_textassets.log'
     off = 0
     limit = 0
     max_size = 0

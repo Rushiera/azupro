@@ -1,6 +1,6 @@
 """k287_script_name.py — 用 Il2CppDumper script.json（全 1.09M 方法）把 RVA 映射成方法名。
 
-用法：py-run workspace:azupro/run/k287_script_name.py <rva_hex> [rva_hex ...]
+用法：py-run workspace:azupro/raw/azupro/run/k287_script_name.py <rva_hex> [rva_hex ...]
 判据：每个 RVA 打印「Name (Signature)」；未命中打印 no match。
 """
 import json

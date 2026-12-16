@@ -34,8 +34,8 @@ UnityPy.config.FALLBACK_UNITY_VERSION = '2022.3.62f3'
 
 GAME = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP'
 ASSETS = os.path.join(GAME, 'AzurPromiliaJP_Data', 'resources.assets')
-PATCH_ASSETS = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\resources.assets'
-BACKUP = r'D:\Mau\WorkSpace\azupro\vendor-backup\i18n_append'
+PATCH_ASSETS = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\resources.assets'
+BACKUP = r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\i18n_append'
 
 OPEN = '（'
 CLOSE = '）'

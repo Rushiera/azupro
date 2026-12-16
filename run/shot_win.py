@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """置前游戏窗口并截图（ctypes + PIL）。
 
-用法：py-run workspace:azupro/run/shot_win.py <延迟秒> <输出png> [标题子串]
+用法：py-run workspace:azupro/raw/azupro/run/shot_win.py <延迟秒> <输出png> [标题子串]
 输出：OK <path> <w>x<h> | wins=<hwnd:title 或 NONE>
 判据：窗口标题含子串且被置前 → 截图为游戏画面；否则 wins=NONE 说明窗口没找到。
 """
@@ -13,7 +13,7 @@ from ctypes import wintypes
 from PIL import ImageGrab
 
 delay = float(sys.argv[1]) if len(sys.argv) > 1 else 30.0
-out = sys.argv[2] if len(sys.argv) > 2 else r"D:\Mau\WorkSpace\azupro\run\shot_win.png"
+out = sys.argv[2] if len(sys.argv) > 2 else r"D:\Mau\WorkSpace\azupro\raw\azupro\run\shot_win.png"
 needle = sys.argv[3] if len(sys.argv) > 3 else "Azur"
 
 user32 = ctypes.windll.user32

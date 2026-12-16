@@ -58,7 +58,7 @@ def main():
         import subprocess
 
         frida_py = r"D:\Mau\WorkSpace\tools\work\REA\ext\pyenv\Scripts\python.exe"
-        frida_js = r"D:\Mau\WorkSpace\azupro\run\frida_recon.py"
+        frida_js = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\frida_recon.py"
         target = sys.argv[2] if len(sys.argv) > 2 else ""
         p = subprocess.run(
             [frida_py, frida_js, target],

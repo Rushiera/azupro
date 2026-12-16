@@ -6,7 +6,7 @@
   ② 每行什么条件可见：`appearCond` / `disappearCond` / `initStatus` / `interactOptions`
   ③ spawnerId → `world_spawner` 是什么物件（type/basicType/objectType/interactOps）
 
-用法：py-run workspace:azupro/run/k227_worldobj_static.py [cityId ...]（默认 701 700）
+用法：py-run workspace:azupro/raw/azupro/run/k227_worldobj_static.py [cityId ...]（默认 701 700）
 """
 import collections
 import json

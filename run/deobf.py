@@ -107,7 +107,7 @@ cands = {
 for name, key in cands.items():
     print("-- key(%s) len=%d head=%s" % (name, len(key), key[:16].hex()))
     if name == "b64" and len(key) == 127:
-        open(r"D:\Mau\WorkSpace\azupro\run\obf_key.hex", "w", encoding="utf-8").write(key.hex())
+        open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\obf_key.hex", "w", encoding="utf-8").write(key.hex())
         print("   wrote run/obf_key.hex")
     v35 = len(req) // 3 - 7
     for L in range(1, len(key) + 1):

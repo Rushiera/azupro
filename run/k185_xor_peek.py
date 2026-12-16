@@ -2,7 +2,7 @@
 """k185_xor_peek.py —— 解码单份 raw 文件（XOR 0x40）并打印头部与 needle 邻域。
 
 用法：
-  py-run workspace:azupro/run/k185_xor_peek.py <file> [needle] [--head N] [--win W]
+  py-run workspace:azupro/raw/azupro/run/k185_xor_peek.py <file> [needle] [--head N] [--win W]
 
 判据：头部是否可读 JSON / Lua；needle 命中处上下文可判字段结构。
 边界：只读。

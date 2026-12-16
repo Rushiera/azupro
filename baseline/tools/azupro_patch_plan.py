@@ -4,7 +4,7 @@ import os, re, json, shutil
 
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 RA = os.path.join(ROOT, r"AzurPromiliaJP_Data\resources.assets")
-OUTDIR = r"D:\Mau\WorkSpace\azupro\patch"
+OUTDIR = r"D:\Mau\WorkSpace\azupro\raw\azupro\patch"
 os.makedirs(OUTDIR, exist_ok=True)
 OUT = os.path.join(OUTDIR, "resources.assets.patched")
 

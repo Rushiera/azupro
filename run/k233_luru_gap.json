@@ -1,7 +1,7 @@
 {
  "source": {
-  "luru": "D:\\Mau\\WorkSpace\\azupro\\raw\\external\\LurukaPS-src\\LurukaPS-main",
-  "gate_dir": "D:\\Mau\\WorkSpace\\azupro\\run",
+  "luru": "D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\raw\\external\\LurukaPS-src\\LurukaPS-main",
+  "gate_dir": "D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\run",
   "gate_files": 86,
   "gate_events": 118453
  },

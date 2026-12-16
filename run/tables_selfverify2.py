@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-root = r"D:\Mau\WorkSpace\azupro\tables_self"
+root = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables_self"
 idx = json.load(open(os.path.join(root, "tables_index.json"), encoding="utf-8"))
 print("manifest: complete=%s core=%s total=%s rows=%s bytes=%s tables[]=%d" % (
     idx.get("complete"), idx.get("coreTables"), idx.get("totalTables"), idx.get("totalRows"), idx.get("jsonBytes"), len(idx.get("tables", []))))

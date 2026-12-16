@@ -1,6 +1,6 @@
 @echo off
 setlocal
-copy /Y "D:\Mau\WorkSpace\azupro\run\early_patch.dll" "C:\Windows\System32\early_patch.dll" >nul 2>&1
+copy /Y "D:\Mau\WorkSpace\azupro\raw\azupro\run\early_patch.dll" "C:\Windows\System32\early_patch.dll" >nul 2>&1
 if errorlevel 1 (
   echo COPY_FAILED
 ) else (
@@ -13,6 +13,6 @@ if errorlevel 1 (
 ) else (
   echo REG_OK
 )
-reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\AzurPromiliaJP.exe" > "D:\Mau\WorkSpace\azupro\run\ifeo_state.txt" 2>&1
-echo INSTALL_DONE > "D:\Mau\WorkSpace\azupro\run\install_early.log"
+reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\AzurPromiliaJP.exe" > "D:\Mau\WorkSpace\azupro\raw\azupro\run\ifeo_state.txt" 2>&1
+echo INSTALL_DONE > "D:\Mau\WorkSpace\azupro\raw\azupro\run\install_early.log"
 endlocal

@@ -1,7 +1,7 @@
 import os
 import UnityPy
 
-BASE = r"D:\Mau\WorkSpace\azupro\vendor-backup"
+BASE = r"D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup"
 CUR = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\resources.assets"
 NEEDLES = ('"language"', '"supportedLanguage"')
 

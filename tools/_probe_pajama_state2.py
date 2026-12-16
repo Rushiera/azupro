@@ -5,7 +5,7 @@ import json, sqlite3, sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DB = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
+DB = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
 con = sqlite3.connect("file:%s?mode=ro" % DB.replace("\\", "/"), uri=True)
 state = json.loads(con.execute("SELECT state FROM players LIMIT 1").fetchone()[0])
 

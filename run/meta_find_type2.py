@@ -2,7 +2,7 @@
 """只读：暴力尝试 string table base，搜索 (nameIndex, namespaceIndex) 对。"""
 import struct
 
-P = r"D:\Mau\WorkSpace\azupro\dump\region_7C400000.bin"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\dump\region_7C400000.bin"
 data = open(P, "rb").read()
 
 

@@ -16,7 +16,7 @@ except Exception:
     pass
 
 BASE = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_streaming_package"
-OUT = r"D:\Mau\WorkSpace\azupro\raw\bundle-index\xor_needle_hits.jsonl"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\bundle-index\xor_needle_hits.jsonl"
 START, COUNT = int(sys.argv[1]), int(sys.argv[2])
 PLAIN = [a.encode() for a in sys.argv[3:]] or [b"TDGameTable"]
 NEEDLES = [(p, bytes(c ^ 0x40 for c in p)) for p in PLAIN]

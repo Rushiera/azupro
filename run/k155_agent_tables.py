@@ -7,7 +7,7 @@ S2  AzurWorld.get_Instance → OnlineMode / IsMulitPlayerOnlineMode / CurWorldId
 S3  AzurAssets.CheckLocationValid / GetLocationPackage（#107 运行时面）
 S4  BrgDataMgr.Get → getfield sceneLevels
 不调用 GetTableOffset（上轮疑似整进程崩）；int 返回按原值记录，不当指针 peek。
-用法：py-run workspace:azupro/run/k155_agent_tables.py
+用法：py-run workspace:azupro/raw/azupro/run/k155_agent_tables.py
 """
 import json
 import os

@@ -12,7 +12,7 @@ UDP 1001 → TCP 5001 → 四帧），在 `tcp_ack_sent` 出现后立刻 scanmem
   C agent/gate/日志不可用 → `blocked` + 原因
 
 用法
-  py-run workspace:azupro/run/k70_pdc.py --gate-log D:/Mau/WorkSpace/azupro/run/gate_k73.jsonl
+  py-run workspace:azupro/raw/azupro/run/k70_pdc.py --gate-log D:/Mau/WorkSpace/azupro/raw/azupro/run/gate_k73.jsonl
 前置：gate 已在 32001 跑、游戏已起（agent 18781 随游戏起）、本脚本自己等页面与四帧。
 """
 import json

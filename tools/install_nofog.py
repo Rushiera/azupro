@@ -20,8 +20,8 @@ import sys
 
 GAME = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP'
 DATA = 'AzurPromiliaJP_Data'
-PAYLOAD = r'D:\Mau\WorkSpace\azupro\raw\external\nofog_jp_3219598\安装\AzurPromiliaJP_Data'
-BACKUP = r'D:\Mau\WorkSpace\azupro\vendor-backup\nofog_3219598'
+PAYLOAD = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\nofog_jp_3219598\安装\AzurPromiliaJP_Data'
+BACKUP = r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\nofog_3219598'
 FILES = [
     r'StreamingAssets\.res\default_package\6ffhq8vxxcxhajv2smenba.r',
     r'StreamingAssets\.res\default_package\f4izs5z5g3dowxewfbsww.r',

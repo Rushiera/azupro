@@ -1,14 +1,14 @@
 """组锚侦察：池 key 区间 dump / 数据集表结构探针（只读，不写客户端）。
 
 用法：
-  py-run workspace:azupro/tools/i18n_group_probe.py pool <池> <k0> <k1> [out.tsv]
-  py-run workspace:azupro/tools/i18n_group_probe.py ds <tables目录> <表名> [字段,字段] [out.txt]
+  py-run workspace:azupro/raw/azupro/tools/i18n_group_probe.py pool <池> <k0> <k1> [out.tsv]
+  py-run workspace:azupro/raw/azupro/tools/i18n_group_probe.py ds <tables目录> <表名> [字段,字段] [out.txt]
 """
 import json
 import os
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:

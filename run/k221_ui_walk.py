@@ -2,7 +2,7 @@
 """UI 树走查（只读）：从一个组件实例出发，向上走父链、再向下枚举子节点名字/激活态。
 
 用法：
-  py-run workspace:azupro/run/k221_ui_walk.py <组件地址hex> [--up 8] [--down 2]
+  py-run workspace:azupro/raw/azupro/run/k221_ui_walk.py <组件地址hex> [--up 8] [--down 2]
 判据：输出 = 从根到叶的 GameObject 名 + activeSelf/activeInHierarchy；用于「这行字/这张图挂在哪」。
 """
 import json

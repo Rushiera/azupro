@@ -11,7 +11,7 @@ import sys
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-T = "D:/Mau/WorkSpace/azupro/tables/Tables"
+T = "D:/Mau/WorkSpace/azupro/raw/azupro/tables/Tables"
 
 
 def load(n):

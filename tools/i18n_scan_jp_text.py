@@ -1,10 +1,10 @@
 """解密任意 MMap 家族 .r 的 content，扫「日文 UTF-8」样本（只读）。
 
-用法：py-run workspace:azupro/tools/i18n_scan_jp_text.py <file> [--limit 20]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_scan_jp_text.py <file> [--limit 20]
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 import i18n_vstring_patch as P  # noqa: E402
 
 try:

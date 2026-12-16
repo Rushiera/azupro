@@ -3,7 +3,7 @@
 对账热表 + 数值模式，输出「未翻清单」（含假名）与「已覆盖清单」。
 
 用法：
-  py-run workspace:azupro/tools/i18n_screen_gap.py <MJLog> [--tail 200] [--hot run/i18n_live.json]
+  py-run workspace:azupro/raw/azupro/tools/i18n_screen_gap.py <MJLog> [--tail 200] [--hot run/i18n_live.json]
         [--pats run/i18n_patterns.json] [--maxlen 40] [--out <tsv>]
 
 判据：清单里的串在热表/模式里都不命中；最坏情况（热表为空）输出应等于屏上含假名串集合。

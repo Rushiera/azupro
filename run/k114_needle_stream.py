@@ -16,7 +16,7 @@ except Exception:
     pass
 
 BASE = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_streaming_package"
-OUT = r"D:\Mau\WorkSpace\azupro\raw\bundle-index\needle_hits.jsonl"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\bundle-index\needle_hits.jsonl"
 NEEDLES = [b"Config/Table", b"table_data", b"Table/Battle", b"non_battle"]
 
 START = int(sys.argv[1]) if len(sys.argv) > 1 else 0

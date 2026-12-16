@@ -5,7 +5,7 @@
   +0 total · +4 "LRGB" · +8 "1001" · +12 rowCount · +16 dataLen? · +20 fpLen · +24 commentLen · +28 typeLen · +32 nameLen
 随后：fingerprint(fpLen) · comments · types · names · data
 types/names 段：重复 [u8 len][bytes]
-用法：py-run workspace:azupro/run/k161_mmap_table_parse.py
+用法：py-run workspace:azupro/raw/azupro/run/k161_mmap_table_parse.py
 """
 import json
 import os

@@ -23,7 +23,7 @@ import shutil
 import sys
 import time
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_append_zh import (ASSETS, BACKUP, CLOSE, OPEN, game_running,  # noqa: E402
                             parse_ja, sha, texts)
 
@@ -32,7 +32,7 @@ try:
 except Exception:
     pass
 
-SNAP = r'D:\Mau\WorkSpace\azupro\vendor-backup\i18n_flip'
+SNAP = r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\i18n_flip'
 BAK_ASSETS = os.path.join(BACKUP, 'resources.assets.orig')
 
 

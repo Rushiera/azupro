@@ -1,7 +1,7 @@
 """判别力体检：对「jp 行 ↔ 中文行」的候选偏移，比较各类信号的一致率（只读）。
 
 用途：判断标点 / 句式类信号能否把「真配对的偏移」与「±1 邻居」分开，从而给带状 DP 加分项。
-用法：py-run workspace:azupro/tools/i18n_story_discrim.py [--zh _story_block_zh.jsonl] [--n 3000]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_story_discrim.py [--zh _story_block_zh.jsonl] [--n 3000]
 """
 import json
 import os
@@ -13,7 +13,7 @@ try:
 except Exception:
     pass
 
-OUTDIR = r'D:\Mau\WorkSpace\azupro\tools'
+OUTDIR = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 
 
 def load(name):

@@ -11,7 +11,7 @@
 import json
 import sys
 
-IDX = r"D:/Mau/WorkSpace/azupro/raw/dump-index/types.json"
+IDX = r"D:/Mau/WorkSpace/azupro/raw/azupro/raw/dump-index/types.json"
 
 
 def main() -> int:

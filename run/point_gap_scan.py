@@ -9,7 +9,7 @@
 本工具**只读**：列出「type=2 / lockPoint=0 且缺依据」的点，给 `k297_unlock_263_points.py --ids` 用。
 
 用法：
-    py-run workspace:azupro/run/point_gap_scan.py [--all] [--limit 40] [--json out]
+    py-run workspace:azupro/raw/azupro/run/point_gap_scan.py [--all] [--limit 40] [--json out]
     默认只看「缺两件以上」的（最有可能是门 / 载具）；`--all` 连只缺 state 的也列（即只差补点）。
 判据：输出 `GAP|…` 每行一个点 + 缺哪几件（p=points / m=filter_mark / w=worldmap）。
 """
@@ -22,8 +22,8 @@ import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-TAB = r"D:\Mau\WorkSpace\azupro\tables\Tables"
-DB = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
+TAB = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
+DB = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
 
 
 def load(name):

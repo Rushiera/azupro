@@ -5,12 +5,12 @@
   zh 块起点 = key 1,705,758（同一条「万籁寂静的源初」）
 
 用法：
-  py-run workspace:azupro/tools/i18n_story_pair.py [--jp-start 1536083] [--zh-start 1705758] [--n 3000]
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_pair.py [--jp-start 1536083] [--zh-start 1705758] [--n 3000]
 输出：逐段统计 + 不匹配样例（jp 无假名 / zh 有假名 / 长度比异常）。
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:
@@ -19,7 +19,7 @@ except Exception:
     pass
 
 JP = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
-ZH = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r'
+ZH = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r'
 
 
 def has_kana(s):

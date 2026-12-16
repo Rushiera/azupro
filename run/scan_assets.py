@@ -5,7 +5,7 @@
   A) default_package 下 < 1.2 MB 的 bundle（文本表候选，~54 个）
   B) raw_nostreaming_package 全部（3952 个 <100K，像是原始小资源）
   C) raw_base_package 全部（16 个）
-输出：workspace:azupro/run/asset_scan_jp.json + 控制台 top 摘要
+输出：workspace:azupro/raw/azupro/run/asset_scan_jp.json + 控制台 top 摘要
 
 判据：asset 名/类型命中 local|lang|text|string|dialog|msg|font → 候选清单
 """
@@ -69,7 +69,7 @@ def main():
             print(f"  ...{i+1}/{len(files)} hits={len(hits)}")
     res = {"scanned": len(files), "typeHist": dict(type_hist.most_common(40)),
            "errors": dict(errs), "hits": hits[:4000], "hitCount": len(hits)}
-    outp = r"D:\Mau\WorkSpace\azupro\run\asset_scan_jp.json"
+    outp = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\asset_scan_jp.json"
     with open(outp, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     print("scanned", len(files), "hits", len(hits), "errors", dict(errs))

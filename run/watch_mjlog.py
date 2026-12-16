@@ -38,7 +38,7 @@ def arg(name, default=None):
 
 
 LOG_DIR = arg("--dir") or "D:/SteamLibrary/Game/YostarGames/AZUPRO_JP/PersistentDataPath/Log"
-OUT = arg("--out") or "D:/Mau/WorkSpace/azupro/run/logprobe/mjlog_err.jsonl"
+OUT = arg("--out") or "D:/Mau/WorkSpace/azupro/raw/azupro/run/logprobe/mjlog_err.jsonl"
 INTERVAL = float(arg("--interval") or 3)
 CONTEXT = int(arg("--context") or 4)
 LEVELS = set((arg("--levels") or "Error").split(","))

@@ -5,7 +5,7 @@
 本脚本用基类 `UnityEngine.Renderer`（含 MeshRenderer / ParticleSystemRenderer / Trail 等），
 输出：总数、shader 名分布（前 40）、材质名分布（前 60）、名称含 ghost 的明细。
 
-用法：py-run workspace:azupro/run/k313_renderer_census.py [--top N]
+用法：py-run workspace:azupro/raw/azupro/run/k313_renderer_census.py [--top N]
 判据：TOTAL = Renderer 实例数；SHD 分布里出现 `Lens Render Pipeline/Effect/Ghost*` 即场景里有幻影材质。
 """
 import os

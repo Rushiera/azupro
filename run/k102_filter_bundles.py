@@ -15,7 +15,7 @@ try:
 except Exception:
     pass
 
-IDX = r"D:\Mau\WorkSpace\azupro\raw\bundle-index\default_package-nodes.json"
+IDX = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\bundle-index\default_package-nodes.json"
 D = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\default_package"
 
 with open(IDX, "r", encoding="utf-8") as f:
@@ -48,7 +48,7 @@ for sz, name, nn in sel[:40]:
     fs = os.path.getsize(p) if os.path.exists(p) else -1
     print("  decoded=%9d file=%9d nodes=%d %s" % (sz, fs, nn, name), flush=True)
 
-out = r"D:\Mau\WorkSpace\azupro\raw\bundle-index\candidates-nores.json"
+out = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\bundle-index\candidates-nores.json"
 with open(out, "w", encoding="utf-8") as f:
     json.dump([{"bundle": n, "decoded": s, "nodes": c} for s, n, c in nores], f, ensure_ascii=False)
 print("\nwritten", out)

@@ -12,7 +12,7 @@
   3. src 里带 path / size / mtime，且 path == 传入的 --wm-body-file；
   4. 文件不存在时 body 为空、src.ok=False（不许静默回落成共享死名）。
 
-跑法：py-run workspace:azupro/run/k161_wm_body_selftest.py
+跑法：py-run workspace:azupro/raw/azupro/run/k161_wm_body_selftest.py
 """
 import hashlib
 import importlib

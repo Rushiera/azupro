@@ -4,7 +4,7 @@
 用途：注入准入第一律（G-观测面 §10.3）——SendInput 之前必须知道前台是不是游戏；
 以及解释「输入 map 变成 BlanketInput」是否因为窗口失焦（OnApplicationFocus）。
 
-用法：py-run workspace:azupro/run/k187_fg.py [game标题，默认 AzurPromiliaJP]
+用法：py-run workspace:azupro/raw/azupro/run/k187_fg.py [game标题，默认 AzurPromiliaJP]
 """
 import ctypes
 import json

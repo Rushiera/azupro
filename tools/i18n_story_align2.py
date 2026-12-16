@@ -1,14 +1,14 @@
 """剧情文本跨版本双指针对齐（jp 池 ↔ 汉化补丁 zh 池），带插入/缺失重同步。
 
 用法：
-  py-run workspace:azupro/tools/i18n_story_align2.py [--jp-start 1536083] [--zh-start 1705758]
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_align2.py [--jp-start 1536083] [--zh-start 1705758]
                                                      [--max 30000] [--out <pairs文件>]
 输出：配对统计 / 重同步事件 / 未配对样例 / 尾部（判块结束）。
 pairs 文件：`日文<TAB>中文`（只写配对成功且 jp 含假名或双方无假名的行）。
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:
@@ -17,7 +17,7 @@ except Exception:
     pass
 
 JP = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
-ZH = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r'
+ZH = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r'
 
 
 def has_kana(s):

@@ -9,8 +9,8 @@
 判据：回执 `SCENE=<名> SMR_N=<n> GHOST_N=<m>`，`SMR_N` 与客户端实际实例数一致。
 
 用法：
-  py-run workspace:azupro/run/k312_scene_dump.py            # 基础：场景 + SMR 全量 + ghost 命中
-  py-run workspace:azupro/run/k312_scene_dump.py --mr       # 另扫 MeshRenderer 的 ghost 命中
+  py-run workspace:azupro/raw/azupro/run/k312_scene_dump.py            # 基础：场景 + SMR 全量 + ghost 命中
+  py-run workspace:azupro/raw/azupro/run/k312_scene_dump.py --mr       # 另扫 MeshRenderer 的 ghost 命中
 """
 import os
 import sys

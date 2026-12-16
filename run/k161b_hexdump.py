@@ -2,8 +2,8 @@
 """k161b：content.bin 偏移 hexdump + ascii + 邻近 u32（定位表内字符串池格式）。
 
 用法：
-  py-run workspace:azupro/run/k161b_hexdump.py 931400 256
-  py-run workspace:azupro/run/k161b_hexdump.py 931400 256 --find AVATAR_HERO_ID
+  py-run workspace:azupro/raw/azupro/run/k161b_hexdump.py 931400 256
+  py-run workspace:azupro/raw/azupro/run/k161b_hexdump.py 931400 256 --find AVATAR_HERO_ID
 """
 import os
 import struct

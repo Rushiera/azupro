@@ -25,9 +25,9 @@
   ④ size ≥ 0 且 ≤ 4096；size>0 时 items 非 0 且 array_len ≥ size；⑤ size==0 时 array_len 可为 0/≥0。
 
 用法：
-  py-run workspace:azupro/run/k219_mask_state.py --tag ms1 --every 0.5 --for 120
-  py-run workspace:azupro/run/k219_mask_state.py --tag ms1 --wait 60        # 先等通道就绪
-  py-run workspace:azupro/run/k219_mask_state.py --selftest                 # 离线验解析
+  py-run workspace:azupro/raw/azupro/run/k219_mask_state.py --tag ms1 --every 0.5 --for 120
+  py-run workspace:azupro/raw/azupro/run/k219_mask_state.py --tag ms1 --wait 60        # 先等通道就绪
+  py-run workspace:azupro/raw/azupro/run/k219_mask_state.py --selftest                 # 离线验解析
 产物：
   run/k219_<tag>.jsonl        每采样一行
   run/k219_<tag>_summary.json 汇总 + verdict

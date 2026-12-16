@@ -9,7 +9,7 @@
   A/B：pass1（force off）scene.hits=0 · pass2（force on）scene.hits 应增长。
 
 用法
-  py-run workspace:azupro/run/k80_scene_watch.py [timeoutSec=200] [pollSec=5]
+  py-run workspace:azupro/raw/azupro/run/k80_scene_watch.py [timeoutSec=200] [pollSec=5]
 退出码 0 = scene.hits 增长（进场景投递器被触发）· 1 = 超时
 """
 import json

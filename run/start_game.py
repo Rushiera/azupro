@@ -16,12 +16,12 @@
   回执 JSON：pid / hwnd / mjlog / foreground / focus_is_game / vstr_free / servers
 
 用法：
-  py-run workspace:azupro/run/start_game.py              # 真起
-  py-run workspace:azupro/run/start_game.py --dry        # 只看现场与计划（恒 exit 0）
-  py-run workspace:azupro/run/start_game.py --no-focus   # 起但不抢前台（登录链不会推进，只用于看进程）
-  py-run workspace:azupro/run/start_game.py --kill-residual
-  py-run workspace:azupro/run/start_game.py --wait 200
-  py-run workspace:azupro/run/start_game.py --no-hot-layer  # 只起游戏，不自动拉起热层常驻
+  py-run workspace:azupro/raw/azupro/run/start_game.py              # 真起
+  py-run workspace:azupro/raw/azupro/run/start_game.py --dry        # 只看现场与计划（恒 exit 0）
+  py-run workspace:azupro/raw/azupro/run/start_game.py --no-focus   # 起但不抢前台（登录链不会推进，只用于看进程）
+  py-run workspace:azupro/raw/azupro/run/start_game.py --kill-residual
+  py-run workspace:azupro/raw/azupro/run/start_game.py --wait 200
+  py-run workspace:azupro/raw/azupro/run/start_game.py --no-hot-layer  # 只起游戏，不自动拉起热层常驻
 
 退出码：0 = 起成功（新 MJLog + 窗口 + 置前命中）· 2 = 前置不过 · 1 = 起了但判据不过
 """
@@ -241,7 +241,7 @@ def main(argv):
     if not rep["server_32001"]:
         hints.append("32001 无服务端：py-run run/k232_luru_start.py --http-port 20001")
     if not rep["probe_8443"]:
-        hints.append("8443 无探针：proc-start workspace:tools/bench/python/python.exe [\"D:/Mau/WorkSpace/azupro/run/probe_server.py\"] ready=port:8443")
+        hints.append("8443 无探针：proc-start workspace:tools/bench/python/python.exe [\"D:/Mau/WorkSpace/azupro/raw/azupro/run/probe_server.py\"] ready=port:8443")
     if hints:
         rep["server_hints"] = hints
 

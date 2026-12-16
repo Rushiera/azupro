@@ -6,8 +6,8 @@
 gate 事件计数（四帧是否发出）、客户端日志段（DealGameEnter 之后走了哪个分支）。
 
 用法
-  py-run workspace:azupro/run/probe_k70.py --tag k70 --actions "wait_agent,wait_engine,statics:Lens.Gameplay.Login/LoginManager"
-  py-run workspace:azupro/run/probe_k70.py --tag k70b --actions "scan:Check,scan:Open,find:UnityEngine.UI/Button/"
+  py-run workspace:azupro/raw/azupro/run/probe_k70.py --tag k70 --actions "wait_agent,wait_engine,statics:Lens.Gameplay.Login/LoginManager"
+  py-run workspace:azupro/raw/azupro/run/probe_k70.py --tag k70b --actions "scan:Check,scan:Open,find:UnityEngine.UI/Button/"
 
 动作（逗号分隔；参数用 ':' 追加，'/' 分段）
   wait_agent[:秒]          等 18781 就绪（默认 420）

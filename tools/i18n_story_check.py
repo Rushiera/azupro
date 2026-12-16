@@ -1,12 +1,12 @@
 """检查指定 story_text 行 id 在「客户端行序 → 池 key」映射下的日文，与数据集中文对照。
 
-用法：py-run workspace:azupro/tools/i18n_story_check.py <rowId> [rowId2 ...]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_story_check.py <rowId> [rowId2 ...]
 """
 import json
 import sys
 
-RUN = r'D:\Mau\WorkSpace\azupro\run'
-TOOLS = r'D:\Mau\WorkSpace\azupro\tools'
+RUN = r'D:\Mau\WorkSpace\azupro\raw\azupro\run'
+TOOLS = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 sys.path.insert(0, RUN)
 sys.path.insert(0, TOOLS)
 
@@ -18,7 +18,7 @@ try:
 except Exception:
     pass
 
-TABLE = r'D:\Mau\WorkSpace\azupro\tables\Tables\story_text.json'
+TABLE = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables\story_text.json'
 POOL = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
 START_ID = 10000101
 START_KEY = 1536083

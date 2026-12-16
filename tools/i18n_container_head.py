@@ -1,6 +1,6 @@
 """打印任意 .r 的容器头（只解密前 64 KB，秒级）。
 
-用法：py-run workspace:azupro/tools/i18n_container_head.py <file1> [file2 ...]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_container_head.py <file1> [file2 ...]
 输出：size / content 前 6 个 u32 / 前 64 B 十六进制 + ASCII / 可打印率
 """
 import os

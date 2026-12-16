@@ -1,6 +1,6 @@
 """哈希函数候选对比：给定字符串与其在 vstring 哈希表里的 u64，试多种算法。
 
-用法：py-run workspace:azupro/tools/i18n_hash_candidates.py <string> <target_u64> [更多 string:target ...]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_hash_candidates.py <string> <target_u64> [更多 string:target ...]
 """
 import hashlib
 import struct

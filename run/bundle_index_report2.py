@@ -13,7 +13,7 @@ try:
 except Exception:
     pass
 
-J = r"D:\Mau\WorkSpace\azupro\run\bundle_names.jsonl"
+J = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_names.jsonl"
 recs = []
 with open(J, "r", encoding="utf-8") as f:
     for line in f:

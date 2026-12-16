@@ -14,8 +14,8 @@ import time
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 EXE = os.path.join(ROOT, "AzurPromiliaJP.exe")
 PATCHLOG = os.path.join(ROOT, "early_patch.log")
-OUT = r"D:\Mau\WorkSpace\azupro\run\verify_b.json"
-PROG = r"D:\Mau\WorkSpace\azupro\run\verify_b.log"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\verify_b.json"
+PROG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\verify_b.log"
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 EnumWindowsProc = ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)

@@ -2,7 +2,7 @@
 """k159：定位 MMap 表头起点并按 XCMMap 头（FIXED_HEADER_LEN=36 / ROW_TAG_START=12）解析字段名。
 
 背景：索引给的 offset 处，`group` 出现在 +4；若字段名从 start+36 开始，则 start = off-32。
-用法：py-run workspace:azupro/run/k159_mmap_header.py
+用法：py-run workspace:azupro/raw/azupro/run/k159_mmap_header.py
 """
 import json
 import os

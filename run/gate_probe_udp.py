@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """gate 32001 UDP 探针：记录所有 UDP 包（hex + ASCII + 来源）。
 用法：python gate_probe_udp.py
-日志：D:\\Mau\\WorkSpace\\azupro\\run\\gate_udp.jsonl
+日志：D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\run\\gate_udp.jsonl
 """
 import datetime
 import json
 import socket
 
 PORT = 32001
-LOG = r"D:\Mau\WorkSpace\azupro\run\gate_udp.jsonl"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\gate_udp.jsonl"
 
 
 def rec(obj):

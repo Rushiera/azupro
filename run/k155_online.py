@@ -4,7 +4,7 @@
 链路：invoke get_Instance → invout（按 method 名配对，避开共享单槽串位）→ invoke get_OnlineMode(obj)
 → invout → 值取回执 `hdr=` 的 +0x10 四字节（v16_qb1 起 boxed 值在 +16），并 peek 复核。
 
-用法：py-run workspace:azupro/run/k155_online.py
+用法：py-run workspace:azupro/raw/azupro/run/k155_online.py
 退出码：0 = 读到；1 = 失败
 """
 import json

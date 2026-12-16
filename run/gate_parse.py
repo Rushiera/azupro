@@ -4,7 +4,7 @@ import json
 import struct
 import sys
 
-P = r"D:\Mau\WorkSpace\azupro\run\gate_udp.jsonl"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\gate_udp.jsonl"
 first = None
 for ln in open(P, "r", encoding="utf-8"):
     r = json.loads(ln)

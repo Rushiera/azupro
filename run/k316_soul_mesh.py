@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k316 —— 命中 renderer 的网格与包围盒（判「人形轮廓板」还是立体人形）（只读）。
 
-用法：py-run workspace:azupro/run/k316_soul_mesh.py [关键词]
+用法：py-run workspace:azupro/raw/azupro/run/k316_soul_mesh.py [关键词]
 输出：name | mesh | boundsSize(x/y/z) | vertexCount | pos | root
 """
 import os

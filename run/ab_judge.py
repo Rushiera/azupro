@@ -1,7 +1,7 @@
 """A/B 对照判据：gate 日志的 ab_data 轮次 × 客户端日志的 SkillService / NullReferenceException 行。
 
 用法：
-  py-run workspace:azupro/run/ab_judge.py <gate.jsonl> <client.log> [<client2.log> ...]
+  py-run workspace:azupro/raw/azupro/run/ab_judge.py <gate.jsonl> <client.log> [<client2.log> ...]
 
 判据（§10.3-1）：
   第 1 次 5001（ab=1，data=0A 02 1A 00）后窗口内 SkillService NRE 数应为 0；

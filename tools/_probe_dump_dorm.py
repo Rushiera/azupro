@@ -2,8 +2,8 @@
 """扫 dump.cs：Dorm / DressUp / Clothing 类名 + HomeDormManager 全成员，落文件。"""
 import re, io
 
-P = r"D:\Mau\WorkSpace\azupro\raw\external\il2cppdumper\dump.cs"
-OUT = r"D:\Mau\WorkSpace\azupro\tools\_out_dorm.txt"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\il2cppdumper\dump.cs"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\tools\_out_dorm.txt"
 
 cls_re = re.compile(r"^(public |internal |private )?(sealed )?(abstract )?(class|struct|enum|interface) (\S+)")
 name_hit = re.compile(r"(Dorm|Dress|Clothing|Cloth)", re.I)

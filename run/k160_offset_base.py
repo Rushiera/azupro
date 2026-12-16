@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k160：验证表 offset 是「文件绝对偏移」而非 content 相对偏移（差 contentStart=4120）。
 
-用法：py-run workspace:azupro/run/k160_offset_base.py
+用法：py-run workspace:azupro/raw/azupro/run/k160_offset_base.py
 """
 import json
 import os

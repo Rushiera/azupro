@@ -56,7 +56,7 @@ def main():
     for r in allrows[:30]:
         print(f"  {r['pkg']}/{r['name']} {r['bytes']}B hira={r['hira']} kata={r['kata']}")
         print("     ", r["head"].replace("\n", " ")[:130])
-    with open(r"D:\Mau\WorkSpace\azupro\run\jp_text_files.json", "w", encoding="utf-8") as f:
+    with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\jp_text_files.json", "w", encoding="utf-8") as f:
         json.dump(allrows, f, ensure_ascii=False, indent=1)
     print("out ok")
 

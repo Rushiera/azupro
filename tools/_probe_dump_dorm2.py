@@ -2,8 +2,8 @@
 """扫 dump.cs：抓 HomeDorm 相关类块成员（任意缩进）。"""
 import re, io
 
-P = r"D:\Mau\WorkSpace\azupro\raw\external\il2cppdumper\dump.cs"
-OUT = r"D:\Mau\WorkSpace\azupro\tools\_out_dorm2.txt"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\il2cppdumper\dump.cs"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\tools\_out_dorm2.txt"
 
 cls_re = re.compile(r"^(public |internal |private )?(sealed )?(abstract )?(class|struct|enum|interface) (\S+)")
 target = re.compile(r"^HomeDorm(Manager|Role\w*|Dress\w*|Cloth\w*)$")

@@ -3,7 +3,7 @@
 过滤：① jp 里已带「（…）」的条目（= 此前追加过，跳过避免二次追加）
       ② 中英同一串（无需翻译）
       ③ 空串
-用法：py-run workspace:azupro/tools/i18n_story_landfile.py --pairs _story_pairs_banddp4.txt --out _story_pairs_land.txt
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_story_landfile.py --pairs _story_pairs_banddp4.txt --out _story_pairs_land.txt
 """
 import os
 import sys
@@ -13,7 +13,7 @@ try:
 except Exception:
     pass
 
-OUTDIR = r'D:\Mau\WorkSpace\azupro\tools'
+OUTDIR = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 START_KEY = 1536083
 
 

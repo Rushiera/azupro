@@ -3,7 +3,7 @@
 from PIL import ImageGrab
 import sys
 
-out = r"D:\Mau\WorkSpace\azupro\run\pil-grab.png"
+out = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\pil-grab.png"
 im = ImageGrab.grab()
 im.save(out)
 # 粗算近黑占比

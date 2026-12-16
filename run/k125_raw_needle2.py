@@ -16,7 +16,7 @@ except Exception:
     pass
 
 BASE = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_streaming_package"
-OUT = r"D:\Mau\WorkSpace\azupro\raw\bundle-index\needle2_hits.jsonl"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\bundle-index\needle2_hits.jsonl"
 
 START = int(sys.argv[1])
 COUNT = int(sys.argv[2])

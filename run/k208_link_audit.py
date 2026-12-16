@@ -10,8 +10,8 @@
       写穿 = nlink>=2 但 inode 与日服不同（正常不可能；出现即异常）
       变更 = 共享且 inode 一致但 size != 台账（日服被 Steam 更新过 / 或原地写入——需人工判）
 用法：
-  py-run workspace:azupro/run/k208_link_audit.py            # 全量（约 6 万次 stat，几秒）
-  py-run workspace:azupro/run/k208_link_audit.py --head 500 # 只查前 500 条（快速抽查）
+  py-run workspace:azupro/raw/azupro/run/k208_link_audit.py            # 全量（约 6 万次 stat，几秒）
+  py-run workspace:azupro/raw/azupro/run/k208_link_audit.py --head 500 # 只查前 500 条（快速抽查）
 判据行（验收面）：一行汇总「正常 N / 断链 N / 写穿 N / 变更 N」；退出码 0 = 无写穿且无断链。
 """
 import json

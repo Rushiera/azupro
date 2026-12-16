@@ -5,8 +5,8 @@ import hmac
 import json
 import urllib.parse
 
-PAIRS = json.load(open(r"D:\Mau\WorkSpace\azupro\run\sign_pairs.json", encoding="utf-8"))
-APP = json.load(open(r"D:\Mau\WorkSpace\azupro\baseline\appConfig.json", encoding="utf-8"))
+PAIRS = json.load(open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\sign_pairs.json", encoding="utf-8"))
+APP = json.load(open(r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline\appConfig.json", encoding="utf-8"))
 # 取 getcdn 与一个 patch 作为双样本
 GET = next(p for p in PAIRS if p["path"].endswith("/getcdn"))
 PATCH = next(p for p in PAIRS if p["path"].endswith("/patch"))

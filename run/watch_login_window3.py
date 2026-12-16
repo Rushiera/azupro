@@ -18,8 +18,8 @@ import urllib.error
 import urllib.request
 
 URL = "http://127.0.0.1:18781/cmd"
-GATE = r"D:\Mau\WorkSpace\azupro\run\gate_server.jsonl"
-LOG = r"D:\Mau\WorkSpace\azupro\run\login_window.jsonl"
+GATE = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\gate_server.jsonl"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\login_window.jsonl"
 
 
 def post(obj, timeout=3.0):

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k324 —— 剧情角色节点结构（只列子节点名/位置/childCount；不用 GetComponent）（只读）。
 
-用法：py-run workspace:azupro/run/k324_char_children.py [父节点名子串=108004]
+用法：py-run workspace:azupro/raw/azupro/run/k324_char_children.py [父节点名子串=108004]
 """
 import os
 import sys

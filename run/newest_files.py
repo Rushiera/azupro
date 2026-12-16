@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """只读：列最近 N 分钟内被改过的文件（判「另一会话是否还在干活」）。
 
-用法：py-run workspace:azupro/run/newest_files.py <dir> [minutes=5] [limit=40]
+用法：py-run workspace:azupro/raw/azupro/run/newest_files.py <dir> [minutes=5] [limit=40]
 判据：目录里没有新文件 = 该侧停手；有 = 对方仍在跑。
 """
 import os

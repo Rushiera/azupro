@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """采样：反复跑 netstat -ano，记录目标 pid 的 TCP/UDP 端点与任何 32001 相关行。
 用法：python net_sample.py <pid> <seconds>
-输出：D:\\Mau\\WorkSpace\\azupro\\run\\net_sample.txt
+输出：D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\run\\net_sample.txt
 """
 import datetime
 import subprocess
 import sys
 import time
 
-OUT = r"D:\Mau\WorkSpace\azupro\run\net_sample.txt"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\net_sample.txt"
 
 
 def snap(pid):

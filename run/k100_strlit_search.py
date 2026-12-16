@@ -13,7 +13,7 @@ try:
 except Exception:
     pass
 
-P = r"D:\Mau\WorkSpace\azupro\raw\external\il2cppdumper\stringliteral.json"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\il2cppdumper\stringliteral.json"
 kws = [a.lower() for a in sys.argv[1:]] or ["table"]
 
 with open(P, "r", encoding="utf-8") as f:

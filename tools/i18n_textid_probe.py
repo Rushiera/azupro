@@ -1,7 +1,7 @@
 """路 B 侦察：64 位 text id = (row<<32)|field 的高位落在哪张表（只读）。
 
 用法：
-  py-run workspace:azupro/tools/i18n_textid_probe.py <tables目录> <源表> <列名> [out.txt]
+  py-run workspace:azupro/raw/azupro/tools/i18n_textid_probe.py <tables目录> <源表> <列名> [out.txt]
 """
 import json
 import os

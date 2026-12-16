@@ -6,10 +6,10 @@
 （stringLiteralOffset，每项 8 B：length + dataIndex），逐条还原真实字面量。
 
 用法：
-  py-run workspace:azupro/run/k183_meta_literals.py --lit Move            # 含子串
-  py-run workspace:azupro/run/k183_meta_literals.py --lit Move,Walk --exact-only
-  py-run workspace:azupro/run/k183_meta_literals.py --re "^[A-Za-z]+/[A-Za-z]+$"   # 正则
-  py-run workspace:azupro/run/k183_meta_literals.py --count               # 只报总数
+  py-run workspace:azupro/raw/azupro/run/k183_meta_literals.py --lit Move            # 含子串
+  py-run workspace:azupro/raw/azupro/run/k183_meta_literals.py --lit Move,Walk --exact-only
+  py-run workspace:azupro/raw/azupro/run/k183_meta_literals.py --re "^[A-Za-z]+/[A-Za-z]+$"   # 正则
+  py-run workspace:azupro/raw/azupro/run/k183_meta_literals.py --count               # 只报总数
 
 判据：每条输出「字面量原文」，可直接回 dump.cs / 资源包对；0 命中打 NOT_FOUND（不是错误）。
 边界：只读；不写盘。

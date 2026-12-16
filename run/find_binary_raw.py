@@ -16,8 +16,8 @@ except Exception:
     pass
 
 FILES = [
-    r"D:\Mau\WorkSpace\azupro\run\scan_raw_raw_nostreaming_package.jsonl",
-    r"D:\Mau\WorkSpace\azupro\run\scan_raw_raw_streaming_package.jsonl",
+    r"D:\Mau\WorkSpace\azupro\raw\azupro\run\scan_raw_raw_nostreaming_package.jsonl",
+    r"D:\Mau\WorkSpace\azupro\raw\azupro\run\scan_raw_raw_streaming_package.jsonl",
 ]
 
 rows = []

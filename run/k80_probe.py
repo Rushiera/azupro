@@ -14,7 +14,7 @@
   pass2：force102 = 1 → 下一次 5001 → 看是否出现场景段
 
 用法
-  py-run workspace:azupro/run/k80_probe.py --gate D:/Mau/WorkSpace/azupro/run/gate_k80.jsonl [--tag k80]
+  py-run workspace:azupro/raw/azupro/run/k80_probe.py --gate D:/Mau/WorkSpace/azupro/raw/azupro/run/gate_k80.jsonl [--tag k80]
         [--timeout 300] [--no-force] [--click 22]
 判据（写进 jsonl，人工结论另落 F 记录）
   pass1.hits ≥ 1 · pass1.reconnect/b44/b52/b60 有值 · pass1.qb_last102 = 0（自然值）
@@ -200,7 +200,7 @@ def main(argv):
         pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--gate", required=True)
-    ap.add_argument("--out", default=r"D:\Mau\WorkSpace\azupro\run\k80_probe.jsonl")
+    ap.add_argument("--out", default=r"D:\Mau\WorkSpace\azupro\raw\azupro\run\k80_probe.jsonl")
     ap.add_argument("--tag", default="k80")
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--click", type=float, default=22.0)

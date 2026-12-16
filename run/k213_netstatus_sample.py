@@ -13,7 +13,7 @@
 判据：若 status 在 10 s 边界出现 StartReconnect(8)/Reconnecting(64)/FullReconnected(256) 序列
       ⇒ 断连由客户端状态机主动发起；若全程 InGame(4) 而连接仍断 ⇒ 断在更下层（TcpSocket/OS）。
 
-用法：py-run workspace:azupro/run/k213_netstatus_sample.py [--seconds 30] [--interval 0.5]
+用法：py-run workspace:azupro/raw/azupro/run/k213_netstatus_sample.py [--seconds 30] [--interval 0.5]
 产物：run/k213_<ts>.jsonl
 """
 import json
@@ -77,7 +77,7 @@ def main():
             iv = float(sys.argv[i + 1])
 
     tag = time.strftime("%H%M%S")
-    out = "D:\\Mau\\WorkSpace\\azupro\\run\\k213_%s.jsonl" % tag
+    out = "D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\run\\k213_%s.jsonl" % tag
     t0 = time.time()
     n = 0
     with open(out, "w", encoding="utf-8") as fh:

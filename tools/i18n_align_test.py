@@ -1,12 +1,12 @@
 """两个 vstring 容器按「offset 表 key」对齐抽样（只读）。
 
-用法：py-run workspace:azupro/tools/i18n_align_test.py <A.r> <B.r> [--from 1505000] [--count 20]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_align_test.py <A.r> <B.r> [--from 1505000] [--count 20]
 打印每个 key 在 A / B 里解析出的字符串，用来判断两版是否同 key 同义。
 """
 import struct
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 import i18n_vstring_patch as P  # noqa: E402
 
 try:

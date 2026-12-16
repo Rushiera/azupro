@@ -3,7 +3,7 @@
 import os, json, struct
 
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
-OUT = r"D:\Mau\WorkSpace\azupro\baseline"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline"
 RA = os.path.join(ROOT, r"AzurPromiliaJP_Data\resources.assets")
 res = {}
 

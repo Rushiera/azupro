@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """置前游戏窗口 + 立即截图（同进程内完成，避免焦点被抢）。
 
-用法：py-run workspace:azupro/run/shot_game.py <输出png> [标题子串=AzurPromiliaJP] [等待秒=1.0]
+用法：py-run workspace:azupro/raw/azupro/run/shot_game.py <输出png> [标题子串=AzurPromiliaJP] [等待秒=1.0]
 输出：OK <path> <w>x<h> | target=<hwnd:title> | fg=<前台窗口标题>
 判据：fg 含目标标题 → 截图即游戏画面；否则被别的窗口抢了焦点。
 """
@@ -17,7 +17,7 @@ try:
 except Exception:
     pass
 
-out = sys.argv[1] if len(sys.argv) > 1 else r"D:\Mau\WorkSpace\azupro\run\shot_game.png"
+out = sys.argv[1] if len(sys.argv) > 1 else r"D:\Mau\WorkSpace\azupro\raw\azupro\run\shot_game.png"
 needle = sys.argv[2] if len(sys.argv) > 2 else "AzurPromiliaJP"
 wait_s = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k225 —— 按名字批量导出 proto message 定义（拼体前取字段号的唯一入口，不猜）。
 
-用法：py-run workspace:azupro/run/k225_proto_peek.py CSRepeatedUint32 WorldObj Position ...
+用法：py-run workspace:azupro/raw/azupro/run/k225_proto_peek.py CSRepeatedUint32 WorldObj Position ...
 """
 import os
 import re

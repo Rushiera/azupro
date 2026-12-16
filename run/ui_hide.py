@@ -10,10 +10,10 @@
   从 HTTP 线程调 `SetActive` 属 Unity 写操作，历史实测会把 agent 与游戏一起弄崩。
 
 用法：
-  py-run workspace:azupro/run/ui_hide.py --list <逗号分隔的名字>        # 查：找到了吗 / 当前激活态
-  py-run workspace:azupro/run/ui_hide.py --hide <逗号分隔的名字>        # 隐
-  py-run workspace:azupro/run/ui_hide.py --show <逗号分隔的名字>        # 恢复
-  py-run workspace:azupro/run/ui_hide.py --json run/ui_hide.json --hide # 按清单批量（重载接口）
+  py-run workspace:azupro/raw/azupro/run/ui_hide.py --list <逗号分隔的名字>        # 查：找到了吗 / 当前激活态
+  py-run workspace:azupro/raw/azupro/run/ui_hide.py --hide <逗号分隔的名字>        # 隐
+  py-run workspace:azupro/raw/azupro/run/ui_hide.py --show <逗号分隔的名字>        # 恢复
+  py-run workspace:azupro/raw/azupro/run/ui_hide.py --json run/ui_hide.json --hide # 按清单批量（重载接口）
 
 判据：回执逐名给 `found ptr` / `active before` → `active after`；`SetActive` 的 exc=0x0。
 """

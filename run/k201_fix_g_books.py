@@ -5,7 +5,7 @@
 主件新加的分隔符又与 §一 段尾的 `---` 重复。两处都是纯显示/检索问题，
 按行清理，零内容改动。
 
-用法：py-run workspace:azupro/run/k201_fix_g_books.py [--dry]
+用法：py-run workspace:azupro/raw/azupro/run/k201_fix_g_books.py [--dry]
 """
 import io
 import os

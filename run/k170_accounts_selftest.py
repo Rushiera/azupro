@@ -14,7 +14,7 @@
  10  list 自证全集：索引条数 == 磁盘档数
  11  gate 接入：import gate_server 后 ACCOUNT 已加载，5001 体/9103 体/11055 mode 均由账号派生
 
-用法：py-run workspace:azupro/run/k170_accounts_selftest.py
+用法：py-run workspace:azupro/raw/azupro/run/k170_accounts_selftest.py
 """
 import contextlib
 import io

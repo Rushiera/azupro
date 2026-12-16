@@ -5,13 +5,13 @@
   B) 直接把 v 当文件偏移
   C) v + 4120
   D) v + 表记录偏移
-用法：py-run workspace:azupro/tools/i18n_key_probe.py <表名> [--row N]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_key_probe.py <表名> [--row N]
 """
 import struct
 import sys
 
-RUN = r'D:\Mau\WorkSpace\azupro\run'
-TOOLS = r'D:\Mau\WorkSpace\azupro\tools'
+RUN = r'D:\Mau\WorkSpace\azupro\raw\azupro\run'
+TOOLS = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 sys.path.insert(0, RUN)
 sys.path.insert(0, TOOLS)
 

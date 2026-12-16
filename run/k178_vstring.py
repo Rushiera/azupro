@@ -12,10 +12,10 @@
   · 表里 VString 列存的是 key（int）；key < bucketsCount，可当索引直查
 
 用法：
-  py-run workspace:azupro/run/k178_vstring.py --key 1478723
-  py-run workspace:azupro/run/k178_vstring.py --key 884487,1478723,547036
-  py-run workspace:azupro/run/k178_vstring.py --head 20            # 头 20 项（key 0..19）
-  py-run workspace:azupro/run/k178_vstring.py --find Gakuen          # 在字符串区按子串找（慢，只扫尾部 N MB）
+  py-run workspace:azupro/raw/azupro/run/k178_vstring.py --key 1478723
+  py-run workspace:azupro/raw/azupro/run/k178_vstring.py --key 884487,1478723,547036
+  py-run workspace:azupro/raw/azupro/run/k178_vstring.py --head 20            # 头 20 项（key 0..19）
+  py-run workspace:azupro/raw/azupro/run/k178_vstring.py --find Gakuen          # 在字符串区按子串找（慢，只扫尾部 N MB）
 
 判据：--head 的前若干项应为可读文本；--key 命中时打 key/offset/len/文本。
 边界：只读源文件。

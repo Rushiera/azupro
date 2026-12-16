@@ -8,13 +8,13 @@
 （`日文<TAB>中文`；中文从热表值里剥掉 `（日文）` 后缀），供 `i18n_vstring_append.py` 用。
 
 用法：
-  py-run workspace:azupro/tools/i18n_pool_candidates.py [--json <热表>] [--out <pairs>]
+  py-run workspace:azupro/raw/azupro/tools/i18n_pool_candidates.py [--json <热表>] [--out <pairs>]
 判据：`IN_POOL=n / NOT_IN_POOL=m / total=k`；pairs 行数 == IN_POOL。
 """
 import json
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 
 from i18n_vstring_unappend import VPool, CUR  # noqa: E402
 
@@ -23,8 +23,8 @@ try:
 except Exception:
     pass
 
-TABLE = r'D:\Mau\WorkSpace\azupro\run\i18n_live.json'
-OUT = r'D:\Mau\WorkSpace\azupro\tools\_pairs_pool_persist.txt'
+TABLE = r'D:\Mau\WorkSpace\azupro\raw\azupro\run\i18n_live.json'
+OUT = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools\_pairs_pool_persist.txt'
 
 
 def zh_of(jp, val):

@@ -1,11 +1,11 @@
 """按 plain 偏移 dump u32 / hex / ascii（固定 4 KB 块相位的 VPool）。
 
-用法：py-run workspace:azupro/tools/i18n_u32_dump.py <file> <plain_off> [--count N]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_u32_dump.py <file> <plain_off> [--count N]
 """
 import struct
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:

@@ -1,14 +1,14 @@
 """剧情文本「长度剖面」对齐：用逐行长度比在窗口内找局部偏移（无需 token 锚点）。
 
 用法：
-  py-run workspace:azupro/tools/i18n_story_len.py [--jp-start 1536083] [--zh-start 1705758]
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_len.py [--jp-start 1536083] [--zh-start 1705758]
                                                    [--n 22800] [--w 20] [--step 10] [--out <pairs>]
 输出：窗口偏移分布 / 配对统计 / pairs 文件（日文<TAB>中文）。
 """
 import math
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:
@@ -17,7 +17,7 @@ except Exception:
     pass
 
 JP = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
-ZH = r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r'
+ZH = r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r'
 
 
 def has_kana(s):

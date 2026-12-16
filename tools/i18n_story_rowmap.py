@@ -3,13 +3,13 @@
 假设：池内 story_text 文本块 = 每行 1 个 key（Dialog_Detail），从 row id 10000101 的 key 1,536,083 起；
       客户端行 id = 数据集行 id（同 id 取中文），数据集多出的行不影响映射。
 
-用法：py-run workspace:azupro/tools/i18n_story_rowmap.py [--start-id 10000101] [--start-key 1536083] [--limit 40]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_story_rowmap.py [--start-id 10000101] [--start-key 1536083] [--limit 40]
 """
 import json
 import sys
 
-RUN = r'D:\Mau\WorkSpace\azupro\run'
-TOOLS = r'D:\Mau\WorkSpace\azupro\tools'
+RUN = r'D:\Mau\WorkSpace\azupro\raw\azupro\run'
+TOOLS = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 sys.path.insert(0, RUN)
 sys.path.insert(0, TOOLS)
 
@@ -21,7 +21,7 @@ try:
 except Exception:
     pass
 
-TABLE = r'D:\Mau\WorkSpace\azupro\tables\Tables\story_text.json'
+TABLE = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables\story_text.json'
 POOL = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
 
 

@@ -13,8 +13,8 @@ import sys
 import time
 import urllib.request
 
-OUT = r"D:\Mau\WorkSpace\azupro\run\kcp_window_probe.jsonl"
-GATE = r"D:\Mau\WorkSpace\azupro\run\gate_server.jsonl"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\kcp_window_probe.jsonl"
+GATE = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\gate_server.jsonl"
 DUR = float(sys.argv[1]) if len(sys.argv) > 1 else 55.0
 
 

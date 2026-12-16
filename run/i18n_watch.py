@@ -8,9 +8,9 @@
      **变了才打一行**），补写沿用 `i18n_live.set_one()`（每条一个自包含 chunk，已验可用）。
 
 用法（常驻建议用 proc-start，window=hidden）：
-  py-run workspace:azupro/run/i18n_watch.py --once            # 立即补一次，退出
-  py-run workspace:azupro/run/i18n_watch.py --period 1.0      # 常驻；proc-stop 停
-  py-run workspace:azupro/run/i18n_watch.py --period 1.0 --max 120
+  py-run workspace:azupro/raw/azupro/run/i18n_watch.py --once            # 立即补一次，退出
+  py-run workspace:azupro/raw/azupro/run/i18n_watch.py --period 1.0      # 常驻；proc-stop 停
+  py-run workspace:azupro/raw/azupro/run/i18n_watch.py --period 1.0 --max 120
 
 输出：`run/i18n_watch.log`（hidden 窗口下没有 stdout，写文件；同时尽量 print）。
 判据：`WATCH|round=n|det=变|n=…|wm=…|fixed=k`；稳定态无新行。

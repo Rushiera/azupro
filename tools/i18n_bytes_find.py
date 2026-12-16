@@ -1,7 +1,7 @@
 """在文件里按字节找 needle（可选先解密：--decrypt 视为 vstring 家族容器）。
 
 用法：
-  py-run workspace:azupro/tools/i18n_bytes_find.py <file> <needle1> [needle2 ...] [--decrypt] [--limit 6]
+  py-run workspace:azupro/raw/azupro/tools/i18n_bytes_find.py <file> <needle1> [needle2 ...] [--decrypt] [--limit 6]
 """
 import sys
 
@@ -21,7 +21,7 @@ def main():
     path = plain_args[0]
     needles = [a.encode('utf-8') for a in plain_args[1:]]
     if decrypt:
-        sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+        sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
         from i18n_vstring_unappend import VPool  # noqa: E402
         data = bytes(VPool(path).plain)
         base = 4120

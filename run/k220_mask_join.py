@@ -13,10 +13,10 @@
   因此 ② 的判据必须带 seq，不能用「msgId 出现过」代替。
 
 用法：
-  py-run workspace:azupro/run/k220_mask_join.py <gate.jsonl> <k219.jsonl> [--json]
-  py-run workspace:azupro/run/k220_mask_join.py gate_ms1.jsonl k219_ms1.jsonl --cand 9100,10784,10807,11073,5900,9596
+  py-run workspace:azupro/raw/azupro/run/k220_mask_join.py <gate.jsonl> <k219.jsonl> [--json]
+  py-run workspace:azupro/raw/azupro/run/k220_mask_join.py gate_ms1.jsonl k219_ms1.jsonl --cand 9100,10784,10807,11073,5900,9596
 回归基线（离线，不碰游戏）：
-  py-run workspace:azupro/run/k220_mask_join.py gate_ts5.jsonl k220_selftest_k219.jsonl
+  py-run workspace:azupro/raw/azupro/run/k220_mask_join.py gate_ts5.jsonl k220_selftest_k219.jsonl
   → `RING_PERSISTS_UNREPLIED`（36 连接有候选 / 0 回）；`k220_selftest_k219.jsonl` 是占位采样（只验 gate 侧列与时间窗对齐）
 
 VERDICT：

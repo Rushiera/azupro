@@ -3,14 +3,14 @@
 依据：块内实测 1 行 = 1 key（叙事行只有 Dialog；选项行才有 Option）。
       数据集（3217420）同一表 21,463 行、非空单元格 22,717 —— 与客户端行数相同，版本同一。
 用法：
-  py-run workspace:azupro/tools/i18n_story_dsmap.py --probe 3000
-  py-run workspace:azupro/tools/i18n_story_dsmap.py --pairs --out _story_pairs_dsmap.txt
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_dsmap.py --probe 3000
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_dsmap.py --pairs --out _story_pairs_dsmap.txt
 """
 import json
 import os
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:
@@ -19,11 +19,11 @@ except Exception:
     pass
 
 POOL = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
-TABLE = r'D:\Mau\WorkSpace\azupro\tables\Tables\story_text.json'
+TABLE = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables\story_text.json'
 START_KEY = 1536083
 START_ROW = 10000101
 COLS = ['Dialog_Detail'] + ['Option%d' % i for i in range(8)]
-OUTDIR = r'D:\Mau\WorkSpace\azupro\tools'
+OUTDIR = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 
 
 def has_kana(s):
@@ -109,7 +109,7 @@ def main():
           % (len(cells), START_KEY, START_KEY + len(cells) - 1))
     if '--dumpcells' in a:
         name = a[a.index('--dumpcells') + 1]
-        op = os.path.join(r'D:\Mau\WorkSpace\azupro\tools', name)
+        op = os.path.join(r'D:\Mau\WorkSpace\azupro\raw\azupro\tools', name)
         with open(op, 'w', encoding='utf-8', newline='\n') as f:
             for idx, (rid, col, zh) in enumerate(cells):
                 f.write(json.dumps({'key': idx, 't': zh}, ensure_ascii=False) + '\n')

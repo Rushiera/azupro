@@ -16,11 +16,11 @@
   `ONCE|…`                                                 `--once` 跑一次就退（量延迟 / 验通道）
 
 用法：
-  py-run workspace:azupro/run/i18n_hotkey.py                  # 常驻（proc-start 推荐）
-  py-run workspace:azupro/run/i18n_hotkey.py --once           # 跑一次就退（延迟 / 命中 / 漏网）
-  py-run workspace:azupro/run/i18n_hotkey.py --probe          # 按键识别模式（只报键，不应用）
-  py-run workspace:azupro/run/i18n_hotkey.py --vk 0xC0,0xBF   # 指定触发键（默认 6 键轮询）
-  py-run workspace:azupro/run/i18n_hotkey.py --report         # 未翻清单（按次数）
+  py-run workspace:azupro/raw/azupro/run/i18n_hotkey.py                  # 常驻（proc-start 推荐）
+  py-run workspace:azupro/raw/azupro/run/i18n_hotkey.py --once           # 跑一次就退（延迟 / 命中 / 漏网）
+  py-run workspace:azupro/raw/azupro/run/i18n_hotkey.py --probe          # 按键识别模式（只报键，不应用）
+  py-run workspace:azupro/raw/azupro/run/i18n_hotkey.py --vk 0xC0,0xBF   # 指定触发键（默认 6 键轮询）
+  py-run workspace:azupro/raw/azupro/run/i18n_hotkey.py --report         # 未翻清单（按次数）
 """
 import ctypes
 import json

@@ -1,6 +1,6 @@
 """统计 story_text 数据集的非空文本单元格数（Dialog + Option0..7），用于估算池内块长度。
 
-用法：py-run workspace:azupro/tools/i18n_story_stats.py
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_story_stats.py
 """
 import json
 
@@ -10,7 +10,7 @@ try:
 except Exception:
     pass
 
-TABLE = r'D:\Mau\WorkSpace\azupro\tables\Tables\story_text.json'
+TABLE = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables\story_text.json'
 TEXT_COLS = ['Dialog_Detail', 'Option0', 'Option1', 'Option2', 'Option3', 'Option4', 'Option5',
              'Option6', 'Option7']
 

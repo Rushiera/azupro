@@ -1,6 +1,6 @@
 """vstring 池一键还原（备份 -> 目标），带哈希复核。
 
-用法：py-run workspace:azupro/tools/i18n_vstring_restore.py [--apply]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_vstring_restore.py [--apply]
 默认 dry：只比哈希。--apply：备份覆盖目标（游戏在跑即拒）。
 """
 import hashlib
@@ -15,7 +15,7 @@ except Exception:
     pass
 
 LOCAL = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
-BACKUP = r'D:\Mau\WorkSpace\azupro\vendor-backup\vstring_pool\sgxxa7se87k97fk2wumbma.r'
+BACKUP = r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\vstring_pool\sgxxa7se87k97fk2wumbma.r'
 
 
 def sha(p):

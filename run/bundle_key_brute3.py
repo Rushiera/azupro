@@ -28,7 +28,7 @@ GAME = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 
 FILES = {
     "metadata_raw": GAME + r"\AzurPromiliaJP_Data\il2cpp_data\Metadata\global-metadata.dat",
-    "metadata_dec": r"D:\Mau\WorkSpace\azupro\raw\external\global-metadata.decrypted.dat",
+    "metadata_dec": r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\global-metadata.decrypted.dat",
     "GameAssembly": GAME + r"\GameAssembly.dll",
     "UnityPlayer": GAME + r"\UnityPlayer.dll",
     "exe": GAME + r"\AzurPromiliaJP.exe",
@@ -69,7 +69,7 @@ def main():
             print("  HIT %r hex=%s" % (h, h.hex()), flush=True)
         if hits:
             any_hit = True
-            with open(r"D:\Mau\WorkSpace\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
+            with open(r"D:\Mau\WorkSpace\azupro\raw\azupro\run\bundle_key.txt", "w", encoding="utf-8") as f:
                 f.write(hits[0].hex() + "\n")
     print("RESULT:", "FOUND" if any_hit else "NOT FOUND", flush=True)
 

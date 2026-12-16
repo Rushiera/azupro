@@ -8,7 +8,7 @@
   · 只写热表，不动池 / 客户端文件。
 
 用法：
-  py-run workspace:azupro/tools/i18n_merge_pairs.py <pairs文件> [--table <i18n_live.json>] [--dry]
+  py-run workspace:azupro/raw/azupro/tools/i18n_merge_pairs.py <pairs文件> [--table <i18n_live.json>] [--dry]
 
 判据：打印 `added / same / bad / total`；写后 JSON 可解析；重跑同文件 `added=0`（幂等）。
 """

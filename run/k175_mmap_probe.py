@@ -6,7 +6,7 @@
        s_AesKey/s_AesIv 全局共用（MMapEncrypter static_fields，k155 运行时实读）。
 
 用法：
-  py-run workspace:azupro/run/k175_mmap_probe.py <文件绝对路径>
+  py-run workspace:azupro/raw/azupro/run/k175_mmap_probe.py <文件绝对路径>
   py-run ... <file> --limit 8192        # 只解前 8 KB 内容（探形状）
   py-run ... <file> --out <path>       # 整卷解码落盘（谨慎：大文件）
   py-run ... <file> --strs 6           # 解出内容里列 >=6 字符的可读串（前 40 条）

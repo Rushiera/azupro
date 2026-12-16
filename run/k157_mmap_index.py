@@ -6,7 +6,7 @@
   [8:4120] AES-CBC/PKCS7(4112 B) → 4096 B encryptKeys（s_AesKey/s_AesIv，runtime 实读）
   [4120:] XOR 区（MMapEncrypter.Decrypt：bytes[i] ^= key[(p+i+key[((p+i)>>12)&0xFF]) & 0xFFF]，p 为文件绝对偏移）
 索引（k156 头部观察）：u32 count / 然后 { u32 nameLen · name · u32 offset · u32 size } * count
-用法：py-run workspace:azupro/run/k157_mmap_index.py
+用法：py-run workspace:azupro/raw/azupro/run/k157_mmap_index.py
 """
 import os
 import re

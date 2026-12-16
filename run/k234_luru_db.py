@@ -5,7 +5,7 @@
 看表结构与行数比看它源码快。
 
 用法：
-  py-run workspace:azupro/run/k234_luru_db.py [--db <path>] [--table <name>] [--limit 5]
+  py-run workspace:azupro/raw/azupro/run/k234_luru_db.py [--db <path>] [--table <name>] [--limit 5]
 
 判据：每表给 行数；`--table` 时给列名 + 前 N 行（值截断到 120 字符）。
 """
@@ -17,7 +17,7 @@ import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DB = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
+DB = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
 
 
 def main(argv):

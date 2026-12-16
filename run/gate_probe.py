@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """gate 32001 只读探针：接受连接，记录首包（hex + 可打印 ASCII），不回包。
 用法：python gate_probe.py
-日志：D:\\Mau\\WorkSpace\\azupro\\run\\gate_probe.jsonl
+日志：D:\\Mau\\WorkSpace\\azupro\\raw\\azupro\\run\\gate_probe.jsonl
 """
 import datetime
 import json
@@ -9,7 +9,7 @@ import socket
 import threading
 
 PORT = 32001
-LOG = r"D:\Mau\WorkSpace\azupro\run\gate_probe.jsonl"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\gate_probe.jsonl"
 
 
 def rec(obj):

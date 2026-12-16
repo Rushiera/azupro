@@ -7,7 +7,7 @@ try:
 except Exception:
     pass
 
-A = sys.argv[1] if len(sys.argv) > 1 else r'D:\Mau\WorkSpace\azupro\vendor-backup\vstring_pool\sgxxa7se87k97fk2wumbma.r'
+A = sys.argv[1] if len(sys.argv) > 1 else r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\vstring_pool\sgxxa7se87k97fk2wumbma.r'
 B = sys.argv[2] if len(sys.argv) > 2 else r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
 BLK = 1 << 16
 

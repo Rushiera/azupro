@@ -3,7 +3,7 @@
 import os, json
 
 P = r"C:\Users\e-hen\AppData\LocalLow\YostarJP\AzurPromiliaJP\Player.log"
-OUT = r"D:\Mau\WorkSpace\azupro\run\player_log_tail.txt"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\player_log_tail.txt"
 
 res = {"path": P, "exists": os.path.exists(P)}
 if os.path.exists(P):

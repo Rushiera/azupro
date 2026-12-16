@@ -12,7 +12,7 @@
 
 用法（proc-start 常驻）：
   proc-start workspace:tools/bench/python/python.exe
-    ["D:/Mau/WorkSpace/azupro/run/k292_autobackup.py", "--every", "180", "--keep", "40"]
+    ["D:/Mau/WorkSpace/azupro/raw/azupro/run/k292_autobackup.py", "--every", "180", "--keep", "40"]
 
 判据：
   - 备份目录出现 `azur-YYYYmmdd-HHMMSS.sqlite`，大小 ≈ 源文件
@@ -31,8 +31,8 @@ try:
 except Exception:  # noqa: BLE001
     pass
 
-DB = r"D:/Mau/WorkSpace/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
-OUT = r"D:/Mau/WorkSpace/azupro/data-backups"
+DB = r"D:/Mau/WorkSpace/azupro/raw/azupro/raw/external/LurukaPS-src/LurukaPS-main/data/azur.sqlite"
+OUT = r"D:/Mau/WorkSpace/azupro/raw/azupro/data-backups"
 
 
 def log(path, line):

@@ -2,7 +2,7 @@
 """启动器主进程关键片段：api 域名上下文"""
 import os, re
 
-BASE = r"D:\Mau\WorkSpace\azupro\baseline\asar"
+BASE = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline\asar"
 targets = [
     r"out\main\index.js",
     r"out\main\constant-a9fc53dd.js",

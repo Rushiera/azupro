@@ -6,7 +6,7 @@ import time
 import winreg
 
 PATH = r"Software\YostarJP\AzurPromiliaJP"
-BACKUP = r"D:\Mau\WorkSpace\azupro\run\quickstart_prefs_backup.json"
+BACKUP = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\quickstart_prefs_backup.json"
 
 KEYS = [
     ("Azur.QuickStart.BypassLogin.Once_h4006807324", winreg.REG_DWORD, 1),

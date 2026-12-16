@@ -12,7 +12,7 @@
   任一不满足 → `fail` + 原因；被前置条件挡住（无 agent / 无 gate 日志 / 无游戏）→ `blocked`
 
 用法
-  py-run workspace:azupro/run/k77_s3_round.py --gate-log D:/Mau/WorkSpace/azupro/run/gate_k77.jsonl --settle 40
+  py-run workspace:azupro/raw/azupro/run/k77_s3_round.py --gate-log D:/Mau/WorkSpace/azupro/raw/azupro/run/gate_k77.jsonl --settle 40
 前置：gate 已在 32001 跑（带 --reply-token --reply-enter-game --udp-login --gcm-echo）、游戏已起。
 输出：run/k77_s3_round.jsonl
 """

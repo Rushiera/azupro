@@ -5,11 +5,11 @@
 查「某个类存不存在 / 它有哪些字段与方法 / 某个名字在哪」需要按类粒度的入口。
 
 用法：
-  py-run workspace:azupro/run/k182_dump_index.py --build
-  py-run workspace:azupro/run/k182_dump_index.py --kw input,action      # 类名/基类命中（忽略大小写）
-  py-run workspace:azupro/run/k182_dump_index.py --ns Unity.InputSystem # 按命名空间子串列类
-  py-run workspace:azupro/run/k182_dump_index.py --show PlayerInput     # 打印类块（含字段/方法/RVA 行号）
-  py-run workspace:azupro/run/k182_dump_index.py --grep InputAction --limit 80   # 全文关键词 + 行号 + 所属类
+  py-run workspace:azupro/raw/azupro/run/k182_dump_index.py --build
+  py-run workspace:azupro/raw/azupro/run/k182_dump_index.py --kw input,action      # 类名/基类命中（忽略大小写）
+  py-run workspace:azupro/raw/azupro/run/k182_dump_index.py --ns Unity.InputSystem # 按命名空间子串列类
+  py-run workspace:azupro/raw/azupro/run/k182_dump_index.py --show PlayerInput     # 打印类块（含字段/方法/RVA 行号）
+  py-run workspace:azupro/raw/azupro/run/k182_dump_index.py --grep InputAction --limit 80   # 全文关键词 + 行号 + 所属类
 
 判据：--kw / --ns / --show 输出带行号即可回到 k165_dump_slice.py 复核原文；
       0 命中明确打 NOT_FOUND（不是错误）。

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """k224 —— 按关键词列 LurukaPS 协议台账（找「世界实体 / 传送 / 交互 / 商店 / 邮件」这类面有哪些 msgId）。
 
-用法：py-run workspace:azupro/run/k224_cov_search.py <kw1> [kw2 ...] [--status registered-local]
+用法：py-run workspace:azupro/raw/azupro/run/k224_cov_search.py <kw1> [kw2 ...] [--status registered-local]
 """
 import json
 import os

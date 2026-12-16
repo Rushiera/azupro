@@ -13,7 +13,7 @@ import os
 import re
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:
@@ -26,10 +26,10 @@ CN = ['普通', '优质', '卓越', '完美', '臻品']
 JP_RE = re.compile(r'^(普通|上質|極上|逸品|至高)[のな]?(.+)$')
 CN_RE = re.compile(r'^(普通|优质|卓越|完美|臻品)(.+)$')
 MAP = {'普通': '普通', '上質': '优质', '極上': '卓越', '逸品': '完美', '至高': '臻品'}
-OUTDIR = r'D:\Mau\WorkSpace\azupro\tools'
+OUTDIR = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 
 
-SNAPDIR = r'D:\Mau\WorkSpace\azupro\vendor-backup\vstring_pool'
+SNAPDIR = r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\vstring_pool'
 _BAKP = None
 
 

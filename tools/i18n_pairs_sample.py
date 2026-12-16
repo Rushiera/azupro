@@ -2,7 +2,7 @@
 """二轮抽检抽样器 — 从 _pairs_clean.txt 分层随机抽 N 对（排除已回滚 id）。
 
 用法：
-  py-run workspace:azupro/tools/i18n_pairs_sample.py --pairs <_pairs_clean.txt> \
+  py-run workspace:azupro/raw/azupro/tools/i18n_pairs_sample.py --pairs <_pairs_clean.txt> \
       --exclude <_pairs_rollback_ids.txt> --out <_pairs_sample100.txt> [--n 100] [--segments 10]
 
 判据：

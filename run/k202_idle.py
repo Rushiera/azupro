@@ -10,7 +10,7 @@
   - 前台≠游戏 且 idle ≥ 300 s → 判「不在用」（可起一轮；起游戏仍会抢前台，但她 5 min 未动键鼠）
   60–300 s 之间 = 灰区：再测一次，两次都 ≥120 s 且仍在涨才判「不在用」。
 
-用法：py-run workspace:azupro/run/k202_idle.py
+用法：py-run workspace:azupro/raw/azupro/run/k202_idle.py
 输出：JSON（t / idleSeconds / foreground.text / foreground.pid / verdict）
 """
 import ctypes

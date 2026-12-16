@@ -9,7 +9,7 @@ import json
 import sys
 import time
 
-path = sys.argv[1] if len(sys.argv) > 1 else r"D:\Mau\WorkSpace\azupro\run\gate_k78.jsonl"
+path = sys.argv[1] if len(sys.argv) > 1 else r"D:\Mau\WorkSpace\azupro\raw\azupro\run\gate_k78.jsonl"
 tmo = int(sys.argv[2]) if len(sys.argv) > 2 else 100
 since = sys.argv[3] if len(sys.argv) > 3 else ""
 

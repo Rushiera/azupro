@@ -20,13 +20,13 @@
 环境变量 AZUPRO_ACCOUNTS_DIR 可改根目录（自检用临时目录，不污染真实账号库）。
 
 CLI 用法（cwd 任意，路径都按本文件目录解析）：
-  py-run workspace:azupro/run/accounts.py list
-  py-run workspace:azupro/run/accounts.py create 10002 --label "小号A" --stage newbie
-  py-run workspace:azupro/run/accounts.py create t-home --kind test --map 700 --mode 1
-  py-run workspace:azupro/run/accounts.py use 10002
-  py-run workspace:azupro/run/accounts.py show 10002
-  py-run workspace:azupro/run/accounts.py set 10002 stage=tutorial map=701 mode=3
-  py-run workspace:azupro/run/accounts.py export-data 10002 --out run/sc_enter_data_10002.hex
+  py-run workspace:azupro/raw/azupro/run/accounts.py list
+  py-run workspace:azupro/raw/azupro/run/accounts.py create 10002 --label "小号A" --stage newbie
+  py-run workspace:azupro/raw/azupro/run/accounts.py create t-home --kind test --map 700 --mode 1
+  py-run workspace:azupro/raw/azupro/run/accounts.py use 10002
+  py-run workspace:azupro/raw/azupro/run/accounts.py show 10002
+  py-run workspace:azupro/raw/azupro/run/accounts.py set 10002 stage=tutorial map=701 mode=3
+  py-run workspace:azupro/raw/azupro/run/accounts.py export-data 10002 --out run/sc_enter_data_10002.hex
 """
 import json
 import os

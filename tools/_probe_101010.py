@@ -2,8 +2,8 @@
 """探针：101010 宿舍睡衣配置 + 104029/104018 出现位置 + spawner 相关表名。"""
 import json, os, re, io
 
-T = r"D:\Mau\WorkSpace\azupro\tables\Tables"
-OUT = r"D:\Mau\WorkSpace\azupro\tools\_out_101010.txt"
+T = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\tools\_out_101010.txt"
 
 with io.open(rf"{T}\home_dorm_scene.json", encoding="utf-8") as f:
     scenes = json.load(f)

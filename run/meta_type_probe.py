@@ -3,7 +3,7 @@
 import struct
 import sys
 
-PATH = r"D:\Mau\WorkSpace\azupro\dump\region_7C400000.bin"
+PATH = r"D:\Mau\WorkSpace\azupro\raw\azupro\dump\region_7C400000.bin"
 data = open(PATH, "rb").read()
 
 

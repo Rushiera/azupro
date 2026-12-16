@@ -15,9 +15,9 @@
   gap（跳行）→ −0.8/行
 
 用法：
-  py-run workspace:azupro/tools/i18n_story_banddp.py --n 5000 --band 40 --stats
-  py-run workspace:azupro/tools/i18n_story_banddp.py --zh _story_block_ds.jsonl --chunk 1000 --band 120 --stats --out _story_pairs_dsdp.txt
-  py-run workspace:azupro/tools/i18n_story_banddp.py --sample-from _story_pairs_dsdp.txt 100 --sample-out _story_review_ds_100.txt
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_banddp.py --n 5000 --band 40 --stats
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_banddp.py --zh _story_block_ds.jsonl --chunk 1000 --band 120 --stats --out _story_pairs_dsdp.txt
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_banddp.py --sample-from _story_pairs_dsdp.txt 100 --sample-out _story_review_ds_100.txt
 """
 import json
 import os
@@ -30,7 +30,7 @@ try:
 except Exception:
     pass
 
-OUTDIR = r'D:\Mau\WorkSpace\azupro\tools'
+OUTDIR = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 GAP = 0.8
 NEG = -1e18
 FW_DIGITS = '０１２３４５６７８９'

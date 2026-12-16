@@ -7,7 +7,7 @@
 import struct
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import BASE, CUR, VPool  # noqa: E402
 
 BLK = 4096

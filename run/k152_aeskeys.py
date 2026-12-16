@@ -4,7 +4,7 @@
 链：scan keyword=MMapEncrypter → klass ptr → peek(klass+0xB8) = static_fields
     → +0x00 = s_AesKey(byte[]) · +0x08 = s_AesIv(byte[]) · +0x10 = EncryptKeysPath(string)
     → 数组：+0x18 max_length(u64) · +0x20 data
-用法：py-run workspace:azupro/run/k152_aeskeys.py
+用法：py-run workspace:azupro/raw/azupro/run/k152_aeskeys.py
 判据：s_AesKey 32 B / s_AesIv 16 B 打印十六进制（零盲 peek，只走托管字段指针）。
 """
 import json

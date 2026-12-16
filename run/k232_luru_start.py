@@ -5,7 +5,7 @@
 本脚本用 detached Popen 起 node，再把「端口真的在听 + 首行 server 横幅」当就绪判据。
 
 用法：
-  py-run workspace:azupro/run/k232_luru_start.py [--game-port 32001] [--http-port 8443]
+  py-run workspace:azupro/raw/azupro/run/k232_luru_start.py [--game-port 32001] [--http-port 20001]
         [--tables <Tables 内层目录>] [--log <日志路径>] [--wait 40]
 
 判据（写死）：
@@ -24,8 +24,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 NODE = r"C:\Program Files\nodejs\node.exe"
-LURU = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main"
-TABLES = r"D:\Mau\WorkSpace\azupro\tables\Tables"
+LURU = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main"
+TABLES = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
 
 
 def conn(port, timeout=1.0):
@@ -42,7 +42,7 @@ def conn(port, timeout=1.0):
 
 def main(argv):
     game_port = 32001
-    http_port = 8443
+    http_port = 20001  # 2026-12-16：LurukaPS 默认 20001（config.js AZUR_HTTP_PORT）；8443 归 probe_server
     tables = TABLES
     log = os.path.join(LURU, "data", "luru-start.log")
     wait = 40

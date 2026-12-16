@@ -6,9 +6,9 @@
 （FileStreamDecryption.ReadFileData），所以要同时试明文与 XOR 两种形态。
 
 用法：
-  py-run workspace:azupro/run/k184_raw_cfg_needle.py <pkgDir> <maxSizeBytes> <needle1,needle2,...>
+  py-run workspace:azupro/raw/azupro/run/k184_raw_cfg_needle.py <pkgDir> <maxSizeBytes> <needle1,needle2,...>
 例：
-  py-run workspace:azupro/run/k184_raw_cfg_needle.py <raw_streaming_package> 1048576 actionMapName,InputDispatchRules
+  py-run workspace:azupro/raw/azupro/run/k184_raw_cfg_needle.py <raw_streaming_package> 1048576 actionMapName,InputDispatchRules
 
 判据：命中输出 文件 / 大小 / 形态(plain|xor) / 偏移；0 命中输出 NONE（不是错误）。
 边界：只读；不写盘。

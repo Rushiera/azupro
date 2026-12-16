@@ -2,7 +2,7 @@
 """只读：扫描 metadata 中“高可打印 + 高 NUL 密度”区域，找 string table 起点候选。"""
 import sys
 
-P = r"D:\Mau\WorkSpace\azupro\dump\region_7C400000.bin"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\dump\region_7C400000.bin"
 data = open(P, "rb").read()
 WIN = 4096
 best = []

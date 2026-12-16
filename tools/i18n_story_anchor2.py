@@ -2,12 +2,12 @@
 
 思路：两版之间**逐字节相同**的单元格（虚构语 / 纯数字 / ASCII / 免翻译行）是强锚点。
 若锚点足够密且单调，就能分段把「行级 DP」限制在窄带里。
-用法：py-run workspace:azupro/tools/i18n_story_anchor2.py [--minlen 4]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_story_anchor2.py [--minlen 4]
 """
 import json
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:
@@ -16,7 +16,7 @@ except Exception:
     pass
 
 POOL = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r'
-TABLE = r'D:\Mau\WorkSpace\azupro\tables\Tables\story_text.json'
+TABLE = r'D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables\story_text.json'
 START_KEY = 1536083
 START_ROW = 10000101
 COLS = ['Dialog_Detail'] + ['Option%d' % i for i in range(8)]
@@ -27,10 +27,10 @@ def anchor_blocks(zhname, minlen):
     """jp 块 ↔ 另一池块：逐字节同文锚点（虚构语 / 数字 / 未翻译行）。"""
     import os
     jp = []
-    for line in open(os.path.join(r'D:\Mau\WorkSpace\azupro\tools', '_story_block_jp.jsonl'), encoding='utf-8'):
+    for line in open(os.path.join(r'D:\Mau\WorkSpace\azupro\raw\azupro\tools', '_story_block_jp.jsonl'), encoding='utf-8'):
         jp.append(json.loads(line)['t'] or '')
     zh = []
-    for line in open(os.path.join(r'D:\Mau\WorkSpace\azupro\tools', zhname), encoding='utf-8'):
+    for line in open(os.path.join(r'D:\Mau\WorkSpace\azupro\raw\azupro\tools', zhname), encoding='utf-8'):
         zh.append(json.loads(line)['t'] or '')
     pos = {}
     dup = set()

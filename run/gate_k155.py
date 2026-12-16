@@ -36,7 +36,7 @@ import time
 
 import gate_crypto as gc
 
-LOG = r"D:\Mau\WorkSpace\azupro\run\gate_server.jsonl"
+LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\gate_server.jsonl"
 RUN_DIR = os.path.dirname(os.path.abspath(__file__))
 for _i, _a in enumerate(sys.argv):
     if _a == "--log" and _i + 1 < len(sys.argv):

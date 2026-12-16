@@ -5,9 +5,9 @@
 判断「部署的是哪版」必错（见 `G-观测面.md` §五）。部署动作必须自带 SHA 核对与备份。
 
 用法
-  py-run workspace:azupro/run/deploy_agent.py --ver v8 --dry      # 只报告，不动文件
-  py-run workspace:azupro/run/deploy_agent.py --ver v8            # 真部署（游戏须已退出）
-  py-run workspace:azupro/run/deploy_agent.py --restore           # 还原最近一次备份
+  py-run workspace:azupro/raw/azupro/run/deploy_agent.py --ver v8 --dry      # 只报告，不动文件
+  py-run workspace:azupro/raw/azupro/run/deploy_agent.py --ver v8            # 真部署（游戏须已退出）
+  py-run workspace:azupro/raw/azupro/run/deploy_agent.py --restore           # 还原最近一次备份
 
 判据（全部满足才算部署成功）
   ① 游戏进程不在（文件被映射时无法覆盖）

@@ -5,7 +5,7 @@
 每次重试都会走 `LoginManager.DealGameEnter(result, msg)` → 命中一次。
 
 用法
-  py-run workspace:azupro/run/k80_watch.py [timeoutSec=200] [intervalSec=8]
+  py-run workspace:azupro/raw/azupro/run/k80_watch.py [timeoutSec=200] [intervalSec=8]
 判据
   退出码 0 = 命中（hits ≥ 1 且 reconnect/b44/b52/b60 至少读到一次快照）
   退出码 1 = 超时（未命中）

@@ -3,10 +3,10 @@
 用途：给带状 DP 提供「行 → 串」的本地副本，避免每次重解 130–140 MB 容器。
 
 用法：
-  py-run workspace:azupro/tools/i18n_story_blockdump.py --peek jp 1558500 1558700
-  py-run workspace:azupro/tools/i18n_story_blockdump.py --peek zh 1728000 1728300
-  py-run workspace:azupro/tools/i18n_story_blockdump.py --dumpj jp 1536083 1559000 _story_block_jp.jsonl
-  py-run workspace:azupro/tools/i18n_story_blockdump.py --dumpj zh 1705758 1733000 _story_block_zh.jsonl
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_blockdump.py --peek jp 1558500 1558700
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_blockdump.py --peek zh 1728000 1728300
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_blockdump.py --dumpj jp 1536083 1559000 _story_block_jp.jsonl
+  py-run workspace:azupro/raw/azupro/tools/i18n_story_blockdump.py --dumpj zh 1705758 1733000 _story_block_zh.jsonl
 
 输出 jsonl：每行 {"key": int, "t": 文本或 null}
 """
@@ -15,7 +15,7 @@ import os
 import sys
 import time
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 from i18n_vstring_unappend import VPool  # noqa: E402
 
 try:
@@ -25,9 +25,9 @@ except Exception:
 
 POOLS = {
     'jp': r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r',
-    'zh': r'D:\Mau\WorkSpace\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r',
+    'zh': r'D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\zhcn_patch_r3_3219598\payload\jp_game\.res\raw_base_package\BundleFiles\z5xzl3cg6ao0ilpbzykexg.r',
 }
-OUTDIR = r'D:\Mau\WorkSpace\azupro\tools'
+OUTDIR = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools'
 
 
 def short(s, n=48):

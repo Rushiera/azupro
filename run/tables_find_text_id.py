@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-root = r"D:\Mau\WorkSpace\azupro\tables\Tables"
+root = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
 needle = "4337921263927808"
 needle2 = "4337925558895360"
 hits = []

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 import json, os, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-ours = r"D:\Mau\WorkSpace\azupro\tables_self_probe\Tables"
-comm = r"D:\Mau\WorkSpace\azupro\tables\Tables"
+ours = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables_self_probe\Tables"
+comm = r"D:\Mau\WorkSpace\azupro\raw\azupro\tables\Tables"
 
 for n in ["scene_mode", "game", "world_borthpos", "hero", "common_item"]:
     o = json.load(open(os.path.join(ours, n + ".json"), encoding="utf-8"))

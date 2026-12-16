@@ -9,7 +9,7 @@
   ④ 每连接的帧序列（ack frames）与 worldmap 发送/跳过事件
 
 用法：
-  py-run workspace:azupro/run/k203_gate_timeline.py <gate日志> [--json]
+  py-run workspace:azupro/raw/azupro/run/k203_gate_timeline.py <gate日志> [--json]
 判据：
   - `connections >= 2` 且 `conns_with_9100 >= 2` → 重连会重发 9100 ⇒ `--task-sync-every` 才有第二个触发点
   - `conns_with_9100 == 1` → 重连不重发 9100 ⇒ 9853 重推要换时机（5001 响应链尾部），顺位 3 的编排要改

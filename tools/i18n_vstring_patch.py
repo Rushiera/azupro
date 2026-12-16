@@ -30,7 +30,7 @@ OFF_TABLE_FILE = 30_451_668
 BUCKETS = 1_674_319
 BLK = 4096
 BATCH = 4 << 20
-BACKUP = r'D:\Mau\WorkSpace\azupro\vendor-backup\vstring_pool\sgxxa7se87k97fk2wumbma.r'
+BACKUP = r'D:\Mau\WorkSpace\azupro\raw\azupro\vendor-backup\vstring_pool\sgxxa7se87k97fk2wumbma.r'
 
 
 class Pool(object):

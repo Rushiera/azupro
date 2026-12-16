@@ -2,7 +2,7 @@
 """newest：列目录下最近修改的文件（判「另一个会话是否还活着」——只看文件面，不碰进程）。
 
 用法
-  py-run workspace:azupro/run/newest.py <dir> [n=12] [withinMin=10]
+  py-run workspace:azupro/raw/azupro/run/newest.py <dir> [n=12] [withinMin=10]
 判据
   输出按 mtime 倒序；`age` = 距现在多少秒。若最新的几条 age 都很小（<60 s），说明有人正在写；
   全部 age 都大于 withinMin*60，说明该面已经静默。

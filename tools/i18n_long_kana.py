@@ -1,10 +1,10 @@
 """列出容器内「含假名且较长」的串（判断剧情/道具文本是否在本容器）。
 
-用法：py-run workspace:azupro/tools/i18n_long_kana.py <file> [--minlen 30] [--limit 20]
+用法：py-run workspace:azupro/raw/azupro/tools/i18n_long_kana.py <file> [--minlen 30] [--limit 20]
 """
 import sys
 
-sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\tools')
+sys.path.insert(0, r'D:\Mau\WorkSpace\azupro\raw\azupro\tools')
 import i18n_vstring_patch as P  # noqa: E402
 
 try:

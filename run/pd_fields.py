@@ -12,7 +12,7 @@
   ④ peek name 字符串：+16 长度，+24 起 UTF-16LE
 
 用法
-  py-run workspace:azupro/run/pd_fields.py 0x171024b240
+  py-run workspace:azupro/raw/azupro/run/pd_fields.py 0x171024b240
 """
 import json
 import sys

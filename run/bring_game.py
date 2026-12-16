@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """bring_game：把游戏窗口临时提到最上层（绕前台锁），可选点击客户区，然后恢复非置顶。
 
-用法：py-run workspace:azupro/run/bring_game.py <x> <y> [holdSec=3] [topmostOnly=0]
+用法：py-run workspace:azupro/raw/azupro/run/bring_game.py <x> <y> [holdSec=3] [topmostOnly=0]
 判据：回执 topmost=true 且 foreground=<bool>；点击后客户端日志出现 LButton:OnClick。
 为什么不用 SetForegroundWindow 单打：用户正在用别的窗口时前台锁生效（helper activate 返回
 foreground:false），SetWindowPos(HWND_TOPMOST) 不需要前台权限，能真实盖在最上面收点击。

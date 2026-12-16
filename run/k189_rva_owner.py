@@ -2,8 +2,8 @@
 """k189_rva_owner.py — 给任意 RVA 找「所属方法」（按 dump.cs 方法起始 RVA 区间归属）。
 
 用法:
-  py-run workspace:azupro/run/k189_rva_owner.py <dump.cs> --build <cache.json>
-  py-run workspace:azupro/run/k189_rva_owner.py --map <cache.json> --query <rvafile>
+  py-run workspace:azupro/raw/azupro/run/k189_rva_owner.py <dump.cs> --build <cache.json>
+  py-run workspace:azupro/raw/azupro/run/k189_rva_owner.py --map <cache.json> --query <rvafile>
 
 rvafile: 每行一个 RVA（0x...）；输出 `<caller> -> <method_rva> <method_name>`。
 

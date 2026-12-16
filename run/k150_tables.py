@@ -20,7 +20,7 @@
      ⑨ AzurAssets.CheckLocationValid(<sceneLevels 路径>) / GetLocationPackage
      ⑩ BrgDataMgr.Get() → getfield sceneLevels / _sceneLevelsHandle
 
-用法：py-run workspace:azupro/run/k150_tables.py   （游戏已起、18781 就绪）
+用法：py-run workspace:azupro/raw/azupro/run/k150_tables.py   （游戏已起、18781 就绪）
 判据：每节打印 ok/err；整体结果 JSON 落盘。
 """
 import json

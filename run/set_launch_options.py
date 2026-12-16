@@ -6,7 +6,7 @@ import winreg
 
 PATH = r"Software\YostarJP\AzurPromiliaJP"
 NAME = "RELEASE_LOCAL_SAVE_KEY_h2243440456"
-BACKUP = r"D:\Mau\WorkSpace\azupro\run\launch_options_backup.json"
+BACKUP = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\launch_options_backup.json"
 ADD = {"bypassLogin": True, "directSmallScene": True, "autoStartJourney": True}
 
 

@@ -3,7 +3,7 @@
 import re, json
 
 P = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\resources.assets"
-OUT = r"D:\Mau\WorkSpace\azupro\baseline\azupro_resources_urls_ctx.json"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline\azupro_resources_urls_ctx.json"
 
 data = open(P, "rb").read()
 url_re = re.compile(rb'https?://[A-Za-z0-9\-\._~:/?#\[\]@!$&()*+,;=%]{4,160}')

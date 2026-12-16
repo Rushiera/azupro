@@ -6,7 +6,7 @@
   B) m_Streams[3].m_WR(+0x28) -> +0x18 (MMapEncrypter) -> +0x10 m_EncryptKeys / +0x18 m_ExpandeEncryptKeys
 输出：run/mmap_keys.json（hex），供 k150_decrypt.py 使用。
 
-用法：py-run workspace:azupro/run/k149_expandkeys.py
+用法：py-run workspace:azupro/raw/azupro/run/k149_expandkeys.py
 判据：s_AesKey 32 B / s_AesIv 16 B / m_EncryptKeys 4096 B / m_ExpandeEncryptKeys 8192 B（= m_EncryptKeys×2）。
 """
 import json

@@ -5,10 +5,10 @@
 找表时真正的动作是「按关键词收窄」，本脚本只输出命中项。
 
 用法：
-  py-run workspace:azupro/run/k173_tables_grep.py world              # 表名含 world
-  py-run workspace:azupro/run/k173_tables_grep.py borth,birth,spawn  # 逗号分隔，任一命中
-  py-run workspace:azupro/run/k173_tables_grep.py "" --head 30       # 前 30 个表名
-  py-run workspace:azupro/run/k173_tables_grep.py borth --rows       # 命中项 + 行数（读容器头）
+  py-run workspace:azupro/raw/azupro/run/k173_tables_grep.py world              # 表名含 world
+  py-run workspace:azupro/raw/azupro/run/k173_tables_grep.py borth,birth,spawn  # 逗号分隔，任一命中
+  py-run workspace:azupro/raw/azupro/run/k173_tables_grep.py "" --head 30       # 前 30 个表名
+  py-run workspace:azupro/raw/azupro/run/k173_tables_grep.py borth --rows       # 命中项 + 行数（读容器头）
 
 判据：命中数 <= 40 时可读；命中过多说明关键词太宽。
 边界：只读 k158_index.json 与 content.bin，不写盘。

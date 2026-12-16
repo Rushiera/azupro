@@ -3,7 +3,7 @@
 判据：CreateFileW(dwShareMode=0) 成功 = 无任何其他句柄持有 → mmap 不该报 error 32。
       失败 = 有进程持有（拿 GetLastError 区分 ERROR_SHARING_VIOLATION=32 / 其它）。
 
-用法：py-run workspace:azupro/tools/vstr_lock_probe.py <容器绝对路径>
+用法：py-run workspace:azupro/raw/azupro/tools/vstr_lock_probe.py <容器绝对路径>
 """
 import ctypes
 import os

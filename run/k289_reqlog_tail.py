@@ -5,7 +5,7 @@
 得按时间戳对齐服务端收到的请求序列（`request_log.created_at` 是毫秒 epoch）。
 
 用法：
-  py-run workspace:azupro/run/k289_reqlog_tail.py [--db <path>] [--limit 60]
+  py-run workspace:azupro/raw/azupro/run/k289_reqlog_tail.py [--db <path>] [--limit 60]
         [--since <epoch_ms>] [--until <epoch_ms>] [--msg 9853] [--status ok]
 
 判据：每行 `id | 本地时刻 | ts_ms | msgId | status`；末行给窗口内总条数与 msgId 分布 top。
@@ -19,7 +19,7 @@ from datetime import datetime
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DB = r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
+DB = r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\data\azur.sqlite"
 
 
 def main(argv):

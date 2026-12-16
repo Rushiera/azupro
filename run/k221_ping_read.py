@@ -4,7 +4,7 @@
   - gate 侧：`gcm_sent{msgId:503}` 的 len > 49（有体）
   - 客户端侧：`GetLastPing()` / `GetAveragePing()` ≈ 1–5 ms（不再是 1.7e9 级）
 
-用法：py-run workspace:azupro/run/k221_ping_read.py [--tag <标签>]
+用法：py-run workspace:azupro/raw/azupro/run/k221_ping_read.py [--tag <标签>]
 输出：run/k221_<tag>.json
 """
 import json

@@ -5,7 +5,7 @@
 再用 k155_frames_check 从 hex 逐帧解回并按契约断言；另做一次「错序」负对照，确认校验器能报错。
 
 判据：四行 PASS（fresh / reconnect / neg-order / scenemode body）。
-用法：py-run workspace:azupro/run/k155_selftest.py
+用法：py-run workspace:azupro/raw/azupro/run/k155_selftest.py
 退出码：0 = 全过；1 = 有失败
 """
 import json

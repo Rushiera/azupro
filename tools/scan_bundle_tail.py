@@ -1,7 +1,7 @@
 """在 .r 文件尾部（UnityFS 目录区）按字节搜关键词——找 vstring.bytes 之类的裸资源名。
 
 用法：
-  py-run workspace:azupro/tools/scan_bundle_tail.py --pkg default_package --needles vstring,text_data,lang --tail 131072
+  py-run workspace:azupro/raw/azupro/tools/scan_bundle_tail.py --pkg default_package --needles vstring,text_data,lang --tail 131072
 判据：命中 = (文件, 偏移, 上下文 48 B)；只读。
 """
 import os

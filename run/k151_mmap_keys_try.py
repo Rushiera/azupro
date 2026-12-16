@@ -3,7 +3,7 @@
 按 32/16 字节组合尝试 AES-CBC/PKCS7 解 MMap 容器头（4112 B），再用解出的 key
 做 XOR 解码验证（表头应为可读名）。
 
-用法：py-run workspace:azupro/run/k151_mmap_keys_try.py
+用法：py-run workspace:azupro/raw/azupro/run/k151_mmap_keys_try.py
 判据：① PKCS7 padding 合法；② 解出的 4096 B key 应用到 @4120 后出现可读 ASCII。
 """
 import os

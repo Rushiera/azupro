@@ -7,7 +7,7 @@ active / 组件类型名 / Renderer 的材质与 shader / 颜色槽（HasPropert
 
 ⚠ XLua 纪律：实例方法必须用**冒号**（`c:GetComponent(...)`），点号会抛 exc（本轮踩过 3 次）。
 
-用法：py-run workspace:azupro/run/k325_ghostfade.py [角色父节点子串=108004]
+用法：py-run workspace:azupro/raw/azupro/run/k325_ghostfade.py [角色父节点子串=108004]
 """
 import os
 import sys

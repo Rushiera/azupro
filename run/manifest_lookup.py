@@ -23,7 +23,7 @@ except Exception:
 ROOT = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\.res"
 KWS = sys.argv[1:] or ["NewTableMMap", "table_data", "Config/Table"]
 STR = re.compile(rb"[\x20-\x7e]{5,}")
-OUT = r"D:\Mau\WorkSpace\azupro\run\manifest_strings.txt"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\manifest_strings.txt"
 
 files = sorted(glob.glob(os.path.join(ROOT, "*_package", "ManifestFiles", "*.bytes")))
 print("manifests=%d" % len(files), flush=True)

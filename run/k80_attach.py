@@ -6,7 +6,7 @@
 本脚本只做两件事：只读 `GET /` 判 pid + `hookcb`（安装只读快照 hook），不碰 gate、不碰游戏窗口。
 
 用法
-  py-run workspace:azupro/run/k80_attach.py [watchSec=95] [pollSec=3]
+  py-run workspace:azupro/raw/azupro/run/k80_attach.py [watchSec=95] [pollSec=3]
 判据
   退出码 0 = 抓到 `hookstate.hits ≥ 1`（四闸字段已出数）
   退出码 3 = 窗口内没有出现新 agent 进程

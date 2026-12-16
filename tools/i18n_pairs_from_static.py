@@ -14,8 +14,8 @@ import csv
 import os
 import sys
 
-SRC = r'D:\Mau\WorkSpace\azupro\tools\_static_lang_local.csv'
-OUT = r'D:\Mau\WorkSpace\azupro\tools\_pairs_static_lang.txt'
+SRC = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools\_static_lang_local.csv'
+OUT = r'D:\Mau\WorkSpace\azupro\raw\azupro\tools\_pairs_static_lang.txt'
 
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')

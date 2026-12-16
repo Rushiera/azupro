@@ -3,7 +3,7 @@
 """k229_log_errors.py — MJLog 错误聚类（把「点不了」变成清单）。
 
 用法：
-  py-run workspace:azupro/run/k229_log_errors.py <MJLog 路径> [--level Error] [--json <out.json>]
+  py-run workspace:azupro/raw/azupro/run/k229_log_errors.py <MJLog 路径> [--level Error] [--json <out.json>]
 
 判据（写死在文件里，跑完不许改口径）：
   1. 每条 Error/Warning 行 = `[时分秒.毫秒][线程][级别]-[模块]-消息`（模块可缺省 ⇒ 记 `-`）

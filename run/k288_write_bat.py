@@ -5,7 +5,7 @@
 为什么另有 ps1：bat [8/10] 的 Start-Process -ArgumentList 会把含空格路径按空格拆参数
 （2026-12-15 实证：%DLLSRC% 的 "Rocket 管理器" 被拆成 "…\\Rocket" + "管理器\\…" ⇒ azur-inject 收到目录当 dll、静默失败）。
 ps1 里自己给每个参数加引号。
-用法：py-run workspace:azupro/run/k288_write_bat.py
+用法：py-run workspace:azupro/raw/azupro/run/k288_write_bat.py
 判据：stdout 打印 out / bytes / encoding + 七件路径存在性；双击后能起且进主界面。
 """
 import io
@@ -16,7 +16,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 
 OUT = r"D:\SteamLibrary\Game\YostarGames\azurpro-start.bat"
 OUT_HOT = r"D:\SteamLibrary\Game\YostarGames\azurpro-hotlayer.bat"
-OUT_PS1 = r"D:\Mau\WorkSpace\azupro\run\inject_game.ps1"
+OUT_PS1 = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\inject_game.ps1"
 
 INJECT_PS1 = r"""# inject_game.ps1 — 由 k288_write_bat.py 生成（勿手改）。
 # 为什么用它：Start-Process -ArgumentList 是空格拼接，含空格路径必须自己加双引号。
@@ -57,7 +57,7 @@ HOT_BODY = r"""@echo off
 setlocal EnableExtensions
 title azupro 热层（水印隐藏 / 界面中文）
 set "PY=D:\Mau\WorkSpace\tools\bench\python\python.exe"
-set "RUNDIR=D:\Mau\WorkSpace\azupro\run"
+set "RUNDIR=D:\Mau\WorkSpace\azupro\raw\azupro\run"
 
 echo 应用热层：装主线程 tick -> 隐藏水印（全量）-> 热表翻译 -> 水印刷新守护
 echo.
@@ -74,14 +74,14 @@ setlocal EnableExtensions
 title azupro 一键启动链
 set "NODE=C:\Program Files\nodejs\node.exe"
 set "PY=D:\Mau\WorkSpace\tools\bench\python\python.exe"
-set "LURU=D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main"
-set "RUNDIR=D:\Mau\WorkSpace\azupro\run"
+set "LURU=D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main"
+set "RUNDIR=D:\Mau\WorkSpace\azupro\raw\azupro\run"
 set "GAMEDIR=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP"
 set "GEXE=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP.exe"
 set "VSTR=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\StreamingAssets\.res\raw_base_package\sgxxa7se87k97fk2wumbma.r"
 set "ROCKETDIR=D:\SteamLibrary\Game\YostarGames\Rocket 管理器"
 set "ROCKET=D:\SteamLibrary\Game\YostarGames\Rocket 管理器\Rocket.exe"
-set "INJ=D:\Mau\WorkSpace\azupro\run\injector\azur-inject.exe"
+set "INJ=D:\Mau\WorkSpace\azupro\raw\azupro\run\injector\azur-inject.exe"
 set "DLLSRC=D:\SteamLibrary\Game\YostarGames\Rocket 管理器\backing\Config\AP\d3d11.dll"
 
 echo ==========================================
@@ -227,13 +227,13 @@ def main():
     checks = [
         r"C:\Program Files\nodejs\node.exe",
         r"D:\Mau\WorkSpace\tools\bench\python\python.exe",
-        r"D:\Mau\WorkSpace\azupro\raw\external\LurukaPS-src\LurukaPS-main\src\main.js",
-        r"D:\Mau\WorkSpace\azupro\run\udp_sink.py",
-        r"D:\Mau\WorkSpace\azupro\run\probe_server.py",
-        r"D:\Mau\WorkSpace\azupro\run\live_up.py",
-        r"D:\Mau\WorkSpace\azupro\run\injector\azur-inject.exe",
-        r"D:\Mau\WorkSpace\azupro\run\k274_wm_guard.py",
-        r"D:\Mau\WorkSpace\azupro\run\inject_game.ps1",
+        r"D:\Mau\WorkSpace\azupro\raw\azupro\raw\external\LurukaPS-src\LurukaPS-main\src\main.js",
+        r"D:\Mau\WorkSpace\azupro\raw\azupro\run\udp_sink.py",
+        r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_server.py",
+        r"D:\Mau\WorkSpace\azupro\raw\azupro\run\live_up.py",
+        r"D:\Mau\WorkSpace\azupro\raw\azupro\run\injector\azur-inject.exe",
+        r"D:\Mau\WorkSpace\azupro\raw\azupro\run\k274_wm_guard.py",
+        r"D:\Mau\WorkSpace\azupro\raw\azupro\run\inject_game.ps1",
         r"D:\SteamLibrary\Game\YostarGames\Rocket 管理器\backing\Config\AP\d3d11.dll",
         r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP.exe",
     ]

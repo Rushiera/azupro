@@ -3,7 +3,7 @@
 import json, re
 
 P = r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\AzurPromiliaJP_Data\resources.assets"
-OUT = r"D:\Mau\WorkSpace\azupro\baseline\appConfig.json"
+OUT = r"D:\Mau\WorkSpace\azupro\raw\azupro\baseline\appConfig.json"
 
 data = open(P, "rb").read()
 i = data.find(b'{"innerRegionConfig"')

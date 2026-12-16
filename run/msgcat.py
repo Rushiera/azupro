@@ -15,12 +15,12 @@ id / name / req / rsp / desc）落成一张表，并把 gate jsonl 转成可读�
   ③ 每条 IN 行都带名字或显式 `(未登记)`，不静默
 
 用法：
-  py-run workspace:azupro/run/msgcat.py --build
-  py-run workspace:azupro/run/msgcat.py 11073
-  py-run workspace:azupro/run/msgcat.py --grep challenge
-  py-run workspace:azupro/run/msgcat.py --timeline run/gate_k170_account2.jsonl
-  py-run workspace:azupro/run/msgcat.py --stat run/gate_k170_account2.jsonl
-  py-run workspace:azupro/run/msgcat.py --timeline <log> --only 11073,503 --ev gcm_open_ok
+  py-run workspace:azupro/raw/azupro/run/msgcat.py --build
+  py-run workspace:azupro/raw/azupro/run/msgcat.py 11073
+  py-run workspace:azupro/raw/azupro/run/msgcat.py --grep challenge
+  py-run workspace:azupro/raw/azupro/run/msgcat.py --timeline run/gate_k170_account2.jsonl
+  py-run workspace:azupro/raw/azupro/run/msgcat.py --stat run/gate_k170_account2.jsonl
+  py-run workspace:azupro/raw/azupro/run/msgcat.py --timeline <log> --only 11073,503 --ev gcm_open_ok
 """
 import json
 import os

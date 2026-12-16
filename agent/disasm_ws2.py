@@ -7,7 +7,7 @@ AV（v8 实测：`WSARecv` copy_len=18 一调即 0xC0000005）。本脚本用 ca
 指令边界，取「≥ 需求值的最小边界」作为 copy_len。
 
 用法:
-  py-run workspace:azupro/agent/disasm_ws2.py [dll] [导出名 ...]
+  py-run workspace:azupro/raw/azupro/agent/disasm_ws2.py [dll] [导出名 ...]
   缺省 dll = C:\\Windows\\System32\\ws2_32.dll，导出 = recv / WSARecv / recvfrom / WSARecvFrom
 判据: 每个导出打印 cum（累计字节）与指令边界；copy_len 必须是其中某个 cum 值。
 """

@@ -3,7 +3,7 @@
 import json
 import sys
 
-P = r"D:\Mau\WorkSpace\azupro\run\probe_requests.jsonl"
+P = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_requests.jsonl"
 pref = sys.argv[1] if len(sys.argv) > 1 else "2026-12-03T01:16"
 
 for ln in open(P, "r", encoding="utf-8", errors="replace"):

@@ -5,10 +5,10 @@
 只能从窗口里读。没有它，这个毛病只能靠人肉复述（「报了个什么序数」）。
 
 用法：
-  py-run workspace:azupro/run/probe_dialog.py                 # 列一次（只看可见且有标题的）
-  py-run workspace:azupro/run/probe_dialog.py --watch 120     # 每 1 s 扫一次，出现新对话框即打印
-  py-run workspace:azupro/run/probe_dialog.py --watch 120 --close   # 顺手点「确定」（IDOK），不点取消
-  py-run workspace:azupro/run/probe_dialog.py --all           # 连无标题窗口一起列
+  py-run workspace:azupro/raw/azupro/run/probe_dialog.py                 # 列一次（只看可见且有标题的）
+  py-run workspace:azupro/raw/azupro/run/probe_dialog.py --watch 120     # 每 1 s 扫一次，出现新对话框即打印
+  py-run workspace:azupro/raw/azupro/run/probe_dialog.py --watch 120 --close   # 顺手点「确定」（IDOK），不点取消
+  py-run workspace:azupro/raw/azupro/run/probe_dialog.py --all           # 连无标题窗口一起列
 
 判据：出现 `DLG|#32770|<title>|<text>` = 有对话框；`--watch` 结束回 `WATCH|seen=<n>|closed=<n>`。
 """

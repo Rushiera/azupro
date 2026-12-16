@@ -3,7 +3,7 @@
 
 索引格式（k157 实测反推）：u32 count · 然后 count × { u32 nameLen · name · u32 offset }
 （offset 相对 content 起点；表中未见 size 字段）
-用法：py-run workspace:azupro/run/k158_mmap_tables.py
+用法：py-run workspace:azupro/raw/azupro/run/k158_mmap_tables.py
 """
 import json
 import os
