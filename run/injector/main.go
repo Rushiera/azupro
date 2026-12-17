@@ -81,18 +81,21 @@ var logFile *os.File
 
 func say(format string, a ...interface{}) {
 	s := fmt.Sprintf(format, a...)
-	fmt.Print(s)
+	// 2026-12-17：先落回执文件、后打屏——console 若被 QuickEdit 选中态挂住
+	// （候选之一，见 F/2026-12-17_stale-rocket-inject-hang-readcode），
+	// 文件里仍能看到完整阶段序列。
 	if logFile != nil {
 		logFile.WriteString(s)
 	}
+	fmt.Print(s)
 }
 
 func fatal(stage string, err error) {
 	msg := fmt.Sprintf("ERR|%s|%v\n", stage, err)
-	fmt.Print(msg)
 	if logFile != nil {
 		logFile.WriteString(msg)
 	}
+	fmt.Print(msg)
 	os.Exit(1)
 }
 
