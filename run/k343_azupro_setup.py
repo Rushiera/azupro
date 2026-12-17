@@ -165,6 +165,8 @@ set "RUNDIR=@RUNDIR@"
 set "GAMEDIR=@GAMEDIR@"
 set "GEXE=@GEXE@"
 set "VSTR=@VSTR@"
+set "AZUPRO_FORM=@FORM@"
+set "AZUPRO_LOG_DIR=@LOGDIR@"
 '''
 
 ROCKET_EXTRA = r'''set "ROCKETDIR=@ROCKETDIR@"
@@ -287,13 +289,11 @@ if not errorlevel 1 (
 )
 echo.
 
-echo [10/10] 等 35 秒后应用热层：隐藏水印 + 界面中文...
-timeout /t 35 /nobreak >nul
-"%PY%" "%RUNDIR%\live_up.py"
-"%PY%" "%RUNDIR%\k274_wm_guard.py"
+echo [10/10] 等进入世界（SceneReady）后应用热层：隐藏水印 + 界面中文（国服跳过翻译）...
+"%PY%" "%RUNDIR%\k344_hot_wait.py" --timeout 240
 echo.
 echo 完成。
-echo   - 若第 10 步报 tick 未就位：等游戏进主界面后，再双击本 bat 同目录的 azurpro-hotlayer.bat
+echo   - 若第 10 步报 SCENE ready=0 / tick 未就位：等游戏进主界面后，再双击本 bat 同目录的 azurpro-hotlayer.bat
 echo   - 若弹「网络异常」：等 5 秒，KCP 超时后自动走 TCP
 echo   - 服务端存档：%LURU%\data\azur.sqlite
 echo.
@@ -320,13 +320,11 @@ if not errorlevel 1 (
 )
 echo.
 
-echo [8/8] 等 35 秒后应用热层：隐藏水印 + 界面中文...
-timeout /t 35 /nobreak >nul
-"%PY%" "%RUNDIR%\live_up.py"
-"%PY%" "%RUNDIR%\k274_wm_guard.py"
+echo [8/8] 等进入世界（SceneReady）后应用热层：隐藏水印 + 界面中文（国服跳过翻译）...
+"%PY%" "%RUNDIR%\k344_hot_wait.py" --timeout 240
 echo.
 echo 完成。
-echo   - 若最后一步报 tick 未就位：等游戏进主界面后，再双击本 bat 同目录的 azurpro-hotlayer.bat
+echo   - 若最后一步报 SCENE ready=0 / tick 未就位：等游戏进主界面后，再双击本 bat 同目录的 azurpro-hotlayer.bat
 echo   - 若弹「网络异常」：等 5 秒，KCP 超时后自动走 TCP
 echo   - 服务端存档：%LURU%\data\azur.sqlite
 echo.
@@ -338,8 +336,10 @@ setlocal EnableExtensions
 title azupro 热层（水印隐藏 / 界面中文）
 set "PY=@PY@"
 set "RUNDIR=@RUNDIR@"
+set "AZUPRO_FORM=@FORM@"
+set "AZUPRO_LOG_DIR=@LOGDIR@"
 
-echo 应用热层：装主线程 tick -> 隐藏水印（全量）-> 热表翻译 -> 水印刷新守护
+echo 应用热层：装主线程 tick -> 隐藏水印（全量）-> 热表翻译（国服跳过）-> 水印刷新守护
 echo.
 "%PY%" "%RUNDIR%\live_up.py"
 "%PY%" "%RUNDIR%\k274_wm_guard.py"
@@ -654,9 +654,11 @@ def render_start_bat(tables_inner, game, rocket, node=None, py=None, rundir=None
     groot = game["root"]
     gexe = game["exe"]
     vstr = game.get("vstr") or ""
+    logdir = game.get("logdir") or os.path.join(groot, "PersistentDataPath", "Log")
     m = {
         "NODE": node, "PY": py, "LURU": luru, "TABLES": tables_inner,
         "RUNDIR": rundir, "GAMEDIR": groot, "GEXE": gexe, "VSTR": vstr,
+        "FORM": game.get("form", "jp"), "LOGDIR": logdir,
     }
     n = "10" if rocket else "8"
     body = START_HEAD
@@ -674,8 +676,12 @@ def render_start_bat(tables_inner, game, rocket, node=None, py=None, rundir=None
     return _fill(body, m)
 
 
-def render_hotlayer_bat(py=None, rundir=None):
-    return _fill(HOT_BODY, {"PY": py or find_python(), "RUNDIR": rundir or HERE})
+def render_hotlayer_bat(py=None, rundir=None, form=None, logdir=None):
+    return _fill(HOT_BODY, {
+        "PY": py or find_python(), "RUNDIR": rundir or HERE,
+        "FORM": form or "jp",
+        "LOGDIR": logdir or r"D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\PersistentDataPath\Log",
+    })
 
 
 def write_bat(path, text):
@@ -839,7 +845,7 @@ def main(argv):
         return 4
     if not os.path.isdir(os.path.join(MAIN, "node_modules")):
         print("WARN|NODE_MODULES_MISSING|先在 %s 跑 npm ci" % MAIN)
-    for f in ("udp_sink.py", "probe_server.py", "live_up.py", "k274_wm_guard.py",
+    for f in ("udp_sink.py", "probe_server.py", "live_up.py", "k274_wm_guard.py", "k344_hot_wait.py",
               "watch_mjlog.py", "azur_backup.py", "inject_game.ps1", "deploy_agent.py"):
         if not os.path.exists(os.path.join(HERE, f)):
             print("ERR|RUN_FILE_MISSING|%s" % os.path.join(HERE, f))
@@ -867,7 +873,7 @@ def main(argv):
     start_text = render_start_bat(tables_inner, gi, rocket, node=node, py=py)
     start_path = os.path.join(MAIN, START_BAT_NAME)
     n1 = write_bat(start_path, start_text)
-    hot_text = render_hotlayer_bat(py=py)
+    hot_text = render_hotlayer_bat(py=py, form=gi["form"], logdir=gi["logdir"])
     hot_path = os.path.join(MAIN, HOT_BAT_NAME)
     n2 = write_bat(hot_path, hot_text)
     state = {

@@ -352,6 +352,9 @@ def report():
 
 def main():
     argv = sys.argv[1:]
+    if IL.game_form() == 'cn':
+        say('SKIP|form=cn|国服自带中文，不做翻译')
+        return 0
     if '--report' in argv:
         return report()
     if '--selftest' in argv:

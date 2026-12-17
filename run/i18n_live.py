@@ -33,7 +33,7 @@ import time
 import urllib.request
 
 AGENT = "http://127.0.0.1:18781/cmd"
-LOG_DIR = r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\PersistentDataPath\Log'
+LOG_DIR = os.environ.get('AZUPRO_LOG_DIR') or r'D:\SteamLibrary\Game\YostarGames\AZUPRO_JP\PersistentDataPath\Log'
 TAG = 'AZU_I18N::'
 KANA = re.compile(r'[\u3041-\u309f\u30a0-\u30ff\u30fc]')
 CJK = re.compile(r'[\u4e00-\u9fff]')
@@ -42,6 +42,22 @@ CJK = re.compile(r'[\u4e00-\u9fff]')
 # 为什么排除 `"`：agent 的 `extract_str` 在双引号处截断（2026-12-10 `set_many` 首版即因此吃
 # `invoke_exc` 且没有日志标记；同族坑见 `L3/history/azupro/2026-12-10_agent-invoke-args-ansi-mojibake_判例.md`）。
 SAFE_ASCII = re.compile(r"^[0-9A-Za-z _\-\.,:;!?/()\[\]<>#%+=*&^~@{}]*$")
+
+
+def game_form():
+    """jp / cn —— AZUPRO_FORM 环境变量 → 主仓 azupro-setup.json 的 form → 缺省 jp。"""
+    f = (os.environ.get('AZUPRO_FORM') or '').strip().lower()
+    if f in ('jp', 'cn'):
+        return f
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'azupro-setup.json')
+    try:
+        with open(p, encoding='utf-8') as fn:
+            f = str(json.load(fn).get('form') or '').strip().lower()
+            if f in ('jp', 'cn'):
+                return f
+    except Exception:
+        pass
+    return 'jp'
 
 class _NullIO(object):
     """hidden 窗口起进程时 `sys.stdout is None`：任何 `print` 都会抛 `AttributeError` 把常驻进程带走

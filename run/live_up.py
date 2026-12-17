@@ -125,7 +125,11 @@ def main():
             print('ABORT|no_main_thread')
             return 2
     okh = apply_hide(hide_path)
-    oki = apply_i18n(i18n_path)
+    if IL.game_form() == 'cn':
+        print('I18N|skip|form=cn|国服自带中文，不做翻译')
+        oki = True
+    else:
+        oki = apply_i18n(i18n_path)
     return 0 if (okh and oki) else 1
 
 
