@@ -7,8 +7,8 @@
 用法：
   py-run workspace:azupro/raw/azupro/run/k343_azupro_setup.py --emit-setup-bat
       写 <主仓根>\\azupro-setup.bat（GBK + CRLF）
-  py-run workspace:azupro/raw/azupro/run/k343_azupro_setup.py --tables <路径> --game <目录> --rocket 0|1 [--no-deploy]
-      校验 → 部署 known_good agent → 写 <主仓根>\\azupro-start.bat + azurpro-hotlayer.bat
+  py-run workspace:azupro/raw/azupro/run/k343_azupro_setup.py --tables <zip 文件或目录> --game <目录> --rocket 0|1 [--no-deploy]
+      落 Tables（zip 解压 / 文件夹复制 → 主仓/Tables）→ 校验 → 部署 known_good agent → 写主仓根 azupro-start.bat + azurpro-hotlayer.bat
 
 判据（全满足才 SETUP_OK，退出码 0）：
   ① Tables 解析出内层 Tables（有 *.json；上级有 tables_index.json）
@@ -16,15 +16,23 @@
   ③ game\\dwmapi.dll 的 SHA256 == known_good.json 的 sha256（不同则调 deploy_agent.py --game 部署）
   ④ rocket=1：Rocket 目录有 Rocket.exe + backing\\Config\\AP\\d3d11.dll；3DMigoto 文件补进游戏目录
   ⑤ 两份 bat 落盘（GBK + CRLF）
+
+（2026-12-17 二轮补充）
+  · --tables 可为 zip 文件（解压）或文件夹（复制）→ 一律落到 主仓/Tables（已在该目录内则原地用，不复制）
+    zip 里找 tables_index.json（最浅）为 export 根；没 index 则找 *.json 堆（内层 Tables）；同 index sha → already 不重拷
+  · 游戏目录兼容国服形态：AzurPromilia（外层）或 AzurPromilia/AzurPromilia_Game（AzurPromilia.exe + AzurPromilia_Data）；
+    日服 vstring 池 = sgxxa7se87k97fk2wumbma.r；国服按 MMap 文件态头签名找（xjlaljvfh6vdjilpk62knq.r）
 """
 import hashlib
 import io
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import time
+import zipfile
 
 if hasattr(sys.stdout, "reconfigure") and not sys.stdout.isatty():
     try:
@@ -43,8 +51,10 @@ PY_DEFAULT = r"D:\Mau\WorkSpace\tools\bench\python\python.exe"
 KNOWN_GOOD = os.path.join(HERE, "known_good.json")
 DEPLOY = os.path.join(HERE, "deploy_agent.py")
 
-VSTR_REL = os.path.join("AzurPromiliaJP_Data", "StreamingAssets", ".res",
-                        "raw_base_package", "sgxxa7se87k97fk2wumbma.r")
+VSTR_KNOWN = "sgxxa7se87k97fk2wumbma.r"   # 日服 vstring 池名（raw_base_package）；国服按 MMap 文件态头签名找
+MMAP_AES_KEY = bytes.fromhex("c622794f63860f3c6e18132e2f08892aff235ae89110595c1f1e3092c81cf297")
+MMAP_AES_IV = bytes.fromhex("9774562a1898c9f71b4a3a0af29edfeb")
+TABLES_DIR_NAME = "Tables"
 ROCKET_DIR_NAME = "Rocket 管理器"
 ROCKET_AP_REL = os.path.join("backing", "Config", "AP")
 
@@ -81,7 +91,7 @@ echo.
 
 :ask_tables
 set "TABLES="
-set /p "TABLES=[1/3] Tables 位置（例 D:\...\Tables，也接受 ...\Tables\Tables）: "
+set /p "TABLES=[1/3] Tables 位置（zip 文件或文件夹，例 D:\...\Tables3403586.zip 或 D:\...\Tables）: "
 if not defined TABLES (
     echo        不能为空 —— 请重新输入 Tables 位置。
     goto ask_tables
@@ -96,17 +106,19 @@ echo.
 
 :ask_game
 set "GAME="
-set /p "GAME=[2/3] 游戏安装目录（含 AzurPromiliaJP.exe，例 D:\...\AZUPRO_JP）: "
+set /p "GAME=[2/3] 游戏安装目录（日服 AZUPRO_JP / 国服 AzurPromilia，例 D:\...\AZUPRO_JP）: "
 if not defined GAME (
     echo        不能为空 —— 请重新输入游戏安装目录。
     goto ask_game
 )
 set "GAME=%GAME:"=%"
 if not defined GAME goto ask_game
-if not exist "%GAME%\AzurPromiliaJP.exe" (
-    echo        该目录下没有 AzurPromiliaJP.exe：%GAME%
-    goto ask_game
-)
+if exist "%GAME%\AzurPromiliaJP.exe" goto game_ok
+if exist "%GAME%\AzurPromilia.exe" goto game_ok
+if exist "%GAME%\AzurPromilia_Game\AzurPromilia.exe" goto game_ok
+echo        没找到游戏可执行文件（AzurPromiliaJP.exe / AzurPromilia.exe）：%GAME%
+goto ask_game
+:game_ok
 echo.
 
 set "ROCKET="
@@ -366,49 +378,257 @@ def norm(p):
     return os.path.abspath(p) if p else ""
 
 
+def _find_export_root(root):
+    """目录树里找 export 根（含 tables_index.json 的目录；取最浅一个）。"""
+    hits = []
+    root = os.path.abspath(root)
+    for dp, dns, fns in os.walk(root):
+        dns[:] = [d for d in dns if d not in ("__MACOSX", ".git")]
+        rel = os.path.relpath(dp, root)
+        depth = 0 if rel == "." else rel.count(os.sep) + 1
+        if depth > 4:
+            dns[:] = []
+            continue
+        if "tables_index.json" in fns:
+            hits.append((depth, dp))
+    if not hits:
+        return None
+    hits.sort(key=lambda x: (x[0], len(x[1])))
+    return hits[0][1]
+
+
+def _find_inner_tables(root):
+    """没有 tables_index.json 时：找一堆 *.json 的内层 Tables 目录。"""
+    for dp, dns, fns in os.walk(root):
+        dns[:] = [d for d in dns if d not in ("__MACOSX", ".git")]
+        n = sum(1 for f in fns if f.endswith(".json"))
+        if n >= 50:
+            return dp
+    return None
+
+
 def resolve_tables(p):
-    """接受 export 根（含 tables_index.json + Tables/）或内层 Tables/。返回 (export, inner) 或 (None, err)。"""
+    """接受 export 根（含 tables_index.json + Tables/）或内层 Tables/。返回 ((export, inner), None) 或 (None, err)。"""
     p = norm(p)
     if not p or not os.path.isdir(p):
         return None, "NOT_FOUND|%s" % p
-    if os.path.isdir(os.path.join(p, "Tables")) and os.path.exists(os.path.join(p, "tables_index.json")):
-        return (p, os.path.join(p, "Tables")), None
-    parent = os.path.dirname(p)
-    if os.path.basename(p) == "Tables" and os.path.exists(os.path.join(parent, "tables_index.json")):
-        return (parent, p), None
-    if os.path.isdir(os.path.join(p, "Tables")):
-        # 有 Tables 子目录但没 tables_index.json —— 指向了内层？看内层有没有 json
+    if os.path.exists(os.path.join(p, "tables_index.json")):
         inner = os.path.join(p, "Tables")
+        return ((p, inner) if os.path.isdir(inner) else (p, p)), None
+    parent = os.path.dirname(p)
+    if os.path.exists(os.path.join(parent, "tables_index.json")):
+        return (parent, p), None
+    inner = os.path.join(p, "Tables")
+    if os.path.isdir(inner):
         try:
             if any(n.endswith(".json") for n in os.listdir(inner)[:50]):
                 return (p, inner), None
         except OSError:
             pass
+    try:
+        if sum(1 for n in os.listdir(p)[:200] if n.endswith(".json")) >= 10:
+            return (p, p), None
+    except OSError:
+        pass
     return None, "NOT_TABLES|%s" % p
 
 
+def _install_tables(src_root, dest, mode, ts):
+    """把 src_root 装到 dest。mode=export → dest = export 根内容；mode=inner → dest/Tables = src_root。
+    返回 'already' / 'copied'。先改名为 .old-<ts> 再装，失败回滚。"""
+    if mode == "export" and os.path.isdir(dest):
+        a = os.path.join(src_root, "tables_index.json")
+        b = os.path.join(dest, "tables_index.json")
+        if os.path.exists(a) and os.path.exists(b):
+            try:
+                if sha256_file(a) == sha256_file(b):
+                    return "already"
+            except Exception:  # noqa: BLE001
+                pass
+    old = None
+    if os.path.exists(dest):
+        old = dest + ".old-" + ts
+        os.rename(dest, old)
+    try:
+        if mode == "export":
+            shutil.copytree(src_root, dest)
+        else:
+            os.makedirs(dest, exist_ok=True)
+            shutil.copytree(src_root, os.path.join(dest, "Tables"))
+    except Exception:
+        shutil.rmtree(dest, ignore_errors=True)
+        if old and os.path.exists(old):
+            os.rename(old, dest)
+        raise
+    if old:
+        shutil.rmtree(old, ignore_errors=True)
+    return "copied"
+
+
+def ingest_tables(src_path):
+    """Tables 入口（zip 或文件夹）→ 落 <主仓>/Tables（复制/解压）。返回 (export, inner, info) 或 (None, None, err)。"""
+    src = norm(src_path)
+    if not src or not os.path.exists(src):
+        return None, None, "NOT_FOUND|%s" % src
+    dest = os.path.join(MAIN, TABLES_DIR_NAME)
+    ts = time.strftime("%Y%m%d-%H%M%S")
+
+    if os.path.isdir(src):
+        sabs = os.path.abspath(src)
+        dabs = os.path.abspath(dest)
+        if sabs == dabs or sabs.startswith(dabs + os.sep):
+            res, err = resolve_tables(src)
+            if err:
+                return None, None, err
+            e, i = res
+            return (e or dabs), i, "in-repo|%s" % src
+
+    stage = None
+    root = src
+    if os.path.isfile(src):
+        if not zipfile.is_zipfile(src):
+            return None, None, "NOT_ZIP|%s" % src
+        stage = os.path.join(MAIN, "_tables_stage_" + ts)
+        try:
+            with zipfile.ZipFile(src) as z:
+                z.extractall(stage)
+        except Exception as exc:  # noqa: BLE001
+            shutil.rmtree(stage, ignore_errors=True)
+            return None, None, "ZIP_FAIL|%s" % exc
+        root = stage
+
+    try:
+        exp_root = _find_export_root(root)
+        if exp_root:
+            mode = "export"
+        else:
+            inner = _find_inner_tables(root)
+            if not inner:
+                return None, None, "NO_TABLES|%s" % src
+            exp_root = inner
+            mode = "inner"
+        state = _install_tables(exp_root, dest, mode, ts)
+        print("TABLES_INGEST|%s|mode=%s|src=%s|dest=%s" % (state, mode, src, dest))
+        res, err = resolve_tables(dest)
+        if err:
+            return None, None, err
+        e, i = res
+        return (e or dest), i, "ingested|%s" % state
+    finally:
+        if stage:
+            shutil.rmtree(stage, ignore_errors=True)
+
+
 def resolve_game(p):
+    """接受日服 AZUPRO_JP（AzurPromiliaJP.exe）或国服形态（AzurPromilia.exe，外层或 AzurPromilia_Game 内）。返回 (info, None) 或 (None, err)。"""
     p = norm(p)
     if not p or not os.path.isdir(p):
         return None, "NOT_FOUND|%s" % p
-    exe = os.path.join(p, "AzurPromiliaJP.exe")
-    if not os.path.exists(exe):
-        return None, "NO_EXE|%s" % exe
-    return p, None
-
-
-def find_rocket_dir(game):
-    parent = os.path.dirname(game)
-    cand = os.path.join(parent, ROCKET_DIR_NAME)
-    if os.path.isdir(cand):
-        return cand
+    exe = None
+    for cand in (os.path.join(p, "AzurPromiliaJP.exe"),
+                 os.path.join(p, "AzurPromilia.exe"),
+                 os.path.join(p, "AzurPromilia_Game", "AzurPromilia.exe")):
+        if os.path.isfile(cand):
+            exe = cand
+            break
+    if not exe:
+        return None, "NO_EXE|%s" % p
+    root = os.path.dirname(exe)
+    data = ""
     try:
-        for n in os.listdir(parent):
-            q = os.path.join(parent, n)
-            if os.path.isdir(q) and "rocket" in n.lower():
-                return q
+        for n in sorted(os.listdir(root)):
+            q = os.path.join(root, n)
+            if os.path.isdir(q) and n.endswith("_Data") and os.path.isdir(os.path.join(q, "StreamingAssets")):
+                data = q
+                break
     except OSError:
         pass
+    form = "jp" if os.path.basename(exe).lower().endswith("jp.exe") else "cn"
+    vstr = find_vstr(data) if data else ""
+    logdir = os.path.join(root, "PersistentDataPath", "Log")
+    return {"input": p, "exe": exe, "root": root, "data": data, "vstr": vstr,
+            "logdir": logdir, "form": form}, None
+
+
+def is_vstr_container(path):
+    """按 MMap 文件态头判 vstring 池：AES(4112) + @4120 XOR 头 = [total, 4120, 4144, hashStart, buckets, strings]。"""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(4200)
+    except OSError:
+        return False
+    try:
+        from Crypto.Cipher import AES
+    except Exception:  # noqa: BLE001
+        return False
+    for start in range(0, 41, 4):
+        ct = head[start:start + 4112]
+        if len(ct) != 4112:
+            break
+        pt = AES.new(MMAP_AES_KEY, AES.MODE_CBC, MMAP_AES_IV).decrypt(ct)
+        pad = pt[-1]
+        if not (1 <= pad <= 16 and pt[-pad:] == bytes([pad]) * pad):
+            continue
+        keys = pt[:4096]
+        base = start + 4112
+        if base + 24 > len(head):
+            continue
+        out = bytearray(head[base:base + 24])
+        for i in range(24):
+            pp = base + i
+            out[i] ^= keys[(pp + keys[(pp >> 12) & 0xFF]) & 0xFFF]
+        u = struct.unpack("<6I", bytes(out))
+        if u[1] == 4120 and u[2] == 4144 and u[3] > 100000 and \
+               100000 <= u[4] <= 50000000 and 100000 <= u[5] <= 20000000:
+            return True
+    return False
+
+
+def find_vstr(data_dir):
+    """raw_base_package 里找 vstring 池：先认日服已知名，再按 MMap 头签名（国服文件名不同）。"""
+    rbp = os.path.join(data_dir, "StreamingAssets", ".res", "raw_base_package")
+    if not os.path.isdir(rbp):
+        return ""
+    known = os.path.join(rbp, VSTR_KNOWN)
+    if os.path.isfile(known):
+        return known
+    try:
+        names = sorted(os.listdir(rbp))
+    except OSError:
+        return ""
+    for n in names:
+        if not n.endswith(".r"):
+            continue
+        p = os.path.join(rbp, n)
+        try:
+            if os.path.getsize(p) < (1 << 20):
+                continue
+        except OSError:
+            continue
+        if is_vstr_container(p):
+            return p
+    return ""
+
+
+def find_rocket_dir(game_root):
+    """从游戏根往上 ≤4 级找 Rocket 管理器（国服游戏根在 AzurPromilia_Game，Rocket 管理器是 YostarGames 同级）。
+    模糊名要带 Rocket.exe 才算（游戏根的 _RocketMods 是 junction，不是管理器）。"""
+    cur = os.path.abspath(game_root)
+    for _ in range(4):
+        cand = os.path.join(cur, ROCKET_DIR_NAME)
+        if os.path.isfile(os.path.join(cand, "Rocket.exe")):
+            return cand
+        try:
+            for n in os.listdir(cur):
+                q = os.path.join(cur, n)
+                if os.path.isdir(q) and "rocket" in n.lower() and os.path.isfile(os.path.join(q, "Rocket.exe")):
+                    return q
+        except OSError:
+            pass
+        nxt = os.path.dirname(cur)
+        if nxt == cur:
+            break
+        cur = nxt
     return None
 
 
@@ -421,21 +641,27 @@ def _fill(text, mapping):
 
 
 def render_start_bat(tables_inner, game, rocket, node=None, py=None, rundir=None, luru=None):
-    """渲染 azupro-start.bat 文本（LF；落盘时换 CRLF + GBK）。"""
+    """渲染 azupro-start.bat 文本（LF；落盘时换 CRLF + GBK）。game = 路径 或 resolve_game 的 dict。"""
     node = node or find_node() or NODE_CANDIDATES[0]
     py = py or find_python()
     rundir = rundir or HERE
     luru = luru or MAIN
-    gexe = os.path.join(game, "AzurPromiliaJP.exe")
-    vstr = os.path.join(game, VSTR_REL)
+    if isinstance(game, str):
+        gi, err = resolve_game(game)
+        if err:
+            raise ValueError("resolve_game: %s" % err)
+        game = gi
+    groot = game["root"]
+    gexe = game["exe"]
+    vstr = game.get("vstr") or ""
     m = {
         "NODE": node, "PY": py, "LURU": luru, "TABLES": tables_inner,
-        "RUNDIR": rundir, "GAMEDIR": game, "GEXE": gexe, "VSTR": vstr,
+        "RUNDIR": rundir, "GAMEDIR": groot, "GEXE": gexe, "VSTR": vstr,
     }
     n = "10" if rocket else "8"
     body = START_HEAD
     if rocket:
-        rocketdir = find_rocket_dir(game) or os.path.join(os.path.dirname(game), ROCKET_DIR_NAME)
+        rocketdir = find_rocket_dir(groot) or os.path.join(os.path.dirname(groot), ROCKET_DIR_NAME)
         body += ROCKET_EXTRA
         m.update({
             "ROCKETDIR": rocketdir,
@@ -558,12 +784,11 @@ def main(argv):
         print("ERR|USAGE|--tables <Tables路径> --game <游戏目录> --rocket 0|1")
         return 2
 
-    # 1) Tables
-    res, err = resolve_tables(opt["tables"])
-    if err:
-        print("ERR|TABLES|%s" % err)
+    # 1) Tables（zip 或文件夹 → 复制/解压进 主仓/Tables）
+    export_root, tables_inner, info = ingest_tables(opt["tables"])
+    if not export_root:
+        print("ERR|TABLES|%s" % info)
         return 2
-    export_root, tables_inner = res
     try:
         n_json = sum(1 for n in os.listdir(tables_inner) if n.endswith(".json"))
     except OSError:
@@ -571,25 +796,27 @@ def main(argv):
     if n_json < 1:
         print("ERR|TABLES_EMPTY|%s" % tables_inner)
         return 2
-    print("TABLES|export=%s|inner=%s|json=%d" % (export_root, tables_inner, n_json))
+    print("TABLES|export=%s|inner=%s|json=%d|%s" % (export_root, tables_inner, n_json, info))
 
-    # 2) game
-    game, err = resolve_game(opt["game"])
+    # 2) game（日服 AzurPromiliaJP.exe / 国服 AzurPromilia.exe）
+    gi, err = resolve_game(opt["game"])
     if err:
         print("ERR|GAME|%s" % err)
         return 2
-    vstr = os.path.join(game, VSTR_REL)
-    if not os.path.exists(vstr):
-        print("WARN|VSTR_MISSING|%s" % vstr)
-    print("GAME|dir=%s|exe=ok|vstr=%s" % (game, "ok" if os.path.exists(vstr) else "missing"))
+    groot = gi["root"]
+    vstr = gi["vstr"]
+    print("GAME|form=%s|dir=%s|exe=%s|vstr=%s"
+          % (gi["form"], groot, os.path.basename(gi["exe"]), vstr or "missing"))
+    if not (vstr and os.path.exists(vstr)):
+        print("WARN|VSTR_MISSING|%s" % (vstr or "(no vstring container found)"))
 
     # 3) rocket
     rocket = str(opt["rocket"]).strip() in ("1", "true", "True", "y", "Y")
     rocketdir = None
     if rocket:
-        rocketdir = find_rocket_dir(game)
+        rocketdir = find_rocket_dir(groot)
         if not rocketdir:
-            print("ERR|ROCKET_DIR_MISSING|%s" % os.path.join(os.path.dirname(game), ROCKET_DIR_NAME))
+            print("ERR|ROCKET_DIR_MISSING|%s" % os.path.join(os.path.dirname(groot), ROCKET_DIR_NAME))
             return 3
         need = [os.path.join(rocketdir, "Rocket.exe"),
                 os.path.join(rocketdir, ROCKET_AP_REL, "d3d11.dll"),
@@ -625,26 +852,27 @@ def main(argv):
     if opt["no_deploy"]:
         print("AGENT|no-deploy")
     else:
-        agent_state, ok = deploy_agent(game)
+        agent_state, ok = deploy_agent(groot)
         print("AGENT|%s" % agent_state)
         if not ok:
             return 5
 
     # 6) rocket 文件补进游戏目录
     if rocket and rocketdir:
-        copied = ensure_rocket_files(game, rocketdir)
+        copied = ensure_rocket_files(groot, rocketdir)
         print("ROCKET_FILES|copied=%s" % (",".join(copied) if copied else "none"))
 
     # 7) 生成两份 bat + 状态文件
     py = find_python()
-    start_text = render_start_bat(tables_inner, game, rocket, node=node, py=py)
+    start_text = render_start_bat(tables_inner, gi, rocket, node=node, py=py)
     start_path = os.path.join(MAIN, START_BAT_NAME)
     n1 = write_bat(start_path, start_text)
     hot_text = render_hotlayer_bat(py=py)
     hot_path = os.path.join(MAIN, HOT_BAT_NAME)
     n2 = write_bat(hot_path, hot_text)
     state = {
-        "tables": export_root, "tablesInner": tables_inner, "game": game,
+        "tables": export_root, "tablesInner": tables_inner, "game": groot,
+        "form": gi["form"], "vstr": vstr,
         "rocket": bool(rocket), "agent": agent_state,
         "start": start_path, "hot": hot_path,
         "updated": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -656,8 +884,8 @@ def main(argv):
     print("BAT|%s|%d B" % (hot_path, n2))
     print("STATE|%s" % state_path)
 
-    print("SETUP_OK|tables=%s|game=%s|rocket=%d|agent=%s|start=%s|hot=%s"
-          % (tables_inner, game, 1 if rocket else 0, agent_state, start_path, hot_path))
+    print("SETUP_OK|tables=%s|game=%s|form=%s|rocket=%d|agent=%s|start=%s|hot=%s"
+          % (tables_inner, groot, gi["form"], 1 if rocket else 0, agent_state, start_path, hot_path))
     return 0
 
 
