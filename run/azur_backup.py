@@ -50,7 +50,9 @@ import tarfile
 import time
 
 ROOT = r"D:\Mau\WorkSpace\azupro\raw\azupro"
-LURU = os.path.join(ROOT, "raw", "external", "LurukaPS-src", "LurukaPS-main")
+# 2026-12-17 修：主仓换 workspace:azupro（Rushiera/LurukaPS fork）；旧 LURU 指向 raw/external/LurukaPS-src（8.48 MB 旧库）
+MAIN = os.path.dirname(os.path.dirname(ROOT))
+LURU = MAIN
 DB = os.path.join(LURU, "data", "azur.sqlite")
 DATA_DIR = os.path.join(LURU, "data")
 TREE_DIRS = [("src", os.path.join(LURU, "src")), ("configs", os.path.join(LURU, "configs"))]

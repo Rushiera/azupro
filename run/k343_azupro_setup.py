@@ -171,6 +171,8 @@ rem K/R4-30（2026-12-17）三方对齐：/patch 回客户端当前值（app 1.0
 rem 口径 = 认大更新（tables 变化）——tables 换大版本时人工改这两行；不自动读 tables 来回答。
 set "LURUKAPS_VERSION=1.0.0.16"
 set "LURUKAPS_CLIENT_HOT_REVISION=3075915.3075915.3075915.3075915.3075915"
+rem 2026-12-17 修：bat 直起 node 要设 ADMIN_ENABLED=0——main.js adminByDefault:true 否则会开 GM 面板 20003（随机 key）
+set "LURUKAPS_ADMIN_ENABLED=0"
 set "RUNDIR=@RUNDIR@"
 set "GAMEDIR=@GAMEDIR@"
 set "GEXE=@GEXE@"
@@ -273,16 +275,22 @@ if not errorlevel 1 (
 echo [8/10] 启动游戏并内存注入 3DMigoto（不往游戏目录落 DLL；会弹一次 UAC，请点是）...
 rem 2026-12-15 修：改用 inject_game.ps1——Start-Process -ArgumentList 是空格拼接，含空格路径
 rem （%DLLSRC% 的 "Rocket 管理器"）会被拆成两个参数，azur-inject 收到目录当 dll、静默失败
+rem 2026-12-17 修：判据改用 inject_game.ps1 的退出码（它看 last_inject.txt 的 OK 行，最长等 30 s）——旧版只看 tasklist，注入挂起时也打印「已完成」
 powershell -NoProfile -ExecutionPolicy Bypass -File "%RUNDIR%\inject_game.ps1" -Inj "%INJ%" -Exe "%GEXE%" -Dll "%DLLSRC%"
-if errorlevel 1 (
-    echo       [警告] 注入器启动失败（UAC 被拒 / azur-inject 报错）—— 看 %RUNDIR%\injector\last_inject.txt
+set "INJRC=%errorlevel%"
+if not "%INJRC%"=="0" (
+    echo       [警告] 注入未确认成功（INJRC=%INJRC%）：看下面 last_inject.txt 的分档行（无 STAGE=注入器没起 / 有 STAGE 无 CRT=卡在 CreateRemoteThread / 有 EC 无 INJECT=收尾）
 )
 timeout /t 15 /nobreak >nul
 tasklist /fi "imagename eq AzurPromiliaJP.exe" | findstr /i "AzurPromiliaJP.exe" >nul
 if errorlevel 1 (
     echo       [警告] 游戏没起来：UAC 被拒、或注入失败 —— 可改用 Rocket 里点 START
 ) else (
-    echo       游戏已在运行（内存注入完成）
+    if "%INJRC%"=="0" (
+        echo       游戏已在运行（内存注入完成：last_inject.txt 有 OK 行）
+    ) else (
+        echo       [警告] 游戏进程在但不是正常注入（INJRC=%INJRC%，可能挂在注入点）—— 看 last_inject.txt
+    )
     if exist "%RUNDIR%\injector\last_inject.txt" type "%RUNDIR%\injector\last_inject.txt"
 )
 )
@@ -376,6 +384,8 @@ rem 国服客户端当前值（K/R4-30 同口径）：app 1.0.0.30（_index\vers
 rem 客户端换版本 → 改这两行（否则「版本不一致」+ CDN manifest 404）。
 set "LURUKAPS_VERSION=1.0.0.30"
 set "LURUKAPS_CLIENT_HOT_REVISION=2868078.2868078.2868078.2868078.2868078"
+rem 2026-12-17 修：bat 直起 node 要设 ADMIN_ENABLED=0——main.js adminByDefault:true 否则会开 GM 面板 20003（随机 key）
+set "LURUKAPS_ADMIN_ENABLED=0"
 set "RUNDIR=@RUNDIR@"
 set "GAMEDIR=@GAMEDIR@"
 set "SHELL=@SHELL@"
