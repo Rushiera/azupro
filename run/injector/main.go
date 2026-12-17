@@ -165,6 +165,10 @@ func main() {
 		failProc(&pi, "WriteProcessMemory", e)
 	}
 	say("WRITE|addr=0x%x|bytes=%d\n", addr, written)
+	// 2026-12-17 打点：旧 Rocket 在跑时两次卡在 WRITE 之后（无 INJECT / 无 ERR）——
+	// 读码（F/2026-12-17_stale-rocket-inject-hang-readcode）说唯一可疑调用 = CreateRemoteThread。
+	// STAGE|before_crt / CRT| / WAIT| / EC| 四行把卡点钉死到具体一步。
+	say("STAGE|before_crt\n")
 
 	// 2026-12-15 修：GetProcAddress 收的是 LPCSTR，原来传 UTF16 指针 = 字符串 "L" ⇒ 恒 127。
 	// 改用 LazyDLL 直接解析出的 kernel32!LoadLibraryW 地址。
@@ -175,12 +179,15 @@ func main() {
 
 	var tid uint32
 	th, _, e := procCreateRemoteThread.Call(uintptr(pi.HProcess), 0, 0, loadLib, addr, 0, uintptr(unsafe.Pointer(&tid)))
+	say("CRT|th=0x%x|tid=%d|err=%v\n", th, tid, e)
 	if th == 0 {
 		failProc(&pi, "CreateRemoteThread", e)
 	}
-	procWaitForSingleObject.Call(th, 8000)
+	wr, _, werr := procWaitForSingleObject.Call(th, 8000)
+	say("WAIT|rc=0x%x|err=%v\n", wr, werr)
 	var ec uint32
 	procGetExitCodeThread.Call(th, uintptr(unsafe.Pointer(&ec)))
+	say("EC|%d\n", ec)
 	if ec == 0 {
 		// 远程线程退出码 0 = LoadLibraryW 失败（failProc 先收掉挂起的子进程再报）
 		failProc(&pi, "LoadLibraryW_failed", fmt.Errorf("remote thread exit=0 dll=%s", dll))
