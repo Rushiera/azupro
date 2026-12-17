@@ -901,9 +901,10 @@ def deploy_agent(game):
     return "deployed|%s" % after[:16], True
 
 
-def deploy_shell(game, open_id="azupro"):
+def deploy_shell(game, open_id="10001"):
     """国服形态：把 LurukaPS.exe + LurukaPS-client.ini 落到游戏根（与 AzurPromilia_Data 同级）。
-    返回 (状态串, ok)。ini 已存在则不动（保护用户改过的 open_id / 开关）。"""
+    返回 (状态串, ok)。ini 已存在则不动（保护用户改过的 open_id / 开关）。
+    open_id 默认 10001 = 日服账号（accounts.id 1）——主理人 2026-12-17「国服账号也用我日服那个」；旧值 azupro(accounts.id 2) 已弃。"""
     groot = game["root"]
     src = os.path.join(SHELL_SRC_DIR, SHELL_EXE_NAME)
     if not os.path.isfile(src):
