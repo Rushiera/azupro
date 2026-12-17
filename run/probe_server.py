@@ -3,6 +3,10 @@
 import json
 import os
 import datetime
+import hashlib
+import threading
+import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LOG = r"D:\Mau\WorkSpace\azupro\raw\azupro\run\probe_requests.jsonl"
@@ -206,6 +210,94 @@ R_PATCH = json.dumps(
 ).encode("utf-8")
 
 
+# ---------- 官方 JP /patch 巡检（2026-12-18 · 主理人：本地应答不变，启动时顺带问一次官方） ----------
+# 客户端每次 /version-a/.../patch 都落到本地（重写 URL）；这里在回完本地 R_PATCH 之后，
+# 后台线程再按官方签名（client_sign = sha256(body + launchSecret)）POST 一次官方 JP /patch：
+#   · 有更新（official hot/version ≠ 本地）→ 只提醒（print + official_patch_update.json）+ 记录地址（patch URL / getcdn cdn）；
+#   · 本地应答与后续流程完全不变（不下载、不卡）。
+# 读：`run/official_patch_check.jsonl`（每次巡检一行）· `run/official_patch_update.json`（有更新时覆盖写）。
+OFFICIAL_PATCH_URL = "https://version.azurpromilia.jp/version/client/v1_0/patch"
+OFFICIAL_GETCDN_URL = "https://version.azurpromilia.jp/version/client/v1_0/getcdn"
+RUN_DIR = os.path.dirname(os.path.abspath(__file__))
+OFFICIAL_CHECK_LOG = os.path.join(RUN_DIR, "official_patch_check.jsonl")
+OFFICIAL_UPDATE_FILE = os.path.join(RUN_DIR, "official_patch_update.json")
+LOCAL_PATCH_HOT = "3075915.3075915.3075915.3075915.3075915"
+LOCAL_PATCH_VERSION = "1.0.0.16"
+_LAST_OFFICIAL_PROBE = [0.0]   # 冷却（秒）：同一进程 300 s 内只查一次，游戏反复重登不刷屏
+
+
+def _load_launch_secret():
+    p = os.path.normpath(os.path.join(RUN_DIR, "..", "baseline", "appConfig.json"))
+    with open(p, "r", encoding="utf-8") as f:
+        return json.load(f).get("launchSecret", "")
+
+
+def _official_post(url, body_obj, secret):
+    body = json.dumps(body_obj, ensure_ascii=False, separators=(",", ":"))
+    sign = hashlib.sha256((body + secret).encode("utf-8")).hexdigest().lower()
+    req = urllib.request.Request(url, data=body.encode("utf-8"))
+    req.add_header("Content-Type", "application/json")
+    req.add_header("client_sign", sign)
+    req.add_header("User-Agent", "BestHTTP/2 v2.7.0")
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def official_patch_probe():
+    """向官方 JP /patch 问一次并比本地；有更新只提醒 + 记录地址（不改本地应答）。"""
+    rec = {"t": datetime.datetime.now().isoformat(timespec="seconds"),
+           "local_version": LOCAL_PATCH_VERSION, "local_hot": LOCAL_PATCH_HOT}
+    try:
+        secret = _load_launch_secret()
+        ts = int(time.time())
+        body = {"zoneId": 908, "buildPipe": 1, "channel": "alpha_debug",
+                "jobName": "P3.Daily.PC.JP.OB1.0.Release",
+                "version": LOCAL_PATCH_VERSION, "hotVersion": LOCAL_PATCH_HOT, "timestamp": ts,
+                "udid": "7a5bc7a0b37a206b7c6d322ab8d6e0cdddfa858c", "account": "", "mac": None,
+                "lang": "jp", "subchannel": "", "serverTag": 0}
+        j = _official_post(OFFICIAL_PATCH_URL, body, secret)
+        d = j.get("data") or {}
+        off_hot = (d.get("hotSlots") or {}).get("releaseHot", "")
+        off_ver = d.get("version", "")
+        changed = (bool(off_hot) and off_hot != LOCAL_PATCH_HOT) or (bool(off_ver) and off_ver != LOCAL_PATCH_VERSION)
+        rec.update({"ok": True, "official_version": off_ver, "official_releaseHot": off_hot, "changed": changed})
+        if changed:
+            try:
+                cdn_body = {"zoneId": 908, "buildPipe": 1, "channel": None, "jobName": None,
+                            "version": None, "hotVersion": None, "timestamp": 0, "udid": None,
+                            "account": None, "mac": None, "lang": "jp", "subchannel": None, "serverTag": 0}
+                cd = (_official_post(OFFICIAL_GETCDN_URL, cdn_body, secret).get("data") or {})
+                rec["official_cdn"] = cd.get("cdn", "")
+                rec["official_cdnBak"] = cd.get("cdnBak", [])
+            except Exception as e:  # CDN 查不到不影响「有更新」提醒
+                rec["cdn_err"] = repr(e)[:200]
+            upd = {"detected_at": rec["t"], "official_version": off_ver, "official_releaseHot": off_hot,
+                   "local_version": LOCAL_PATCH_VERSION, "local_hot": LOCAL_PATCH_HOT,
+                   "official_patch": OFFICIAL_PATCH_URL, "official_cdn": rec.get("official_cdn", ""),
+                   "note": "官方有更新（本地应答未改，仅提醒）。"}
+            with open(OFFICIAL_UPDATE_FILE, "w", encoding="utf-8") as f:
+                json.dump(upd, f, ensure_ascii=False)
+            print("[OFFICIAL_PATCH] UPDATE: " + json.dumps(upd, ensure_ascii=False))
+    except Exception as e:
+        rec.update({"ok": False, "err": repr(e)[:300]})
+    try:
+        with open(OFFICIAL_CHECK_LOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
+def _kick_official_probe():
+    now = time.time()
+    if now - _LAST_OFFICIAL_PROBE[0] < 300:
+        return
+    _LAST_OFFICIAL_PROBE[0] = now
+    try:
+        threading.Thread(target=official_patch_probe, daemon=True).start()
+    except Exception:
+        pass
+
+
 R_CDN = json.dumps(
     {
         "api": "GetCdnV1",
@@ -303,6 +395,8 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+        if "/version-a/version/client/v1_0/patch" in p:
+            _kick_official_probe()
 
     do_GET = _reply
     do_POST = _reply
