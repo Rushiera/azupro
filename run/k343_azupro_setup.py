@@ -22,6 +22,13 @@
     zip 里找 tables_index.json（最浅）为 export 根；没 index 则找 *.json 堆（内层 Tables）；同 index sha → already 不重拷
   · 游戏目录兼容国服形态：AzurPromilia（外层）或 AzurPromilia/AzurPromilia_Game（AzurPromilia.exe + AzurPromilia_Data）；
     日服 vstring 池 = sgxxa7se87k97fk2wumbma.r；国服按 MMap 文件态头签名找（xjlaljvfh6vdjilpk62knq.r）
+
+（2026-12-17 三轮补充）
+  · 国服形态（form=cn）走 LurukaPS 壳（tools/shell/build/LurukaPS.exe）：
+    deploy_shell 把 exe + 生成的 LurukaPS-client.ini 放到游戏根（与 AzurPromilia_Data 同级，ini 存在则不动）；
+    azupro-start.bat = 起 node(32001/20001) → 起 LurukaPS.exe → k345_shell_autostart 自动点「启动游戏」；
+    不启 udp_sink / 8443 探针 / dwmapi 注入 / 热层；Rocket 该形态忽略。
+  · 日服（form=jp）保持原链（模板逐字不变）。
 """
 import hashlib
 import io
@@ -57,6 +64,9 @@ MMAP_AES_IV = bytes.fromhex("9774562a1898c9f71b4a3a0af29edfeb")
 TABLES_DIR_NAME = "Tables"
 ROCKET_DIR_NAME = "Rocket 管理器"
 ROCKET_AP_REL = os.path.join("backing", "Config", "AP")
+SHELL_EXE_NAME = "LurukaPS.exe"
+SHELL_INI_NAME = "LurukaPS-client.ini"
+SHELL_SRC_DIR = os.path.join(MAIN, "tools", "shell", "build")
 
 SETUP_BAT_NAME = "azupro-setup.bat"
 START_BAT_NAME = "azupro-start.bat"
@@ -122,7 +132,7 @@ goto ask_game
 echo.
 
 set "ROCKET="
-set /p "ROCKET=[3/3] 默认接入 Rocket 支持？输入 y 同意，其它键或直接回车 = 不同意: "
+set /p "ROCKET=[3/3] 默认接入 Rocket 支持？（仅日服；国服走 LurukaPS 壳不使用）输入 y 同意，其它键或直接回车 = 不同意: "
 set "ROCKET_FLAG=0"
 if /i "%ROCKET%"=="y" set "ROCKET_FLAG=1"
 echo.
@@ -347,6 +357,146 @@ echo.
 echo 若上面出现 tick 未就位 / ready=0：说明游戏还没进主界面，进游戏后再双击一次。
 echo.
 pause
+'''
+
+# ---------------------------------------------------------------- 国服形态（LurukaPS 壳）模板
+
+# 国服 = 走 LurukaPS.exe（Unity 宿主，tools/shell）= 不启 udp_sink / 8443 探针 / dwmapi 注入 / 热层。
+# 壳自带：URL 重定向（allowlist → api_url）/ 本地账号（local_sdk 假登录）/ 关 KCP/TLS /
+#         水印隐藏（watermark.lua）/ 反虚化 / AppData+注册表重定向。
+START_CN_HEAD = r'''@echo off
+setlocal EnableExtensions
+title azupro 一键启动链（国服 · LurukaPS 壳）
+set "NODE=@NODE@"
+set "PY=@PY@"
+set "LURU=@LURU@"
+set "LURUKAPS_GAME_PORT=32001"
+set "LURUKAPS_TABLES=@TABLES@"
+rem 国服客户端当前值（K/R4-30 同口径）：app 1.0.0.30（_index\version）+ HOT 2868078×5（MJLog 请求头）。
+rem 客户端换版本 → 改这两行（否则「版本不一致」+ CDN manifest 404）。
+set "LURUKAPS_VERSION=1.0.0.30"
+set "LURUKAPS_CLIENT_HOT_REVISION=2868078.2868078.2868078.2868078.2868078"
+set "RUNDIR=@RUNDIR@"
+set "GAMEDIR=@GAMEDIR@"
+set "SHELL=@SHELL@"
+set "SHELLINI=@GAMEDIR@\LurukaPS-client.ini"
+set "AZUPRO_FORM=cn"
+set "AZUPRO_LOG_DIR=@LOGDIR@"
+'''
+
+START_CN_BODY = r'''
+echo ==========================================
+echo   azupro 启动链 · 国服（LurukaPS 壳）
+echo   LurukaPS(TCP 32001 / HTTP 20001) + LurukaPS.exe 宿主
+echo   壳自带：URL 重定向 / 本地账号 / 关 KCP / 水印隐藏 / 反虚化
+echo ==========================================
+echo.
+
+echo [1/5] 检查 32001/TCP 是否已被 LurukaPS 占用...
+netstat -ano -p tcp | findstr ":32001" | findstr "LISTENING" >nul 2>&1
+if not errorlevel 1 (
+    echo       已在监听，跳过启动
+) else (
+    echo       启动 LurukaPS...
+    start "LurukaPS" /min /d "%LURU%" "%NODE%" "src\main.js"
+)
+echo.
+
+echo [2/5] 等待服务就绪（8 秒）...
+timeout /t 8 /nobreak >nul
+netstat -ano -p tcp | findstr ":32001" | findstr "LISTENING" >nul 2>&1
+if errorlevel 1 (
+    echo       [警告] 32001 仍未监听，看日志：%LURU%\data\luru-start.log
+) else (
+    echo       32001 OK
+)
+netstat -ano -p tcp | findstr ":20001" | findstr "LISTENING" >nul 2>&1
+if errorlevel 1 (
+    echo       [警告] 20001 未监听（壳的 /version 重定向会打这里）
+) else (
+    echo       20001 OK
+)
+echo.
+
+echo [3/5] 确认壳文件在位（LurukaPS.exe + LurukaPS-client.ini）...
+if not exist "%SHELL%" (
+    echo       [错误] 缺 %SHELL%
+    echo       请重跑 azupro-setup.bat（国服形态由 setup 部署壳）
+    goto :fail
+)
+if not exist "%SHELLINI%" (
+    echo       [错误] 缺 %SHELLINI%
+    echo       请重跑 azupro-setup.bat
+    goto :fail
+)
+echo       OK
+echo.
+
+echo [4/5] 启动 LurukaPS 壳（弹「LurukaPS」窗口，自动点「启动游戏」）...
+tasklist /fi "imagename eq LurukaPS.exe" | findstr /i "LurukaPS.exe" >nul
+if not errorlevel 1 (
+    echo       [提示] 壳已在运行：请先退出游戏再运行本 bat
+    echo       按任意键继续（跳过启动）...
+    pause >nul
+) else (
+    start "" /d "%GAMEDIR%" "%SHELL%"
+    "%PY%" "%RUNDIR%\k345_shell_autostart.py" --timeout 120
+    if errorlevel 1 (
+        echo       [警告] 没等到「LurukaPS」窗口：可手动点窗口里的「启动游戏」
+    )
+)
+echo.
+
+echo [5/5] 等游戏起来（LurukaPS.exe 进程）...
+timeout /t 15 /nobreak >nul
+tasklist /fi "imagename eq LurukaPS.exe" | findstr /i "LurukaPS.exe" >nul
+if errorlevel 1 (
+    echo       [警告] 没看到 LurukaPS.exe 进程：看 %GAMEDIR%\LurukaPS-client.log
+) else (
+    echo       已在运行
+)
+echo.
+echo 完成（国服形态：不启 udp_sink / 8443 探针 / dwmapi 注入 / 热层——壳自带水印隐藏，界面自带中文）。
+echo   - 壳日志：%GAMEDIR%\LurukaPS-client.log
+echo   - 游戏日志：%AZUPRO_LOG_DIR%
+echo   - 服务端存档：%LURU%\data\azur.sqlite
+echo.
+pause
+exit /b 0
+
+:fail
+echo.
+echo 已中止。
+pause
+exit /b 1
+'''
+
+HOT_CN_BODY = r'''@echo off
+setlocal EnableExtensions
+title azupro 热层（国服 · 无需）
+echo 国服形态走 LurukaPS 壳：水印由壳内 watermark.lua 隐藏，界面自带中文 —— 无热层，不需要运行本 bat。
+echo.
+echo 若游戏内看到水印或未翻译文本：看 %GAMEDIR%\LurukaPS-client.log。
+echo.
+pause
+'''
+
+SHELL_INI_TEMPLATE = r'''[shell]
+; azupro-setup 生成 · 国服形态 → LurukaPS.exe 宿主。改这里 = 改壳行为。
+language=zh-CN
+redirect_api=1
+local_account=1
+redirect_appdata=1
+redirect_registry=1
+api_url=http://127.0.0.1:20001
+log_url=
+tcp_only=1
+capture_messages=0
+touch_mode=0
+show_debug_server_select=0
+disable_camera_fade=1
+anti_hx=0
+open_id=@OPENID@
 '''
 
 
@@ -651,6 +801,8 @@ def render_start_bat(tables_inner, game, rocket, node=None, py=None, rundir=None
         if err:
             raise ValueError("resolve_game: %s" % err)
         game = gi
+    if game.get("form", "jp") == "cn":
+        return render_start_bat_cn(tables_inner, game, node=node, py=py, rundir=rundir, luru=luru)
     groot = game["root"]
     gexe = game["exe"]
     vstr = game.get("vstr") or ""
@@ -674,6 +826,28 @@ def render_start_bat(tables_inner, game, rocket, node=None, py=None, rundir=None
     body += START_COMMON_A.replace("@N@", n)
     body += START_ROCKET_TAIL if rocket else START_PLAIN_TAIL
     return _fill(body, m)
+
+
+def render_start_bat_cn(tables_inner, game, node=None, py=None, rundir=None, luru=None):
+    """国服形态（form=cn）的 azupro-start.bat：走 LurukaPS.exe 宿主（tools/shell）。"""
+    node = node or find_node() or NODE_CANDIDATES[0]
+    py = py or find_python()
+    rundir = rundir or HERE
+    luru = luru or MAIN
+    groot = game["root"]
+    logdir = game.get("logdir") or os.path.join(groot, "PersistentDataPath", "Log")
+    m = {
+        "NODE": node, "PY": py, "LURU": luru, "TABLES": tables_inner,
+        "RUNDIR": rundir, "GAMEDIR": groot,
+        "SHELL": os.path.join(groot, SHELL_EXE_NAME), "LOGDIR": logdir,
+    }
+    return _fill(START_CN_HEAD + START_CN_BODY, m)
+
+
+def render_hotlayer_bat_cn(game=None):
+    """国服形态的 azurpro-hotlayer.bat：只说明「无热层」，不调 live_up / k274（要 dwmapi agent）。"""
+    groot = (game or {}).get("root") if isinstance(game, dict) else None
+    return _fill(HOT_CN_BODY, {"GAMEDIR": groot or r"<游戏目录>"})
 
 
 def render_hotlayer_bat(py=None, rundir=None, form=None, logdir=None):
@@ -725,6 +899,29 @@ def deploy_agent(game):
     if after != want:
         return "ERR|DEPLOY_SHA_MISMATCH|%s!=%s" % (after[:16], want[:16]), False
     return "deployed|%s" % after[:16], True
+
+
+def deploy_shell(game, open_id="azupro"):
+    """国服形态：把 LurukaPS.exe + LurukaPS-client.ini 落到游戏根（与 AzurPromilia_Data 同级）。
+    返回 (状态串, ok)。ini 已存在则不动（保护用户改过的 open_id / 开关）。"""
+    groot = game["root"]
+    src = os.path.join(SHELL_SRC_DIR, SHELL_EXE_NAME)
+    if not os.path.isfile(src):
+        return "ERR|SHELL_EXE_MISSING|%s" % src, False
+    copied = []
+    h_src = sha256_file(src)
+    dst = os.path.join(groot, SHELL_EXE_NAME)
+    h_dst = sha256_file(dst) if os.path.isfile(dst) else ""
+    if h_dst != h_src:
+        shutil.copy2(src, dst)
+        copied.append(SHELL_EXE_NAME)
+    ini = os.path.join(groot, SHELL_INI_NAME)
+    if not os.path.isfile(ini):
+        text = SHELL_INI_TEMPLATE.replace("@OPENID@", open_id)
+        with io.open(ini, "w", encoding="utf-16", newline="\r\n") as f:
+            f.write(text)
+        copied.append(SHELL_INI_NAME)
+    return "copied|%s|exe=%s" % (",".join(copied) if copied else "already", h_src[:16]), True
 
 
 def ensure_rocket_files(game, rocketdir):
@@ -819,6 +1016,9 @@ def main(argv):
     # 3) rocket
     rocket = str(opt["rocket"]).strip() in ("1", "true", "True", "y", "Y")
     rocketdir = None
+    if gi["form"] == "cn" and rocket:
+        print("ROCKET|ignored|cn-shell 不走 Rocket（宿主进程名 LurukaPS.exe，未接）")
+        rocket = False
     if rocket:
         rocketdir = find_rocket_dir(groot)
         if not rocketdir:
@@ -846,16 +1046,20 @@ def main(argv):
     if not os.path.isdir(os.path.join(MAIN, "node_modules")):
         print("WARN|NODE_MODULES_MISSING|先在 %s 跑 npm ci" % MAIN)
     for f in ("udp_sink.py", "probe_server.py", "live_up.py", "k274_wm_guard.py", "k344_hot_wait.py",
-              "watch_mjlog.py", "azur_backup.py", "inject_game.ps1", "deploy_agent.py"):
+              "watch_mjlog.py", "azur_backup.py", "inject_game.ps1", "deploy_agent.py",
+              "k345_shell_autostart.py"):
         if not os.path.exists(os.path.join(HERE, f)):
             print("ERR|RUN_FILE_MISSING|%s" % os.path.join(HERE, f))
             return 4
     if not os.path.exists(os.path.join(HERE, "injector", "azur-inject.exe")):
         print("WARN|INJECTOR_MISSING|%s" % os.path.join(HERE, "injector", "azur-inject.exe"))
 
-    # 5) 部署 agent
+    # 5) 部署 agent（国服形态走 LurukaPS 壳：不用 dwmapi 注入）
     agent_state = "skipped"
-    if opt["no_deploy"]:
+    if gi["form"] == "cn":
+        agent_state = "cn-not-used"
+        print("AGENT|cn-not-used")
+    elif opt["no_deploy"]:
         print("AGENT|no-deploy")
     else:
         agent_state, ok = deploy_agent(groot)
@@ -868,18 +1072,32 @@ def main(argv):
         copied = ensure_rocket_files(groot, rocketdir)
         print("ROCKET_FILES|copied=%s" % (",".join(copied) if copied else "none"))
 
+    # 6b) 国服：部署 LurukaPS 壳（exe + ini → 游戏根）
+    shell_state = "none"
+    if gi["form"] == "cn":
+        if opt["no_deploy"]:
+            shell_state = "no-deploy"
+        else:
+            shell_state, ok = deploy_shell(gi)
+            print("SHELL|%s" % shell_state)
+            if not ok:
+                return 5
+
     # 7) 生成两份 bat + 状态文件
     py = find_python()
     start_text = render_start_bat(tables_inner, gi, rocket, node=node, py=py)
     start_path = os.path.join(MAIN, START_BAT_NAME)
     n1 = write_bat(start_path, start_text)
-    hot_text = render_hotlayer_bat(py=py, form=gi["form"], logdir=gi["logdir"])
+    if gi["form"] == "cn":
+        hot_text = render_hotlayer_bat_cn(gi)
+    else:
+        hot_text = render_hotlayer_bat(py=py, form=gi["form"], logdir=gi["logdir"])
     hot_path = os.path.join(MAIN, HOT_BAT_NAME)
     n2 = write_bat(hot_path, hot_text)
     state = {
         "tables": export_root, "tablesInner": tables_inner, "game": groot,
         "form": gi["form"], "vstr": vstr,
-        "rocket": bool(rocket), "agent": agent_state,
+        "rocket": bool(rocket), "agent": agent_state, "shell": shell_state,
         "start": start_path, "hot": hot_path,
         "updated": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
