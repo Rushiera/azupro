@@ -1,4 +1,8 @@
-PROC|pid=37036|cwd=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP
+PROC|pid=43412|cwd=D:\SteamLibrary\Game\YostarGames\AZUPRO_JP
 WRITE|addr=0x180000|bytes=144
-INJECT|thread=52624|waited=8000ms|loadlib=0x99ab0000
-OK|pid=37036|dll=D:\SteamLibrary\Game\YostarGames\Rocket 管理器\backing\Config\AP\d3d11.dll|t=13:31:19
+STAGE|before_crt
+CRT|th=0x1a8|tid=68916|err=The operation completed successfully.
+WAIT|rc=0x0|err=The operation completed successfully.
+EC|2578120704
+INJECT|thread=68916|waited=8000ms|loadlib=0x99ab0000
+OK|pid=43412|dll=D:\SteamLibrary\Game\YostarGames\Rocket 管理器\backing\Config\AP\d3d11.dll|t=14:51:29
