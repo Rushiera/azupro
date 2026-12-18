@@ -1,19 +1,19 @@
 {
- "t": "2026-12-17 05:19:33",
+ "t": "2026-12-18 12:38:26",
  "title_query": "AzurPromiliaJP",
  "foreground": {
-  "hwnd": 3474036,
-  "text": "并发协议面板 - Google Chrome",
+  "hwnd": 3280496,
+  "text": "如今全球主要国家的政府，为何会集体缺钱？_哔哩哔哩_bilibili - Google Chrome",
   "pid": 39248,
-  "proc": "\"chrome.exe\",\"39248\",\"Console\",\"1\",\"761,164 K\""
+  "proc": "\"chrome.exe\",\"39248\",\"Console\",\"1\",\"1,199,944 K\""
  },
  "game": {
-  "hwnd": 0,
-  "text": null,
-  "pid": null
+  "hwnd": 56829546,
+  "text": "AzurPromiliaJP",
+  "pid": 56568
  },
  "is_game_foreground": false,
  "fg_visible": true,
- "game_visible": null,
- "game_minimized": null
+ "game_visible": true,
+ "game_minimized": false
 }
