@@ -222,6 +222,35 @@ RUN_DIR = os.path.dirname(os.path.abspath(__file__))
 OFFICIAL_CHECK_LOG = os.path.join(RUN_DIR, "official_patch_check.jsonl")
 OFFICIAL_UPDATE_FILE = os.path.join(RUN_DIR, "official_patch_update.json")
 LOCAL_PATCH_HOT = "3075915.3075915.3075915.3075915.3075915"
+
+# ---------- 2026-12-18 资源缺口下载（更新流 + 官方 CDN）----------
+# 开关（都放在 run/ 下；文件不存在 = 旧行为）：
+#   patch_hot_override.json  {"releaseHot": "<五段>"} → /patch 用其覆盖 hotSlots.releaseHot
+#   official_manifests/<basename>  → /project-3/... 命中即 200 原样回（manifest / .hash）
+#   probe_cdn_redirect.on          → 未命中的 /project-3/... .r 回 302 → 官方 JP CDN
+#   probe_cdn_relay.on             → 未命中的 /project-3/... .r 由本进程中继官方 JP CDN
+PATCH_HOT_OVERRIDE = os.path.join(RUN_DIR, "patch_hot_override.json")
+OFFICIAL_DIR = os.path.join(RUN_DIR, "official_manifests")
+CDN_REDIRECT_ON = os.path.join(RUN_DIR, "probe_cdn_redirect.on")
+CDN_RELAY_ON = os.path.join(RUN_DIR, "probe_cdn_relay.on")
+GAP_DL_LOG = os.path.join(RUN_DIR, "gap_dl_log.jsonl")
+OFFICIAL_CDN = "https://pjs-static.azurpromilia.jp"
+
+
+def _patch_body():
+    """有 run/patch_hot_override.json 时覆盖 /patch 的 hotSlots.releaseHot（实验开关）。"""
+    try:
+        with open(PATCH_HOT_OVERRIDE, "r", encoding="utf-8") as f:
+            ov = json.load(f).get("releaseHot")
+        if ov:
+            doc = json.loads(R_PATCH.decode("utf-8"))
+            doc["data"]["hotSlots"]["releaseHot"] = ov
+            return json.dumps(doc, ensure_ascii=False).encode("utf-8")
+    except FileNotFoundError:
+        pass
+    except Exception as e:
+        print("patch_hot_override failed:", repr(e))
+    return R_PATCH
 LOCAL_PATCH_VERSION = "1.0.0.16"
 _LAST_OFFICIAL_PROBE = [0.0]   # 冷却（秒）：同一进程 300 s 内只查一次，游戏反复重登不刷屏
 
@@ -365,10 +394,7 @@ class H(BaseHTTPRequestHandler):
         # CDN 面（todo #29）：本地不实现 manifest / 资源下发——一律 404，让客户端 CDN 层快速失败，
         # 而不是挂在外网超时上。请求路径全部进 probe_requests.jsonl，用于下一步补内容。
         if p.startswith("/project-3/"):
-            self.send_response(404)
-            self.send_header("Content-Type", "text/plain; charset=utf-8")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
+            self._project3(p)
             return
         if "/yostar/send-code" in p:
             body = R_SEND
@@ -381,7 +407,7 @@ class H(BaseHTTPRequestHandler):
         elif "/user/login" in p:
             body = R_LOGIN
         elif "/version-a/version/client/v1_0/patch" in p:
-            body = R_PATCH
+            body = _patch_body()
         elif "/version-a/version/client/v1_0/predownloadconf" in p:
             body = b"{}"
         elif "/version-a/version/client/v1_0/getcdn" in p:
@@ -397,6 +423,80 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(body)
         if "/version-a/version/client/v1_0/patch" in p:
             _kick_official_probe()
+
+    def _gap_log(self, rec):
+        rec["t"] = datetime.datetime.now().isoformat(timespec="milliseconds")
+        try:
+            with open(GAP_DL_LOG, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
+
+    def _project3(self, p):
+        """/project-3/...：本地 official_manifests 有就 200；否则 .r 走 302 / 中继；其余 404。"""
+        base = os.path.basename(p.split("?")[0])
+        local = os.path.join(OFFICIAL_DIR, base)
+        if os.path.isfile(local):
+            with open(local, "rb") as f:
+                data = f.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        if base.endswith(".r") and os.path.exists(CDN_REDIRECT_ON):
+            url = OFFICIAL_CDN + p
+            self.send_response(302)
+            self.send_header("Location", url)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            self._gap_log({"kind": "redirect", "name": base, "url": url})
+            return
+        if base.endswith(".r") and os.path.exists(CDN_RELAY_ON):
+            self._relay_cdn(p, base)
+            return
+        self.send_response(404)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _relay_cdn(self, p, base):
+        """把 /project-3/... 中继到官方 JP CDN（逐块写回；记 gap_dl_log.jsonl）。"""
+        t0 = time.time()
+        url = OFFICIAL_CDN + p
+        sent = False
+        got = 0
+        total = 0
+        err = ""
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "azurpro-probe-relay/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                total = int(r.headers.get("Content-Length") or 0)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Content-Length", str(total))
+                self.end_headers()
+                sent = True
+                while True:
+                    chunk = r.read(262144)
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    got += len(chunk)
+        except Exception as e:
+            err = repr(e)[:200]
+            if not sent:
+                try:
+                    self.send_response(502)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                except Exception:
+                    pass
+        self._gap_log({"kind": "relay", "name": base, "url": url,
+                       "status": (200 if sent and not err else 502),
+                       "bytes": got, "content_length": total,
+                       "ms": int((time.time() - t0) * 1000), "err": err})
 
     do_GET = _reply
     do_POST = _reply

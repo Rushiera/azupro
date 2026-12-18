@@ -296,11 +296,19 @@ def main(argv):
         if p.poll() is not None:
             rep["launcher_exit"] = p.returncode
         fresh = [x for x in game_pids() if x not in before]
-        if fresh and not game_pid:
-            game_pid = fresh[0]
+        # 启动器（同名 exe）fork 出游戏本体后自己退出：逐拍重取「活着的新 pid」，有窗口的那个优先
+        hit = 0
+        for cand in fresh:
+            h = find_game_hwnd(cand)
+            if h:
+                hit = h
+                game_pid = cand
+                break
+        if hit:
+            hwnd = hit
+        else:
+            game_pid = fresh[0] if fresh else 0
         mjlog = mjlog or new_mjlog(t0)
-        if game_pid and not hwnd:
-            hwnd = find_game_hwnd(game_pid)
         if mjlog and hwnd:
             break
     rep["game_pid"] = game_pid
